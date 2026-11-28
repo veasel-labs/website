@@ -1,0 +1,73 @@
+---
+interface Props {
+  text: string;
+  label?: string;
+}
+
+const { text, label = "Copy command" } = Astro.props;
+---
+
+<button type="button" class="copy-btn" data-copy-text={text} aria-label={label}>
+  <span data-copy-label>Copy</span>
+</button>
+
+<script is:inline>
+  if (!window.__veaselCopyBound) {
+    window.__veaselCopyBound = true;
+    document.addEventListener("click", async (event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const button = target.closest("[data-copy-text]");
+      if (!(button instanceof HTMLButtonElement)) return;
+      const text = button.getAttribute("data-copy-text") ?? "";
+      const labelEl = button.querySelector("[data-copy-label]");
+      try {
+        await navigator.clipboard.writeText(text);
+        button.dataset.copied = "true";
+        if (labelEl) labelEl.textContent = "Copied";
+        window.setTimeout(() => {
+          delete button.dataset.copied;
+          if (labelEl) labelEl.textContent = "Copy";
+        }, 1800);
+      } catch {
+        if (labelEl) labelEl.textContent = "Failed";
+      }
+    });
+  }
+</script>
+
+<style>
+  .copy-btn {
+    flex: 0 0 auto;
+    min-height: 28px;
+    padding: 0 10px;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #e9fff2;
+    cursor: pointer;
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.04em;
+    transition:
+      background-color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .copy-btn:hover {
+    border-color: #9be4b4;
+    background: rgba(155, 228, 180, 0.16);
+  }
+  .copy-btn[data-copied="true"] {
+    border-color: #65d398;
+    background: #1f4d39;
+    color: #d7fbe5;
+  }
+  .copy-btn:focus-visible {
+    outline: 2px solid #65d398;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .copy-btn {
+      transition: none;
+    }
+  }
+</style>

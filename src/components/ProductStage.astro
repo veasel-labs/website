@@ -1,0 +1,470 @@
+---
+interface Props {
+  basePath: string;
+}
+
+const { basePath } = Astro.props;
+
+const tabs = [
+  {
+    id: "cozy",
+    label: "World · Cozy Valley",
+    badge: "37 PLACES",
+    windowTitle: "veasel-desktop · World · Cozy Valley",
+    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    alt: "Veasel Desktop Cozy Valley top-down pixel-art World with a river, wooden bridge, Library building, trees, and cottages mapped to real repositories",
+    caption:
+      "Cozy Valley top-down pixel-art World. Cottages, the Library, and paths map directly to local projects.",
+  },
+  {
+    id: "focus",
+    label: "Desktop · Focus",
+    badge: "ASK POLICY",
+    windowTitle: "veasel-desktop · Focus · calc.v",
+    src: `${basePath}/screenshots/desktop-focus-session.webp`,
+    alt: "Veasel Desktop Focus workspace showing a coding session fixing a subtraction bug in calc.v under the ask execution policy",
+    caption:
+      "Active Focus thread fixing calc.v. File edits wait for explicit approval under the ask execution policy.",
+  },
+  {
+    id: "cyberpunk",
+    label: "World · Cyberpunk City",
+    badge: "SKIN",
+    windowTitle: "veasel-desktop · World · Cyberpunk City",
+    src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
+    alt: "Veasel Desktop Cyberpunk City pixel-art World skin with neon towers and glowing foliage representing local workspaces",
+    caption:
+      "Cyberpunk City World skin. Neon towers and glowing foliage map the same 37 local destinations.",
+  },
+  {
+    id: "providers",
+    label: "Providers",
+    badge: "5 CLIs",
+    windowTitle: "veasel-desktop · Providers",
+    src: `${basePath}/screenshots/desktop-providers.webp`,
+    alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent",
+    caption:
+      "Live local CLI inspection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent.",
+  },
+  {
+    id: "terminal",
+    label: "Terminal · TUI",
+    badge: "OPENTUI",
+    windowTitle: "veasel · SolidJS + OpenTUI",
+    src: "",
+    alt: "",
+    caption:
+      "Keyboard-first terminal client built with SolidJS + OpenTUI. Same local runtime and approval queue.",
+  },
+];
+---
+
+<div class="product-stage" data-product-stage>
+  <div class="stage-glow" aria-hidden="true"></div>
+  <div class="stage-tabs" role="tablist" aria-label="Veasel product surfaces">
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`stage-tab-${tab.id}`}
+        class="stage-tab"
+        aria-selected={index === 0 ? "true" : "false"}
+        aria-controls={`stage-panel-${tab.id}`}
+        tabindex={index === 0 ? 0 : -1}
+        data-stage-tab={tab.id}
+      >
+        <span class="stage-tab-label">{tab.label}</span>
+        <span class="stage-tab-badge">{tab.badge}</span>
+      </button>
+    ))}
+  </div>
+
+  <div class="stage-window">
+    <div class="stage-chrome">
+      <div class="stage-dots" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <span class="stage-window-title" data-stage-title>
+        {tabs[0].windowTitle}
+      </span>
+      <span class="stage-dpi-pill">REAL CAPTURE</span>
+    </div>
+
+    <div class="stage-panels">
+      {tabs.map((tab, index) => (
+        <div
+          id={`stage-panel-${tab.id}`}
+          role="tabpanel"
+          aria-labelledby={`stage-tab-${tab.id}`}
+          class="stage-panel"
+          hidden={index !== 0}
+          data-stage-panel={tab.id}
+        >
+          {tab.id === "terminal" ? (
+            <div class="stage-tui-wrap">
+              <slot name="tui" />
+            </div>
+          ) : (
+            <button
+              type="button"
+              class="stage-shot-button"
+              data-lightbox-src={tab.src}
+              data-lightbox-alt={tab.alt}
+              data-lightbox-title={tab.label}
+              data-lightbox-caption={tab.caption}
+              data-lightbox-group="hero-stage"
+              aria-label={`Zoom ${tab.label} screenshot`}
+            >
+              <img
+                src={tab.src}
+                alt={tab.alt}
+                width="2880"
+                height="1800"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="shot-zoom-badge" aria-hidden="true">
+                Expand ↗
+              </span>
+            </button>
+          )}
+        </div>
+      ))}
+    </div>
+
+    <div class="stage-caption-bar">
+      <p class="stage-caption" data-stage-caption>
+        {tabs[0].caption}
+      </p>
+      <span class="stage-key-hint">Use ← → keys to switch views</span>
+    </div>
+  </div>
+</div>
+
+<script define:vars={{ tabs }}>
+  const stage = document.querySelector("[data-product-stage]");
+  if (stage) {
+    const tabButtons = Array.from(stage.querySelectorAll("[data-stage-tab]"));
+    const panels = Array.from(stage.querySelectorAll("[data-stage-panel]"));
+    const titleEl = stage.querySelector("[data-stage-title]");
+    const captionEl = stage.querySelector("[data-stage-caption]");
+    const dpiEl = stage.querySelector(".stage-dpi-pill");
+
+    const activate = (id, { focus = false } = {}) => {
+      const meta = tabs.find((item) => item.id === id);
+      if (!meta) return;
+      for (const button of tabButtons) {
+        const active = button.getAttribute("data-stage-tab") === id;
+        button.setAttribute("aria-selected", active ? "true" : "false");
+        button.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focus) button.focus();
+      }
+      for (const panel of panels) {
+        const active = panel.getAttribute("data-stage-panel") === id;
+        panel.hidden = !active;
+      }
+      if (titleEl) titleEl.textContent = meta.windowTitle;
+      if (captionEl) captionEl.textContent = meta.caption;
+      if (dpiEl) {
+        dpiEl.textContent =
+          id === "terminal" ? "HTML TUI PREVIEW" : "REAL CAPTURE";
+      }
+    };
+
+    for (const button of tabButtons) {
+      button.addEventListener("click", () => {
+        const id = button.getAttribute("data-stage-tab");
+        if (id) activate(id);
+      });
+      button.addEventListener("keydown", (event) => {
+        const current = tabButtons.indexOf(button);
+        if (current < 0) return;
+        let next = -1;
+        if (event.key === "ArrowRight")
+          next = (current + 1) % tabButtons.length;
+        else if (event.key === "ArrowLeft")
+          next = (current - 1 + tabButtons.length) % tabButtons.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabButtons.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          const nextId = tabButtons[next].getAttribute("data-stage-tab");
+          if (nextId) activate(nextId, { focus: true });
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .product-stage {
+    position: relative;
+    width: 100%;
+    margin-top: 16px;
+  }
+  .stage-glow {
+    position: absolute;
+    inset: 28px 6% -18px;
+    z-index: 0;
+    border-radius: 32px;
+    background: radial-gradient(
+      ellipse at 50% 30%,
+      color-mix(in srgb, var(--green) 20%, transparent),
+      color-mix(in srgb, var(--lilac) 16%, transparent) 55%,
+      transparent 78%
+    );
+    filter: blur(28px);
+    pointer-events: none;
+  }
+  .stage-tabs {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .stage-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font: 600 0.78rem var(--body);
+    transition:
+      border-color 0.16s ease,
+      background-color 0.16s ease,
+      color 0.16s ease,
+      transform 0.16s ease;
+  }
+  .stage-tab:hover {
+    border-color: var(--green);
+    color: var(--ink);
+  }
+  .stage-tab[aria-selected="true"] {
+    border-color: var(--green-dark);
+    background: var(--mint);
+    color: var(--green-dark);
+    box-shadow: 0 4px 14px color-mix(in srgb, var(--green) 16%, transparent);
+  }
+  .stage-tab:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+  }
+  .stage-tab-badge {
+    padding: 2px 6px;
+    border-radius: 99px;
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    font: 600 0.58rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+  .stage-tab[aria-selected="true"] .stage-tab-badge {
+    background: color-mix(in srgb, var(--green-dark) 14%, transparent);
+    color: var(--green-dark);
+  }
+  .stage-window {
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    border: 1px solid #2e3348;
+    border-radius: 18px;
+    background: #141724;
+    box-shadow:
+      0 28px 70px rgba(18, 22, 38, 0.24),
+      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+  }
+  .stage-chrome {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 42px;
+    padding: 0 16px;
+    border-bottom: 1px solid #262a3d;
+    background: #1a1e2e;
+  }
+  .stage-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .stage-dots span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #ff7b72;
+  }
+  .stage-dots span:nth-child(2) {
+    background: #f2cc60;
+  }
+  .stage-dots span:nth-child(3) {
+    background: #56d388;
+  }
+  .stage-window-title {
+    color: #c8ccd9;
+    font: 500 0.72rem var(--mono);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .stage-dpi-pill {
+    margin-left: auto;
+    padding: 3px 8px;
+    border-radius: 99px;
+    border: 1px solid #304c3f;
+    background: #1b2e26;
+    color: #9be4b4;
+    font: 500 0.58rem var(--mono);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .stage-panels {
+    background: #0f111c;
+  }
+  .stage-panel[hidden] {
+    display: none;
+  }
+  .stage-shot-button {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0f111c;
+    cursor: zoom-in;
+    text-align: left;
+  }
+  .stage-shot-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .stage-shot-button:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+  }
+  .shot-zoom-badge {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    padding: 7px 12px;
+    border: 1px solid rgba(155, 228, 180, 0.36);
+    border-radius: 99px;
+    background: rgba(16, 20, 32, 0.86);
+    color: #e9fff2;
+    font: 600 0.68rem var(--mono);
+    backdrop-filter: blur(6px);
+    transition:
+      transform 0.16s ease,
+      border-color 0.16s ease;
+  }
+  .stage-shot-button:hover .shot-zoom-badge {
+    transform: translateY(-2px);
+    border-color: #9be4b4;
+  }
+  .stage-tui-wrap {
+    padding: 0;
+    background: #101714;
+  }
+  .stage-tui-wrap :global(.tui-preview) {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    transform: none;
+  }
+  .stage-tui-wrap :global(.tui-window-dots) {
+    display: none;
+  }
+  .stage-tui-wrap :global(.tui-titlebar) {
+    background: #151d18;
+    min-height: 38px;
+  }
+  .stage-tui-wrap :global(.tui-screen) {
+    min-height: 410px;
+  }
+  .stage-caption-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 13px 18px;
+    border-top: 1px solid #262a3d;
+    background: #171b2a;
+  }
+  .stage-caption {
+    margin: 0;
+    color: #d6d8e5;
+    font-size: 0.86rem;
+    line-height: 1.5;
+  }
+  .stage-key-hint {
+    flex: 0 0 auto;
+    color: #8f94aa;
+    font: 500 0.64rem var(--mono);
+    white-space: nowrap;
+  }
+  :global(:root[data-theme="dark"]) .stage-tab[aria-selected="true"] {
+    background: #1e3b2e;
+    border-color: #65d398;
+    color: #b5ecc9;
+  }
+  :global(:root[data-theme="dark"])
+    .stage-tab[aria-selected="true"]
+    .stage-tab-badge {
+    background: rgba(181, 236, 201, 0.16);
+    color: #b5ecc9;
+  }
+  :global(:root[data-theme="dark"]) .stage-window {
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+  }
+  @media (max-width: 720px) {
+    .stage-tabs {
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .stage-tab {
+      flex: 0 1 auto;
+      min-height: 34px;
+      padding: 0 10px;
+      gap: 6px;
+      font-size: 0.7rem;
+    }
+    .stage-tab-badge {
+      padding: 2px 5px;
+      font-size: 0.52rem;
+    }
+    .stage-dpi-pill,
+    .stage-key-hint {
+      display: none;
+    }
+    .stage-tui-wrap {
+      padding: 0;
+    }
+    .stage-tui-wrap :global(.tui-screen) {
+      min-height: 300px;
+    }
+    .stage-caption-bar {
+      padding: 11px 14px;
+    }
+    .stage-caption {
+      font-size: 0.78rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stage-tab,
+    .shot-zoom-badge {
+      transition: none;
+    }
+  }
+</style>

@@ -1,5 +1,6 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import CopyButton from "../../components/CopyButton.astro";
 import verifiedRelease from "../../data/verified-release.json";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -34,6 +35,57 @@ const assetLabels = (name: string) => {
   if (name.endsWith(".exe")) return "Windows installer (.exe)";
   return name;
 };
+
+const galleryItems = [
+  {
+    title: "Focus · Active Session",
+    tag: "ASK POLICY",
+    src: `${basePath}/screenshots/desktop-focus-session.webp`,
+    alt: "Veasel Desktop Focus thread fixing a subtraction bug in calc.v under the ask execution policy",
+    caption:
+      "Follow agent reasoning, proposed code diffs, and explicit edit approvals in Focus.",
+  },
+  {
+    title: "Focus · Session Setup",
+    tag: "NEW SESSION",
+    src: `${basePath}/screenshots/desktop-focus-setup.webp`,
+    alt: "Veasel Desktop session setup choosing a repository, Ask before changes policy, and local agent runner",
+    caption:
+      "Select a project folder, set the permission mode, and choose an available agent runner.",
+  },
+  {
+    title: "World · Cozy Valley",
+    tag: "DAYLIGHT BIOME",
+    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    alt: "Cozy Valley top-down pixel-art World with cottages mapped to real workspaces",
+    caption:
+      "Optional spatial overview where cottages, paths, and the Library map to real workspaces.",
+  },
+  {
+    title: "World · Cyberpunk City",
+    tag: "NIGHT BIOME",
+    src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
+    alt: "Cyberpunk City pixel-art World skin with neon towers and glowing trees",
+    caption:
+      "Alternate Cyberpunk City skin mapping the same registered repositories and Library.",
+  },
+  {
+    title: "World · Project Interior",
+    tag: "INSIDE A COTTAGE",
+    src: `${basePath}/screenshots/desktop-world-interior.webp`,
+    alt: "Inside a workspace cottage in Veasel World with overview board and local session desk",
+    caption:
+      "Step inside a workspace building to view its project overview board and attention state.",
+  },
+  {
+    title: "Providers · CLI Detection",
+    tag: "5 CLIs",
+    src: `${basePath}/screenshots/desktop-providers.webp`,
+    alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, Codex, OpenCode, Muse, and Cursor Agent",
+    caption:
+      "Inspect local CLI installations, verified sign-in status, and supported permission modes.",
+  },
+];
 ---
 
 <DocsLayout
@@ -68,6 +120,49 @@ const assetLabels = (name: string) => {
     </div>
 
     <div class="doc-panel">
+      <h2>Visual tour of Veasel Desktop</h2>
+      <p>
+        Click any capture below to inspect it at full resolution in the
+        lightbox.
+      </p>
+      <div class="desktop-gallery">
+        {galleryItems.map((item) => (
+          <figure class="desktop-gallery-card">
+            <button
+              type="button"
+              class="desktop-gallery-shot"
+              data-lightbox-src={item.src}
+              data-lightbox-alt={item.alt}
+              data-lightbox-title={item.title}
+              data-lightbox-caption={item.caption}
+              data-lightbox-group="docs-desktop"
+              aria-label={`Zoom ${item.title} screenshot`}
+            >
+              <img
+                src={item.src}
+                alt={item.alt}
+                width="2880"
+                height="1800"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="desktop-gallery-zoom" aria-hidden="true">
+                Zoom ↗
+              </span>
+            </button>
+            <figcaption>
+              <div class="desktop-gallery-meta">
+                <strong>{item.title}</strong>
+                <span>{item.tag}</span>
+              </div>
+              <p>{item.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+
+    <div class="doc-panel">
       <h2>Choose a verified installer</h2>
       {release.immutable === true && Object.keys(platforms).length > 0 ? (
         <>
@@ -76,23 +171,45 @@ const assetLabels = (name: string) => {
             <code>{release.tag}</code>. Choose the installer matching your
             platform and architecture.
           </p>
-          <div class="guide-list">
+          <div class="guide-list desktop-installer-list">
             {Object.entries(platforms).map(([platform, metadata]) => {
               const label = platformLabels[platform];
               if (!label) return null;
               return (
-                <section>
+                <section class="desktop-platform-block">
                   <h3>
                     {label.name} · {architectureLabel(metadata.arch)}
                   </h3>
-                  <ul>
-                    {metadata.assets.map((name) => (
-                      <li>
-                        <a href={release.assets[name]}>{assetLabels(name)}</a> —{" "}
-                        <code>{name}</code>
-                        <pre><code>{verificationCommand(platform, name)}</code></pre>
-                      </li>
-                    ))}
+                  <ul class="desktop-asset-verify-list">
+                    {metadata.assets.map((name) => {
+                      const cmd = verificationCommand(platform, name);
+                      return (
+                        <li class="desktop-asset-verify-item">
+                          <div class="desktop-asset-head">
+                            <div>
+                              <a href={release.assets[name]}>
+                                {assetLabels(name)}
+                              </a>{" "}
+                              — <code>{name}</code>
+                            </div>
+                          </div>
+                          <div class="verify-cmd-box">
+                            <div class="verify-cmd-bar">
+                              <span>
+                                {platform === "windows"
+                                  ? "POWERSHELL · SHA-256"
+                                  : "SHELL · SHA-256"}
+                              </span>
+                              <CopyButton
+                                text={cmd}
+                                label={`Copy verification command for ${name}`}
+                              />
+                            </div>
+                            <pre><code>{cmd}</code></pre>
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                   <p>
                     {metadata.signed
@@ -165,3 +282,139 @@ const assetLabels = (name: string) => {
     </p>
   </section>
 </DocsLayout>
+
+<style>
+  .desktop-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .desktop-gallery-card {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .desktop-gallery-shot {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0f111c;
+    cursor: zoom-in;
+  }
+  .desktop-gallery-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .desktop-gallery-shot:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+  }
+  .desktop-gallery-zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 10px;
+    border: 1px solid rgba(155, 228, 180, 0.35);
+    border-radius: 99px;
+    background: rgba(16, 20, 32, 0.86);
+    color: #e9fff2;
+    font: 600 0.62rem var(--mono);
+  }
+  .desktop-gallery-card figcaption {
+    padding: 14px 16px;
+  }
+  .desktop-gallery-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .desktop-gallery-meta strong {
+    font: 600 0.94rem var(--display);
+    color: var(--ink);
+  }
+  .desktop-gallery-meta span {
+    color: var(--green-dark);
+    font: 500 0.56rem var(--mono);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .desktop-gallery-card figcaption p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.55;
+  }
+  .desktop-installer-list {
+    padding-left: 0;
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+  }
+  .desktop-platform-block {
+    min-width: 0;
+  }
+  .desktop-platform-block h3 {
+    margin: 0 0 10px;
+    font: 600 1.05rem var(--display);
+    color: var(--ink);
+  }
+  .desktop-asset-verify-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    min-width: 0;
+  }
+  .desktop-asset-verify-item {
+    min-width: 0;
+  }
+  .desktop-asset-verify-item + .desktop-asset-verify-item {
+    margin-top: 14px;
+  }
+  .verify-cmd-box {
+    margin-top: 8px;
+    overflow: hidden;
+    border: 1px solid #30334a;
+    border-radius: 10px;
+    background: #202238;
+    max-width: 100%;
+  }
+  .verify-cmd-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    color: #c8cada;
+    font: 500 0.58rem var(--mono);
+    letter-spacing: 0.07em;
+  }
+  .verify-cmd-box pre {
+    margin: 0;
+    padding: 14px;
+    overflow-x: auto;
+    max-width: 100%;
+    background: transparent;
+    border-radius: 0;
+    font-size: 0.64rem;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
+  }
+  @media (max-width: 700px) {
+    .desktop-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

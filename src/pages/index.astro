@@ -1,5 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import ProductStage from "../components/ProductStage.astro";
+import WorldGallery from "../components/WorldGallery.astro";
 import verifiedRelease from "../data/verified-release.json";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -12,7 +14,7 @@ const immutableRelease = verifiedRelease.immutable === true;
   description="Veasel Code is one local coding product with a Desktop for Focus and World, a keyboard-first terminal client, and approval-gated tools on a shared V backend."
 >
   <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy">
+    <div class="hero-copy hero-copy-centered">
       <p class="kicker">
         <span class="sparkle" aria-hidden="true">
           ✳
@@ -27,9 +29,9 @@ const immutableRelease = verifiedRelease.immutable === true;
       <p class="hero-text">
         <strong>Veasel Code</strong> is one local coding product with two
         interfaces: Desktop for Focus and the optional World, and a
-        keyboard-first Terminal client. Both use Veasel's V backend, provider
-        setup, and approval model. Sessions stay local; edits, shell commands,
-        and tool calls wait for review.
+        keyboard-first Terminal client. Both share Veasel's V backend, provider
+        setup, and approval model. Edits, shell commands, and tool calls wait
+        for review.
       </p>
       <div class="hero-actions">
         <a
@@ -48,49 +50,15 @@ const immutableRelease = verifiedRelease.immutable === true;
       <div class="hero-meta">
         <span class="pulse"></span>
         {immutableRelease
-          ? "Verified immutable prerelease"
-          : "Release downloads paused pending an immutable build"}
+          ? `Verified immutable prerelease · ${release}`
+          : "Release downloads paused pending an immutable build"}{" "}
         · Open source · Built in V
       </div>
     </div>
-    <div
-      class="hero-art"
-      aria-label="A playful illustrated code workspace with a green V mark"
-    >
-      <div class="sun"></div>
-      <div class="orbit orbit-one"></div>
-      <div class="orbit orbit-two"></div>
-      <div class="spark spark-a" aria-hidden="true">
-        ✦
-      </div>
-      <div class="spark spark-b" aria-hidden="true">
-        ✳
-      </div>
-      <div class="spark spark-c" aria-hidden="true">
-        ✧
-      </div>
-      <div class="sticker sticker-v">
-        <img
-          src={`${basePath}/v-logo.png`}
-          alt="V programming language logo"
-          width="52"
-          height="52"
-        />
-        <small>
-          BUILT
-          <br />
-          IN V
-        </small>
-      </div>
-      <div class="companion-badge">
-        <img
-          src={`${basePath}/veasel-companion-v8.png`}
-          alt="Russet pixel-art weasel with a cream muzzle, turquoise eyes, and teal scarf"
-          width="76"
-          height="75"
-        />
-      </div>
+
+    <ProductStage basePath={basePath}>
       <div
+        slot="tui"
         class="tui-preview"
         aria-label="HTML-rendered preview of the SolidJS + OpenTUI Veasel terminal client"
       >
@@ -144,7 +112,7 @@ const immutableRelease = verifiedRelease.immutable === true;
               </span>
               <p>
                 Parallel reads + repo map first. Patch, shell, and MCP stay
-                queued — nothing takes effect until you approve. Press{" "}
+                queued. Nothing takes effect until you approve. Press{" "}
                 <kbd>Ctrl+P</kbd> for the command palette.
               </p>
             </div>
@@ -186,73 +154,183 @@ const immutableRelease = verifiedRelease.immutable === true;
         <div class="tui-caption">
           <span>SOLID · OPENTUI · MINT</span>
           <span>
-            HTML preview of the Veasel terminal client — walk the real CLI/TUI
-            on <a href={`${basePath}/demo/`}>Demo</a>.
+            HTML preview of the Veasel terminal client. Walk the real CLI/TUI on{" "}
+            <a href={`${basePath}/demo/`}>Demo</a>.
           </span>
         </div>
       </div>
-      <div class="float-note note-top">
-        <span aria-hidden="true">⌁</span> your repo, your rules
-      </div>
-      <div class="float-note note-bottom">
-        <span aria-hidden="true">↗</span> approve before effect
-      </div>
-    </div>
+    </ProductStage>
+
     <div class="hero-ribbon" aria-hidden="true">
       THE STANDARD IS LOCAL AND VISIBLE <span>✳</span> THE STANDARD IS LOCAL AND
       VISIBLE <span>✳</span>
     </div>
   </section>
 
-  <section class="welcome wrap section-pad" aria-labelledby="surfaces-title">
-    <div class="section-intro">
-      <p class="kicker">VEASEL CODE / DESKTOP + TERMINAL</p>
-      <h2 id="surfaces-title">
-        One product.
-        <br />
-        <span>Choose your surface.</span>
-      </h2>
+  <WorldGallery basePath={basePath} />
+
+  <section
+    class="reality-showcase wrap section-pad"
+    aria-labelledby="reality-title"
+  >
+    <div class="reality-showcase-head">
+      <div>
+        <p class="kicker">FOCUS &amp; MULTI-PROVIDER REALITY</p>
+        <h2 id="reality-title">
+          Honest agent state.
+          <br />
+          <span>Before turn one.</span>
+        </h2>
+      </div>
+      <p class="section-lede">
+        Start a session against a real folder with an explicit permission mode,
+        then inspect every detected local CLI without faking sign-in checks or
+        hidden quotas.
+      </p>
     </div>
-    <p class="section-lede">
-      The interface changes with your workspace; the Veasel runtime and its
-      approval boundary stay the same.
-    </p>
-    <div class="value-grid">
-      <article class="value-card card-lilac">
-        <span class="doodle" aria-hidden="true">
-          ▱
-        </span>
-        <p class="card-label">VEASEL DESKTOP</p>
+
+    <div class="showcase-grid">
+      <article class="showcase-card">
+        <button
+          type="button"
+          class="showcase-shot"
+          data-lightbox-src={`${basePath}/screenshots/desktop-focus-setup.webp`}
+          data-lightbox-alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
+          data-lightbox-title="Focus · Session Setup & Permissions"
+          data-lightbox-caption="Choose a repository, pick an execution policy like Ask before changes, and select any verified agent runner."
+          data-lightbox-group="focus-reality"
+          aria-label="Zoom Focus session setup screenshot"
+        >
+          <img
+            src={`${basePath}/screenshots/desktop-focus-setup.webp`}
+            alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
+            width="2880"
+            height="1800"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="showcase-zoom" aria-hidden="true">
+            Zoom ↗
+          </span>
+        </button>
+        <div class="showcase-body">
+          <p class="card-label">FOCUS COMPOSER</p>
+          <h3>Project, permissions, and runner in one frame.</h3>
+          <p>
+            Select a workspace folder, lock the execution policy to{" "}
+            <code>ask</code> before changes, and see which local CLIs can launch
+            before writing a prompt.
+          </p>
+        </div>
+      </article>
+
+      <article class="showcase-card">
+        <button
+          type="button"
+          class="showcase-shot"
+          data-lightbox-src={`${basePath}/screenshots/desktop-providers.webp`}
+          data-lightbox-alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
+          data-lightbox-title="Providers · Live CLI Inspection"
+          data-lightbox-caption="Veasel inspects installed CLIs and distinguishes verified native sign-in from probe-only or unlaunchable states."
+          data-lightbox-group="focus-reality"
+          aria-label="Zoom Providers screen screenshot"
+        >
+          <img
+            src={`${basePath}/screenshots/desktop-providers.webp`}
+            alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
+            width="2880"
+            height="1800"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="showcase-zoom" aria-hidden="true">
+            Zoom ↗
+          </span>
+        </button>
+        <div class="showcase-body">
+          <p class="card-label">PROVIDER STATUS</p>
+          <h3>Verified checks, never guessed capabilities.</h3>
+          <p>
+            See installed versions, adapter protocols, permission modes, and
+            exact sign-in verification status across Claude Code, Codex,
+            OpenCode, Muse Code, and Cursor Agent.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section
+    class="surfaces-band wrap section-pad"
+    aria-labelledby="surfaces-title"
+  >
+    <div class="surfaces-header">
+      <div>
+        <p class="kicker">VEASEL CODE / DESKTOP + TERMINAL</p>
+        <h2 id="surfaces-title">
+          One product.
+          <br />
+          <span>Choose your surface.</span>
+        </h2>
+      </div>
+      <p class="section-lede">
+        The interface changes with your workspace; the Veasel runtime and its
+        approval boundary stay the same.
+      </p>
+    </div>
+
+    <div class="surface-duo">
+      <article class="surface-panel surface-desktop">
+        <div class="surface-panel-top">
+          <span class="surface-tag">VEASEL DESKTOP</span>
+          <a href={`${basePath}/docs/desktop/`} class="surface-inline-link">
+            Desktop guide ↗
+          </a>
+        </div>
         <h3>Focus for the work. World when you want it.</h3>
         <p>
           Start conversations, inspect changes, review approvals, and open the
           optional pixel-art World for real registered projects and sessions.
         </p>
+        <ul class="surface-bullets">
+          <li>Focus session threads, working tree, and diff review</li>
+          <li>Cozy Valley and Cyberpunk City World skins over real repos</li>
+          <li>Live multi-provider CLI status and permission controls</li>
+        </ul>
       </article>
-      <article class="value-card card-mint">
-        <span class="doodle" aria-hidden="true">
-          ›_
-        </span>
-        <p class="card-label">VEASEL TERMINAL</p>
+
+      <article class="surface-panel surface-terminal">
+        <div class="surface-panel-top">
+          <span class="surface-tag">VEASEL TERMINAL</span>
+          <a href={`${basePath}/docs/tui/`} class="surface-inline-link">
+            TUI guide ↗
+          </a>
+        </div>
         <h3>A complete coding client in your shell.</h3>
         <p>
           Use the keyboard-first TUI for sessions, provider setup, approvals,
           tools, and review. Run <code>veasel serve</code> when you need only
           the local backend.
         </p>
+        <ul class="surface-bullets">
+          <li>SolidJS + OpenTUI with mint palette and pixel splash</li>
+          <li>
+            <code>Ctrl+P</code> palette, <code>Ctrl+R</code> review overlays,{" "}
+            <code>/</code> <code>@</code> <code>$</code> autocomplete
+          </li>
+          <li>Standalone binary, no Bun or V compiler required</li>
+        </ul>
       </article>
-      <article class="value-card card-yellow">
-        <span class="doodle" aria-hidden="true">
-          ↔
-        </span>
-        <p class="card-label">ONE VEASEL RUNTIME</p>
-        <h3>Local sessions. Visible approvals.</h3>
-        <p>
-          Desktop and Terminal connect to Veasel's V backend and use its
-          provider and authorization model. Continue the same session from
-          either client when both target the same local runtime.
-        </p>
-      </article>
+    </div>
+
+    <div class="runtime-strip">
+      <span class="runtime-badge">ONE VEASEL RUNTIME</span>
+      <p>
+        <strong>Local sessions. Visible approvals.</strong> Desktop and Terminal
+        connect to Veasel's V backend and share its provider and authorization
+        model. Continue the same session from either client when both target the
+        same local runtime.
+      </p>
     </div>
   </section>
 
@@ -266,13 +344,15 @@ const immutableRelease = verifiedRelease.immutable === true;
       </h2>
     </div>
     <p class="section-lede">
-      These capabilities map to the Veasel source and release metadata for
+      These capabilities map to the Veasel source and release metadata for{" "}
       <code>{release}</code>. Footnotes stay honest where platforms differ or
       conformance is still partial.
     </p>
     <div class="value-grid">
       <article class="value-card card-mint">
-        <span class="doodle">✳</span>
+        <span class="doodle" aria-hidden="true">
+          ✳
+        </span>
         <p class="card-label">SKILLS · CATALOG · TRUST</p>
         <h3>
           Universal skills.
@@ -283,11 +363,13 @@ const immutableRelease = verifiedRelease.immutable === true;
           Discover <code>SKILL.md</code> roots from Claude, Codex, Cursor,
           OpenCode, Gemini, and more. Model catalog + <code>/connect</code>.
           Session trust, then <code>POST …/skills/invoke</code> for a single
-          turn — scripts never auto-run.
+          turn. Scripts never auto-run.
         </p>
       </article>
       <article class="value-card card-yellow">
-        <span class="doodle">⌂</span>
+        <span class="doodle" aria-hidden="true">
+          ⌂
+        </span>
         <p class="card-label">SANDBOX · MCP · POLICY</p>
         <h3>
           Graduated policy.
@@ -296,14 +378,16 @@ const immutableRelease = verifiedRelease.immutable === true;
         </h3>
         <p>
           <code>ask</code> → <code>auto-edit</code> → <code>sandbox-auto</code>.
-          Shell and trusted MCP stdio sandboxes default to fail-closed
-          <code>require</code> on all three OSes; explicit
+          Shell and trusted MCP stdio sandboxes default to fail-closed{" "}
+          <code>require</code> on all three OSes; explicit{" "}
           <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> permits fallback or no
           wrap.
         </p>
       </article>
       <article class="value-card card-lilac">
-        <span class="doodle">☷</span>
+        <span class="doodle" aria-hidden="true">
+          ☷
+        </span>
         <p class="card-label">CONTEXT · JOBS · COST</p>
         <h3>
           Compaction. Repo map.
@@ -313,7 +397,7 @@ const immutableRelease = verifiedRelease.immutable === true;
         <p>
           Adaptive compaction, extractive repository map, prompt-cache
           accounting, parallel read-only tools, durable async jobs. USD cost
-          only from the pinned schedule — never invented savings.
+          only from the pinned schedule, never invented savings.
         </p>
       </article>
     </div>
@@ -380,7 +464,7 @@ const immutableRelease = verifiedRelease.immutable === true;
             Standalone skills from the roots you already keep;{" "}
             <code>/skills</code> / <code>veasel skills list</code>; session
             enable or one-shot <code>…/skills/invoke</code>. Two-hundred-plus
-            endpoint presets across four protocols — presets are not
+            endpoint presets across four protocols. Presets are not
             vendor-native SDKs.
           </p>
         </div>
@@ -397,7 +481,7 @@ const immutableRelease = verifiedRelease.immutable === true;
             Default <code>ask</code> pauses edits, shell, and MCP. Opt into
             auto-edit or sandbox-auto with explicit env gates. Shell and trusted
             MCP stdio wrap in Bubblewrap / Seatbelt / AppContainer+Job by
-            default. Missing backends refuse to start unless explicit
+            default. Missing backends refuse to start unless explicit{" "}
             <code>auto|off</code> permits fallback or no wrap.
           </p>
         </div>
@@ -428,7 +512,7 @@ const immutableRelease = verifiedRelease.immutable === true;
           <h3>Cost honesty · OAuth refresh · plugins</h3>
           <p>
             Pinned USD schedule when every reported turn matches; otherwise
-            unavailable — never guessed. MCP OAuth PKCE with refresh + one-shot
+            unavailable, never guessed. MCP OAuth PKCE with refresh + one-shot
             401 auto-refresh. Local Agent Plugins READY (durable links,
             component toggles, CI fixtures); no remote marketplace claim.
           </p>
@@ -461,11 +545,11 @@ const immutableRelease = verifiedRelease.immutable === true;
         <span class="flow-icon icon-peach">06</span>
         <div>
           <small>V-NATIVE RUNTIME</small>
-          <h3>Builder · SSE · json2 — performance without fake numbers</h3>
+          <h3>Builder · SSE · json2. Performance without fake numbers</h3>
           <p>
             The agent core is V: string builders for hot paths, SSE for
             resumable events, <code>json2</code> for contracts. We publish
-            process-startup microbenchmarks when measured — never invented
+            process-startup microbenchmarks when measured, never invented
             agent-quality scores or Harbor Index claims.
           </p>
         </div>
@@ -636,7 +720,7 @@ const immutableRelease = verifiedRelease.immutable === true;
         Meet us on GitHub <span aria-hidden="true">↗</span>
       </a>
       <p class="finale-note">
-        Prereleases only — verify checksums. No Harbor Index or invented
+        Prereleases only. Verify checksums. No Harbor Index or invented
         benchmark claims on this site.
       </p>
     </div>

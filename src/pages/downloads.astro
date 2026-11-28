@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import CopyButton from "../components/CopyButton.astro";
 import verifiedRelease from "../data/verified-release.json";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -32,6 +33,16 @@ const desktopAssetLabel = (name: string) => {
   if (name.endsWith(".exe")) return "Windows installer";
   return "Desktop installer";
 };
+
+const brewCommand = `brew tap veasel-labs/tap\nbrew install --cask veasel-code`;
+const aurCommand = `yay -S veasel-code-bin`;
+const unixVerifyCommand =
+  `grep '  veasel-Linux.tar.gz$' SHA256SUMS | sha256sum --check\n\n` +
+  `grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check`;
+const windowsVerifyCommand =
+  `$expected = ((Get-Content .\\SHA256SUMS | Where-Object { $_ -match '  veasel-Windows\\.zip$' }) -split '\\s+')[0]\n` +
+  `$actual = (Get-FileHash .\\veasel-Windows.zip -Algorithm SHA256).Hash.ToLowerInvariant()\n` +
+  `if ($actual -ne $expected) { throw 'Checksum mismatch' }\n'Checksum OK'`;
 ---
 
 <SiteLayout
@@ -139,7 +150,7 @@ const desktopAssetLabel = (name: string) => {
           <p class="surface-label">VEASEL TERMINAL</p>
           <h3>Keep your hands on the keys.</h3>
           <p>
-            Launch <code>veasel</code> for the terminal client or
+            Launch <code>veasel</code> for the terminal client or{" "}
             <code>veasel serve</code> to run the local API without opening the
             interface.
           </p>
@@ -246,18 +257,26 @@ const desktopAssetLabel = (name: string) => {
         <div class="package-commands">
           <div class="terminal-card">
             <div class="terminal-title">
-              <span aria-hidden="true">›</span> TERMINAL / HOMEBREW / MACOS
-              APPLE SILICON
+              <span>
+                <span aria-hidden="true">›</span> TERMINAL / HOMEBREW / MACOS
+                APPLE SILICON
+              </span>
+              <CopyButton
+                text={brewCommand}
+                label="Copy Homebrew install command"
+              />
             </div>
-            <pre><code>brew tap veasel-labs/tap
-brew install --cask veasel-code</code></pre>
+            <pre><code>{brewCommand}</code></pre>
           </div>
           <div class="terminal-card">
             <div class="terminal-title">
-              <span aria-hidden="true">›</span> TERMINAL / AUR / ARCH LINUX
-              X86_64
+              <span>
+                <span aria-hidden="true">›</span> TERMINAL / AUR / ARCH LINUX
+                X86_64
+              </span>
+              <CopyButton text={aurCommand} label="Copy AUR install command" />
             </div>
-            <pre><code>yay -S veasel-code-bin</code></pre>
+            <pre><code>{aurCommand}</code></pre>
           </div>
         </div>
       ) : (
@@ -383,7 +402,13 @@ brew install --cask veasel-code</code></pre>
         </div>
         <div class="terminal-card">
           <div class="terminal-title">
-            <span aria-hidden="true">● ● ●</span> VERIFY / UNIX
+            <span>
+              <span aria-hidden="true">● ● ●</span> VERIFY / UNIX
+            </span>
+            <CopyButton
+              text={unixVerifyCommand}
+              label="Copy Unix SHA-256 verification commands"
+            />
           </div>
           <pre><code># run from the folder with both files
 grep '  veasel-Linux.tar.gz$' SHA256SUMS | sha256sum --check
@@ -391,12 +416,15 @@ grep '  veasel-Linux.tar.gz$' SHA256SUMS | sha256sum --check
 # macOS uses shasum
 grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
           <div class="terminal-title windows-title">
-            <span aria-hidden="true">›</span> VERIFY / WINDOWS POWERSHELL
+            <span>
+              <span aria-hidden="true">›</span> VERIFY / WINDOWS POWERSHELL
+            </span>
+            <CopyButton
+              text={windowsVerifyCommand}
+              label="Copy Windows PowerShell SHA-256 verification command"
+            />
           </div>
-          <pre><code>$expected = ((Get-Content .\SHA256SUMS | Where-Object &#123; $_ -match '  veasel-Windows\.zip$' &#125;) -split '\s+')[0]
-$actual = (Get-FileHash .\veasel-Windows.zip -Algorithm SHA256).Hash.ToLowerInvariant()
-if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
-'Checksum OK'</code></pre>
+          <pre><code>{windowsVerifyCommand}</code></pre>
         </div>
       </section>
     )}
@@ -505,7 +533,7 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
   }
   .hero-copy h1 {
     margin: 25px 0 21px;
-    font: 600 clamp(3.6rem, 7.4vw, 6.45rem)/0.96 var(--display);
+    font: 600 clamp(3.6rem, 7.4vw, 6.45rem) / 0.96 var(--display);
     letter-spacing: -0.06em;
   }
   .hero-copy h1 em {
@@ -585,7 +613,7 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
     letter-spacing: 0.13em;
   }
   .art-sticker strong {
-    font: 700 4.3rem/0.95 var(--display);
+    font: 700 4.3rem / 0.95 var(--display);
     letter-spacing: -0.07em;
   }
   .art-spark {
@@ -642,7 +670,7 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
   }
   .surface-intro h2 {
     margin: 10px 0;
-    font: 600 clamp(2rem, 3.4vw, 2.8rem)/1.05 var(--display);
+    font: 600 clamp(2rem, 3.4vw, 2.8rem) / 1.05 var(--display);
     letter-spacing: -0.045em;
   }
   .surface-intro > p:last-child,
@@ -691,7 +719,7 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
   }
   .surface-card h3 {
     margin: 7px 0 0;
-    font: 600 1.3rem/1.15 var(--display);
+    font: 600 1.3rem / 1.15 var(--display);
     letter-spacing: -0.025em;
   }
   .surface-card > p:not(.surface-label) {
@@ -783,7 +811,7 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
   .first-run h2,
   .honest-note h2 {
     margin: 9px 0 0;
-    font: 600 clamp(2rem, 4vw, 3rem)/1.06 var(--display);
+    font: 600 clamp(2rem, 4vw, 3rem) / 1.06 var(--display);
     letter-spacing: -0.045em;
   }
   .download-section-heading > p {
@@ -883,10 +911,14 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
     margin-top: 8px;
     padding: 30px 0 52px;
     display: grid;
-    grid-template-columns: 0.76fr 1.24fr;
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
     gap: 35px;
     align-items: center;
     border-bottom: 1px solid var(--line);
+  }
+  .package-panel > *,
+  .verify-panel > * {
+    min-width: 0;
   }
   .package-panel h2 {
     font-size: 2.4rem;
@@ -899,12 +931,13 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
   .package-commands {
     display: grid;
     gap: 14px;
+    min-width: 0;
   }
   .verify-panel {
     margin-top: 68px;
     padding: 34px;
     display: grid;
-    grid-template-columns: 0.76fr 1.24fr;
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
     gap: 35px;
     align-items: center;
     border-radius: 16px;
@@ -926,7 +959,11 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
     font-weight: 700;
   }
   .terminal-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     overflow: hidden;
+    transform: none;
     border: 1px solid #30334a;
     border-radius: 10px;
     background: #202238;
@@ -934,7 +971,11 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
     box-shadow: 0 8px 22px #20223818;
   }
   .terminal-title {
-    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
     border-bottom: 1px solid #ffffff20;
     color: #d3d4dc;
     font: 0.58rem var(--mono);
@@ -943,17 +984,20 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
   .windows-title {
     border-top: 1px solid #ffffff20;
   }
-  .terminal-title span {
+  .terminal-title > span span {
     margin-right: 9px;
     color: var(--coral);
     letter-spacing: 0.15em;
   }
   .terminal-card pre {
     overflow-x: auto;
+    max-width: 100%;
     margin: 0;
-    padding: 19px 17px 21px;
+    padding: 18px 17px 20px;
     color: #e8eddf;
-    font: 0.68rem/1.9 var(--mono);
+    font: 0.65rem / 1.8 var(--mono);
+    white-space: pre-wrap;
+    overflow-wrap: break-word;
   }
   .first-run {
     margin-top: 58px;
@@ -971,6 +1015,7 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
     place-items: center;
     border-radius: 14px;
     background: var(--lilac);
+    color: #202238;
     font: 1.5rem var(--mono);
   }
   .first-run h2 {
@@ -1047,6 +1092,16 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
   }
   .release-footer a {
     color: var(--ink);
+  }
+  :global(:root[data-theme="dark"]) .terminal-card {
+    background: #171a2b;
+    border-color: #35384f;
+  }
+  :global(:root[data-theme="dark"]) .platform-download span {
+    color: #14261d;
+  }
+  :global(:root[data-theme="dark"]) .verify-copy > p:not(.section-index) {
+    color: #d8f2e2;
   }
   @media (max-width: 800px) {
     .downloads-shell {
@@ -1151,13 +1206,6 @@ if ($actual -ne $expected) &#123; throw 'Checksum mismatch' &#125;
       padding: 20px 16px;
       grid-template-columns: 1fr;
       gap: 9px;
-    }
-    .site-header {
-      padding-inline: 17px;
-    }
-    .site-footer {
-      padding-inline: 17px;
-      flex-direction: column;
     }
   }
   @media (prefers-reduced-motion: reduce) {
