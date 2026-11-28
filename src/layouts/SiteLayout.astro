@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import ScreenshotLightbox from "../components/ScreenshotLightbox.astro";
 
 interface Props {
   title: string;
@@ -159,14 +160,20 @@ function navCurrent(href: string, path: string) {
     </main>
     <footer class="site-footer">
       <span>Built in V · Local-first coding agent.</span>
-      <span>
-        <a href="https://github.com/veasel-labs/veasel">GitHub</a>·
-        <a href={`${basePath}/docs/security/`}>Security</a>·
-        <a href={`${basePath}/acknowledgments/`}>Acknowledgments</a>· Code MIT ·
+      <span class="footer-links">
+        <a href="https://github.com/veasel-labs/veasel">GitHub</a>
+        <span aria-hidden="true">·</span>
+        <a href={`${basePath}/docs/security/`}>Security</a>
+        <span aria-hidden="true">·</span>
+        <a href={`${basePath}/acknowledgments/`}>Acknowledgments</a>
+        <span aria-hidden="true">·</span>
+        <span>Code MIT</span>
+        <span aria-hidden="true">·</span>
         <a href="https://github.com/veasel-labs/website/blob/main/THIRD_PARTY_NOTICES.md">
           Brand art MIT
         </a>
       </span>
     </footer>
+    <ScreenshotLightbox />
   </body>
 </html>

@@ -19,6 +19,56 @@ const steps = walkthrough.steps.map((step) => ({
 }));
 const castHref = `${basePath}/demo/${recordingMeta.cast_file}`;
 const castMetaHref = `${basePath}/demo/recording.meta.json`;
+const desktopTourShots = [
+  {
+    title: "Focus · Active Session",
+    tag: "ASK POLICY",
+    src: `${basePath}/screenshots/desktop-focus-session.webp`,
+    alt: "Veasel Desktop Focus thread fixing a subtraction bug in calc.v under the ask execution policy",
+    caption:
+      "Active Focus thread proposing a fix to calc.v while holding edits for approval under the ask policy.",
+  },
+  {
+    title: "Focus · Session Setup",
+    tag: "NEW SESSION",
+    src: `${basePath}/screenshots/desktop-focus-setup.webp`,
+    alt: "Veasel Desktop session composer with repository, Ask before changes policy, and local CLI agent picker",
+    caption:
+      "Session setup choosing a repository, explicit permission policy, and detected agent runner.",
+  },
+  {
+    title: "World · Cozy Valley",
+    tag: "DAYLIGHT BIOME",
+    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    alt: "Cozy Valley top-down pixel-art World with cottages mapped to real workspaces and the Library",
+    caption:
+      "Optional Cozy Valley pixel-art World where every cottage maps to a registered project.",
+  },
+  {
+    title: "World · Cyberpunk City",
+    tag: "NIGHT BIOME",
+    src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
+    alt: "Cyberpunk City pixel-art World skin with neon towers and glowing trees",
+    caption:
+      "Cyberpunk City World skin rendering the same 37 workspace destinations in neon.",
+  },
+  {
+    title: "World · Project Interior",
+    tag: "INSIDE COTTAGE",
+    src: `${basePath}/screenshots/desktop-world-interior.webp`,
+    alt: "Inside the .ai-workspace cottage interior in Veasel World with overview board and local desk",
+    caption:
+      "Inside a project cottage viewing the overview board, attention state, and local desk.",
+  },
+  {
+    title: "Providers · Live CLI Status",
+    tag: "5 CLIs",
+    src: `${basePath}/screenshots/desktop-providers.webp`,
+    alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, Codex, OpenCode, Muse, and Cursor Agent",
+    caption:
+      "Live CLI status inspection across Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent.",
+  },
+];
 ---
 
 <SiteLayout
@@ -61,6 +111,56 @@ const castMetaHref = `${basePath}/demo/recording.meta.json`;
         <code>{verifiedRelease.source_commit.slice(0, 12)}</code>.
       </p>
     </aside>
+
+    <section class="demo-desktop-tour" aria-labelledby="desktop-tour-title">
+      <div class="demo-desktop-tour-head">
+        <div>
+          <p class="demo-steps-label">Veasel Desktop · Visual tour</p>
+          <h2 id="desktop-tour-title">
+            Real Desktop captures. Click any view to zoom.
+          </h2>
+        </div>
+        <p>
+          Focus, Cozy Valley World, Cyberpunk City World, project cottage
+          interiors, and live CLI provider inspection.
+        </p>
+      </div>
+      <div class="demo-tour-grid">
+        {desktopTourShots.map((shot) => (
+          <figure class="demo-tour-card">
+            <button
+              type="button"
+              class="demo-tour-btn"
+              data-lightbox-src={shot.src}
+              data-lightbox-alt={shot.alt}
+              data-lightbox-title={shot.title}
+              data-lightbox-caption={shot.caption}
+              data-lightbox-group="demo-desktop"
+              aria-label={`Zoom ${shot.title} screenshot`}
+            >
+              <img
+                src={shot.src}
+                alt={shot.alt}
+                width="2880"
+                height="1800"
+                loading="eager"
+                decoding="async"
+              />
+              <span class="demo-tour-zoom" aria-hidden="true">
+                Zoom ↗
+              </span>
+            </button>
+            <figcaption>
+              <div>
+                <strong>{shot.title}</strong>
+                <span>{shot.tag}</span>
+              </div>
+              <p>{shot.caption}</p>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
 
     <section class="demo-recording" aria-labelledby="recording-title">
       <div class="demo-recording-copy">
@@ -388,6 +488,102 @@ const castMetaHref = `${basePath}/demo/recording.meta.json`;
   .demo-page > h1 em {
     color: var(--green);
   }
+  .demo-desktop-tour {
+    margin: 0 0 36px;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  .demo-desktop-tour-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 24px;
+    margin-bottom: 20px;
+  }
+  .demo-desktop-tour-head h2 {
+    margin: 6px 0 0;
+    font: 700 clamp(1.35rem, 2.3vw, 1.85rem) / 1.15 var(--display);
+  }
+  .demo-desktop-tour-head > p {
+    margin: 0;
+    max-width: 390px;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+  .demo-tour-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .demo-tour-card {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface-soft);
+    display: flex;
+    flex-direction: column;
+  }
+  .demo-tour-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0f111c;
+    cursor: zoom-in;
+  }
+  .demo-tour-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+  .demo-tour-btn:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+  }
+  .demo-tour-zoom {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    padding: 5px 10px;
+    border: 1px solid rgba(155, 228, 180, 0.35);
+    border-radius: 99px;
+    background: rgba(16, 20, 32, 0.86);
+    color: #e9fff2;
+    font: 600 0.6rem var(--mono);
+  }
+  .demo-tour-card figcaption {
+    padding: 13px 14px;
+  }
+  .demo-tour-card figcaption > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .demo-tour-card figcaption strong {
+    font: 600 0.9rem var(--display);
+    color: var(--ink);
+  }
+  .demo-tour-card figcaption span {
+    color: var(--green-dark);
+    font: 500 0.54rem var(--mono);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .demo-tour-card figcaption p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
   .demo-recording {
     display: grid;
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -659,6 +855,17 @@ const castMetaHref = `${basePath}/demo/recording.meta.json`;
     margin-top: 40px;
   }
   @media (max-width: 900px) {
+    .demo-desktop-tour {
+      padding: 18px;
+    }
+    .demo-desktop-tour-head {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .demo-tour-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
     .demo-recording {
       grid-template-columns: 1fr;
       padding: 18px;
@@ -709,13 +916,18 @@ const castMetaHref = `${basePath}/demo/recording.meta.json`;
       text-align: center;
     }
   }
+  @media (max-width: 580px) {
+    .demo-tour-grid {
+      grid-template-columns: 1fr;
+    }
+  }
   @media (prefers-reduced-motion: reduce) {
     .demo-step-button,
     .demo-terminal {
       transition: none;
     }
   }
-  :root[data-theme="dark"] .demo-banner {
+  :global(:root[data-theme="dark"]) .demo-banner {
     background: color-mix(in srgb, var(--mint) 18%, var(--surface));
   }
 </style>

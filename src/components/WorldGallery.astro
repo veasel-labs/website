@@ -1,0 +1,323 @@
+---
+interface Props {
+  basePath: string;
+}
+
+const { basePath } = Astro.props;
+
+const scenes = [
+  {
+    id: "cyberpunk",
+    name: "Cyberpunk City",
+    tag: "NIGHT BIOME",
+    summary:
+      "Switch the skin at any time to Cyberpunk City. Neon towers and glowing trees mirror the same 37 workspace destinations without changing your sessions.",
+    src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
+    alt: "Cyberpunk City top-down pixel-art World skin showing neon towers, glowing trees, and workspace labels",
+  },
+  {
+    id: "cozy",
+    name: "Cozy Valley",
+    tag: "DAYLIGHT BIOME",
+    summary:
+      "Warm pixel-art cottages, stone paths, a river bridge, and the Library catalog. Every cottage corresponds to a real project registered on your machine.",
+    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    alt: "Cozy Valley top-down pixel-art World showing cottages for local repositories, a river bridge, lantern paths, and the Library",
+  },
+  {
+    id: "interior",
+    name: "Project Interior",
+    tag: "INSIDE A COTTAGE",
+    summary:
+      "Step inside any workspace cottage, such as .ai-workspace, to check its project overview board, attention state, and local session desk.",
+    src: `${basePath}/screenshots/desktop-world-interior.webp`,
+    alt: "Inside the .ai-workspace cottage interior in Veasel World with pixel characters, an overview bulletin board, and a workstation desk",
+  },
+];
+---
+
+<section
+  class="world-gallery wrap section-pad"
+  aria-labelledby="world-gallery-title"
+  data-world-gallery
+>
+  <div class="world-header">
+    <div>
+      <p class="kicker">VEASEL DESKTOP · OPTIONAL WORLD</p>
+      <h2 id="world-gallery-title">
+        Two biomes.
+        <br />
+        <span>Real projects.</span>
+      </h2>
+    </div>
+    <div class="world-summary">
+      <p>
+        Every building maps to a real workspace or service. No fake activity.
+        Open World when you want a spatial map of your repositories, then drop
+        straight back into Focus with one click.
+      </p>
+      <div class="world-switcher" role="tablist" aria-label="World scenes">
+        {scenes.map((scene, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`world-tab-${scene.id}`}
+            class="world-pill"
+            aria-selected={index === 0 ? "true" : "false"}
+            aria-controls={`world-panel-${scene.id}`}
+            data-world-tab={scene.id}
+          >
+            <span>{scene.name}</span>
+            <small>{scene.tag}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="world-stage">
+    {scenes.map((scene, index) => (
+      <figure
+        id={`world-panel-${scene.id}`}
+        role="tabpanel"
+        aria-labelledby={`world-tab-${scene.id}`}
+        class="world-figure"
+        hidden={index !== 0}
+        data-world-panel={scene.id}
+      >
+        <button
+          type="button"
+          class="world-shot-btn"
+          data-lightbox-src={scene.src}
+          data-lightbox-alt={scene.alt}
+          data-lightbox-title={`World · ${scene.name}`}
+          data-lightbox-caption={scene.summary}
+          data-lightbox-group="world-biomes"
+          aria-label={`Open full-size ${scene.name} screenshot`}
+        >
+          <img
+            src={scene.src}
+            alt={scene.alt}
+            width="2880"
+            height="1800"
+            loading="eager"
+            decoding="async"
+          />
+          <span class="world-zoom-chip" aria-hidden="true">
+            Inspect full capture ↗
+          </span>
+        </button>
+        <figcaption class="world-figcaption">
+          <div>
+            <strong>{scene.name}</strong>
+            <span>{scene.tag}</span>
+          </div>
+          <p>{scene.summary}</p>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>
+
+<script>
+  const gallery = document.querySelector("[data-world-gallery]");
+  if (gallery) {
+    const buttons = Array.from(gallery.querySelectorAll("[data-world-tab]"));
+    const panels = Array.from(gallery.querySelectorAll("[data-world-panel]"));
+
+    const selectScene = (id: string) => {
+      for (const btn of buttons) {
+        const active = btn.getAttribute("data-world-tab") === id;
+        btn.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      for (const panel of panels) {
+        if (panel instanceof HTMLElement) {
+          panel.hidden = panel.getAttribute("data-world-panel") !== id;
+        }
+      }
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-world-tab");
+        if (id) selectScene(id);
+      });
+    }
+  }
+</script>
+
+<style>
+  .world-header {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 24px 8%;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  .world-header h2 {
+    margin: 17px 0 0;
+    font: 600 clamp(2.8rem, 5vw, 4.5rem) / 0.99 var(--display);
+    letter-spacing: -0.055em;
+  }
+  .world-header h2 span {
+    color: var(--green);
+  }
+  .world-summary p {
+    margin: 0 0 20px;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+  .world-switcher {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .world-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+    text-align: left;
+    transition:
+      border-color 0.16s ease,
+      background-color 0.16s ease,
+      transform 0.16s ease;
+  }
+  .world-pill:hover {
+    border-color: var(--green);
+  }
+  .world-pill[aria-selected="true"] {
+    border-color: var(--green-dark);
+    background: var(--mint);
+  }
+  .world-pill:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 2px;
+  }
+  .world-pill span {
+    font: 700 0.84rem var(--display);
+    color: var(--ink);
+  }
+  .world-pill small {
+    color: var(--muted);
+    font: 500 0.58rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .world-pill[aria-selected="true"] span,
+  .world-pill[aria-selected="true"] small {
+    color: var(--green-dark);
+  }
+  .world-stage {
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    overflow: hidden;
+    background: #141724;
+    box-shadow: 0 22px 56px rgba(18, 22, 38, 0.16);
+  }
+  .world-figure {
+    margin: 0;
+  }
+  .world-figure[hidden] {
+    display: none;
+  }
+  .world-shot-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #0f111c;
+    cursor: zoom-in;
+  }
+  .world-shot-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    image-rendering: auto;
+  }
+  .world-shot-btn:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+  }
+  .world-zoom-chip {
+    position: absolute;
+    right: 16px;
+    bottom: 16px;
+    padding: 8px 13px;
+    border: 1px solid rgba(155, 228, 180, 0.36);
+    border-radius: 99px;
+    background: rgba(16, 20, 32, 0.86);
+    color: #e9fff2;
+    font: 600 0.68rem var(--mono);
+    backdrop-filter: blur(6px);
+  }
+  .world-figcaption {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 16px 28px;
+    align-items: center;
+    padding: 18px 22px;
+    border-top: 1px solid #262a3d;
+    background: #171b2a;
+    color: #f3f1fc;
+  }
+  .world-figcaption strong {
+    display: block;
+    font: 600 1.02rem var(--display);
+    color: #ffffff;
+  }
+  .world-figcaption span {
+    display: inline-block;
+    margin-top: 3px;
+    color: #9be4b4;
+    font: 500 0.6rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .world-figcaption p {
+    margin: 0;
+    color: #cbcdd9;
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+  :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] {
+    background: #1e3b2e;
+    border-color: #65d398;
+  }
+  :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] span,
+  :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] small {
+    color: #b5ecc9;
+  }
+  @media (max-width: 850px) {
+    .world-header {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+    .world-figcaption {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
+  }
+  @media (max-width: 580px) {
+    .world-switcher {
+      grid-template-columns: 1fr;
+    }
+    .world-figcaption {
+      padding: 14px 16px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .world-pill {
+      transition: none;
+    }
+  }
+</style>
