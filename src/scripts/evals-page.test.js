@@ -37,6 +37,58 @@ test("evals page refuses invented scores and links public ATIF sample", async ()
   );
 });
 
+test("evals page documents native veasel eval CLI, pass@k/pass^k, and agent-toolkit contract", async () => {
+  const source = await readFile(evalsPath, "utf8");
+  assert.match(source, /Native[\s\S]*veasel eval[\s\S]*CLI/i);
+  assert.match(source, /veasel run --trace-file/);
+  assert.match(source, /veasel eval inspect/);
+  assert.match(source, /veasel eval grade/);
+  assert.match(source, /veasel eval score/);
+  assert.match(source, /--k 3 --min-pass-pow-k 0\.90/);
+  assert.match(source, /pass@k/);
+  assert.match(source, /1 - C\(n-c, k\)\/C\(n, k\)/);
+  assert.match(source, /pass\^k/);
+  assert.match(source, /\(c\/n\)\^k/);
+  assert.match(source, /promote_pass_pow_k/);
+  assert.match(source, /agent-toolkit\/eval-suite@1/);
+  assert.match(source, /schemas\/eval-suite\.schema\.json/);
+  assert.match(source, /skills\/quality\/evals\/SKILL\.md/);
+  assert.match(source, /scripts\/eval-runner\.py/);
+  assert.match(
+    source,
+    /https:\/\/github\.com\/veasel-labs\/veasel\/blob\/main\/docs\/evals\.md/,
+  );
+  assert.match(
+    source,
+    /https:\/\/github\.com\/ulises-jeremias\/agent-toolkit\/blob\/main\/docs\/EVALS\.md/,
+  );
+});
+
+test("evals page reports honest 0/1 matched pair outcome for website#173", async () => {
+  const source = await readFile(evalsPath, "utf8");
+  assert.match(source, /Latest live matched pair \(honest 0\/1 outcome\)/);
+  assert.match(source, /2026-11-29/);
+  assert.match(source, /Bubblewrap/);
+  assert.match(source, /BudgetProxy/);
+  assert.match(source, /Veasel 0\.118\.1-next\.0/);
+  assert.match(source, /OpenCode v2\.4\.2/);
+  assert.match(source, /muse-spark-1\.3-contributor/);
+  assert.match(source, /32K\/4K/);
+  assert.match(source, /veasel-labs\/website#173/);
+  assert.match(source, /DocsLayout\.astro/);
+  assert.match(source, /21\/21/);
+  assert.match(source, /global\.css/);
+  assert.match(source, /0\/1/);
+  assert.match(
+    source,
+    /https:\/\/github\.com\/veasel-labs\/veasel\/blob\/main\/benchmarks\/QUALITY_SCOREBOARD\.md/,
+  );
+  assert.doesNotMatch(
+    source,
+    /passed the full.*website#173 oracle|1\/1 verified/i,
+  );
+});
+
 test("public ATIF smoke sample is real ATIF-v1.8 with matching provenance", async () => {
   const raw = await readFile(atifPath);
   const traj = JSON.parse(raw.toString("utf8"));

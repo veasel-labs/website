@@ -20,6 +20,12 @@ const atifSampleHref = `${basePath}/data/evals/atif-smoke-0.64.7-next.0.json`;
 const atifMetaHref = `${basePath}/data/evals/atif-smoke-0.64.7-next.0.meta.json`;
 const mockProvider =
   "https://github.com/veasel-labs/veasel/blob/main/scripts/mock-provider.py";
+const veaselEvalsDoc =
+  "https://github.com/veasel-labs/veasel/blob/main/docs/evals.md";
+const toolkitEvalsDoc =
+  "https://github.com/ulises-jeremias/agent-toolkit/blob/main/docs/EVALS.md";
+const qualityScoreboard =
+  "https://github.com/veasel-labs/veasel/blob/main/benchmarks/QUALITY_SCOREBOARD.md";
 ---
 
 <SiteLayout
@@ -82,6 +88,174 @@ const mockProvider =
         </p>
       </div>
     </aside>
+
+    <div class="doc-panel">
+      <h2>
+        Native <code>veasel eval</code> CLI and portable eval suites
+      </h2>
+      <p>
+        Veasel Code compiles zero-dependency evaluation commands into the V
+        binary. Teams inspect, grade, and score <code>ATIF-v1.8</code>{" "}
+        trajectories from <code>veasel run --trace-file</code> without
+        installing Python or external runners.
+      </p>
+      <ul class="guide-list">
+        <li>
+          <code>veasel eval inspect &lt;trace.json&gt;</code> reads an{" "}
+          <code>ATIF-v1.8</code> trace and prints outcome, step count, ordered
+          tool calls, tool errors, consecutive repeat calls, and provider token
+          usage.
+        </li>
+        <li>
+          <code>
+            veasel eval grade &lt;trace.json&gt; --suite &lt;suite.json&gt;
+          </code>{" "}
+          checks a trace deterministically against an{" "}
+          <code>agent-toolkit/eval-suite@1</code> suite and exits <code>0</code>{" "}
+          on pass, <code>1</code> on assertion failure, or <code>2</code> on
+          invalid input.
+        </li>
+        <li>
+          <code>
+            veasel eval score &lt;runs/&gt; --k 3 --min-pass-pow-k 0.90
+          </code>{" "}
+          computes per-case and suite metrics across trial runs, enforces
+          thresholds, and flags promotion candidates.
+        </li>
+      </ul>
+      <p>
+        Metrics separate interactive help from unattended loops. Unbiased{" "}
+        <code>pass@k</code> (<code>1 - C(n-c, k)/C(n, k)</code>) measures the
+        probability that at least one of <code>k</code> trials succeeds in
+        interactive coding. Consistency <code>pass^k</code> (
+        <code>(c/n)^k</code>) measures the probability that all <code>k</code>{" "}
+        consecutive trials succeed in autonomous loops. Capability cases that
+        clear <code>promote_pass_pow_k</code> (default <code>0.90</code> at{" "}
+        <code>n &gt;= k</code>) graduate into regression gates.
+      </p>
+      <ol class="guide-list">
+        <li>
+          Deterministic code and file graders (<code>command</code>,{" "}
+          <code>file</code>) run unit tests, builds, linters, and file checks at
+          zero LLM cost.
+        </li>
+        <li>
+          <code>ATIF-v1.8</code> trajectory and tool-call graders (
+          <code>trajectory</code>) enforce tool order, error ceilings,
+          anti-thrashing repeat limits, verified test claims, and token budgets.
+        </li>
+        <li>
+          Cross-vendor blinded LLM judging (<code>llm_rubric</code>) pairs an
+          independent judge vendor with human transcript calibration.
+        </li>
+      </ol>
+      <p>
+        Veasel shares the <code>agent-toolkit/eval-suite@1</code> contract with{" "}
+        <code>ulises-jeremias/agent-toolkit</code>, spanning{" "}
+        <code>schemas/eval-suite.schema.json</code>,{" "}
+        <code>skills/quality/evals/SKILL.md</code>,{" "}
+        <code>scripts/eval-runner.py</code>, and progressive-disclosure skill
+        trigger evals. Read <a href={veaselEvalsDoc}>veasel docs/evals.md</a>{" "}
+        and <a href={toolkitEvalsDoc}>agent-toolkit docs/EVALS.md</a>.
+      </p>
+      <pre class="evals-pre"><code>veasel run --trace-file artifacts/trajectory.json "Fix failing unit test"
+veasel eval inspect artifacts/trajectory.json
+veasel eval grade artifacts/trajectory.json --suite evals/trajectory-regression.json --case safe-read-edit-test
+veasel eval score runs/ --suite evals/trajectory-regression.json --k 3 --min-pass-pow-k 0.90</code></pre>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Latest live matched pair (honest 0/1 outcome)</h2>
+      <p>
+        On 2026-11-29, <code>Veasel 0.118.1-next.0</code> and{" "}
+        <code>OpenCode v2.4.2</code> ran sequentially in clean workspaces inside
+        the pinned Linux Bubblewrap sandbox through the identical loopback{" "}
+        <code>BudgetProxy</code> on <code>muse-spark-1.3-contributor</code> with
+        a <code>32K/4K</code> budget and <code>600 s</code> wall cap against{" "}
+        <code>veasel-labs/website#173</code> (<code>184c7d86</code>).
+      </p>
+      <p>
+        Both agents edited <code>DocsLayout.astro</code> cleanly and passed
+        21/21 repo tests, 0 Astro check errors, and the full build. Both failed
+        the full independent <code>website#173</code> oracle (<code>0/1</code>{" "}
+        verified full passes) because neither added the required{" "}
+        <code>global.css</code> styles or regression tests. Veasel finished in{" "}
+        <code>269.9 s</code> (<code>rc=0</code>) and reported incomplete
+        follow-through. OpenCode missed active-page visibility and hit the{" "}
+        <code>600 s</code> wall cap at <code>603.0 s</code>.
+      </p>
+      <div
+        class="provider-table evals-pair-table"
+        role="table"
+        aria-label="Matched pair metrics for website#173"
+      >
+        <div class="provider-table-row provider-table-head" role="row">
+          <b role="columnheader">Metric</b>
+          <b role="columnheader">Veasel 0.118.1-next.0</b>
+          <b role="columnheader">OpenCode v2.4.2</b>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Runtime outcome</b>
+          <span role="cell">
+            <code>completed</code> (<code>rc=0</code>)
+          </span>
+          <span role="cell">
+            <code>timeout</code> (<code>rc=-2</code>, 600 s cap)
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Wall time</b>
+          <span role="cell">
+            <code>269.9 s</code>
+          </span>
+          <span role="cell">
+            <code>603.0 s</code>
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Generation attempts</b>
+          <span role="cell">
+            <code>27</code>
+          </span>
+          <span role="cell">
+            <code>62</code>
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Proxy-settled cost</b>
+          <span role="cell">
+            <code>USD 0.04252750</code>
+          </span>
+          <span role="cell">
+            <code>USD 0.07738230</code>
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Sampled RSS / CPU max</b>
+          <span role="cell">
+            <code>157.7 MiB</code> / <code>1,140 ms</code>
+          </span>
+          <span role="cell">
+            <code>463.3 MiB</code> / <code>11,510 ms</code>
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">
+            Independent <code>website#173</code> oracle
+          </b>
+          <span role="cell">
+            Fail (0/1; missing <code>global.css</code> + tests)
+          </span>
+          <span role="cell">
+            Fail (0/1; missing active-page, <code>global.css</code> + tests)
+          </span>
+        </div>
+      </div>
+      <p class="evals-table-note">
+        Full run record, cost reservations, and earlier attempts:{" "}
+        <a href={qualityScoreboard}>benchmarks/QUALITY_SCOREBOARD.md</a>.
+      </p>
+    </div>
 
     <div class="doc-panel">
       <h2>What CI proves today</h2>
@@ -318,5 +492,17 @@ VEASEL_VERSION=0.64.7-next.0 benchmarks/harbor/smoke.sh
   .evals-check.open {
     background: color-mix(in srgb, var(--line) 70%, var(--surface));
     color: var(--muted);
+  }
+  .evals-pair-table .provider-table-row {
+    grid-template-columns: minmax(140px, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .evals-table-note {
+    margin-top: 16px;
+  }
+  @media (max-width: 720px) {
+    .evals-pair-table .provider-table-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
   }
 </style>
