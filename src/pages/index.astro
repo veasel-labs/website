@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import InstallTabs from "../components/InstallTabs.astro";
 import ProductStage from "../components/ProductStage.astro";
 import WorldGallery from "../components/WorldGallery.astro";
 import verifiedRelease from "../data/verified-release.json";
@@ -7,6 +8,9 @@ import verifiedRelease from "../data/verified-release.json";
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const release = verifiedRelease.tag;
 const immutableRelease = verifiedRelease.immutable === true;
+const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
+  "veasel-Linux.tar.gz"
+];
 ---
 
 <SiteLayout
@@ -19,7 +23,7 @@ const immutableRelease = verifiedRelease.immutable === true;
         <span class="sparkle" aria-hidden="true">
           ✳
         </span>{" "}
-        LOCAL · APPROVAL-GATED · V-NATIVE
+        V-NATIVE · DESKTOP + OPENTUI · 2.9 MS CLI · ATIF-V1.8
       </p>
       <h1 id="hero-title">
         The new standard
@@ -27,11 +31,13 @@ const immutableRelease = verifiedRelease.immutable === true;
         <span>coding agent.</span>
       </h1>
       <p class="hero-text">
-        <strong>Veasel Code</strong> is one local coding product with two
-        interfaces: Desktop for Focus and the optional World, and a
-        keyboard-first Terminal client. Both share Veasel's V backend, provider
-        setup, and approval model. Edits, shell commands, and tool calls wait
-        for review.
+        <strong>Veasel Code</strong> runs on one local V runtime across{" "}
+        <strong>Veasel Desktop</strong> (Focus, optional Cozy Valley &amp;
+        Cyberpunk City World, Plugin Library) and a{" "}
+        <strong>SolidJS + OpenTUI</strong> terminal client—plus headless{" "}
+        <code>veasel run</code> and native <code>veasel eval</code> (
+        <code>ATIF-v1.8</code>). Edits, shell commands, and MCP calls wait for
+        review.
       </p>
       <div class="hero-actions">
         <a
@@ -46,6 +52,9 @@ const immutableRelease = verifiedRelease.immutable === true;
         >
           Get Veasel Terminal <span aria-hidden="true">↓</span>
         </a>
+        <a class="hero-eval-link" href={`${basePath}/evals/`}>
+          Explore ATIF evals <span aria-hidden="true">→</span>
+        </a>
       </div>
       <div class="hero-meta">
         <span class="pulse"></span>
@@ -53,6 +62,35 @@ const immutableRelease = verifiedRelease.immutable === true;
           ? `Verified immutable prerelease · ${release}`
           : "Release downloads paused pending an immutable build"}{" "}
         · Open source · Built in V
+      </div>
+
+      <InstallTabs
+        basePath={basePath}
+        release={release}
+        immutableRelease={immutableRelease}
+        linuxArchiveUrl={linuxArchiveUrl}
+      />
+
+      <div
+        class="hero-proof-strip"
+        aria-label="Verified runtime and eval facts"
+      >
+        <a href={`${basePath}/benchmarks/`} class="proof-pill">
+          <strong>2.9 ms</strong>
+          <span>CLI --version p50</span>
+        </a>
+        <a href={`${basePath}/benchmarks/`} class="proof-pill">
+          <strong>14.2 MiB</strong>
+          <span>Peak launch RSS</span>
+        </a>
+        <a href={`${basePath}/docs/providers/`} class="proof-pill">
+          <strong>5 CLIs</strong>
+          <span>Live status check</span>
+        </a>
+        <a href={`${basePath}/evals/`} class="proof-pill">
+          <strong>ATIF-v1.8</strong>
+          <span>Native veasel eval</span>
+        </a>
       </div>
     </div>
 
@@ -348,7 +386,7 @@ const immutableRelease = verifiedRelease.immutable === true;
       <code>{release}</code>. Footnotes stay honest where platforms differ or
       conformance is still partial.
     </p>
-    <div class="value-grid">
+    <div class="value-grid value-grid-quad">
       <article class="value-card card-mint">
         <span class="doodle" aria-hidden="true">
           ✳
@@ -361,9 +399,10 @@ const immutableRelease = verifiedRelease.immutable === true;
         </h3>
         <p>
           Discover <code>SKILL.md</code> roots from Claude, Codex, Cursor,
-          OpenCode, Gemini, and more. Model catalog + <code>/connect</code>.
-          Session trust, then <code>POST …/skills/invoke</code> for a single
-          turn. Scripts never auto-run.
+          OpenCode, Gemini, and more. Model catalog + <code>/connect</code>,
+          curated Plugin Library, session trust, and{" "}
+          <code>POST …/skills/invoke</code> for a single turn. Scripts never
+          auto-run.
         </p>
       </article>
       <article class="value-card card-yellow">
@@ -398,6 +437,25 @@ const immutableRelease = verifiedRelease.immutable === true;
           Adaptive compaction, extractive repository map, prompt-cache
           accounting, parallel read-only tools, durable async jobs. USD cost
           only from the pinned schedule, never invented savings.
+        </p>
+      </article>
+      <article class="value-card card-sage">
+        <span class="doodle" aria-hidden="true">
+          ◈
+        </span>
+        <p class="card-label">EVALS · ATIF-V1.8 · PROVENANCE</p>
+        <h3>
+          Native veasel eval.
+          <br />
+          pass@k and pass^k.
+        </h3>
+        <p>
+          Inspect, grade, and score <code>ATIF-v1.8</code> trajectories directly
+          in the V binary via <code>veasel eval inspect|grade|score</code>—with
+          credential redaction and zero Python runner dependencies.{" "}
+          <a href={`${basePath}/evals/`} class="card-inline-link">
+            Explore traces ↗
+          </a>
         </p>
       </article>
     </div>
@@ -554,6 +612,22 @@ const immutableRelease = verifiedRelease.immutable === true;
           </p>
         </div>
         <span class="flow-arrow" aria-hidden="true">
+          ↓
+        </span>
+      </article>
+      <article>
+        <span class="flow-icon icon-lime">07</span>
+        <div>
+          <small>NATIVE EVALS</small>
+          <h3>veasel eval · ATIF-v1.8 · pass@k and pass^k</h3>
+          <p>
+            Record trajectories with <code>veasel run --trace-file</code>, then
+            run <code>veasel eval inspect|grade|score</code> against{" "}
+            <code>agent-toolkit/eval-suite@1</code> suites. Inspect sanitized
+            traces on <a href={`${basePath}/evals/`}>Evals</a>.
+          </p>
+        </div>
+        <span class="flow-arrow" aria-hidden="true">
           ✦
         </span>
       </article>
@@ -628,6 +702,16 @@ const immutableRelease = verifiedRelease.immutable === true;
         <div class="status-row">
           <span class="status-symbol done">✓</span>
           <b>Agent Plugins (local)</b>
+          <small>READY</small>
+        </div>
+        <div class="status-row">
+          <span class="status-symbol done">✓</span>
+          <b>Veasel Desktop (Focus + Cozy/Cyberpunk World)</b>
+          <small>READY</small>
+        </div>
+        <div class="status-row">
+          <span class="status-symbol done">✓</span>
+          <b>Native veasel eval (ATIF-v1.8 + pass@k / pass^k)</b>
           <small>READY</small>
         </div>
         <a href={`${basePath}/docs/`}>

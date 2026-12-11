@@ -1,5 +1,6 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
+import AtifExplorer from "../components/AtifExplorer.astro";
 import atifMeta from "../../public/data/evals/atif-smoke-0.64.7-next.0.meta.json";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -88,6 +89,8 @@ const qualityScoreboard =
         </p>
       </div>
     </aside>
+
+    <AtifExplorer basePath={basePath} />
 
     <div class="doc-panel">
       <h2>
@@ -447,7 +450,7 @@ VEASEL_VERSION=0.64.7-next.0 benchmarks/harbor/smoke.sh
 
 <style>
   .evals-page {
-    max-width: 820px;
+    max-width: 980px;
   }
   .evals-page > h1 em {
     color: var(--green);
