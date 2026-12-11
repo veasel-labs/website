@@ -473,7 +473,7 @@ const fmtMs = (value: number) => value.toFixed(1);
   }
 
   .bench-page > h1 em {
-    color: var(--green);
+    color: var(--green-dark);
   }
 
   .bench-evidence,
@@ -708,17 +708,23 @@ const fmtMs = (value: number) => value.toFixed(1);
   }
 
   :global(:root[data-theme="dark"]) .bench-evidence {
-    box-shadow: 0 22px 60px #0003;
+    box-shadow: var(--shadow-card);
   }
 
-  :global(:root[data-theme="dark"]) .bench-tag,
+  :global(:root[data-theme="dark"]) .bench-tag {
+    background: rgba(62, 240, 168, 0.12);
+    color: #7ee8b7;
+    border: 1px solid rgba(126, 232, 183, 0.24);
+  }
+
   :global(:root[data-theme="dark"]) .status-measured {
-    background: #214333;
-    color: #a8e6bc;
+    background: #3ef0a8;
+    border-color: #3ef0a8;
+    box-shadow: 0 0 0 4px rgba(62, 240, 168, 0.18);
   }
 
   :global(:root[data-theme="dark"]) .bench-meta a {
-    color: #a8e6bc;
+    color: #7ee8b7;
   }
 
   @media (max-width: 680px) {

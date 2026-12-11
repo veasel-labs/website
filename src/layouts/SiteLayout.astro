@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import ScreenshotLightbox from "../components/ScreenshotLightbox.astro";
+import ThemeSwitcher from "../components/ThemeSwitcher.astro";
+import verifiedRelease from "../data/verified-release.json";
 
 interface Props {
   title: string;
@@ -10,6 +12,7 @@ interface Props {
 const { title, description } = Astro.props;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const currentPath = Astro.url.pathname.replace(basePath, "") || "/";
+const release = verifiedRelease.tag;
 const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
@@ -45,7 +48,7 @@ function navCurrent(href: string, path: string) {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#fbfaf6" />
+    <meta name="theme-color" content="#f7faf8" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={`${title} · Veasel Code`} />
     <meta property="og:description" content={description} />
@@ -63,117 +66,245 @@ function navCurrent(href: string, path: string) {
     <title>{title} · Veasel Code</title>
     <slot name="head" />
     <script is:inline>
-      const themeKey = "veasel-color-theme";
-      const themeQuery = window.matchMedia("(prefers-color-scheme: dark)");
-      let themeChoice = "system";
-      try {
-        const savedChoice = localStorage.getItem(themeKey);
-        if (["system", "light", "dark"].includes(savedChoice ?? "")) {
-          themeChoice = savedChoice;
-        }
-      } catch {}
-      const applyTheme = (choice) => {
-        themeChoice = choice;
-        document.documentElement.dataset.theme =
-          choice === "system"
-            ? themeQuery.matches
-              ? "dark"
-              : "light"
-            : choice;
-        document.documentElement.dataset.themeChoice = choice;
+      (() => {
+        const key = "veasel-theme";
+        const query = window.matchMedia("(prefers-color-scheme: dark)");
+        let mode = "system";
+        try {
+          const saved = localStorage.getItem(key);
+          if (saved === "system" || saved === "light" || saved === "dark") {
+            mode = saved;
+          }
+        } catch {}
+        const resolved =
+          mode === "system" ? (query.matches ? "dark" : "light") : mode;
+        const root = document.documentElement;
+        root.dataset.theme = resolved;
+        root.dataset.themeMode = mode;
+        root.style.colorScheme = resolved;
         document
           .querySelector('meta[name="theme-color"]')
           ?.setAttribute(
             "content",
-            choice === "dark" || (choice === "system" && themeQuery.matches)
-              ? "#141625"
-              : "#fbfaf6",
+            resolved === "dark" ? "#090c10" : "#f7faf8",
           );
-        document.querySelectorAll("[data-theme-choice]").forEach((button) => {
-          button.setAttribute(
-            "aria-pressed",
-            String(button.dataset.themeChoice === choice),
-          );
-        });
-      };
-      applyTheme(themeChoice);
-      themeQuery.addEventListener("change", () => {
-        if (themeChoice === "system") applyTheme("system");
-      });
-      window.addEventListener("DOMContentLoaded", () => {
-        applyTheme(themeChoice);
-        document.querySelectorAll("[data-theme-choice]").forEach((button) => {
-          button.addEventListener("click", () => {
-            const choice = button.dataset.themeChoice;
-            if (!choice) return;
-            try {
-              localStorage.setItem(themeKey, choice);
-            } catch {}
-            applyTheme(choice);
-          });
-        });
-      });
+      })();
     </script>
   </head>
   <body>
     <a class="skip-link" href="#main">
       Skip to content
     </a>
-    <header class="site-header">
-      <a class="wordmark" href={`${basePath}/`} aria-label="Veasel Code home">
-        <span class="wordmark-mark" aria-hidden="true">
-          <img src={`${basePath}/v-logo.png`} alt="" width="28" height="28" />
-        </span>
-        <span>
-          veasel<span class="wordmark-light">code</span>
-        </span>
-      </a>
-      <nav aria-label="Main navigation">
-        {links.map((link) => (
+    <header class="site-header-shell">
+      <div class="site-header">
+        <div class="header-brand">
           <a
-            href={`${basePath}${link.href}`}
-            aria-current={
-              navCurrent(link.href, currentPath) ? "page" : undefined
-            }
+            class="wordmark"
+            href={`${basePath}/`}
+            aria-label="Veasel Code home"
           >
-            {link.label}
+            <span class="wordmark-mark" aria-hidden="true">
+              <img
+                src={`${basePath}/v-logo.png`}
+                alt=""
+                width="26"
+                height="26"
+              />
+            </span>
+            <span>
+              veasel<span class="wordmark-light">code</span>
+            </span>
           </a>
-        ))}
-      </nav>
-      <div class="theme-switch" role="group" aria-label="Color theme">
-        <button type="button" data-theme-choice="system" aria-pressed="true">
-          System
-        </button>
-        <button type="button" data-theme-choice="light" aria-pressed="false">
-          Light
-        </button>
-        <button type="button" data-theme-choice="dark" aria-pressed="false">
-          Dark
-        </button>
+          <a
+            class="header-release-pill"
+            href={`${basePath}/downloads/`}
+            aria-label={`Verified release ${release}`}
+          >
+            <span class="release-dot" aria-hidden="true"></span>
+            <span>{release}</span>
+          </a>
+        </div>
+
+        <nav class="header-nav" aria-label="Main navigation">
+          {links.map((link) => (
+            <a
+              href={`${basePath}${link.href}`}
+              aria-current={
+                navCurrent(link.href, currentPath) ? "page" : undefined
+              }
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <div class="header-actions">
+          <div class="header-theme-wrap">
+            <ThemeSwitcher />
+          </div>
+          <a
+            class="header-github"
+            href="https://github.com/veasel-labs/veasel"
+            aria-label="Veasel Code on GitHub"
+            title="View veasel-labs/veasel on GitHub"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              width="17"
+              height="17"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path>
+            </svg>
+          </a>
+          <a class="header-cta" href={`${basePath}/downloads/`}>
+            Get the preview <span aria-hidden="true">↓</span>
+          </a>
+          <button
+            type="button"
+            id="site-menu-toggle"
+            class="menu-toggle"
+            aria-controls="site-mobile-drawer"
+            aria-expanded="false"
+            aria-label="Toggle navigation menu"
+          >
+            <svg
+              class="menu-icon-open"
+              viewBox="0 0 18 18"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M2.5 5h13M2.5 9h13M2.5 13h13"></path>
+            </svg>
+            <svg
+              class="menu-icon-close"
+              viewBox="0 0 18 18"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <path d="M4.5 4.5l9 9M13.5 4.5l-9 9"></path>
+            </svg>
+          </button>
+        </div>
       </div>
-      <a class="header-cta" href={`${basePath}/downloads/`}>
-        Get the preview <span aria-hidden="true">↓</span>
-      </a>
+
+      <div
+        id="site-mobile-drawer"
+        class="mobile-drawer"
+        hidden
+        aria-label="Mobile navigation"
+      >
+        <nav class="mobile-drawer-nav" aria-label="Mobile sections">
+          {links.map((link) => (
+            <a
+              href={`${basePath}${link.href}`}
+              aria-current={
+                navCurrent(link.href, currentPath) ? "page" : undefined
+              }
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+        <div class="mobile-drawer-foot">
+          <div class="mobile-drawer-theme">
+            <span>Theme</span>
+            <ThemeSwitcher compact />
+          </div>
+          <div class="mobile-drawer-links">
+            <a
+              class="button button-quiet"
+              href="https://github.com/veasel-labs/veasel"
+            >
+              GitHub <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-dark" href={`${basePath}/downloads/`}>
+              Get the preview <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+      </div>
     </header>
+
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <footer class="site-footer">
-      <span>Built in V · Local-first coding agent.</span>
-      <span class="footer-links">
-        <a href="https://github.com/veasel-labs/veasel">GitHub</a>
-        <span aria-hidden="true">·</span>
-        <a href={`${basePath}/docs/security/`}>Security</a>
-        <span aria-hidden="true">·</span>
-        <a href={`${basePath}/acknowledgments/`}>Acknowledgments</a>
-        <span aria-hidden="true">·</span>
-        <span>Code MIT</span>
-        <span aria-hidden="true">·</span>
-        <a href="https://github.com/veasel-labs/website/blob/main/THIRD_PARTY_NOTICES.md">
-          Brand art MIT
-        </a>
-      </span>
+
+    <footer class="site-footer-shell">
+      <div class="site-footer">
+        <div class="footer-brand">
+          <span class="footer-mark" aria-hidden="true">
+            <img src={`${basePath}/mark.svg`} alt="" width="18" height="18" />
+          </span>
+          <span>
+            <strong>Veasel Code</strong> · Built in V · Local-first coding
+            runtime
+          </span>
+        </div>
+        <span class="footer-links">
+          <a href="https://github.com/veasel-labs/veasel">GitHub</a>
+          <span aria-hidden="true">·</span>
+          <a href={`${basePath}/docs/`}>Docs</a>
+          <span aria-hidden="true">·</span>
+          <a href={`${basePath}/evals/`}>Evals</a>
+          <span aria-hidden="true">·</span>
+          <a href={`${basePath}/benchmarks/`}>Benchmarks</a>
+          <span aria-hidden="true">·</span>
+          <a href={`${basePath}/docs/security/`}>Security</a>
+          <span aria-hidden="true">·</span>
+          <a href={`${basePath}/acknowledgments/`}>Acknowledgments</a>
+          <span aria-hidden="true">·</span>
+          <span>Code MIT</span>
+          <span aria-hidden="true">·</span>
+          <a href="https://github.com/veasel-labs/website/blob/main/THIRD_PARTY_NOTICES.md">
+            Brand art MIT
+          </a>
+        </span>
+      </div>
     </footer>
     <ScreenshotLightbox />
+
+    <script>
+      const menuToggle =
+        document.querySelector<HTMLButtonElement>("#site-menu-toggle");
+      const drawer = document.querySelector<HTMLElement>("#site-mobile-drawer");
+      const desktopBreakpoint = window.matchMedia("(min-width: 961px)");
+
+      const setOpen = (open: boolean) => {
+        if (!drawer || !menuToggle) return;
+        drawer.hidden = !open;
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+
+      menuToggle?.addEventListener("click", () => {
+        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+        setOpen(!isOpen);
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (
+          event.key === "Escape" &&
+          menuToggle?.getAttribute("aria-expanded") === "true"
+        ) {
+          setOpen(false);
+          menuToggle.focus();
+        }
+      });
+
+      desktopBreakpoint.addEventListener("change", (event) => {
+        if (event.matches) setOpen(false);
+      });
+    </script>
   </body>
 </html>

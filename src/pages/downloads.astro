@@ -537,7 +537,7 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
     letter-spacing: -0.06em;
   }
   .hero-copy h1 em {
-    color: var(--green);
+    color: var(--green-dark);
     font-style: normal;
   }
   .download-lede {
@@ -940,6 +940,7 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
     grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
     gap: 35px;
     align-items: center;
+    border: 1px solid color-mix(in srgb, var(--green-dark) 20%, var(--line));
     border-radius: 16px;
     background: var(--mint);
   }
@@ -964,11 +965,11 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
     min-width: 0;
     overflow: hidden;
     transform: none;
-    border: 1px solid #30334a;
-    border-radius: 10px;
-    background: #202238;
-    color: #f7f5ed;
-    box-shadow: 0 8px 22px #20223818;
+    border: 1px solid rgba(226, 238, 248, 0.14);
+    border-radius: 14px;
+    background: #0f141b;
+    color: #eef4f8;
+    box-shadow: var(--shadow-card);
   }
   .terminal-title {
     display: flex;
@@ -976,17 +977,18 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
     justify-content: space-between;
     gap: 12px;
     padding: 10px 16px;
-    border-bottom: 1px solid #ffffff20;
-    color: #d3d4dc;
-    font: 0.58rem var(--mono);
+    border-bottom: 1px solid rgba(226, 238, 248, 0.09);
+    background: #151c25;
+    color: #cbd5e1;
+    font: 0.6rem var(--mono);
     letter-spacing: 0.07em;
   }
   .windows-title {
-    border-top: 1px solid #ffffff20;
+    border-top: 1px solid rgba(226, 238, 248, 0.09);
   }
   .terminal-title > span span {
     margin-right: 9px;
-    color: var(--coral);
+    color: #3ef0a8;
     letter-spacing: 0.15em;
   }
   .terminal-card pre {
@@ -994,8 +996,9 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
     max-width: 100%;
     margin: 0;
     padding: 18px 17px 20px;
-    color: #e8eddf;
-    font: 0.65rem / 1.8 var(--mono);
+    background: #090c10;
+    color: #e6f7ee;
+    font: 0.68rem / 1.8 var(--mono);
     white-space: pre-wrap;
     overflow-wrap: break-word;
   }
@@ -1094,14 +1097,20 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
     color: var(--ink);
   }
   :global(:root[data-theme="dark"]) .terminal-card {
-    background: #171a2b;
-    border-color: #35384f;
+    background: #0f141b;
+    border-color: rgba(226, 238, 248, 0.12);
   }
   :global(:root[data-theme="dark"]) .platform-download span {
-    color: #14261d;
+    color: #06140e;
   }
   :global(:root[data-theme="dark"]) .verify-copy > p:not(.section-index) {
-    color: #d8f2e2;
+    color: #cbd5e1;
+  }
+  :global(:root[data-theme="dark"]) .art-sticker {
+    background: #f0b860;
+    border-color: #edf2f7;
+    color: #090c10;
+    box-shadow: 8px 9px 0 rgba(62, 240, 168, 0.28);
   }
   @media (max-width: 800px) {
     .downloads-shell {

@@ -178,22 +178,24 @@ const tabs = [
 <style>
   .install-tabs-shell {
     width: min(760px, 100%);
-    margin: 18px auto 0;
-    border: 1px solid #2e3348;
-    border-radius: 14px;
-    background: #171a29;
-    color: #eef2f6;
+    margin: 22px auto 0;
+    border: 1px solid rgba(226, 238, 248, 0.14);
+    border-radius: 16px;
+    background: #0f141b;
+    color: #eef4f8;
     text-align: left;
     overflow: hidden;
-    box-shadow: 0 18px 44px rgba(18, 22, 38, 0.16);
+    box-shadow:
+      0 1px 2px rgba(15, 23, 42, 0.08),
+      0 20px 44px -16px rgba(15, 23, 42, 0.34);
   }
   .install-tab-list {
     display: flex;
     flex-wrap: wrap;
     gap: 4px;
     padding: 8px 10px;
-    border-bottom: 1px solid #282d42;
-    background: #1e2234;
+    border-bottom: 1px solid rgba(226, 238, 248, 0.09);
+    background: #151c25;
   }
   .install-tab-btn {
     display: inline-flex;
@@ -204,7 +206,7 @@ const tabs = [
     border: 1px solid transparent;
     border-radius: 8px;
     background: transparent;
-    color: #b4b9ce;
+    color: #94a3b8;
     cursor: pointer;
     font: 600 0.72rem var(--body);
     transition:
@@ -213,32 +215,32 @@ const tabs = [
       border-color 0.15s ease;
   }
   .install-tab-btn:hover {
-    color: #ffffff;
+    color: #f8fafc;
     background: rgba(255, 255, 255, 0.06);
   }
   .install-tab-btn[aria-selected="true"] {
-    background: #233f31;
-    border-color: #4b8f6d;
-    color: #e9fff2;
+    background: rgba(62, 240, 168, 0.12);
+    border-color: rgba(126, 232, 183, 0.38);
+    color: #ecfdf5;
   }
   .install-tab-btn:focus-visible {
-    outline: 2px solid #65d398;
+    outline: 2px solid #3ef0a8;
     outline-offset: 2px;
   }
   .install-tab-btn small {
-    padding: 1px 5px;
-    border-radius: 99px;
+    padding: 1px 6px;
+    border-radius: 999px;
     background: rgba(255, 255, 255, 0.08);
-    color: #9ba1ba;
+    color: #94a3b8;
     font: 500 0.54rem var(--mono);
     letter-spacing: 0.06em;
   }
   .install-tab-btn[aria-selected="true"] small {
-    background: rgba(155, 228, 180, 0.16);
-    color: #9be4b4;
+    background: rgba(126, 232, 183, 0.18);
+    color: #7ee8b7;
   }
   .install-tab-panel {
-    padding: 13px 15px 12px;
+    padding: 14px 16px 13px;
   }
   .install-tab-panel[hidden] {
     display: none;
@@ -247,14 +249,14 @@ const tabs = [
     display: flex;
     align-items: center;
     gap: 10px;
-    padding: 9px 12px;
-    border: 1px solid #2b3147;
-    border-radius: 9px;
-    background: #10131f;
+    padding: 10px 13px;
+    border: 1px solid rgba(226, 238, 248, 0.09);
+    border-radius: 10px;
+    background: #090c10;
   }
   .install-prompt {
     flex: 0 0 auto;
-    color: #65d398;
+    color: #3ef0a8;
     font: 600 0.78rem var(--mono);
     user-select: none;
   }
@@ -273,22 +275,25 @@ const tabs = [
     margin: 0;
     padding: 9px 12px;
     border-radius: 9px;
-    background: #10131f;
-    color: #d6c89a;
+    background: #090c10;
+    color: #f0b860;
     font: 500 0.78rem / 1.5 var(--body);
   }
   .install-tab-foot {
-    margin: 9px 2px 0;
-    color: #a3a8be;
-    font: 500 0.7rem / 1.45 var(--body);
+    margin: 10px 2px 0;
+    color: #94a3b8;
+    font: 500 0.71rem / 1.45 var(--body);
   }
   .install-tab-foot a {
-    color: #9be4b4;
+    color: #7ee8b7;
     text-underline-offset: 3px;
   }
   .install-tab-foot a:focus-visible {
-    outline: 2px solid #65d398;
+    outline: 2px solid #3ef0a8;
     outline-offset: 2px;
+  }
+  :global(:root[data-theme="dark"]) .install-tabs-shell {
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
   }
   @media (max-width: 640px) {
     .install-tab-list {
