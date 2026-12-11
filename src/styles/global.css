@@ -261,6 +261,50 @@ p {
   border-radius: 99px;
   background: var(--surface);
 }
+.hero-eval-link {
+  padding: 0 6px;
+  color: var(--green-dark);
+  font: 700 0.8rem var(--body);
+  text-decoration: none;
+  text-underline-offset: 4px;
+}
+.hero-eval-link:hover {
+  text-decoration: underline;
+}
+.hero-proof-strip {
+  width: min(760px, 100%);
+  margin: 14px auto 4px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+.proof-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--surface);
+  text-decoration: none;
+  transition:
+    border-color 0.16s ease,
+    transform 0.16s ease;
+}
+.proof-pill:hover {
+  border-color: var(--green);
+  transform: translateY(-1px);
+}
+.proof-pill strong {
+  color: var(--green-dark);
+  font: 700 0.9rem var(--mono);
+}
+.proof-pill span {
+  color: var(--muted);
+  font: 500 0.65rem var(--body);
+}
 .kicker {
   display: flex;
   align-items: center;
@@ -1229,6 +1273,12 @@ p {
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
+.value-grid-quad {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.value-grid-quad .value-card > p:last-child {
+  max-width: 460px;
+}
 .value-card {
   min-height: 245px;
   padding: 24px;
@@ -1244,6 +1294,14 @@ p {
 }
 .card-lilac {
   background: #ece8ff;
+}
+.card-sage {
+  background: #e2f2ee;
+}
+.card-inline-link {
+  color: var(--green-dark);
+  font-weight: 700;
+  text-underline-offset: 3px;
 }
 .doodle {
   position: absolute;
@@ -2482,6 +2540,9 @@ pre {
     grid-template-columns: 1fr;
     gap: 11px;
   }
+  .hero-proof-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .value-card {
     min-height: 190px;
     padding: 21px;
@@ -2768,6 +2829,16 @@ pre {
 }
 :root[data-theme="dark"] .value-card.card-lilac {
   background: #302d49;
+}
+:root[data-theme="dark"] .value-card.card-sage {
+  background: #1e3536;
+}
+:root[data-theme="dark"] .proof-pill {
+  background: var(--surface);
+  border-color: var(--line);
+}
+:root[data-theme="dark"] .card-inline-link {
+  color: #b5ecc9;
 }
 :root[data-theme="dark"] .card-label,
 :root[data-theme="dark"] .value-card > p:last-child,

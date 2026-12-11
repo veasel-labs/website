@@ -1,0 +1,317 @@
+---
+import CopyButton from "./CopyButton.astro";
+
+interface Props {
+  basePath: string;
+  release: string;
+  immutableRelease: boolean;
+  linuxArchiveUrl?: string;
+}
+
+const { basePath, release, immutableRelease, linuxArchiveUrl } = Astro.props;
+
+const linuxCmd =
+  immutableRelease && linuxArchiveUrl
+    ? `curl -fsSLO ${linuxArchiveUrl} && tar -xzf veasel-Linux.tar.gz && ./veasel --version`
+    : "";
+const brewCmd = "brew tap veasel-labs/tap && brew install --cask veasel-code";
+const aurCmd = "yay -S veasel-code-bin";
+const sourceCmd =
+  "git clone https://github.com/veasel-labs/veasel.git && cd veasel && v run .";
+
+const tabs = [
+  {
+    id: "linux",
+    label: "Linux (curl)",
+    badge: "ARCHIVE",
+    command: linuxCmd,
+    pausedText:
+      "Archive downloads are paused until an immutable release is verified.",
+    footnote: immutableRelease
+      ? `Includes the V backend and OpenTUI client for ${release}. Verify SHA256SUMS on`
+      : "Release manifest checks are enforced before linking archives on",
+    linkLabel: "Downloads",
+    linkHref: `${basePath}/downloads/#terminal-archives`,
+  },
+  {
+    id: "homebrew",
+    label: "macOS (Homebrew)",
+    badge: "TERMINAL",
+    command: immutableRelease ? brewCmd : "",
+    pausedText:
+      "Homebrew cask command returns once an immutable release is verified.",
+    footnote:
+      "Installs Veasel Terminal (CLI + OpenTUI). For the .dmg Desktop app see",
+    linkLabel: "Desktop installers",
+    linkHref: `${basePath}/downloads/#desktop-installers`,
+  },
+  {
+    id: "aur",
+    label: "Arch Linux (AUR)",
+    badge: "TERMINAL",
+    command: immutableRelease ? aurCmd : "",
+    pausedText:
+      "AUR package command returns once an immutable release is verified.",
+    footnote:
+      "Tracks verified prereleases via veasel-code-bin. Desktop installers live on",
+    linkLabel: "Downloads",
+    linkHref: `${basePath}/downloads/#desktop-installers`,
+  },
+  {
+    id: "source",
+    label: "From source (V)",
+    badge: "DEV",
+    command: sourceCmd,
+    pausedText: "",
+    footnote:
+      "Requires V pinned in .v-version, SQLite headers, and Bun 1.4.2+ for TUI dev ·",
+    linkLabel: "Install guide",
+    linkHref: `${basePath}/docs/install/`,
+  },
+];
+---
+
+<div class="install-tabs-shell" data-install-tabs>
+  <div
+    class="install-tab-list"
+    role="tablist"
+    aria-label="Veasel quick install commands"
+  >
+    {tabs.map((tab, index) => (
+      <button
+        type="button"
+        role="tab"
+        id={`install-tab-${tab.id}`}
+        class="install-tab-btn"
+        aria-selected={index === 0 ? "true" : "false"}
+        aria-controls={`install-panel-${tab.id}`}
+        tabindex={index === 0 ? 0 : -1}
+        data-install-tab={tab.id}
+      >
+        <span>{tab.label}</span>
+        <small>{tab.badge}</small>
+      </button>
+    ))}
+  </div>
+
+  <div class="install-tab-panels">
+    {tabs.map((tab, index) => (
+      <div
+        id={`install-panel-${tab.id}`}
+        role="tabpanel"
+        aria-labelledby={`install-tab-${tab.id}`}
+        class="install-tab-panel"
+        hidden={index !== 0}
+        data-install-panel={tab.id}
+      >
+        {tab.command ? (
+          <div class="install-cmd-row">
+            <span class="install-prompt" aria-hidden="true">
+              $
+            </span>
+            <pre class="install-cmd-pre"><code>{tab.command}</code></pre>
+            <CopyButton
+              text={tab.command}
+              label={`Copy ${tab.label} install command`}
+            />
+          </div>
+        ) : (
+          <p class="install-paused">{tab.pausedText}</p>
+        )}
+        <p class="install-tab-foot">
+          {tab.footnote}{" "}
+          <a href={tab.linkHref}>
+            {tab.linkLabel} <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector("[data-install-tabs]");
+  if (root) {
+    const tabButtons = Array.from(root.querySelectorAll("[data-install-tab]"));
+    const panels = Array.from(root.querySelectorAll("[data-install-panel]"));
+
+    const selectTab = (id: string, { focus = false } = {}) => {
+      for (const button of tabButtons) {
+        const active = button.getAttribute("data-install-tab") === id;
+        button.setAttribute("aria-selected", active ? "true" : "false");
+        button.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focus && button instanceof HTMLElement) button.focus();
+      }
+      for (const panel of panels) {
+        if (panel instanceof HTMLElement) {
+          panel.hidden = panel.getAttribute("data-install-panel") !== id;
+        }
+      }
+    };
+
+    for (const button of tabButtons) {
+      button.addEventListener("click", () => {
+        const id = button.getAttribute("data-install-tab");
+        if (id) selectTab(id);
+      });
+      button.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        const current = tabButtons.indexOf(button);
+        if (current < 0) return;
+        let next = -1;
+        if (event.key === "ArrowRight")
+          next = (current + 1) % tabButtons.length;
+        else if (event.key === "ArrowLeft")
+          next = (current - 1 + tabButtons.length) % tabButtons.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabButtons.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          const nextId = tabButtons[next].getAttribute("data-install-tab");
+          if (nextId) selectTab(nextId, { focus: true });
+        }
+      });
+    }
+  }
+</script>
+
+<style>
+  .install-tabs-shell {
+    width: min(760px, 100%);
+    margin: 18px auto 0;
+    border: 1px solid #2e3348;
+    border-radius: 14px;
+    background: #171a29;
+    color: #eef2f6;
+    text-align: left;
+    overflow: hidden;
+    box-shadow: 0 18px 44px rgba(18, 22, 38, 0.16);
+  }
+  .install-tab-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    padding: 8px 10px;
+    border-bottom: 1px solid #282d42;
+    background: #1e2234;
+  }
+  .install-tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: #b4b9ce;
+    cursor: pointer;
+    font: 600 0.72rem var(--body);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+  .install-tab-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.06);
+  }
+  .install-tab-btn[aria-selected="true"] {
+    background: #233f31;
+    border-color: #4b8f6d;
+    color: #e9fff2;
+  }
+  .install-tab-btn:focus-visible {
+    outline: 2px solid #65d398;
+    outline-offset: 2px;
+  }
+  .install-tab-btn small {
+    padding: 1px 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.08);
+    color: #9ba1ba;
+    font: 500 0.54rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+  .install-tab-btn[aria-selected="true"] small {
+    background: rgba(155, 228, 180, 0.16);
+    color: #9be4b4;
+  }
+  .install-tab-panel {
+    padding: 13px 15px 12px;
+  }
+  .install-tab-panel[hidden] {
+    display: none;
+  }
+  .install-cmd-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    border: 1px solid #2b3147;
+    border-radius: 9px;
+    background: #10131f;
+  }
+  .install-prompt {
+    flex: 0 0 auto;
+    color: #65d398;
+    font: 600 0.78rem var(--mono);
+    user-select: none;
+  }
+  .install-cmd-pre {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    background: transparent;
+    padding: 0;
+    color: #e9fff2;
+    font: 500 0.75rem / 1.45 var(--mono);
+    white-space: nowrap;
+  }
+  .install-paused {
+    margin: 0;
+    padding: 9px 12px;
+    border-radius: 9px;
+    background: #10131f;
+    color: #d6c89a;
+    font: 500 0.78rem / 1.5 var(--body);
+  }
+  .install-tab-foot {
+    margin: 9px 2px 0;
+    color: #a3a8be;
+    font: 500 0.7rem / 1.45 var(--body);
+  }
+  .install-tab-foot a {
+    color: #9be4b4;
+    text-underline-offset: 3px;
+  }
+  .install-tab-foot a:focus-visible {
+    outline: 2px solid #65d398;
+    outline-offset: 2px;
+  }
+  @media (max-width: 640px) {
+    .install-tab-list {
+      gap: 4px;
+      padding: 7px 8px;
+    }
+    .install-tab-btn {
+      font-size: 0.67rem;
+      padding: 0 8px;
+    }
+    .install-tab-btn small {
+      display: none;
+    }
+    .install-cmd-row {
+      padding: 8px 10px;
+    }
+    .install-cmd-pre {
+      font-size: 0.68rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .install-tab-btn {
+      transition: none;
+    }
+  }
+</style>
