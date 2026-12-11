@@ -352,10 +352,11 @@ const groups = [
     margin-top: 18px;
   }
   .ack-card {
-    border: 1px solid #243e3422;
-    border-radius: 18px;
-    padding: 20px;
-    background: #ffffff88;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
   }
   .ack-card header {
     display: flex;
@@ -365,13 +366,16 @@ const groups = [
   }
   .ack-card h3 {
     margin: 0;
+    font-family: var(--display);
   }
   .ack-license {
-    font-size: 0.72rem;
+    font: 600 0.66rem var(--mono);
     white-space: nowrap;
-    border: 1px solid #243e3433;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
     border-radius: 999px;
-    padding: 2px 8px;
+    padding: 3px 9px;
   }
   .ack-card p {
     margin: 10px 0 0;

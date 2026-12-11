@@ -693,7 +693,7 @@ const defaultStep =
     border: 1px solid var(--line);
     border-radius: 18px;
     background: var(--surface);
-    box-shadow: 0 20px 50px rgba(24, 28, 44, 0.06);
+    box-shadow: var(--shadow-card);
   }
   .atif-header {
     display: flex;
@@ -892,10 +892,10 @@ const defaultStep =
   .atif-inspector {
     min-width: 0;
     padding: 16px;
-    border: 1px solid #2b3044;
+    border: 1px solid rgba(226, 238, 248, 0.12);
     border-radius: 14px;
-    background: #171a29;
-    color: #eef2f6;
+    background: #0f141b;
+    color: #eef4f8;
   }
   .atif-inspector-head {
     display: flex;
@@ -905,7 +905,7 @@ const defaultStep =
   }
   .atif-inspector-badge {
     display: inline-block;
-    color: #9be4b4;
+    color: #7ee8b7;
     font: 600 0.6rem var(--mono);
     letter-spacing: 0.08em;
   }
@@ -918,16 +918,16 @@ const defaultStep =
     flex: 0 0 auto;
     min-height: 30px;
     padding: 0 10px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
+    border: 1px solid rgba(226, 238, 248, 0.18);
     border-radius: 7px;
-    background: rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.06);
     color: #e9fff2;
     cursor: pointer;
     font: 600 0.64rem var(--mono);
   }
   .atif-copy-step[data-copied="true"] {
-    border-color: #65d398;
-    background: #1f4d39;
+    border-color: #3ef0a8;
+    background: rgba(62, 240, 168, 0.16);
   }
   .atif-checks-row {
     display: flex;
@@ -938,9 +938,9 @@ const defaultStep =
   .atif-check-chip {
     padding: 3px 8px;
     border-radius: 99px;
-    border: 1px solid #2e4e3f;
-    background: #1c3127;
-    color: #a6eab9;
+    border: 1px solid rgba(126, 232, 183, 0.28);
+    background: rgba(62, 240, 168, 0.1);
+    color: #7ee8b7;
     font: 500 0.6rem var(--mono);
   }
   .atif-detail-body {
@@ -948,16 +948,16 @@ const defaultStep =
   }
   .atif-block-label {
     margin: 12px 0 6px;
-    color: #9da4bd;
+    color: #94a3b8;
     font: 600 0.58rem var(--mono);
     letter-spacing: 0.09em;
   }
   .atif-detail-body pre {
     margin: 0;
     padding: 12px;
-    border: 1px solid #282d42;
+    border: 1px solid rgba(226, 238, 248, 0.09);
     border-radius: 10px;
-    background: #10131f;
+    background: #090c10;
     color: #e9fff2;
     font: 500 0.72rem / 1.55 var(--mono);
     max-height: 280px;
@@ -1072,9 +1072,9 @@ const defaultStep =
   :global(:root[data-theme="dark"]) .atif-filter-btn[aria-pressed="true"],
   :global(:root[data-theme="dark"]) .atif-step-btn[aria-selected="true"],
   :global(:root[data-theme="dark"]) .atif-score-gate[data-pass="true"] {
-    background: #1e3b2e;
-    border-color: #65d398;
-    color: #b5ecc9;
+    background: rgba(62, 240, 168, 0.12);
+    border-color: rgba(126, 232, 183, 0.45);
+    color: #7ee8b7;
   }
   :global(:root[data-theme="dark"])
     .atif-sample-btn[aria-selected="true"]
@@ -1083,7 +1083,7 @@ const defaultStep =
     .atif-step-btn[aria-selected="true"]
     .atif-step-index,
   :global(:root[data-theme="dark"]) .atif-score-gate[data-pass="true"] strong {
-    color: #b5ecc9;
+    color: #7ee8b7;
   }
   @media (max-width: 860px) {
     .atif-metrics-strip {

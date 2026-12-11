@@ -7,16 +7,6 @@ const { basePath } = Astro.props;
 
 const tabs = [
   {
-    id: "cozy",
-    label: "World · Cozy Valley",
-    badge: "37 PLACES",
-    windowTitle: "veasel-desktop · World · Cozy Valley",
-    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
-    alt: "Veasel Desktop Cozy Valley top-down pixel-art World with a river, wooden bridge, Library building, trees, and cottages mapped to real repositories",
-    caption:
-      "Cozy Valley top-down pixel-art World. Cottages, the Library, and paths map directly to local projects.",
-  },
-  {
     id: "focus",
     label: "Desktop · Focus",
     badge: "ASK POLICY",
@@ -27,14 +17,34 @@ const tabs = [
       "Active Focus thread fixing calc.v. File edits wait for explicit approval under the ask execution policy.",
   },
   {
+    id: "cozy",
+    label: "World · Cozy Valley",
+    badge: "37 PLACES",
+    windowTitle: "veasel-desktop · World · Cozy Valley",
+    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    alt: "Veasel Desktop Cozy Valley top-down pixel-art World with a river, wooden bridge, Library building, trees, and cottages mapped to real repositories",
+    caption:
+      "Cozy Valley top-down pixel-art World. Cottages, the Library, and paths map directly to local projects.",
+  },
+  {
     id: "cyberpunk",
     label: "World · Cyberpunk City",
-    badge: "SKIN",
+    badge: "NIGHT SKIN",
     windowTitle: "veasel-desktop · World · Cyberpunk City",
     src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
     alt: "Veasel Desktop Cyberpunk City pixel-art World skin with neon towers and glowing foliage representing local workspaces",
     caption:
       "Cyberpunk City World skin. Neon towers and glowing foliage map the same 37 local destinations.",
+  },
+  {
+    id: "interior",
+    label: "World · Interior",
+    badge: "COTTAGE",
+    windowTitle: "veasel-desktop · World · .ai-workspace interior",
+    src: `${basePath}/screenshots/desktop-world-interior.webp`,
+    alt: "Inside the .ai-workspace cottage interior in Veasel World with pixel characters, an overview bulletin board, and a workstation desk",
+    caption:
+      "Step inside any repository cottage to inspect its overview board, attention state, and local session desk.",
   },
   {
     id: "providers",
@@ -45,6 +55,16 @@ const tabs = [
     alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent",
     caption:
       "Live local CLI inspection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent.",
+  },
+  {
+    id: "setup",
+    label: "Session Setup",
+    badge: "PERMISSIONS",
+    windowTitle: "veasel-desktop · New Focus Session",
+    src: `${basePath}/screenshots/desktop-focus-setup.webp`,
+    alt: "Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents",
+    caption:
+      "Choose a repository folder, lock execution policy to Ask before changes, and pick a verified runner before turn one.",
   },
   {
     id: "terminal",
@@ -122,7 +142,7 @@ const tabs = [
                 alt={tab.alt}
                 width="2880"
                 height="1800"
-                loading="eager"
+                loading={index === 0 ? "eager" : "lazy"}
                 decoding="async"
               />
               <span class="shot-zoom-badge" aria-hidden="true">
@@ -202,20 +222,20 @@ const tabs = [
   .product-stage {
     position: relative;
     width: 100%;
-    margin-top: 16px;
+    margin-top: 28px;
   }
   .stage-glow {
     position: absolute;
-    inset: 28px 6% -18px;
+    inset: 24px 4% -22px;
     z-index: 0;
-    border-radius: 32px;
+    border-radius: 36px;
     background: radial-gradient(
-      ellipse at 50% 30%,
+      ellipse at 50% 24%,
       color-mix(in srgb, var(--green) 20%, transparent),
-      color-mix(in srgb, var(--lilac) 16%, transparent) 55%,
+      color-mix(in srgb, var(--amber) 10%, transparent) 55%,
       transparent 78%
     );
-    filter: blur(28px);
+    filter: blur(36px);
     pointer-events: none;
   }
   .stage-tabs {
@@ -224,30 +244,33 @@ const tabs = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 8px;
+    gap: 6px;
     margin-bottom: 16px;
   }
   .stage-tab {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    min-height: 40px;
-    padding: 0 14px;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 12px;
     border: 1px solid var(--line);
-    border-radius: 99px;
+    border-radius: 999px;
     background: var(--surface);
     color: var(--muted);
     cursor: pointer;
-    font: 600 0.78rem var(--body);
+    font: 600 0.74rem var(--body);
+    box-shadow: var(--shadow-sm);
     transition:
       border-color 0.16s ease,
       background-color 0.16s ease,
       color 0.16s ease,
-      transform 0.16s ease;
+      transform 0.16s ease,
+      box-shadow 0.16s ease;
   }
   .stage-tab:hover {
-    border-color: var(--green);
+    border-color: var(--line-strong);
     color: var(--ink);
+    transform: translateY(-1px);
   }
   .stage-tab[aria-selected="true"] {
     border-color: var(--green-dark);
@@ -256,15 +279,15 @@ const tabs = [
     box-shadow: 0 4px 14px color-mix(in srgb, var(--green) 16%, transparent);
   }
   .stage-tab:focus-visible {
-    outline: 3px solid var(--green);
+    outline: 2px solid var(--green);
     outline-offset: 2px;
   }
   .stage-tab-badge {
     padding: 2px 6px;
-    border-radius: 99px;
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
-    font: 600 0.58rem var(--mono);
-    letter-spacing: 0.06em;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 7%, transparent);
+    font: 600 0.56rem var(--mono);
+    letter-spacing: 0.05em;
   }
   .stage-tab[aria-selected="true"] .stage-tab-badge {
     background: color-mix(in srgb, var(--green-dark) 14%, transparent);
@@ -274,12 +297,10 @@ const tabs = [
     position: relative;
     z-index: 1;
     overflow: hidden;
-    border: 1px solid #2e3348;
+    border: 1px solid rgba(226, 238, 248, 0.14);
     border-radius: 18px;
-    background: #141724;
-    box-shadow:
-      0 28px 70px rgba(18, 22, 38, 0.24),
-      0 1px 0 rgba(255, 255, 255, 0.06) inset;
+    background: #0b0f14;
+    box-shadow: var(--shadow-stage);
   }
   .stage-chrome {
     display: flex;
@@ -287,8 +308,8 @@ const tabs = [
     gap: 12px;
     min-height: 42px;
     padding: 0 16px;
-    border-bottom: 1px solid #262a3d;
-    background: #1a1e2e;
+    border-bottom: 1px solid rgba(226, 238, 248, 0.09);
+    background: #111720;
   }
   .stage-dots {
     display: flex;
@@ -298,16 +319,16 @@ const tabs = [
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #ff7b72;
+    background: #ff6b6b;
   }
   .stage-dots span:nth-child(2) {
-    background: #f2cc60;
+    background: #f0b860;
   }
   .stage-dots span:nth-child(3) {
-    background: #56d388;
+    background: #3ef0a8;
   }
   .stage-window-title {
-    color: #c8ccd9;
+    color: #cbd5e1;
     font: 500 0.72rem var(--mono);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -315,20 +336,33 @@ const tabs = [
   }
   .stage-dpi-pill {
     margin-left: auto;
-    padding: 3px 8px;
-    border-radius: 99px;
-    border: 1px solid #304c3f;
-    background: #1b2e26;
-    color: #9be4b4;
-    font: 500 0.58rem var(--mono);
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(62, 240, 168, 0.25);
+    background: rgba(62, 240, 168, 0.1);
+    color: #7ee8b7;
+    font: 600 0.58rem var(--mono);
     letter-spacing: 0.06em;
     white-space: nowrap;
   }
   .stage-panels {
-    background: #0f111c;
+    background: #090c10;
   }
   .stage-panel[hidden] {
     display: none;
+  }
+  .stage-panel:not([hidden]) {
+    animation: stageFade 0.2s ease-out;
+  }
+  @keyframes stageFade {
+    from {
+      opacity: 0.45;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
   .stage-shot-button {
     position: relative;
@@ -336,7 +370,7 @@ const tabs = [
     width: 100%;
     padding: 0;
     border: 0;
-    background: #0f111c;
+    background: #090c10;
     cursor: zoom-in;
     text-align: left;
   }
@@ -353,26 +387,26 @@ const tabs = [
   }
   .shot-zoom-badge {
     position: absolute;
-    right: 14px;
-    bottom: 14px;
-    padding: 7px 12px;
-    border: 1px solid rgba(155, 228, 180, 0.36);
-    border-radius: 99px;
-    background: rgba(16, 20, 32, 0.86);
-    color: #e9fff2;
+    right: 16px;
+    bottom: 16px;
+    padding: 7px 13px;
+    border: 1px solid rgba(126, 232, 183, 0.36);
+    border-radius: 999px;
+    background: rgba(9, 12, 16, 0.86);
+    color: #ecfdf5;
     font: 600 0.68rem var(--mono);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
     transition:
       transform 0.16s ease,
       border-color 0.16s ease;
   }
   .stage-shot-button:hover .shot-zoom-badge {
     transform: translateY(-2px);
-    border-color: #9be4b4;
+    border-color: #7ee8b7;
   }
   .stage-tui-wrap {
     padding: 0;
-    background: #101714;
+    background: #090c10;
   }
   .stage-tui-wrap :global(.tui-preview) {
     width: 100%;
@@ -385,11 +419,11 @@ const tabs = [
     display: none;
   }
   .stage-tui-wrap :global(.tui-titlebar) {
-    background: #151d18;
+    background: #0f141b;
     min-height: 38px;
   }
   .stage-tui-wrap :global(.tui-screen) {
-    min-height: 410px;
+    min-height: 430px;
   }
   .stage-caption-bar {
     display: flex;
@@ -397,34 +431,40 @@ const tabs = [
     justify-content: space-between;
     gap: 16px;
     padding: 13px 18px;
-    border-top: 1px solid #262a3d;
-    background: #171b2a;
+    border-top: 1px solid rgba(226, 238, 248, 0.09);
+    background: #111720;
   }
   .stage-caption {
     margin: 0;
-    color: #d6d8e5;
-    font-size: 0.86rem;
+    color: #cbd5e1;
+    font-size: 0.84rem;
     line-height: 1.5;
   }
   .stage-key-hint {
     flex: 0 0 auto;
-    color: #8f94aa;
+    color: #94a3b8;
     font: 500 0.64rem var(--mono);
     white-space: nowrap;
   }
+  :global(:root[data-theme="dark"]) .stage-tab {
+    background: var(--surface);
+    border-color: var(--line);
+    box-shadow: none;
+  }
   :global(:root[data-theme="dark"]) .stage-tab[aria-selected="true"] {
-    background: #1e3b2e;
-    border-color: #65d398;
-    color: #b5ecc9;
+    background: rgba(62, 240, 168, 0.12);
+    border-color: rgba(126, 232, 183, 0.45);
+    color: #7ee8b7;
   }
   :global(:root[data-theme="dark"])
     .stage-tab[aria-selected="true"]
     .stage-tab-badge {
-    background: rgba(181, 236, 201, 0.16);
-    color: #b5ecc9;
+    background: rgba(126, 232, 183, 0.16);
+    color: #7ee8b7;
   }
   :global(:root[data-theme="dark"]) .stage-window {
-    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    border-color: rgba(226, 238, 248, 0.12);
+    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.68);
   }
   @media (max-width: 720px) {
     .stage-tabs {
@@ -435,21 +475,17 @@ const tabs = [
     }
     .stage-tab {
       flex: 0 1 auto;
-      min-height: 34px;
+      min-height: 32px;
       padding: 0 10px;
-      gap: 6px;
-      font-size: 0.7rem;
+      gap: 5px;
+      font-size: 0.69rem;
     }
     .stage-tab-badge {
-      padding: 2px 5px;
-      font-size: 0.52rem;
+      display: none;
     }
     .stage-dpi-pill,
     .stage-key-hint {
       display: none;
-    }
-    .stage-tui-wrap {
-      padding: 0;
     }
     .stage-tui-wrap :global(.tui-screen) {
       min-height: 300px;
@@ -465,6 +501,9 @@ const tabs = [
     .stage-tab,
     .shot-zoom-badge {
       transition: none;
+    }
+    .stage-panel:not([hidden]) {
+      animation: none;
     }
   }
 </style>

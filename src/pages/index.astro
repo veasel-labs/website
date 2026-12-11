@@ -15,193 +15,323 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
 
 <SiteLayout
   title="Veasel Code — the local coding agent standard"
-  description="Veasel Code is one local coding product with a Desktop for Focus and World, a keyboard-first terminal client, and approval-gated tools on a shared V backend."
+  description="One local-first V runtime. Terminal TUI and Desktop app, sharing sessions, permissions, and your installed coding harnesses."
 >
-  <section class="hero wrap" aria-labelledby="hero-title">
-    <div class="hero-copy hero-copy-centered">
-      <p class="kicker">
-        <span class="sparkle" aria-hidden="true">
-          ✳
-        </span>{" "}
-        V-NATIVE · DESKTOP + OPENTUI · 2.9 MS CLI · ATIF-V1.8
-      </p>
-      <h1 id="hero-title">
-        The new standard
-        <br />
-        <span>coding agent.</span>
-      </h1>
-      <p class="hero-text">
-        <strong>Veasel Code</strong> runs on one local V runtime across{" "}
-        <strong>Veasel Desktop</strong> (Focus, optional Cozy Valley &amp;
-        Cyberpunk City World, Plugin Library) and a{" "}
-        <strong>SolidJS + OpenTUI</strong> terminal client—plus headless{" "}
-        <code>veasel run</code> and native <code>veasel eval</code> (
-        <code>ATIF-v1.8</code>). Edits, shell commands, and MCP calls wait for
-        review.
-      </p>
-      <div class="hero-actions">
-        <a
-          class="button button-dark"
-          href={basePath + "/downloads/#desktop-installers"}
-        >
-          Get Veasel Desktop <span aria-hidden="true">↓</span>
-        </a>
-        <a
-          class="button button-quiet"
-          href={basePath + "/downloads/#terminal-downloads"}
-        >
-          Get Veasel Terminal <span aria-hidden="true">↓</span>
-        </a>
-        <a class="hero-eval-link" href={`${basePath}/evals/`}>
-          Explore ATIF evals <span aria-hidden="true">→</span>
-        </a>
-      </div>
-      <div class="hero-meta">
-        <span class="pulse"></span>
-        {immutableRelease
-          ? `Verified immutable prerelease · ${release}`
-          : "Release downloads paused pending an immutable build"}{" "}
-        · Open source · Built in V
-      </div>
-
-      <InstallTabs
-        basePath={basePath}
-        release={release}
-        immutableRelease={immutableRelease}
-        linuxArchiveUrl={linuxArchiveUrl}
-      />
-
-      <div
-        class="hero-proof-strip"
-        aria-label="Verified runtime and eval facts"
-      >
-        <a href={`${basePath}/benchmarks/`} class="proof-pill">
-          <strong>2.9 ms</strong>
-          <span>CLI --version p50</span>
-        </a>
-        <a href={`${basePath}/benchmarks/`} class="proof-pill">
-          <strong>14.2 MiB</strong>
-          <span>Peak launch RSS</span>
-        </a>
-        <a href={`${basePath}/docs/providers/`} class="proof-pill">
-          <strong>5 CLIs</strong>
-          <span>Live status check</span>
-        </a>
-        <a href={`${basePath}/evals/`} class="proof-pill">
-          <strong>ATIF-v1.8</strong>
-          <span>Native veasel eval</span>
-        </a>
-      </div>
-    </div>
-
-    <ProductStage basePath={basePath}>
-      <div
-        slot="tui"
-        class="tui-preview"
-        aria-label="HTML-rendered preview of the SolidJS + OpenTUI Veasel terminal client"
-      >
-        <div class="tui-titlebar">
-          <div class="tui-window-dots" aria-hidden="true">
-            <i></i>
-            <i></i>
-            <i></i>
-          </div>
-          <span class="tui-window-title">
-            VEASEL <b>code</b>
-          </span>
-          <span class="tui-window-host">~/your-project</span>
-          <span class="tui-live">
-            <i></i> LOCAL · mint
-          </span>
+  <div class="hero-shell">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy hero-copy-centered">
+        <p class="kicker hero-kicker-pill">
+          <span class="sparkle" aria-hidden="true">
+            ✳
+          </span>{" "}
+          V-NATIVE · DESKTOP + OPENTUI · 2.9 MS CLI · ATIF-V1.8
+        </p>
+        <h1 id="hero-title">
+          The new standard
+          <br />
+          <span>local coding runtime.</span>
+        </h1>
+        <p class="hero-text">
+          One local-first V runtime. Terminal TUI and Desktop app, sharing
+          sessions, permissions, and your installed coding harnesses.{" "}
+          <strong>Veasel Code</strong> unifies <strong>Veasel Desktop</strong>{" "}
+          (Focus, optional Cozy Valley &amp; Cyberpunk City World, Plugin
+          Library) and a <strong>SolidJS + OpenTUI</strong> terminal client,
+          plus headless <code>veasel run</code> and native{" "}
+          <code>veasel eval</code> (<code>ATIF-v1.8</code>). Edits, shell
+          commands, and MCP calls wait for review.
+        </p>
+        <div class="hero-actions">
+          <a
+            class="button button-dark"
+            href={basePath + "/downloads/#desktop-installers"}
+          >
+            Get Veasel Desktop <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            class="button button-quiet"
+            href={basePath + "/downloads/#terminal-downloads"}
+          >
+            Get Veasel Terminal <span aria-hidden="true">↓</span>
+          </a>
+          <a class="hero-eval-link" href={`${basePath}/evals/`}>
+            Explore ATIF evals <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <div class="tui-screen tui-screen-solid">
-          <div class="tui-session-bar" aria-label="Session chrome">
-            <span>
-              SESSION <b>Ship the standard agent</b>
+        <div class="hero-meta">
+          <span class="pulse"></span>
+          {immutableRelease
+            ? `Verified immutable prerelease · ${release}`
+            : "Release downloads paused pending an immutable build"}{" "}
+          · Open source · Built in V
+        </div>
+
+        <InstallTabs
+          basePath={basePath}
+          release={release}
+          immutableRelease={immutableRelease}
+          linuxArchiveUrl={linuxArchiveUrl}
+        />
+
+        <div
+          class="hero-proof-strip"
+          aria-label="Verified runtime and eval facts"
+        >
+          <a href={`${basePath}/benchmarks/`} class="proof-pill">
+            <strong>2.9 ms</strong>
+            <span>CLI --version p50</span>
+          </a>
+          <a href={`${basePath}/benchmarks/`} class="proof-pill">
+            <strong>14.2 MiB</strong>
+            <span>Peak launch RSS</span>
+          </a>
+          <a href={`${basePath}/docs/providers/`} class="proof-pill">
+            <strong>5 CLIs</strong>
+            <span>Live status check</span>
+          </a>
+          <a href={`${basePath}/evals/`} class="proof-pill">
+            <strong>ATIF-v1.8</strong>
+            <span>Native veasel eval</span>
+          </a>
+        </div>
+      </div>
+
+      <ProductStage basePath={basePath}>
+        <div
+          slot="tui"
+          class="tui-preview"
+          aria-label="HTML-rendered preview of the SolidJS + OpenTUI Veasel terminal client"
+        >
+          <div class="tui-titlebar">
+            <div class="tui-window-dots" aria-hidden="true">
+              <i></i>
+              <i></i>
+              <i></i>
+            </div>
+            <span class="tui-window-title">
+              VEASEL <b>code</b>
             </span>
-            <span class="tui-session-hotkeys">
-              <kbd>Ctrl+P</kbd> commands · <kbd>Ctrl+G</kbd> activity ·{" "}
-              <kbd>Ctrl+R</kbd> reviews
+            <span class="tui-window-host">~/your-project</span>
+            <span class="tui-live">
+              <i></i> LOCAL · mint
             </span>
           </div>
-          <div class="tui-conversation">
-            <div class="tui-splash" aria-hidden="true">
-              <img
-                src={`${basePath}/veasel-companion-v8.png`}
-                alt=""
-                width="42"
-                height="42"
-              />
-              <span>pixel companion · teal terminal scarf</span>
+          <div class="tui-screen tui-screen-solid">
+            <div class="tui-session-bar" aria-label="Session chrome">
+              <span>
+                SESSION <b>Ship the standard agent</b>
+              </span>
+              <span class="tui-session-hotkeys">
+                <kbd>Ctrl+P</kbd> commands · <kbd>Ctrl+G</kbd> activity ·{" "}
+                <kbd>Ctrl+R</kbd> reviews
+              </span>
             </div>
-            <div class="tui-message tui-user">
-              <span class="tui-message-label">YOU</span>
-              <p>Trace the sandbox policy, then propose a focused patch.</p>
-            </div>
-            <div class="tui-message tui-agent">
-              <span class="tui-message-label">
+            <div class="tui-conversation">
+              <div class="tui-splash" aria-hidden="true">
                 <img
                   src={`${basePath}/veasel-companion-v8.png`}
                   alt=""
-                  width="19"
-                  height="19"
-                />{" "}
-                VEASEL <b>· READING · MAPPING · WAITING</b>
-              </span>
-              <p>
-                Parallel reads + repo map first. Patch, shell, and MCP stay
-                queued. Nothing takes effect until you approve. Press{" "}
-                <kbd>Ctrl+P</kbd> for the command palette.
-              </p>
-            </div>
-            <div class="tui-tool">
-              <span>⌕</span>
-              <code>read · search · /map</code>
-              <b>done</b>
-            </div>
-            <div class="tui-proposal">
-              <div>
-                <span>✳</span>
-                <b>Change ready to review</b>
-                <small>Ctrl+R · Space · a/x · v DiffRenderable</small>
+                  width="42"
+                  height="42"
+                />
+                <span>pixel companion · teal terminal scarf</span>
               </div>
-              <span class="tui-review">
-                Review diff <b>↗</b>
-              </span>
-            </div>
-            <div class="tui-composer tui-compose-panel">
-              <span class="tui-compose-title">Compose</span>
-              <div class="tui-compose-row">
-                <span>›</span>
-                <span>
-                  Message Veasel… <code>/</code> <code>@</code> <code>$</code> ·
-                  Shift+Enter…
+              <div class="tui-message tui-user">
+                <span class="tui-message-label">YOU</span>
+                <p>Trace the sandbox policy, then propose a focused patch.</p>
+              </div>
+              <div class="tui-message tui-agent">
+                <span class="tui-message-label">
+                  <img
+                    src={`${basePath}/veasel-companion-v8.png`}
+                    alt=""
+                    width="19"
+                    height="19"
+                  />{" "}
+                  VEASEL <b>· READING · MAPPING · WAITING</b>
                 </span>
-                <i></i>
+                <p>
+                  Parallel reads + repo map first. Patch, shell, and MCP stay
+                  queued. Nothing takes effect until you approve. Press{" "}
+                  <kbd>Ctrl+P</kbd> for the command palette.
+                </p>
               </div>
-            </div>
-            <div class="tui-status">
-              <span>
-                <i></i> local · reviewed
-              </span>
-              <span>Solid · OpenTUI · mint</span>
-              <span>↑ ↓ navigate</span>
+              <div class="tui-tool">
+                <span>⌕</span>
+                <code>read · search · /map</code>
+                <b>done</b>
+              </div>
+              <div class="tui-proposal">
+                <div>
+                  <span>✳</span>
+                  <b>Change ready to review</b>
+                  <small>Ctrl+R · Space · a/x · v DiffRenderable</small>
+                </div>
+                <span class="tui-review">
+                  Review diff <b>↗</b>
+                </span>
+              </div>
+              <div class="tui-composer tui-compose-panel">
+                <span class="tui-compose-title">Compose</span>
+                <div class="tui-compose-row">
+                  <span>›</span>
+                  <span>
+                    Message Veasel… <code>/</code> <code>@</code> <code>$</code>{" "}
+                    · Shift+Enter…
+                  </span>
+                  <i></i>
+                </div>
+              </div>
+              <div class="tui-status">
+                <span>
+                  <i></i> local · reviewed
+                </span>
+                <span>Solid · OpenTUI · mint</span>
+                <span>↑ ↓ navigate</span>
+              </div>
             </div>
           </div>
+          <div class="tui-caption">
+            <span>SOLID · OPENTUI · MINT</span>
+            <span>
+              HTML preview of the Veasel terminal client. Walk the real CLI/TUI
+              on <a href={`${basePath}/demo/`}>Demo</a>.
+            </span>
+          </div>
         </div>
-        <div class="tui-caption">
-          <span>SOLID · OPENTUI · MINT</span>
-          <span>
-            HTML preview of the Veasel terminal client. Walk the real CLI/TUI on{" "}
-            <a href={`${basePath}/demo/`}>Demo</a>.
-          </span>
-        </div>
-      </div>
-    </ProductStage>
+      </ProductStage>
+    </section>
+  </div>
 
-    <div class="hero-ribbon" aria-hidden="true">
-      THE STANDARD IS LOCAL AND VISIBLE <span>✳</span> THE STANDARD IS LOCAL AND
-      VISIBLE <span>✳</span>
+  <section class="bento-section wrap section-pad" aria-labelledby="bento-title">
+    <div class="bento-head">
+      <div>
+        <p class="kicker">ARCHITECTURAL DIFFERENTIATORS</p>
+        <h2 id="bento-title">
+          Designed for local control.
+          <br />
+          <span>Built in V from day one.</span>
+        </h2>
+      </div>
+      <p class="section-lede">
+        Every layer—from CLI harness inspection to CoW worktrees, OS keychain
+        secrets, and ATIF trace grading—lives in one verifiable local runtime.
+      </p>
+    </div>
+
+    <div class="bento-grid">
+      <article class="bento-card bento-span-7 bento-card-accent">
+        <div class="bento-top">
+          <p class="card-label">INSTALLED HARNESSES &amp; DIRECT APIS</p>
+          <span class="bento-badge">5 CLIs + 200+ PRESETS</span>
+        </div>
+        <h3>
+          Auto-detects installed CLI harnesses alongside direct API providers.
+        </h3>
+        <p>
+          Veasel inspects Claude Code, OpenAI Codex, OpenCode, Muse Code, and
+          Cursor Agent right beside direct OpenAI, Anthropic, and Gemini APIs—
+          keeping billing routes, adapter protocols, and verified sign-in state
+          strictly distinct.
+        </p>
+        <div class="bento-chip-row">
+          <span class="bento-chip">Claude Code</span>
+          <span class="bento-chip">OpenAI Codex</span>
+          <span class="bento-chip">OpenCode</span>
+          <span class="bento-chip">Muse Code</span>
+          <span class="bento-chip">Direct APIs</span>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-5">
+        <div class="bento-top">
+          <p class="card-label">CANONICAL RUNTIME</p>
+          <span class="bento-badge">OPENTUI + ELECTRON</span>
+        </div>
+        <h3>One V backend for Terminal and Desktop.</h3>
+        <p>
+          <code>veasel</code> (SolidJS + OpenTUI) and{" "}
+          <code>veasel-desktop</code> share SQLite sessions, approval queues,
+          and command history on one local runtime.
+        </p>
+        <a href={`${basePath}/docs/architecture/`} class="bento-inline-link">
+          Inspect runtime architecture <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="bento-card bento-span-5 bento-card-amber">
+        <div class="bento-top">
+          <p class="card-label">LOCAL-FIRST SECURITY</p>
+          <span class="bento-badge">FAIL-CLOSED</span>
+        </div>
+        <h3>Loopback daemon, OS keychain, 3-OS containment.</h3>
+        <p>
+          Loopback-only HTTP daemon with OS keychain secret storage and explicit{" "}
+          <code>ask</code> → <code>auto-edit</code> → <code>sandbox-auto</code>{" "}
+          approvals wrapped in Bubblewrap, Seatbelt, or Windows
+          AppContainer+Job.
+        </p>
+        <a href={`${basePath}/docs/security/`} class="bento-inline-link">
+          Read the security model <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="bento-card bento-span-7">
+        <div class="bento-top">
+          <p class="card-label">ORCHESTRATION &amp; PARALLEL WORKFLOWS</p>
+          <span class="bento-badge">/TEAMWORK · WORKTREES</span>
+        </div>
+        <h3>
+          Parallel <code>/teamwork</code> workflows with CoW worktrees &amp;
+          checkpoints.
+        </h3>
+        <p>
+          Run multi-provider orchestration with copy-on-write Git worktrees,
+          shadow checkpoints, parallel read-only tools, adaptive compaction, and
+          honest USD cost tracking from the pinned schedule.
+        </p>
+        <div class="bento-chip-row">
+          <span class="bento-chip">CoW worktrees</span>
+          <span class="bento-chip">Shadow checkpoints</span>
+          <span class="bento-chip">Extractive /map</span>
+          <span class="bento-chip">SSE resume</span>
+        </div>
+      </article>
+
+      <article class="bento-card bento-span-6 bento-card-accent">
+        <div class="bento-top">
+          <p class="card-label">NATIVE EVALUATION HARNESS</p>
+          <span class="bento-badge">ATIF-V1.8 · OTEL</span>
+        </div>
+        <h3>
+          Native <code>veasel eval</code> with <code>pass@k</code>,{" "}
+          <code>pass^k</code>, and OpenTelemetry export.
+        </h3>
+        <p>
+          Inspect, grade, and score sanitized <code>ATIF-v1.8</code>{" "}
+          trajectories directly inside the V binary—with credential redaction
+          and OpenTelemetry trace export, without inventing leaderboard scores.
+        </p>
+        <a href={`${basePath}/evals/`} class="bento-inline-link">
+          Explore ATIF trace inspector <span aria-hidden="true">→</span>
+        </a>
+      </article>
+
+      <article class="bento-card bento-span-6">
+        <div class="bento-top">
+          <p class="card-label">SPATIAL WORKSPACE MAP</p>
+          <span class="bento-badge">OPTIONAL WORLD</span>
+        </div>
+        <h3>Cozy pixel-art World tied to real repository state.</h3>
+        <p>
+          Switch between Cozy Valley and Cyberpunk City skins in Veasel Desktop
+          to see live workspace and agent activity across registered projects—
+          never simulated progress or fake activity.
+        </p>
+        <a href={`${basePath}/docs/desktop/`} class="bento-inline-link">
+          See Desktop &amp; World guide <span aria-hidden="true">→</span>
+        </a>
+      </article>
     </div>
   </section>
 
@@ -244,7 +374,7 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
             alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
             width="2880"
             height="1800"
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
           <span class="showcase-zoom" aria-hidden="true">
@@ -278,7 +408,7 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
             alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
             width="2880"
             height="1800"
-            loading="eager"
+            loading="lazy"
             decoding="async"
           />
           <span class="showcase-zoom" aria-hidden="true">

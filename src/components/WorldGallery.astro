@@ -216,11 +216,11 @@ const scenes = [
     color: var(--green-dark);
   }
   .world-stage {
-    border: 1px solid var(--line);
+    border: 1px solid rgba(226, 238, 248, 0.14);
     border-radius: 18px;
     overflow: hidden;
-    background: #141724;
-    box-shadow: 0 22px 56px rgba(18, 22, 38, 0.16);
+    background: #0b0f14;
+    box-shadow: var(--shadow-stage);
   }
   .world-figure {
     margin: 0;
@@ -234,7 +234,7 @@ const scenes = [
     width: 100%;
     padding: 0;
     border: 0;
-    background: #0f111c;
+    background: #090c10;
     cursor: zoom-in;
   }
   .world-shot-btn img {
@@ -254,12 +254,12 @@ const scenes = [
     right: 16px;
     bottom: 16px;
     padding: 8px 13px;
-    border: 1px solid rgba(155, 228, 180, 0.36);
+    border: 1px solid rgba(126, 232, 183, 0.36);
     border-radius: 99px;
-    background: rgba(16, 20, 32, 0.86);
-    color: #e9fff2;
+    background: rgba(9, 12, 16, 0.86);
+    color: #ecfdf5;
     font: 600 0.68rem var(--mono);
-    backdrop-filter: blur(6px);
+    backdrop-filter: blur(8px);
   }
   .world-figcaption {
     display: grid;
@@ -267,9 +267,9 @@ const scenes = [
     gap: 16px 28px;
     align-items: center;
     padding: 18px 22px;
-    border-top: 1px solid #262a3d;
-    background: #171b2a;
-    color: #f3f1fc;
+    border-top: 1px solid rgba(226, 238, 248, 0.09);
+    background: #111720;
+    color: #eef4f8;
   }
   .world-figcaption strong {
     display: block;
@@ -279,23 +279,23 @@ const scenes = [
   .world-figcaption span {
     display: inline-block;
     margin-top: 3px;
-    color: #9be4b4;
+    color: #7ee8b7;
     font: 500 0.6rem var(--mono);
     letter-spacing: 0.08em;
   }
   .world-figcaption p {
     margin: 0;
-    color: #cbcdd9;
+    color: #cbd5e1;
     font-size: 0.86rem;
     line-height: 1.6;
   }
   :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] {
-    background: #1e3b2e;
-    border-color: #65d398;
+    background: rgba(62, 240, 168, 0.12);
+    border-color: rgba(126, 232, 183, 0.45);
   }
   :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] span,
   :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] small {
-    color: #b5ecc9;
+    color: #7ee8b7;
   }
   @media (max-width: 850px) {
     .world-header {
