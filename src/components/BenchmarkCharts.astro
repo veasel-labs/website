@@ -14,7 +14,7 @@ const footprintBars = [
     value: 4.4,
     display: "4.4 MB",
     badge: "42× smaller",
-    color: "#10B981",
+    color: "var(--accent-emerald)",
     widthPct: (4.4 / 187.2) * 100,
     note: "Native V + WebView shell, zero bundled Chromium",
   },
@@ -24,7 +24,7 @@ const footprintBars = [
     value: 6.0,
     display: "6.0 MB",
     badge: "31× smaller",
-    color: "#38BDF8",
+    color: "var(--accent-cyan)",
     widthPct: (6.0 / 187.2) * 100,
     note: "Full desktop binary with Focus, World, Library & IPC",
   },
@@ -34,7 +34,7 @@ const footprintBars = [
     value: 16.7,
     display: "16.7 MB",
     badge: "11× smaller",
-    color: "#F59E0B",
+    color: "var(--accent-amber)",
     widthPct: (16.7 / 187.2) * 100,
     note: "Rust + OS webview desktop framework baseline",
   },
@@ -44,7 +44,7 @@ const footprintBars = [
     value: 187.2,
     display: "187.2 MB",
     badge: "1× baseline",
-    color: "#475569",
+    color: "var(--chart-ref-bar)",
     widthPct: 100,
     note: "Bundled Chromium + Node.js runtime per app",
   },
@@ -97,7 +97,7 @@ const archNodes = [
 ---
 
 <section class="charts-section-shell" aria-labelledby="charts-section-title">
-  <div class="wrap charts-section-inner">
+  <div class="wrap-wide charts-section-inner">
     <div class="charts-head">
       <div>
         <p class="charts-kicker">
@@ -147,7 +147,7 @@ const archNodes = [
           </desc>
 
           <!-- Vertical scale gridlines -->
-          <g stroke="rgba(226,238,248,0.08)" stroke-dasharray="3 4">
+          <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
             <line x1="168" y1="16" x2="168" y2="212"></line>
             <line x1="258" y1="16" x2="258" y2="212"></line>
             <line x1="348" y1="16" x2="348" y2="212"></line>
@@ -157,7 +157,7 @@ const archNodes = [
 
           <!-- Scale labels -->
           <g
-            fill="#64748b"
+            fill="var(--chart-axis)"
             font-family="JetBrains Mono, monospace"
             font-size="10"
             text-anchor="middle"
@@ -188,7 +188,9 @@ const archNodes = [
                 <text
                   x="156"
                   y={y + 18}
-                  fill={idx < 2 ? "#f8fafc" : "#94a3b8"}
+                  fill={
+                    idx < 2 ? "var(--chart-label)" : "var(--chart-label-muted)"
+                  }
                   font-family="Inter, sans-serif"
                   font-size="12"
                   font-weight={idx < 2 ? "600" : "500"}
@@ -202,7 +204,7 @@ const archNodes = [
                   width="360"
                   height="24"
                   rx="6"
-                  fill="rgba(255,255,255,0.035)"
+                  fill="var(--chart-track)"
                 />
                 <rect
                   x="168"
@@ -215,7 +217,7 @@ const archNodes = [
                 <text
                   x={idx === 3 ? 520 : textX}
                   y={y + 18}
-                  fill={idx === 3 ? "#f8fafc" : bar.color}
+                  fill={idx === 3 ? "var(--chart-ref-text)" : bar.color}
                   font-family="JetBrains Mono, monospace"
                   font-size="11.5"
                   font-weight="600"
@@ -289,14 +291,14 @@ const archNodes = [
             role="img"
             aria-label="Cold startup time comparison: Veasel Native V 2.94 ms, OpenTUI 35.3 ms, Typical Electron IDE 1200+ ms reference baseline"
           >
-            <g stroke="rgba(226,238,248,0.08)" stroke-dasharray="3 4">
+            <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
               <line x1="176" y1="18" x2="176" y2="180"></line>
               <line x1="290" y1="18" x2="290" y2="180"></line>
               <line x1="404" y1="18" x2="404" y2="180"></line>
               <line x1="518" y1="18" x2="518" y2="180"></line>
             </g>
             <g
-              fill="#64748b"
+              fill="var(--chart-axis)"
               font-family="JetBrains Mono, monospace"
               font-size="10"
               text-anchor="middle"
@@ -320,7 +322,7 @@ const archNodes = [
               <text
                 x="164"
                 y="50"
-                fill="#f8fafc"
+                fill="var(--chart-label)"
                 font-family="Inter, sans-serif"
                 font-size="12"
                 font-weight="600"
@@ -334,7 +336,7 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="rgba(255,255,255,0.035)"
+                fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
@@ -342,12 +344,12 @@ const archNodes = [
                 width="54"
                 height="26"
                 rx="6"
-                fill="#10B981"
+                fill="var(--accent-emerald)"
               ></rect>
               <text
                 x="240"
                 y="49"
-                fill="#3ef0a8"
+                fill="var(--accent-emerald)"
                 font-family="JetBrains Mono, monospace"
                 font-size="11.5"
                 font-weight="600"
@@ -361,7 +363,7 @@ const archNodes = [
               <text
                 x="164"
                 y="102"
-                fill="#e2e8f0"
+                fill="var(--chart-label)"
                 font-family="Inter, sans-serif"
                 font-size="12"
                 font-weight="600"
@@ -375,7 +377,7 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="rgba(255,255,255,0.035)"
+                fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
@@ -383,12 +385,12 @@ const archNodes = [
                 width="172"
                 height="26"
                 rx="6"
-                fill="#38BDF8"
+                fill="var(--accent-cyan)"
               ></rect>
               <text
                 x="358"
                 y="101"
-                fill="#38BDF8"
+                fill="var(--accent-cyan)"
                 font-family="JetBrains Mono, monospace"
                 font-size="11.5"
                 font-weight="600"
@@ -402,7 +404,7 @@ const archNodes = [
               <text
                 x="164"
                 y="154"
-                fill="#94a3b8"
+                fill="var(--chart-label-muted)"
                 font-family="Inter, sans-serif"
                 font-size="12"
                 font-weight="500"
@@ -416,7 +418,7 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="rgba(255,255,255,0.035)"
+                fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
@@ -424,12 +426,12 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="#475569"
+                fill="var(--chart-ref-bar)"
               ></rect>
               <text
                 x="508"
                 y="153"
-                fill="#f8fafc"
+                fill="var(--chart-ref-text)"
                 font-family="JetBrains Mono, monospace"
                 font-size="11.5"
                 font-weight="600"
@@ -449,7 +451,7 @@ const archNodes = [
             role="img"
             aria-label="Peak launch memory comparison: Veasel Native V 14.3 MB RSS, OpenTUI 34.3 MB RSS, Typical Electron IDE 400+ MB RSS reference baseline"
           >
-            <g stroke="rgba(226,238,248,0.08)" stroke-dasharray="3 4">
+            <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
               <line x1="176" y1="18" x2="176" y2="180"></line>
               <line x1="261" y1="18" x2="261" y2="180"></line>
               <line x1="347" y1="18" x2="347" y2="180"></line>
@@ -457,7 +459,7 @@ const archNodes = [
               <line x1="518" y1="18" x2="518" y2="180"></line>
             </g>
             <g
-              fill="#64748b"
+              fill="var(--chart-axis)"
               font-family="JetBrains Mono, monospace"
               font-size="10"
               text-anchor="middle"
@@ -484,7 +486,7 @@ const archNodes = [
               <text
                 x="164"
                 y="50"
-                fill="#f8fafc"
+                fill="var(--chart-label)"
                 font-family="Inter, sans-serif"
                 font-size="12"
                 font-weight="600"
@@ -498,7 +500,7 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="rgba(255,255,255,0.035)"
+                fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
@@ -506,12 +508,12 @@ const archNodes = [
                 width="14"
                 height="26"
                 rx="6"
-                fill="#10B981"
+                fill="var(--accent-emerald)"
               ></rect>
               <text
                 x="200"
                 y="49"
-                fill="#3ef0a8"
+                fill="var(--accent-emerald)"
                 font-family="JetBrains Mono, monospace"
                 font-size="11.5"
                 font-weight="600"
@@ -525,7 +527,7 @@ const archNodes = [
               <text
                 x="164"
                 y="102"
-                fill="#e2e8f0"
+                fill="var(--chart-label)"
                 font-family="Inter, sans-serif"
                 font-size="12"
                 font-weight="600"
@@ -539,7 +541,7 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="rgba(255,255,255,0.035)"
+                fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
@@ -547,12 +549,12 @@ const archNodes = [
                 width="30"
                 height="26"
                 rx="6"
-                fill="#38BDF8"
+                fill="var(--accent-cyan)"
               ></rect>
               <text
                 x="216"
                 y="101"
-                fill="#38BDF8"
+                fill="var(--accent-cyan)"
                 font-family="JetBrains Mono, monospace"
                 font-size="11.5"
                 font-weight="600"
@@ -566,7 +568,7 @@ const archNodes = [
               <text
                 x="164"
                 y="154"
-                fill="#94a3b8"
+                fill="var(--chart-label-muted)"
                 font-family="Inter, sans-serif"
                 font-size="12"
                 font-weight="500"
@@ -580,7 +582,7 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="rgba(255,255,255,0.035)"
+                fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
@@ -588,12 +590,12 @@ const archNodes = [
                 width="342"
                 height="26"
                 rx="6"
-                fill="#475569"
+                fill="var(--chart-ref-bar)"
               ></rect>
               <text
                 x="508"
                 y="153"
-                fill="#f8fafc"
+                fill="var(--chart-ref-text)"
                 font-family="JetBrains Mono, monospace"
                 font-size="11.5"
                 font-weight="600"
@@ -624,7 +626,11 @@ const archNodes = [
                   <text
                     x="130"
                     y={y + 16}
-                    fill={row.isVeasel ? "#3ef0a8" : "#cbd5e1"}
+                    fill={
+                      row.isVeasel
+                        ? "var(--accent-emerald)"
+                        : "var(--chart-label-muted)"
+                    }
                     font-family="JetBrains Mono, monospace"
                     font-size="11.5"
                     font-weight={row.isVeasel ? "700" : "500"}
@@ -638,7 +644,7 @@ const archNodes = [
                     width="340"
                     height="20"
                     rx="5"
-                    fill="rgba(255,255,255,0.035)"
+                    fill="var(--chart-track)"
                   />
                   <rect
                     x="142"
@@ -646,12 +652,22 @@ const archNodes = [
                     width={width}
                     height="20"
                     rx="5"
-                    fill={row.isVeasel ? "#10B981" : "#334155"}
+                    fill={
+                      row.isVeasel
+                        ? "var(--accent-emerald)"
+                        : "var(--chart-ref-bar)"
+                    }
                   />
                   <text
                     x={Math.min(474, 142 + width + 8)}
                     y={y + 16}
-                    fill={row.isVeasel ? "#3ef0a8" : "#94a3b8"}
+                    fill={
+                      row.isVeasel
+                        ? "var(--accent-emerald)"
+                        : width > 250
+                          ? "var(--chart-ref-text)"
+                          : "var(--chart-label-muted)"
+                    }
                     font-family="JetBrains Mono, monospace"
                     font-size="11"
                     font-weight="600"
@@ -709,16 +725,16 @@ const archNodes = [
 
           <defs>
             <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#172030"></stop>
-              <stop offset="100%" stop-color="#0f1722"></stop>
+              <stop offset="0%" stop-color="var(--arch-core-start)"></stop>
+              <stop offset="100%" stop-color="var(--arch-core-end)"></stop>
             </linearGradient>
             <linearGradient id="wireEmerald" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#10B981"></stop>
-              <stop offset="100%" stop-color="#38BDF8"></stop>
+              <stop offset="0%" stop-color="var(--accent-emerald)"></stop>
+              <stop offset="100%" stop-color="var(--accent-cyan)"></stop>
             </linearGradient>
             <linearGradient id="wireAmber" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="#F59E0B"></stop>
-              <stop offset="100%" stop-color="#38BDF8"></stop>
+              <stop offset="0%" stop-color="var(--accent-amber)"></stop>
+              <stop offset="100%" stop-color="var(--accent-cyan)"></stop>
             </linearGradient>
           </defs>
 
@@ -736,12 +752,12 @@ const archNodes = [
             ></path>
             <path
               d="M460 190 C535 190, 535 208, 610 208"
-              stroke="#38BDF8"
+              stroke="var(--accent-cyan)"
               opacity="0.75"
             ></path>
             <path
               d="M460 230 C535 230, 535 282, 610 282"
-              stroke="#64748b"
+              stroke="var(--chart-axis)"
               stroke-dasharray="5 5"
               opacity="0.85"
             ></path>
@@ -759,10 +775,10 @@ const archNodes = [
               width="104"
               height="20"
               rx="10"
-              fill="#11151c"
-              stroke="rgba(245,158,11,0.4)"
+              fill="var(--arch-pill-bg)"
+              stroke="var(--accent-amber-border)"
             ></rect>
-            <text x="536" y="75" fill="#fbbf24">
+            <text x="536" y="75" fill="var(--accent-amber)">
               IPC · 95.9 µs
             </text>
 
@@ -772,10 +788,10 @@ const archNodes = [
               width="104"
               height="20"
               rx="10"
-              fill="#11151c"
-              stroke="rgba(56,189,248,0.4)"
+              fill="var(--arch-pill-bg)"
+              stroke="var(--accent-cyan-border)"
             ></rect>
-            <text x="536" y="169" fill="#38bdf8">
+            <text x="536" y="169" fill="var(--accent-cyan)">
               SSE · json2
             </text>
           </g>
@@ -796,13 +812,13 @@ const archNodes = [
               height="288"
               rx="16"
               fill="url(#coreGrad)"
-              stroke="#10B981"
+              stroke="var(--accent-emerald)"
               stroke-width="2"
             ></rect>
             <text
               x="46"
               y="56"
-              fill="#3ef0a8"
+              fill="var(--accent-emerald)"
               font-family="JetBrains Mono, monospace"
               font-size="11"
               font-weight="600"
@@ -813,7 +829,7 @@ const archNodes = [
             <text
               x="46"
               y="82"
-              fill="#f8fafc"
+              fill="var(--chart-label)"
               font-family="Plus Jakarta Sans, Inter, sans-serif"
               font-size="20"
               font-weight="800"
@@ -829,13 +845,23 @@ const archNodes = [
                 width="190"
                 height="52"
                 rx="10"
-                fill="rgba(16,185,129,0.09)"
-                stroke="rgba(16,185,129,0.32)"
+                fill="var(--accent-emerald-soft)"
+                stroke="var(--accent-emerald-border)"
               ></rect>
-              <text x="60" y="124" fill="#3ef0a8" font-weight="600">
+              <text
+                x="60"
+                y="124"
+                fill="var(--accent-emerald)"
+                font-weight="600"
+              >
                 Auth &amp; OS Keychain
               </text>
-              <text x="60" y="142" fill="#94a3b8" font-size="10">
+              <text
+                x="60"
+                y="142"
+                fill="var(--chart-label-muted)"
+                font-size="10"
+              >
                 Bearer token · PKCE refresh
               </text>
 
@@ -845,13 +871,18 @@ const archNodes = [
                 width="190"
                 height="52"
                 rx="10"
-                fill="rgba(56,189,248,0.09)"
-                stroke="rgba(56,189,248,0.32)"
+                fill="var(--accent-cyan-soft)"
+                stroke="var(--accent-cyan-border)"
               ></rect>
-              <text x="262" y="124" fill="#38bdf8" font-weight="600">
+              <text x="262" y="124" fill="var(--accent-cyan)" font-weight="600">
                 SQLite WAL + EventBus
               </text>
-              <text x="262" y="142" fill="#94a3b8" font-size="10">
+              <text
+                x="262"
+                y="142"
+                fill="var(--chart-label-muted)"
+                font-size="10"
+              >
                 Shared sessions &amp; SSE resume
               </text>
 
@@ -861,13 +892,18 @@ const archNodes = [
                 width="190"
                 height="52"
                 rx="10"
-                fill="rgba(245,158,11,0.1)"
-                stroke="rgba(245,158,11,0.34)"
+                fill="var(--accent-amber-soft)"
+                stroke="var(--accent-amber-border)"
               ></rect>
-              <text x="60" y="188" fill="#fbbf24" font-weight="600">
+              <text x="60" y="188" fill="var(--accent-amber)" font-weight="600">
                 Fail-Closed Sandbox
               </text>
-              <text x="60" y="206" fill="#94a3b8" font-size="10">
+              <text
+                x="60"
+                y="206"
+                fill="var(--chart-label-muted)"
+                font-size="10"
+              >
                 bwrap · Seatbelt · Win Job
               </text>
 
@@ -877,13 +913,18 @@ const archNodes = [
                 width="190"
                 height="52"
                 rx="10"
-                fill="rgba(255,255,255,0.04)"
-                stroke="rgba(226,238,248,0.16)"
+                fill="var(--arch-sub-bg)"
+                stroke="var(--arch-sub-border)"
               ></rect>
-              <text x="262" y="188" fill="#f1f5f9" font-weight="600">
+              <text x="262" y="188" fill="var(--chart-label)" font-weight="600">
                 CoW Worktrees
               </text>
-              <text x="262" y="206" fill="#94a3b8" font-size="10">
+              <text
+                x="262"
+                y="206"
+                fill="var(--chart-label-muted)"
+                font-size="10"
+              >
                 Shadow checkpoints · /map
               </text>
 
@@ -893,13 +934,18 @@ const archNodes = [
                 width="190"
                 height="52"
                 rx="10"
-                fill="rgba(255,255,255,0.04)"
-                stroke="rgba(226,238,248,0.16)"
+                fill="var(--arch-sub-bg)"
+                stroke="var(--arch-sub-border)"
               ></rect>
-              <text x="60" y="252" fill="#f1f5f9" font-weight="600">
+              <text x="60" y="252" fill="var(--chart-label)" font-weight="600">
                 ACP &amp; Harnesses
               </text>
-              <text x="60" y="270" fill="#94a3b8" font-size="10">
+              <text
+                x="60"
+                y="270"
+                fill="var(--chart-label-muted)"
+                font-size="10"
+              >
                 Claude · Codex · OpenCode
               </text>
 
@@ -909,13 +955,23 @@ const archNodes = [
                 width="190"
                 height="52"
                 rx="10"
-                fill="rgba(16,185,129,0.09)"
-                stroke="rgba(16,185,129,0.32)"
+                fill="var(--accent-emerald-soft)"
+                stroke="var(--accent-emerald-border)"
               ></rect>
-              <text x="262" y="252" fill="#3ef0a8" font-weight="600">
+              <text
+                x="262"
+                y="252"
+                fill="var(--accent-emerald)"
+                font-weight="600"
+              >
                 MCP + ATIF-v1.8
               </text>
-              <text x="262" y="270" fill="#94a3b8" font-size="10">
+              <text
+                x="262"
+                y="270"
+                fill="var(--chart-label-muted)"
+                font-size="10"
+              >
                 SKILL.md · veasel eval
               </text>
             </g>
@@ -936,15 +992,15 @@ const archNodes = [
               width="346"
               height="62"
               rx="12"
-              fill="#141923"
-              stroke="rgba(245,158,11,0.45)"
+              fill="var(--arch-node-bg)"
+              stroke="var(--accent-amber-border)"
               stroke-width="1.5"
             ></rect>
-            <circle cx="634" cy="57" r="6" fill="#F59E0B"></circle>
+            <circle cx="634" cy="57" r="6" fill="var(--accent-amber)"></circle>
             <text
               x="652"
               y="52"
-              fill="#f8fafc"
+              fill="var(--chart-label)"
               font-family="Inter, sans-serif"
               font-size="14"
               font-weight="700"
@@ -954,7 +1010,7 @@ const archNodes = [
             <text
               x="652"
               y="72"
-              fill="#94a3b8"
+              fill="var(--chart-label-muted)"
               font-family="JetBrains Mono, monospace"
               font-size="10.5"
             >
@@ -976,15 +1032,20 @@ const archNodes = [
               width="346"
               height="62"
               rx="12"
-              fill="#141923"
-              stroke="rgba(16,185,129,0.45)"
+              fill="var(--arch-node-bg)"
+              stroke="var(--accent-emerald-border)"
               stroke-width="1.5"
             ></rect>
-            <circle cx="634" cy="133" r="6" fill="#10B981"></circle>
+            <circle
+              cx="634"
+              cy="133"
+              r="6"
+              fill="var(--accent-emerald)"
+            ></circle>
             <text
               x="652"
               y="128"
-              fill="#f8fafc"
+              fill="var(--chart-label)"
               font-family="Inter, sans-serif"
               font-size="14"
               font-weight="700"
@@ -994,7 +1055,7 @@ const archNodes = [
             <text
               x="652"
               y="148"
-              fill="#94a3b8"
+              fill="var(--chart-label-muted)"
               font-family="JetBrains Mono, monospace"
               font-size="10.5"
             >
@@ -1016,15 +1077,15 @@ const archNodes = [
               width="346"
               height="62"
               rx="12"
-              fill="#141923"
-              stroke="rgba(56,189,248,0.45)"
+              fill="var(--arch-node-bg)"
+              stroke="var(--accent-cyan-border)"
               stroke-width="1.5"
             ></rect>
-            <circle cx="634" cy="209" r="6" fill="#38BDF8"></circle>
+            <circle cx="634" cy="209" r="6" fill="var(--accent-cyan)"></circle>
             <text
               x="652"
               y="204"
-              fill="#f8fafc"
+              fill="var(--chart-label)"
               font-family="Inter, sans-serif"
               font-size="14"
               font-weight="700"
@@ -1034,7 +1095,7 @@ const archNodes = [
             <text
               x="652"
               y="224"
-              fill="#94a3b8"
+              fill="var(--chart-label-muted)"
               font-family="JetBrains Mono, monospace"
               font-size="10.5"
             >
@@ -1056,15 +1117,15 @@ const archNodes = [
               width="346"
               height="62"
               rx="12"
-              fill="#141923"
-              stroke="rgba(148,163,184,0.35)"
+              fill="var(--arch-node-bg)"
+              stroke="var(--card-border-strong)"
               stroke-width="1.5"
             ></rect>
-            <circle cx="634" cy="285" r="6" fill="#94a3b8"></circle>
+            <circle cx="634" cy="285" r="6" fill="var(--chart-axis)"></circle>
             <text
               x="652"
               y="280"
-              fill="#f8fafc"
+              fill="var(--chart-label)"
               font-family="Inter, sans-serif"
               font-size="14"
               font-weight="700"
@@ -1074,7 +1135,7 @@ const archNodes = [
             <text
               x="652"
               y="300"
-              fill="#94a3b8"
+              fill="var(--chart-label-muted)"
               font-family="JetBrains Mono, monospace"
               font-size="10.5"
             >
@@ -1173,21 +1234,11 @@ const archNodes = [
 
 <style>
   .charts-section-shell {
-    background:
-      radial-gradient(
-        circle at 12% 10%,
-        rgba(56, 189, 248, 0.08),
-        transparent 34%
-      ),
-      radial-gradient(
-        circle at 88% 14%,
-        rgba(245, 158, 11, 0.08),
-        transparent 34%
-      ),
-      #0b0d11;
-    color: #f8fafc;
-    padding: 88px 0 92px;
-    border-bottom: 1px solid rgba(226, 238, 248, 0.1);
+    width: 100%;
+    background: var(--band-alt);
+    color: var(--ink);
+    padding: 84px 0 88px;
+    border-bottom: 1px solid var(--card-border);
   }
 
   .charts-section-inner {
@@ -1202,7 +1253,7 @@ const archNodes = [
     justify-content: space-between;
     gap: 28px;
     flex-wrap: wrap;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
   }
 
   .charts-kicker {
@@ -1210,7 +1261,7 @@ const archNodes = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #38bdf8;
+    color: var(--accent-cyan);
     font: 600 0.7rem var(--mono);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1220,21 +1271,26 @@ const archNodes = [
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #f59e0b;
+    background: var(--accent-amber);
   }
 
   .charts-head h2 {
     margin: 0;
     font-family: var(--display);
-    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-size: clamp(2rem, 3.8vw, 3.1rem);
     font-weight: 800;
     line-height: 1.04;
     letter-spacing: -0.035em;
-    color: #f8fafc;
+    color: var(--ink);
   }
 
   .charts-head h2 span {
-    background: linear-gradient(95deg, #3ef0a8 0%, #38bdf8 55%, #fbbf24 100%);
+    background: linear-gradient(
+      95deg,
+      var(--accent-emerald) 0%,
+      var(--accent-cyan) 55%,
+      var(--accent-amber) 100%
+    );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -1242,8 +1298,8 @@ const archNodes = [
 
   .charts-lede {
     margin: 0;
-    max-width: 440px;
-    color: #94a3b8;
+    max-width: 480px;
+    color: var(--muted);
     font-size: 0.96rem;
     line-height: 1.65;
   }
@@ -1258,13 +1314,13 @@ const archNodes = [
   .arch-card {
     margin: 0;
     padding: 24px;
-    border-radius: 20px;
-    border: 1px solid rgba(226, 238, 248, 0.1);
-    background: #11151c;
+    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    background: var(--card-bg);
     display: flex;
     flex-direction: column;
     gap: 18px;
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+    box-shadow: var(--shadow-card);
   }
 
   .chart-card-head {
@@ -1278,7 +1334,7 @@ const archNodes = [
   .chart-eyebrow {
     display: block;
     margin-bottom: 5px;
-    color: #94a3b8;
+    color: var(--muted);
     font: 600 0.64rem var(--mono);
     letter-spacing: 0.12em;
   }
@@ -1286,7 +1342,7 @@ const archNodes = [
   .chart-card h3,
   .arch-card h3 {
     margin: 0;
-    color: #f8fafc;
+    color: var(--ink);
     font-family: var(--display);
     font-size: 1.18rem;
     font-weight: 700;
@@ -1302,23 +1358,23 @@ const archNodes = [
   }
 
   .chart-pill-amber {
-    background: rgba(245, 158, 11, 0.14);
-    border: 1px solid rgba(245, 158, 11, 0.36);
-    color: #fbbf24;
+    background: var(--accent-amber-soft);
+    border: 1px solid var(--accent-amber-border);
+    color: var(--accent-amber);
   }
 
   .chart-pill-cyan {
-    background: rgba(56, 189, 248, 0.14);
-    border: 1px solid rgba(56, 189, 248, 0.36);
-    color: #38bdf8;
+    background: var(--accent-cyan-soft);
+    border: 1px solid var(--accent-cyan-border);
+    color: var(--accent-cyan);
   }
 
   .chart-toggle-group {
     display: inline-flex;
     padding: 3px;
     border-radius: 10px;
-    border: 1px solid rgba(226, 238, 248, 0.1);
-    background: #0b0d11;
+    border: 1px solid var(--card-border);
+    background: var(--band-alt);
     gap: 2px;
   }
 
@@ -1327,7 +1383,7 @@ const archNodes = [
     border-radius: 7px;
     padding: 5px 10px;
     background: transparent;
-    color: #94a3b8;
+    color: var(--muted);
     cursor: pointer;
     font: 600 0.68rem var(--mono);
     transition:
@@ -1336,16 +1392,16 @@ const archNodes = [
   }
 
   .chart-toggle-btn:hover {
-    color: #f8fafc;
+    color: var(--ink);
   }
 
   .chart-toggle-btn[aria-selected="true"] {
-    background: rgba(56, 189, 248, 0.18);
-    color: #38bdf8;
+    background: var(--accent-cyan-soft);
+    color: var(--accent-cyan);
   }
 
   .chart-toggle-btn:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid var(--accent-cyan);
     outline-offset: 2px;
   }
 
@@ -1363,18 +1419,19 @@ const archNodes = [
   .chart-caption {
     margin: 0;
     padding-top: 12px;
-    border-top: 1px solid rgba(226, 238, 248, 0.08);
-    color: #94a3b8;
+    border-top: 1px solid var(--card-border);
+    color: var(--muted);
     font-size: 0.8rem;
     line-height: 1.55;
   }
 
   .chart-caption strong {
-    color: #fbbf24;
+    color: var(--accent-amber);
   }
 
   .chart-caption a {
-    color: #38bdf8;
+    color: var(--accent-cyan);
+    font-weight: 600;
     text-underline-offset: 3px;
   }
 
@@ -1382,8 +1439,8 @@ const archNodes = [
     width: 100%;
     overflow-x: auto;
     border-radius: 14px;
-    background: #0b0d11;
-    border: 1px solid rgba(226, 238, 248, 0.08);
+    background: var(--arch-canvas);
+    border: 1px solid var(--card-border);
     padding: 12px;
   }
 
@@ -1400,6 +1457,10 @@ const archNodes = [
   }
 
   .arch-node:hover rect {
+    filter: brightness(0.97);
+  }
+
+  :global(:root[data-theme="dark"]) .arch-node:hover rect {
     filter: brightness(1.18);
   }
 
@@ -1408,7 +1469,7 @@ const archNodes = [
   }
 
   .arch-node:focus-visible rect {
-    stroke: #38bdf8;
+    stroke: var(--accent-cyan);
     stroke-width: 2.5;
   }
 
@@ -1423,23 +1484,23 @@ const archNodes = [
     gap: 10px 16px;
     padding: 14px 18px;
     border-radius: 12px;
-    background: #171c26;
-    border: 1px solid rgba(56, 189, 248, 0.22);
+    background: var(--band-alt);
+    border: 1px solid var(--accent-cyan-border);
   }
 
   .arch-inspector-tag {
     padding: 3px 9px;
     border-radius: 999px;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.34);
-    color: #3ef0a8;
+    background: var(--accent-emerald-soft);
+    border: 1px solid var(--accent-emerald-border);
+    color: var(--accent-emerald);
     font: 600 0.62rem var(--mono);
     letter-spacing: 0.08em;
     white-space: nowrap;
   }
 
   .arch-inspector-title {
-    color: #f8fafc;
+    color: var(--ink);
     font-family: var(--display);
     font-size: 0.94rem;
     font-weight: 700;
@@ -1448,7 +1509,7 @@ const archNodes = [
   .arch-inspector-desc {
     margin: 0;
     flex: 1 1 320px;
-    color: #cbd5e1;
+    color: var(--muted);
     font-size: 0.84rem;
     line-height: 1.5;
   }
