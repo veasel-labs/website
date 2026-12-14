@@ -16,10 +16,11 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>Versioned clients.</em>
     </h1>
     <p class="lede">
-      Veasel is server-first. The V application owns session state, storage,
-      event history, bounded workspace tools, and the provider loop. Clients —
-      the SolidJS + OpenTUI terminal UI today, anything on the HTTP API tomorrow
-      — stay behind that boundary.
+      Veasel is server-first. A single V core runtime owns session state, SQLite
+      storage, event history, bounded workspace tools, and the provider loop.
+      Clients — the native <strong>Vulpi</strong> Desktop shell (no Electron),
+      the SolidJS + OpenTUI terminal UI, and headless <code>veasel run</code> —
+      stay behind that loopback HTTP/SSE boundary.
     </p>
 
     <div class="compatibility-banner">
@@ -42,7 +43,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div
       class="architecture-map"
       role="img"
-      aria-label="Diagram: the Solid terminal client and the headless CLI talk over loopback HTTP and SSE to the V runtime, which owns the agent loop, bounded tools and provider calls; sessions and events persist in SQLite, and workspace files change only through reviewed approvals"
+      aria-label="Diagram: the native Vulpi Desktop shell, the Solid terminal client, and the headless CLI talk over loopback HTTP and SSE to the single V core runtime, which owns the agent loop, bounded tools and provider calls; sessions and events persist in SQLite, and workspace files change only through reviewed approvals"
     >
       <svg
         viewBox="0 0 760 340"
@@ -79,7 +80,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
           Solid + OpenTUI
         </text>
         <text x="26" y="122" fill="#c1c2d3" font-size="10">
-          terminal UI
+          terminal UI · Vulpi desktop
         </text>
         <rect
           x="10"
@@ -252,13 +253,16 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         application verifies the reviewed file snapshot and uses an atomic
         replacement. Shell commands require a separate review of the exact
         command, workspace directory, and timeout before a one-time approval.
-        Approved shell defaults to Bubblewrap (Linux), Seatbelt (macOS), or
-        AppContainer+Job (Windows), with a missing backend refusing execution.
-        Explicit <code>VEASEL_SHELL_SANDBOX=auto</code> permits unsandboxed
-        fallback and <code>off</code> disables wrapping; those modes inherit the
-        server environment. The loopback API has no application token, so
-        same-user processes can call approval routes. Interrupted file writes
-        and shell commands are not replayed automatically.
+        Approved shell defaults to fail-closed Bubblewrap (Linux), Seatbelt
+        (macOS), or AppContainer+Job (Windows), with a missing backend refusing
+        execution. <code>VEASEL_SHELL_SANDBOX</code> defaults to{" "}
+        <code>require</code>; on macOS and Windows, unsandboxed execution
+        additionally requires explicit{" "}
+        <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>. The loopback API requires a
+        bearer token on every API route except the unauthenticated health
+        capability probe, with Host and Origin checks in force (same-user
+        processes remain within the local trust boundary). Interrupted file
+        writes and shell commands are not replayed automatically.
       </p>
     </div>
     <div class="doc-panel">

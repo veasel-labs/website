@@ -298,9 +298,11 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div class="doc-panel">
       <h2>Shell sandboxes by platform</h2>
       <p>
-        Configure with <code>VEASEL_SHELL_SANDBOX</code> (<code>auto</code>{" "}
-        default, <code>off</code>, <code>require</code>) and optional{" "}
-        <code>VEASEL_SHELL_SANDBOX_NETWORK=allow</code>.
+        Configure with <code>VEASEL_SHELL_SANDBOX</code> (<code>require</code>{" "}
+        default, <code>auto</code>, <code>off</code>) and optional{" "}
+        <code>VEASEL_SHELL_SANDBOX_NETWORK=allow</code>. On macOS and Windows,
+        unsandboxed execution additionally requires explicit{" "}
+        <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>.
       </p>
       <ul class="guide-list">
         <li>
@@ -323,9 +325,9 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         </li>
       </ul>
       <p>
-        Under <code>auto</code>, missing backends fall through unsandboxed and
-        do not advertise a sandbox capability. Under <code>require</code>,
-        missing backends fail closed. Full policy:{" "}
+        Under <code>require</code> (default), missing backends fail closed.
+        Explicit <code>auto</code> or <code>off</code> do not universally permit
+        an unsandboxed fallback; see{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/SHELL_COMMANDS.md">
           docs/SHELL_COMMANDS.md
         </a>
@@ -341,9 +343,11 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
           instructions, and approved tool/shell output needed to answer.
         </li>
         <li>
-          The loopback API has no application token; same-user processes can
-          reach health, workspace, and approval routes. TUI review is a
-          workflow, not caller-identity enforcement.
+          The loopback backend requires a bearer token on every API route except
+          the unauthenticated health capability probe, with Host and Origin
+          checks in force. The token is stored with restrictive permissions in
+          Veasel's data directory; same-user processes remain within the local
+          trust boundary.
         </li>
         <li>
           Sandboxes are not VMs. Inherited environment may still carry

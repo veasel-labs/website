@@ -1,3 +1,16 @@
+# Verified-release sync automation (see veasel-labs/website#267).
+#
+# Loop-safety guarantee:
+#   This workflow triggers ONLY on `schedule` and `workflow_dispatch` (never on
+#   `push` or `pull_request`), and `.github/workflows/ci.yml` never pushes
+#   commits or opens PRs. Using a scoped `RELEASE_AUTOMATION_TOKEN` (fine-grained
+#   PAT or GitHub App installation token with contents:write + pull-requests:write)
+#   to push the automation branch and open/update the PR therefore triggers the
+#   required `pull_request` `build` check immediately without any risk of
+#   recursive workflow loops.
+#
+#   The same pattern applies to `veasel-labs/homebrew-tap` and
+#   `veasel-labs/aur-package` when opening automated release-sync PRs.
 name: Refresh verified preview release
 
 on:
@@ -20,6 +33,8 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.RELEASE_AUTOMATION_TOKEN || github.token }}
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .node-version
@@ -53,7 +68,7 @@ jobs:
         id: branch
         if: steps.release.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN || github.token }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
           RELEASE_BRANCH: ${{ steps.release.outputs.branch }}
         run: |
@@ -92,7 +107,8 @@ jobs:
         id: pull-request
         if: steps.release.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN || github.token }}
+          HAS_AUTOMATION_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN != '' }}
           RELEASE_TAG: ${{ steps.release.outputs.tag }}
           RELEASE_BRANCH: ${{ steps.release.outputs.branch }}
           EXISTING_PR: ${{ steps.branch.outputs.number }}
@@ -120,15 +136,17 @@ jobs:
             pull_request="${pull_request_url##*/}"
           fi
           echo "number=$pull_request" >> "$GITHUB_OUTPUT"
+          echo "uses_automation_token=$HAS_AUTOMATION_TOKEN" >> "$GITHUB_OUTPUT"
 
-      - name: Validate release metadata branch
-        if: steps.release.outputs.changed == 'true'
+      - name: Validate release metadata branch via workflow_dispatch (fallback)
+        if: steps.release.outputs.changed == 'true' && steps.pull-request.outputs.uses_automation_token != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           BRANCH_HEAD_SHA: ${{ steps.branch.outputs.head_sha }}
           RELEASE_BRANCH: ${{ steps.release.outputs.branch }}
         run: |
           set -euo pipefail
+          echo "::notice::RELEASE_AUTOMATION_TOKEN is not configured; falling back to workflow_dispatch CI validation. Configure RELEASE_AUTOMATION_TOKEN to trigger the required pull_request build check automatically (see #267)."
           previous_run_id="$(
             gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
               --branch "$RELEASE_BRANCH" --event workflow_dispatch \
@@ -172,11 +190,37 @@ jobs:
           fi
           gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
 
-      - name: Verify release metadata checks
-        if: steps.release.outputs.changed == 'true'
+      - name: Verify required pull_request build check
+        if: steps.release.outputs.changed == 'true' && steps.pull-request.outputs.uses_automation_token == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
+          BRANCH_HEAD_SHA: ${{ steps.branch.outputs.head_sha }}
+          RELEASE_BRANCH: ${{ steps.release.outputs.branch }}
           PR_NUMBER: ${{ steps.pull-request.outputs.number }}
         run: |
           set -euo pipefail
+          run_id=""
+          delay=15
+          for _ in $(seq 1 12); do
+            run_id="$(
+              gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
+                --branch "$RELEASE_BRANCH" --event pull_request \
+                --limit 20 --json databaseId,headSha \
+                | jq -r \
+                  --arg expected_sha "$BRANCH_HEAD_SHA" \
+                  '[.[] | select(.headSha == $expected_sha)][0].databaseId // empty'
+            )"
+            if [[ -n "$run_id" ]]; then
+              break
+            fi
+            sleep "$delay"
+            if (( delay < 60 )); then
+              delay=$((delay * 2 > 60 ? 60 : delay * 2))
+            fi
+          done
+          if [[ -z "$run_id" ]]; then
+            echo "::error::Required pull_request CI did not start for PR #$PR_NUMBER ($BRANCH_HEAD_SHA)."
+            exit 1
+          fi
+          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
           gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --watch

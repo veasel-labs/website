@@ -24,7 +24,7 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
           <span class="sparkle" aria-hidden="true">
             ✳
           </span>{" "}
-          V-NATIVE · DESKTOP + OPENTUI · 2.9 MS CLI · ATIF-V1.8
+          V-NATIVE · VULPI DESKTOP + OPENTUI · 2.9 MS CLI · ATIF-V1.8
         </p>
         <h1 id="hero-title">
           The new standard
@@ -32,14 +32,17 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
           <span>local coding runtime.</span>
         </h1>
         <p class="hero-text">
-          One local-first V runtime. Terminal TUI and Desktop app, sharing
-          sessions, permissions, and your installed coding harnesses.{" "}
-          <strong>Veasel Code</strong> unifies <strong>Veasel Desktop</strong>{" "}
-          (Focus, optional Cozy Valley &amp; Cyberpunk City World, Plugin
-          Library) and a <strong>SolidJS + OpenTUI</strong> terminal client,
-          plus headless <code>veasel run</code> and native{" "}
-          <code>veasel eval</code> (<code>ATIF-v1.8</code>). Edits, shell
-          commands, and MCP calls wait for review.
+          One local-first V core runtime. Terminal TUI and native{" "}
+          <strong>Vulpi</strong> Desktop app (no Electron), sharing sessions,
+          permissions, and your installed coding harnesses.{" "}
+          <strong>Veasel Code</strong> brings together{" "}
+          <strong>Veasel Desktop</strong> (Focus, Mission Control, optional Cozy
+          Valley &amp; Cyberpunk City World, and Library) and a{" "}
+          <strong>SolidJS + OpenTUI</strong> terminal client, plus headless{" "}
+          <code>veasel run</code> and native <code>veasel eval</code> (
+          <code>ATIF-v1.8</code>). Deeper IDE &amp; LSP workspace features are
+          in active development. Edits, shell commands, and MCP calls wait for
+          review.
         </p>
         <div class="hero-actions">
           <a
@@ -246,13 +249,14 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
       <article class="bento-card bento-span-5">
         <div class="bento-top">
           <p class="card-label">CANONICAL RUNTIME</p>
-          <span class="bento-badge">OPENTUI + ELECTRON</span>
+          <span class="bento-badge">VULPI + OPENTUI</span>
         </div>
-        <h3>One V backend for Terminal and Desktop.</h3>
+        <h3>One V core runtime for Terminal and native Desktop.</h3>
         <p>
           <code>veasel</code> (SolidJS + OpenTUI) and{" "}
-          <code>veasel-desktop</code> share SQLite sessions, approval queues,
-          and command history on one local runtime.
+          <code>veasel-desktop</code> (native Vulpi desktop shell, no Electron)
+          share SQLite sessions, approval queues, and command history on one
+          local runtime.
         </p>
         <a href={`${basePath}/docs/architecture/`} class="bento-inline-link">
           Inspect runtime architecture <span aria-hidden="true">→</span>
@@ -455,10 +459,13 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
             Desktop guide ↗
           </a>
         </div>
-        <h3>Focus for the work. World when you want it.</h3>
+        <h3>Focus, Mission Control, World, and Library — native in Vulpi.</h3>
         <p>
-          Start conversations, inspect changes, review approvals, and open the
-          optional pixel-art World for real registered projects and sessions.
+          Built on the native Vulpi desktop shell (replacing Electron): run
+          Focus sessions, triage multi-agent work in Mission Control, browse the
+          Library, and open the optional pixel-art World for real registered
+          projects. Deeper IDE &amp; LSP editing tools are in progress on the{" "}
+          <a href={`${basePath}/docs/roadmap/`}>roadmap</a>.
         </p>
         <ul class="surface-bullets">
           <li>Focus session threads, working tree, and diff review</li>
@@ -836,13 +843,18 @@ const linuxArchiveUrl = (verifiedRelease.assets as Record<string, string>)[
         </div>
         <div class="status-row">
           <span class="status-symbol done">✓</span>
-          <b>Veasel Desktop (Focus + Cozy/Cyberpunk World)</b>
+          <b>Veasel Desktop (native Vulpi shell · Focus + World + Library)</b>
           <small>READY</small>
         </div>
         <div class="status-row">
           <span class="status-symbol done">✓</span>
           <b>Native veasel eval (ATIF-v1.8 + pass@k / pass^k)</b>
           <small>READY</small>
+        </div>
+        <div class="status-row">
+          <span class="status-symbol active">◌</span>
+          <b>Code surface · native IDE &amp; LSP workspace integration</b>
+          <small>IN PROGRESS</small>
         </div>
         <a href={`${basePath}/docs/`}>
           Open the field guide <span aria-hidden="true">↗</span>

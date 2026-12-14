@@ -430,10 +430,11 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       file changes since review. Shell commands require a separate review of the
       exact command, working directory, and timeout; they may wrap in a platform
       sandbox when available. Under <code>sandbox-auto</code>, MCP stays denied
-      and shell auto-apply requires a fail-closed OS sandbox. This loopback API
-      has no application token, so same-user processes can call its review and
-      approval routes too. Requested content and tool output are sent to your
-      provider.
+      and shell auto-apply requires a fail-closed OS sandbox. The loopback API
+      requires a bearer token on every route except the unauthenticated health
+      capability probe (with Host and Origin checks in force); same-user
+      processes remain within the local trust boundary. Requested content and
+      tool output are sent to your provider.
     </aside>
     <div class="doc-panel">
       <h2>Resume the event stream</h2>

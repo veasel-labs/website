@@ -14,6 +14,7 @@ const desktopPlatforms = {
     arch: "x86_64",
     names(version) {
       return [
+        `veasel-desktop-${version}-linux-x86_64.deb`,
         `veasel-desktop-${version}-linux-amd64.deb`,
         `veasel-desktop-${version}-linux-x86_64.AppImage`,
       ];
