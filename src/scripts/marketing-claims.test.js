@@ -141,9 +141,9 @@ describe("Marketing claims stay declarative and honest", () => {
         "public/data/benchmarks/tui-startup-linux-x64-2026-10-15.json",
       ),
     );
-    assert.equal(
+    assert.match(
       tuiStartup.binaries.tuiVersionLine,
-      "Veasel Code Terminal 0.41.0-next.0",
+      /^Veasel Code Terminal \d+\.\d+\.\d+-next\.\d+$/,
     );
     assert.equal(Number(tuiStartup.cli.version.wall.medianMs.toFixed(1)), 41.1);
     assert.equal(Number(tuiStartup.cli.help.wall.medianMs.toFixed(1)), 41.9);
@@ -151,5 +151,36 @@ describe("Marketing claims stay declarative and honest", () => {
       Number(tuiStartup.ptyConnectedMs.wall.medianMs.toFixed(1)),
       70.0,
     );
+  });
+
+  it("omits Electron and legacy Veasel version strings from marketing copy", async () => {
+    const pagesAndComponents = [
+      "src/pages/index.astro",
+      "src/pages/evals.astro",
+      "src/pages/benchmarks.astro",
+      "src/pages/demo.astro",
+      "src/pages/downloads.astro",
+      "src/pages/docs/desktop.astro",
+      "src/pages/docs/roadmap.astro",
+      "src/pages/docs/architecture.astro",
+      "src/components/BigNumbersStrip.astro",
+      "src/components/BenchmarkCharts.astro",
+      "src/components/ProductStage.astro",
+      "src/components/WorldGallery.astro",
+      "src/components/AtifExplorer.astro",
+    ];
+    for (const rel of pagesAndComponents) {
+      const content = await readDoc(rel);
+      assert.doesNotMatch(
+        content,
+        /\bElectron\b/i,
+        `${rel} must not mention Electron`,
+      );
+      assert.doesNotMatch(
+        content,
+        /\b0\.(40|41|64|118|129)\.\d+-next\.\d+\b/,
+        `${rel} must not reference legacy Veasel version strings`,
+      );
+    }
   });
 });

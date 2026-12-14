@@ -78,6 +78,22 @@ const galleryItems = [
       "Step inside a workspace building to view its project overview board and attention state.",
   },
   {
+    title: "Code · Obsidian IDE",
+    tag: "COW ROPE · LSP",
+    src: `${basePath}/screenshots/desktop-code.webp`,
+    alt: "Veasel Desktop Code IDE showing workspace file tree, V syntax highlighting, LSP status, and diagnostics drawer",
+    caption:
+      "Inspect and edit files with native V CoW rope buffers, git diff inspection, and LSP diagnostics.",
+  },
+  {
+    title: "Mission Control · Telemetry",
+    tag: "MULTI-AGENT",
+    src: `${basePath}/screenshots/desktop-mission-control.webp`,
+    alt: "Veasel Desktop Mission Control showing live sessions, pending approvals, git worktrees, and provider health",
+    caption:
+      "Monitor parallel sessions, pending edit/shell/MCP approvals, git worktrees, and provider health.",
+  },
+  {
     title: "Providers · CLI Detection",
     tag: "5 CLIs",
     src: `${basePath}/screenshots/desktop-providers.webp`,
@@ -100,10 +116,9 @@ const galleryItems = [
       <em>in Focus.</em>
     </h1>
     <p class="lede">
-      Veasel Desktop is the native <strong>Vulpi</strong> desktop shell
-      (replacing Electron) over the single local V core runtime. Work across
-      Focus, Mission Control, the Library, and the optional World — while deeper
-      IDE &amp; LSP code-editing capabilities remain in active development.
+      Veasel Desktop is the native <strong>Vulpi</strong> desktop shell over the
+      single local V core runtime. Work across Focus, Code IDE, Mission Control,
+      the Library, and the optional World in one cohesive Obsidian workspace.
     </p>
 
     <div class="compatibility-banner">
@@ -114,8 +129,8 @@ const galleryItems = [
         <strong>Native Vulpi shell · One local V runtime</strong>
         <p>
           Desktop and Terminal share the same V backend, SQLite sessions, and
-          permission model without Electron. The World reflects real workspaces;
-          it does not create sample projects or simulated progress.
+          local-first permission model. The World reflects real workspaces; it
+          does not create sample projects or simulated progress.
         </p>
       </div>
     </div>

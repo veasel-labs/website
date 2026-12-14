@@ -19,7 +19,7 @@ const metrics = [
     unit: "MB",
     accent: "amber",
     label: "Native Vulpi desktop binary",
-    detail: "vs 187.2 MB Electron framework baseline — 42× smaller footprint",
+    detail: "vs 187.2 MB Chromium-shell IDE baseline — 42× smaller footprint",
     href: `${basePath}/docs/architecture/`,
   },
   {
@@ -34,7 +34,7 @@ const metrics = [
     value: "0",
     unit: "",
     accent: "emerald",
-    label: "Mandatory Electron runtimes",
+    label: "Bundled Chromium runtimes",
     detail: "100% local-first · fail-closed OS sandbox (3 OSes)",
     href: `${basePath}/docs/security/`,
   },
@@ -75,8 +75,8 @@ const metrics = [
     <p class="impact-footnote">
       <strong>Methodology:</strong> CLI startup &amp; RSS measured on Linux x64
       (30 warm/cold samples, <code>RUSAGE_CHILDREN.ru_maxrss</code>). Vulpi
-      desktop footprint compares minimal native Vulpi binary vs Electron
-      reference shell; local IPC measured on loopback BinaryStore. Process speed
+      desktop footprint compares minimal native Vulpi binary vs Chromium-shell
+      IDE reference; local IPC measured on loopback BinaryStore. Process speed
       does not measure coding-task accuracy—see{" "}
       <a href={`${basePath}/evals/`}>ATIF-v1.8 Evals</a>.
     </p>

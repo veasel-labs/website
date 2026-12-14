@@ -9,13 +9,13 @@ const evalsPath = fileURLToPath(
 );
 const atifPath = fileURLToPath(
   new URL(
-    "../../public/data/evals/atif-smoke-0.64.7-next.0.json",
+    "../../public/data/evals/atif-smoke-0.131.0-next.0.json",
     import.meta.url,
   ),
 );
 const metaPath = fileURLToPath(
   new URL(
-    "../../public/data/evals/atif-smoke-0.64.7-next.0.meta.json",
+    "../../public/data/evals/atif-smoke-0.131.0-next.0.meta.json",
     import.meta.url,
   ),
 );
@@ -26,10 +26,10 @@ test("evals page refuses invented scores and links public ATIF sample", async ()
   assert.match(source, /Harbor Index:\s*Not submitted/i);
   assert.match(source, /not<\/strong> in Harbor/i);
   assert.match(source, /Not authenticated/i);
-  assert.match(source, /atif-smoke-0\.64\.7-next\.0\.json/);
+  assert.match(source, /atif-smoke-0\.131\.0-next\.0\.json/);
   assert.match(source, /validate-harbor-atif\.py/);
   assert.match(source, /dc933be707feafbb9efcdf092cb8a0e391332617/);
-  assert.match(source, /VEASEL_VERSION=0\.64\.7-next\.0/);
+  assert.match(source, /VEASEL_VERSION=0\.131\.0-next\.0/);
   assert.match(source, /terminal asciinema on \/demo\//i);
   assert.doesNotMatch(
     source,
@@ -70,7 +70,7 @@ test("evals page reports honest 0/1 matched pair outcome for website#173", async
   assert.match(source, /2026-11-29/);
   assert.match(source, /Bubblewrap/);
   assert.match(source, /BudgetProxy/);
-  assert.match(source, /Veasel 0\.118\.1-next\.0/);
+  assert.match(source, /Veasel Code \(2026-11-29 run\)/);
   assert.match(source, /OpenCode v2\.4\.2/);
   assert.match(source, /muse-spark-1\.3-contributor/);
   assert.match(source, /32K\/4K/);
@@ -95,7 +95,7 @@ test("public ATIF smoke sample is real ATIF-v1.8 with matching provenance", asyn
   const meta = JSON.parse(await readFile(metaPath, "utf8"));
   assert.equal(traj.schema_version, "ATIF-v1.8");
   assert.equal(traj.agent.name, "Veasel Code");
-  assert.equal(traj.agent.version, "0.64.7-next.0");
+  assert.equal(traj.agent.version, "0.131.0-next.0");
   assert.equal(traj.agent.model_name, "smoke-model");
   assert.deepEqual(
     traj.steps.map((step) => step.source),
@@ -115,14 +115,14 @@ test("public ATIF smoke sample is real ATIF-v1.8 with matching provenance", asyn
     /veasel-openai-key|\/tmp\/veasel-atif/,
   );
   assert.match(meta.disclaimer, /not a Harbor Index trial/i);
-  assert.equal(meta.veasel_version, "0.64.7-next.0");
+  assert.equal(meta.veasel_version, "0.131.0-next.0");
   assert.equal(
     meta.veasel_source_commit,
-    "38ea5b59e1baff1537af77b1c6362703cd8ab171",
+    "97f9be87b0345b653809ce9dffd7dba517bd5374",
   );
   assert.equal(
     meta.source_binary_sha256,
-    "9928c26e4ebafd45133fa2c279717f79caa44c71735418065841d05f09eb5488",
+    "e7a6cc5ec901edfc4a8569ffa99940dd348b7f9f799a38bfffb5e2eb2c28dd6a",
   );
   assert.equal(meta.sha256, createHash("sha256").update(raw).digest("hex"));
 });
