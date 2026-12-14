@@ -11,36 +11,36 @@ const tabs = [
     label: "Focus",
     badge: "ASK POLICY",
     badgeTone: "emerald",
-    windowTitle: "veasel-desktop · Focus · calc.v",
+    windowTitle: "veasel-desktop · Focus · src/main.v",
     pill: "REAL CAPTURE",
     src: `${basePath}/screenshots/desktop-focus-session.webp`,
-    alt: "Veasel Desktop Focus workspace showing a coding session fixing a subtraction bug in calc.v under the ask execution policy",
+    alt: "Veasel Desktop Focus workspace in Obsidian theme showing a coding session proposing a focused edit to src/main.v under the ask execution policy",
     caption:
-      "Active Focus thread fixing calc.v. File edits wait for explicit approval under the ask execution policy.",
+      "Active Focus thread proposing an edit to src/main.v. File edits wait for explicit approval under the ask execution policy.",
   },
   {
     id: "code-ide",
     label: "Code IDE",
-    badge: "IN PROGRESS",
-    badgeTone: "amber",
-    windowTitle: "veasel-desktop · Code IDE · active roadmap preview",
-    pill: "IN PROGRESS",
-    src: "",
-    alt: "",
+    badge: "OBSIDIAN IDE",
+    badgeTone: "cyan",
+    windowTitle: "veasel-desktop · Code IDE · sandbox_policy.v",
+    pill: "REAL CAPTURE",
+    src: `${basePath}/screenshots/desktop-code.webp`,
+    alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, V syntax highlighting in sandbox_policy.v, LSP status, and terminal/diagnostics drawer",
     caption:
-      "Native Vulpi Code IDE & LSP workspace surface — currently in active development on the roadmap (not yet shipped as GA).",
+      "Native V CoW rope editor & LSP workspace surface with multi-tab syntax highlighting, git diff inspection, and integrated diagnostics.",
   },
   {
     id: "mission-control",
     label: "Mission Control",
     badge: "MULTI-AGENT",
     badgeTone: "cyan",
-    windowTitle: "veasel-desktop · Mission Control · CoW worktrees",
-    pill: "WORKBENCH PREVIEW",
-    src: "",
-    alt: "",
+    windowTitle: "veasel-desktop · Mission Control",
+    pill: "REAL CAPTURE",
+    src: `${basePath}/screenshots/desktop-mission-control.webp`,
+    alt: "Veasel Desktop Mission Control telemetry dashboard showing live agent sessions, pending approvals, git worktrees, and provider health",
     caption:
-      "Triage parallel /teamwork sessions across Claude Code, Codex, OpenCode, and Muse in isolated CoW worktrees with one approval queue.",
+      "Triage parallel sessions, pending edit/shell/MCP approvals, git worktrees, and provider health from one local command center.",
   },
   {
     id: "cozy",
@@ -50,7 +50,7 @@ const tabs = [
     windowTitle: "veasel-desktop · World · Cozy Valley",
     pill: "REAL CAPTURE",
     src: `${basePath}/screenshots/desktop-world-cozy.webp`,
-    alt: "Veasel Desktop Cozy Valley top-down pixel-art World with a river, wooden bridge, Library building, trees, and cottages mapped to real repositories",
+    alt: "Veasel Desktop Cozy Valley top-down pixel-art World with cottages mapped to real local repositories and the Library",
     caption:
       "Cozy Valley top-down pixel-art World. Cottages, the Library, and paths map directly to local projects.",
   },
@@ -64,7 +64,7 @@ const tabs = [
     src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
     alt: "Veasel Desktop Cyberpunk City pixel-art World skin with neon towers and glowing foliage representing local workspaces",
     caption:
-      "Cyberpunk City World skin. Neon towers and glowing foliage map the same 37 local destinations.",
+      "Cyberpunk City World skin. Neon towers and glowing foliage map the same registered local workspaces.",
   },
   {
     id: "providers",
@@ -83,12 +83,12 @@ const tabs = [
     label: "Obsidian TUI",
     badge: "OPENTUI",
     badgeTone: "emerald",
-    windowTitle: "veasel · SolidJS + OpenTUI",
-    pill: "HTML TUI PREVIEW",
-    src: "",
-    alt: "",
+    windowTitle: "veasel-tui · Obsidian TUI",
+    pill: "REAL CAPTURE",
+    src: `${basePath}/screenshots/tui-obsidian.webp`,
+    alt: "Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts",
     caption:
-      "Keyboard-first terminal client built with SolidJS + OpenTUI. Same local V runtime and approval queue.",
+      "Keyboard-first Obsidian terminal client built with SolidJS + OpenTUI. Same local V runtime and approval queue.",
   },
 ];
 ---
@@ -146,158 +146,28 @@ const tabs = [
           hidden={index !== 0}
           data-stage-panel={tab.id}
         >
-          {tab.id === "terminal" ? (
-            <div class="stage-tui-wrap">
-              <slot name="tui" />
-            </div>
-          ) : tab.id === "code-ide" ? (
-            <div
-              class="workbench-mock workbench-ide"
-              aria-label="In-progress preview of the native Vulpi Code IDE and LSP workspace"
-            >
-              <div class="mock-banner mock-banner-amber">
-                <span class="mock-badge-amber">IN PROGRESS · ROADMAP</span>
-                <span>
-                  Native Code IDE &amp; LSP workspace integration is actively
-                  being built in Vulpi. Track milestones on the{" "}
-                  <a href={`${basePath}/docs/roadmap/`}>roadmap →</a>
-                </span>
-              </div>
-              <div class="ide-layout">
-                <aside class="ide-tree" aria-label="Workspace file tree">
-                  <div class="ide-pane-title">WORKSPACE · veasel</div>
-                  <div class="ide-tree-item">▾ src/runtime/</div>
-                  <div class="ide-tree-item is-active">
-                    &nbsp;&nbsp;● sandbox_policy.v
-                  </div>
-                  <div class="ide-tree-item">&nbsp;&nbsp;○ cow_worktree.v</div>
-                  <div class="ide-tree-item">&nbsp;&nbsp;○ event_bus.v</div>
-                  <div class="ide-tree-item">▾ src/eval/</div>
-                  <div class="ide-tree-item">&nbsp;&nbsp;○ atif_scorer.v</div>
-                </aside>
-                <div class="ide-editor">
-                  <div class="ide-tabs">
-                    <span class="ide-tab is-active">sandbox_policy.v</span>
-                    <span class="ide-tab">Diff · +8 -2</span>
-                    <span class="ide-lsp-pill">vls · 0 errors</span>
-                  </div>
-                  <pre class="ide-code"><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(env_mode <span class="ty">string</span>) !SandboxMode &#123;
-<span class="ln">42</span>     <span class="cm">// Fail-closed default across Linux, macOS, and Windows</span>
-<span class="ln diff-del">43</span> <span class="diff-del">-   if env_mode == '' &#123; return .auto &#125;</span>
-<span class="ln diff-add">44</span> <span class="diff-add">+   if env_mode == '' &#123; return .require &#125;</span>
-<span class="ln">45</span>     <span class="kw">return match</span> env_mode &#123;
-<span class="ln">46</span>         <span class="str">'require'</span> &#123; .require &#125;
-<span class="ln">47</span>         <span class="str">'auto'</span>    &#123; .auto &#125;
-<span class="ln">48</span>         <span class="str">'off'</span>     &#123; .off &#125;
-<span class="ln">49</span>         <span class="kw">else</span>      &#123; <span class="kw">error</span>(<span class="str">'invalid VEASEL_MCP_STDIO_SANDBOX'</span>) &#125;
-<span class="ln">50</span>     &#125;
-<span class="ln">51</span> &#125;</code></pre>
-                </div>
-                <aside class="ide-inspector">
-                  <div class="ide-pane-title">APPROVAL GATE</div>
-                  <div class="ide-gate-card">
-                    <span class="gate-status">WAITING · ASK MODE</span>
-                    <strong>1 file patch · sandbox_policy.v</strong>
-                    <p>
-                      Enforces fail-closed <code>require</code> when{" "}
-                      <code>VEASEL_MCP_STDIO_SANDBOX</code> is unset.
-                    </p>
-                    <div class="gate-actions" aria-hidden="true">
-                      <span class="gate-btn-approve">Approve [a]</span>
-                      <span class="gate-btn-reject">Reject [x]</span>
-                    </div>
-                  </div>
-                </aside>
-              </div>
-            </div>
-          ) : tab.id === "mission-control" ? (
-            <div
-              class="workbench-mock workbench-mission"
-              aria-label="Preview of Veasel Mission Control multi-harness orchestration view"
-            >
-              <div class="mission-topbar">
-                <div>
-                  <span class="mission-kicker">
-                    MISSION CONTROL · /TEAMWORK
-                  </span>
-                  <strong>
-                    3 Isolated CoW Worktrees · 1 Local Approval Queue
-                  </strong>
-                </div>
-                <span class="mission-cost">Pinned cost · $0.14</span>
-              </div>
-              <div class="mission-grid">
-                <div class="mission-lane">
-                  <div class="mission-lane-head">
-                    <span class="lane-dot lane-emerald"></span>
-                    <strong>wt-sandbox-audit</strong>
-                    <small>Claude Code · ASK</small>
-                  </div>
-                  <p>
-                    Verified Bubblewrap &amp; Seatbelt profiles across 14 MCP
-                    stdio test cases.
-                  </p>
-                  <div class="mission-meta">
-                    <span>✓ 14/14 tests</span>
-                    <span class="meta-amber">1 patch awaiting review</span>
-                  </div>
-                </div>
-                <div class="mission-lane">
-                  <div class="mission-lane-head">
-                    <span class="lane-dot lane-cyan"></span>
-                    <strong>wt-atif-scorer</strong>
-                    <small>OpenAI Codex · AUTO-EDIT</small>
-                  </div>
-                  <p>
-                    Running <code>veasel eval score</code> on sanitized{" "}
-                    <code>ATIF-v1.8</code> trajectory batch.
-                  </p>
-                  <div class="mission-meta">
-                    <span>SSE streaming</span>
-                    <span class="meta-cyan">pass@k · OTel export</span>
-                  </div>
-                </div>
-                <div class="mission-lane">
-                  <div class="mission-lane-head">
-                    <span class="lane-dot lane-amber"></span>
-                    <strong>wt-vulpi-ipc</strong>
-                    <small>OpenCode · SANDBOX-AUTO</small>
-                  </div>
-                  <p>
-                    Benchmarking BinaryStore loopback frames (95.9 µs p50) with
-                    shadow checkpoint active.
-                  </p>
-                  <div class="mission-meta">
-                    <span>Checkpoint #12</span>
-                    <span class="meta-emerald">0 failures</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ) : (
-            <button
-              type="button"
-              class="stage-shot-button"
-              data-lightbox-src={tab.src}
-              data-lightbox-alt={tab.alt}
-              data-lightbox-title={tab.label}
-              data-lightbox-caption={tab.caption}
-              data-lightbox-group="hero-stage"
-              aria-label={`Zoom ${tab.label} screenshot`}
-            >
-              <img
-                src={tab.src}
-                alt={tab.alt}
-                width="2880"
-                height="1800"
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
-              />
-              <span class="shot-zoom-badge" aria-hidden="true">
-                Expand ↗
-              </span>
-            </button>
-          )}
+          <button
+            type="button"
+            class="stage-shot-button"
+            data-lightbox-src={tab.src}
+            data-lightbox-alt={tab.alt}
+            data-lightbox-title={tab.label}
+            data-lightbox-caption={tab.caption}
+            data-lightbox-group="hero-stage"
+            aria-label={`Zoom ${tab.label} screenshot`}
+          >
+            <img
+              src={tab.src}
+              alt={tab.alt}
+              width="2880"
+              height="1800"
+              loading={index === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+            <span class="shot-zoom-badge" aria-hidden="true">
+              Expand ↗
+            </span>
+          </button>
         </div>
       ))}
     </div>
@@ -337,7 +207,7 @@ const tabs = [
       if (captionEl) captionEl.textContent = meta.caption;
       if (pillEl) {
         pillEl.textContent = meta.pill;
-        pillEl.classList.toggle("is-amber", meta.id === "code-ide");
+        pillEl.classList.remove("is-amber");
       }
     };
 

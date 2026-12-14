@@ -17,7 +17,7 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
 
 <SiteLayout
   title="Veasel Code — The development environment for the agentic era"
-  description="One local-first V core runtime. Native Vulpi desktop (4.4 MB, zero Electron), SolidJS + OpenTUI terminal, fail-closed OS sandboxing, and native ATIF-v1.8 evals."
+  description="One local-first V core runtime. Native Vulpi desktop (4.4 MB), SolidJS + OpenTUI terminal, fail-closed OS sandboxing, and native ATIF-v1.8 evals."
 >
   <div class="hero-flagship">
     <div class="hero-grid-bg" aria-hidden="true"></div>
@@ -25,7 +25,7 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
       <div class="hero-left">
         <p class="hero-badge-pill">
           <span class="hero-live-dot" aria-hidden="true"></span>
-          <span>{release} · NATIVE VULPI + V 0.5.3 · ZERO ELECTRON</span>
+          <span>{release} · NATIVE VULPI + V 0.5.3 · OBSIDIAN WORKBENCH</span>
         </p>
         <h1 id="hero-title" class="hero-headline">
           <span class="hero-eyebrow-line">The new standard</span>
@@ -226,119 +226,15 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
           </h2>
         </div>
         <p class="section-lede">
-          Switch between <strong>Focus</strong>,{" "}
+          Switch between <strong>Focus</strong>, <strong>Code IDE</strong>,{" "}
           <strong>Mission Control</strong>, <strong>World</strong> (Cozy Valley
           &amp; Cyberpunk City), <strong>Providers</strong>, and the{" "}
-          <strong>SolidJS + OpenTUI</strong> terminal client—all backed by one
-          compiled V daemon and one approval queue. Deeper native IDE &amp; LSP
-          workspace editing is in active development.
+          <strong>Obsidian TUI</strong> (SolidJS + OpenTUI)—all backed by one
+          compiled V daemon and one approval queue.
         </p>
       </div>
 
-      <ProductStage basePath={basePath}>
-        <div
-          slot="tui"
-          class="tui-preview"
-          aria-label="HTML-rendered preview of the SolidJS + OpenTUI Veasel terminal client"
-        >
-          <div class="tui-titlebar">
-            <div class="tui-window-dots" aria-hidden="true">
-              <i></i>
-              <i></i>
-              <i></i>
-            </div>
-            <span class="tui-window-title">
-              VEASEL <b>code</b>
-            </span>
-            <span class="tui-window-host">~/your-project</span>
-            <span class="tui-live">
-              <i></i> LOCAL · mint
-            </span>
-          </div>
-          <div class="tui-screen tui-screen-solid">
-            <div class="tui-session-bar" aria-label="Session chrome">
-              <span>
-                SESSION <b>Ship the standard agent</b>
-              </span>
-              <span class="tui-session-hotkeys">
-                <kbd>Ctrl+P</kbd> commands · <kbd>Ctrl+G</kbd> activity ·{" "}
-                <kbd>Ctrl+R</kbd> reviews
-              </span>
-            </div>
-            <div class="tui-conversation">
-              <div class="tui-splash" aria-hidden="true">
-                <img
-                  src={`${basePath}/veasel-companion-v8.png`}
-                  alt=""
-                  width="42"
-                  height="42"
-                />
-                <span>pixel companion · teal terminal scarf</span>
-              </div>
-              <div class="tui-message tui-user">
-                <span class="tui-message-label">YOU</span>
-                <p>Trace the sandbox policy, then propose a focused patch.</p>
-              </div>
-              <div class="tui-message tui-agent">
-                <span class="tui-message-label">
-                  <img
-                    src={`${basePath}/veasel-companion-v8.png`}
-                    alt=""
-                    width="19"
-                    height="19"
-                  />{" "}
-                  VEASEL <b>· READING · MAPPING · WAITING</b>
-                </span>
-                <p>
-                  Parallel reads + repo map first. Patch, shell, and MCP stay
-                  queued. Nothing takes effect until you approve. Press{" "}
-                  <kbd>Ctrl+P</kbd> for the command palette.
-                </p>
-              </div>
-              <div class="tui-tool">
-                <span>⌕</span>
-                <code>read · search · /map</code>
-                <b>done</b>
-              </div>
-              <div class="tui-proposal">
-                <div>
-                  <span>✳</span>
-                  <b>Change ready to review</b>
-                  <small>Ctrl+R · Space · a/x · v DiffRenderable</small>
-                </div>
-                <span class="tui-review">
-                  Review diff <b>↗</b>
-                </span>
-              </div>
-              <div class="tui-composer tui-compose-panel">
-                <span class="tui-compose-title">Compose</span>
-                <div class="tui-compose-row">
-                  <span>›</span>
-                  <span>
-                    Message Veasel… <code>/</code> <code>@</code> <code>$</code>{" "}
-                    · Shift+Enter…
-                  </span>
-                  <i></i>
-                </div>
-              </div>
-              <div class="tui-status">
-                <span>
-                  <i></i> local · reviewed
-                </span>
-                <span>Solid · OpenTUI · mint</span>
-                <span>↑ ↓ navigate</span>
-              </div>
-            </div>
-          </div>
-          <div class="tui-caption">
-            <span>SOLID · OPENTUI · MINT</span>
-            <span>
-              HTML preview of the Veasel terminal client. Walk the real CLI/TUI
-              on <a href={`${basePath}/demo/`}>Demo</a>.
-            </span>
-          </div>
-        </div>
-      </ProductStage>
+      <ProductStage basePath={basePath} />
     </div>
   </section>
 
@@ -431,9 +327,9 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
           <h3>2.94 ms CLI, 4.4 MB Vulpi Desktop, 95.9 µs IPC.</h3>
           <p>
             <code>veasel</code> (SolidJS + OpenTUI) and{" "}
-            <code>veasel-desktop</code> (native Vulpi shell, zero Electron)
-            share one compiled V backend with <code>Builder · SSE · json2</code>{" "}
-            and SQLite WAL persistence.
+            <code>veasel-desktop</code> (native Vulpi desktop shell) share one
+            compiled V backend with <code>Builder · SSE · json2</code> and
+            SQLite WAL persistence.
           </p>
           <a href={`${basePath}/docs/architecture/`} class="bento-inline-link">
             Inspect runtime architecture <span aria-hidden="true">→</span>
@@ -867,9 +763,9 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
           <small>READY</small>
         </div>
         <div class="status-row">
-          <span class="status-symbol active">◌</span>
-          <b>Code surface · native IDE &amp; LSP workspace integration</b>
-          <small>IN PROGRESS</small>
+          <span class="status-symbol done">✓</span>
+          <b>Code surface · native CoW rope editor &amp; LSP diagnostics</b>
+          <small>READY</small>
         </div>
         <a href={`${basePath}/docs/`}>
           Open the field guide <span aria-hidden="true">↗</span>

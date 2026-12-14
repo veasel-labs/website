@@ -1,8 +1,6 @@
 ---
-import atifLatest from "../../public/data/evals/atif-smoke-0.64.7-next.0.json";
-import atifLatestMeta from "../../public/data/evals/atif-smoke-0.64.7-next.0.meta.json";
-import atifHistorical from "../../public/data/evals/atif-smoke-0.40.0-next.0.json";
-import atifHistoricalMeta from "../../public/data/evals/atif-smoke-0.40.0-next.0.meta.json";
+import atifLatest from "../../public/data/evals/atif-smoke-0.131.0-next.0.json";
+import atifLatestMeta from "../../public/data/evals/atif-smoke-0.131.0-next.0.meta.json";
 
 interface Props {
   basePath: string;
@@ -13,21 +11,12 @@ const { basePath } = Astro.props;
 const samples = [
   {
     id: "latest",
-    label: `v${atifLatest.agent.version} · Latest smoke`,
+    label: `v${atifLatest.agent.version} · Verified smoke`,
     tag: "CURRENT",
-    jsonHref: `${basePath}/data/evals/atif-smoke-0.64.7-next.0.json`,
-    metaHref: `${basePath}/data/evals/atif-smoke-0.64.7-next.0.meta.json`,
+    jsonHref: `${basePath}/data/evals/atif-smoke-0.131.0-next.0.json`,
+    metaHref: `${basePath}/data/evals/atif-smoke-0.131.0-next.0.meta.json`,
     trajectory: atifLatest,
     meta: atifLatestMeta,
-  },
-  {
-    id: "historical",
-    label: `v${atifHistorical.agent.version} · Historical smoke`,
-    tag: "BASELINE",
-    jsonHref: `${basePath}/data/evals/atif-smoke-0.40.0-next.0.json`,
-    metaHref: `${basePath}/data/evals/atif-smoke-0.40.0-next.0.meta.json`,
-    trajectory: atifHistorical,
-    meta: atifHistoricalMeta,
   },
 ];
 
@@ -314,10 +303,8 @@ const defaultStep =
 
 <script>
   import { computePassAtK, computePassPowK } from "../scripts/eval-metrics.js";
-  import atifLatest from "../../public/data/evals/atif-smoke-0.64.7-next.0.json";
-  import atifLatestMeta from "../../public/data/evals/atif-smoke-0.64.7-next.0.meta.json";
-  import atifHistorical from "../../public/data/evals/atif-smoke-0.40.0-next.0.json";
-  import atifHistoricalMeta from "../../public/data/evals/atif-smoke-0.40.0-next.0.meta.json";
+  import atifLatest from "../../public/data/evals/atif-smoke-0.131.0-next.0.json";
+  import atifLatestMeta from "../../public/data/evals/atif-smoke-0.131.0-next.0.meta.json";
 
   const explorer = document.querySelector("[data-atif-explorer]");
   if (explorer) {
@@ -330,21 +317,14 @@ const defaultStep =
     const samples = {
       latest: {
         id: "latest",
-        jsonHref: `${basePath}/data/evals/atif-smoke-0.64.7-next.0.json`,
-        metaHref: `${basePath}/data/evals/atif-smoke-0.64.7-next.0.meta.json`,
+        jsonHref: `${basePath}/data/evals/atif-smoke-0.131.0-next.0.json`,
+        metaHref: `${basePath}/data/evals/atif-smoke-0.131.0-next.0.meta.json`,
         trajectory: atifLatest,
         meta: atifLatestMeta,
       },
-      historical: {
-        id: "historical",
-        jsonHref: `${basePath}/data/evals/atif-smoke-0.40.0-next.0.json`,
-        metaHref: `${basePath}/data/evals/atif-smoke-0.40.0-next.0.meta.json`,
-        trajectory: atifHistorical,
-        meta: atifHistoricalMeta,
-      },
     };
 
-    let activeSampleId: "latest" | "historical" = "latest";
+    let activeSampleId: "latest" = "latest";
     let activeFilter: "all" | "tools" | "context" = "all";
     let activeStepId = 3;
 
@@ -516,7 +496,7 @@ const defaultStep =
       }
     };
 
-    const renderSample = (id: "latest" | "historical") => {
+    const renderSample = (id: "latest") => {
       activeSampleId = id;
       const sample = samples[id];
       for (const btn of sampleBtns) {
@@ -551,7 +531,7 @@ const defaultStep =
     for (const btn of sampleBtns) {
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-atif-sample");
-        if (id === "latest" || id === "historical") renderSample(id);
+        if (id === "latest") renderSample(id);
       });
     }
 

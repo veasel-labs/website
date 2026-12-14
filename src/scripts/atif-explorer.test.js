@@ -47,8 +47,8 @@ describe("eval-metrics combinatorial helpers", () => {
 
 describe("AtifExplorer component and evals.astro integration", () => {
   it("wires AtifExplorer to the real sanitized ATIF-v1.8 JSON samples", () => {
-    assert.match(explorerSource, /atif-smoke-0\.64\.7-next\.0\.json/);
-    assert.match(explorerSource, /atif-smoke-0\.40\.0-next\.0\.json/);
+    assert.match(explorerSource, /atif-smoke-0\.131\.0-next\.0\.json/);
+    assert.match(explorerSource, /atif-smoke-0\.131\.0-next\.0\.meta\.json/);
     assert.match(explorerSource, /role="listbox"/);
     assert.match(explorerSource, /role="option"/);
     assert.match(explorerSource, /data-atif-sample/);

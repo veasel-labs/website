@@ -39,14 +39,14 @@ const footprintBars = [
     note: "Rust + OS webview desktop framework baseline",
   },
   {
-    id: "electron",
-    label: "Electron (baseline)",
+    id: "chromium-shell",
+    label: "Chromium-shell IDE",
     value: 187.2,
     display: "187.2 MB",
     badge: "1× baseline",
     color: "var(--chart-ref-bar)",
     widthPct: 100,
-    note: "Bundled Chromium + Node.js runtime per app",
+    note: "Bundled browser + Node/TS runtime per app",
   },
 ];
 
@@ -72,8 +72,8 @@ const archNodes = [
   {
     id: "vulpi",
     title: "Vulpi Desktop (veasel-desktop)",
-    tag: "4.4 MB NATIVE · ZERO ELECTRON",
-    desc: "Native OS windowing + 95.9 µs local IPC BinaryStore powering Focus threads, Mission Control, Library, and optional pixel-art World.",
+    tag: "4.4 MB NATIVE · VULPI + V",
+    desc: "Native OS windowing + 95.9 µs local IPC BinaryStore powering Focus threads, Code IDE, Mission Control, Library, and optional pixel-art World.",
   },
   {
     id: "tui",
@@ -107,7 +107,7 @@ const archNodes = [
         <h2 id="charts-section-title">
           Native V speed.
           <br />
-          <span>42× smaller than Electron.</span>
+          <span>42× smaller than Chromium-shell IDEs.</span>
         </h2>
       </div>
       <p class="charts-lede">
@@ -121,7 +121,7 @@ const archNodes = [
       <!-- Chart 1: Binary Footprint Comparison -->
       <figure
         class="chart-card"
-        aria-label="Horizontal bar chart comparing desktop binary footprint: Veasel Vulpi 4.4 MB, Vulpi full app 6.0 MB, Tauri 16.7 MB, and Electron 187.2 MB"
+        aria-label="Horizontal bar chart comparing desktop binary footprint: Veasel Vulpi 4.4 MB, Vulpi full app 6.0 MB, Tauri 16.7 MB, and Chromium-shell IDE 187.2 MB"
       >
         <div class="chart-card-head">
           <div>
@@ -142,8 +142,8 @@ const archNodes = [
           </title>
           <desc id="chart1-svg-desc">
             Veasel Vulpi minimal is 4.4 MB (42x smaller), Vulpi full app is 6.0
-            MB (31x smaller), Tauri reference is 16.7 MB, and Electron baseline
-            is 187.2 MB.
+            MB (31x smaller), Tauri reference is 16.7 MB, and Chromium-shell IDE
+            baseline is 187.2 MB.
           </desc>
 
           <!-- Vertical scale gridlines -->
@@ -231,9 +231,9 @@ const archNodes = [
         </svg>
 
         <figcaption class="chart-caption">
-          Linear scale (0–187.2 MB). Native Vulpi eliminates bundled Chromium
-          and Node.js, cutting desktop package weight by <strong>42×</strong>{" "}
-          compared to Electron.
+          Linear scale (0–187.2 MB). Native Vulpi eliminates bundled browser and
+          Node.js runtimes, cutting desktop package weight by{" "}
+          <strong>42×</strong> compared to Chromium-shell IDEs.
         </figcaption>
       </figure>
 
@@ -289,7 +289,7 @@ const archNodes = [
             class="chart-svg"
             viewBox="0 0 560 220"
             role="img"
-            aria-label="Cold startup time comparison: Veasel Native V 2.94 ms, OpenTUI 35.3 ms, Typical Electron IDE 1200+ ms reference baseline"
+            aria-label="Cold startup time comparison: Veasel Native V 2.94 ms, OpenTUI 35.3 ms, Typical Chromium-shell IDE 1200+ ms reference baseline"
           >
             <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
               <line x1="176" y1="18" x2="176" y2="180"></line>
@@ -399,7 +399,7 @@ const archNodes = [
               </text>
             </g>
 
-            <!-- Typical Electron IDE: ~1,200+ ms -->
+            <!-- Typical Chromium-shell IDE: ~1,200+ ms -->
             <g>
               <text
                 x="164"
@@ -410,7 +410,7 @@ const archNodes = [
                 font-weight="500"
                 text-anchor="end"
               >
-                Electron IDE (ref.)
+                Chromium IDE (ref.)
               </text>
               <rect
                 x="176"
@@ -449,7 +449,7 @@ const archNodes = [
             class="chart-svg"
             viewBox="0 0 560 220"
             role="img"
-            aria-label="Peak launch memory comparison: Veasel Native V 14.3 MB RSS, OpenTUI 34.3 MB RSS, Typical Electron IDE 400+ MB RSS reference baseline"
+            aria-label="Peak launch memory comparison: Veasel Native V 14.3 MB RSS, OpenTUI 34.3 MB RSS, Typical Chromium-shell IDE 400+ MB RSS reference baseline"
           >
             <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
               <line x1="176" y1="18" x2="176" y2="180"></line>
@@ -563,7 +563,7 @@ const archNodes = [
               </text>
             </g>
 
-            <!-- Electron IDE: ~400+ MB -->
+            <!-- Chromium-shell IDE: ~400+ MB -->
             <g>
               <text
                 x="164"
@@ -574,7 +574,7 @@ const archNodes = [
                 font-weight="500"
                 text-anchor="end"
               >
-                Electron IDE (ref.)
+                Chromium IDE (ref.)
               </text>
               <rect
                 x="176"
@@ -682,9 +682,9 @@ const archNodes = [
         </div>
 
         <figcaption class="chart-caption">
-          Log scale for startup latency; linear for memory. Electron IDE numbers
-          are labeled reference baselines. Full reproducible JSON reports live
-          on <a href={`${basePath}/benchmarks/`}>Benchmarks →</a>.
+          Log scale for startup latency; linear for memory. Chromium-shell IDE
+          numbers are labeled reference baselines. Full reproducible JSON
+          reports live on <a href={`${basePath}/benchmarks/`}>Benchmarks →</a>.
         </figcaption>
       </figure>
     </div>
