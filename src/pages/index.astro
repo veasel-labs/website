@@ -19,35 +19,32 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
   title="Veasel Code — The development environment for the agentic era"
   description="One local-first V core runtime. Native Vulpi desktop (4.4 MB, zero Electron), SolidJS + OpenTUI terminal, fail-closed OS sandboxing, and native ATIF-v1.8 evals."
 >
-  <div class="hero-shell hero-obsidian">
+  <div class="hero-flagship">
     <div class="hero-grid-bg" aria-hidden="true"></div>
-    <section class="hero wrap" aria-labelledby="hero-title">
-      <div class="hero-copy hero-copy-centered">
-        <p class="kicker hero-kicker-pill hero-obsidian-pill">
-          <span class="pulse hero-live-dot" aria-hidden="true"></span>
+    <section class="hero-split wrap-wide" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <p class="hero-badge-pill">
+          <span class="hero-live-dot" aria-hidden="true"></span>
           <span>{release} · NATIVE VULPI + V 0.5.3 · ZERO ELECTRON</span>
         </p>
-        <h1 id="hero-title" class="hero-monumental">
+        <h1 id="hero-title" class="hero-headline">
           <span class="hero-eyebrow-line">The new standard</span>
           The development environment
           <br />
           <span class="hero-gradient-accent">for the agentic era.</span>
         </h1>
-        <p class="hero-text hero-text-obsidian">
+        <p class="hero-lead">
           One local-first V core runtime—<strong>2.94 ms</strong> CLI startup,{" "}
-          <strong>4.4 MB</strong> native <strong>Vulpi</strong> Desktop (zero
-          Electron), and a <strong>SolidJS + OpenTUI</strong> terminal client
-          sharing sessions, fail-closed OS sandboxes, and your installed coding
-          harnesses. Run <strong>Veasel Desktop</strong> (Focus, Mission
-          Control, optional Cozy Valley &amp; Cyberpunk City World, Library),
-          headless <code>veasel run</code>, and native <code>veasel eval</code>{" "}
-          (<code>ATIF-v1.8</code>). Deeper native IDE &amp; LSP workspace
-          editing is in active development. Edits, shell commands, and MCP calls
-          wait for review.
+          <strong>4.4 MB</strong> native <strong>Vulpi</strong> Desktop, and a{" "}
+          <strong>SolidJS + OpenTUI</strong> terminal client sharing sessions,
+          fail-closed OS sandboxes, and native <code>veasel eval</code> (
+          <code>ATIF-v1.8</code>). Edits, shell commands, and MCP calls wait for
+          review.
         </p>
+
         <div class="hero-actions">
           <a
-            class="button button-amber"
+            class="button button-primary"
             href={basePath + "/downloads/#desktop-installers"}
             data-os-cta
           >
@@ -55,24 +52,17 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
             <span aria-hidden="true">↓</span>
           </a>
           <a
-            class="button button-obsidian-ghost"
+            class="button button-secondary"
             href={basePath + "/downloads/#terminal-downloads"}
           >
             Get Veasel Terminal <span aria-hidden="true">↓</span>
           </a>
           <a
-            class="hero-eval-link hero-eval-obsidian"
-            href={`${basePath}/evals/`}
+            class="hero-eval-link-inline"
+            href="https://github.com/veasel-labs/veasel"
           >
-            Explore ATIF evals <span aria-hidden="true">→</span>
+            GitHub <span aria-hidden="true">↗</span>
           </a>
-        </div>
-        <div class="hero-meta hero-meta-obsidian">
-          <span class="pulse"></span>
-          {immutableRelease
-            ? `Verified immutable prerelease · ${release}`
-            : "Release downloads paused pending an immutable build"}{" "}
-          · MIT Open Source · Built in V
         </div>
 
         <InstallTabs
@@ -84,7 +74,7 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
         />
 
         <div
-          class="hero-proof-strip hero-proof-obsidian"
+          class="hero-proof-strip"
           aria-label="Verified runtime and eval facts"
         >
           <a href={`${basePath}/benchmarks/`} class="proof-pill">
@@ -104,6 +94,145 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
             <span>Native veasel eval</span>
           </a>
         </div>
+
+        <div class="hero-meta">
+          <span class="pulse"></span>
+          {immutableRelease
+            ? `Verified immutable prerelease · ${release}`
+            : "Release downloads paused pending an immutable build"}{" "}
+          · MIT Open Source · Built in V
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div
+          class="vulpi-frame-bezel"
+          aria-label="Native Vulpi desktop workbench preview showing split V code diff and approval-gated agent stream"
+        >
+          <div class="vulpi-window">
+            <div class="vulpi-topbar">
+              <div class="vulpi-dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="vulpi-cmd-pill">
+                <b>veasel-desktop</b>
+                <span>·</span>
+                <span>veasel-core</span>
+                <kbd>Ctrl+P</kbd>
+              </div>
+              <div class="vulpi-topbar-badges">
+                <span class="vulpi-pill-amber">ASK POLICY</span>
+                <span class="vulpi-pill-emerald">vls · 0 errors</span>
+              </div>
+            </div>
+
+            <div class="vulpi-body">
+              <div class="vulpi-rail" aria-hidden="true">
+                <span class="vulpi-rail-btn is-active" title="Focus">
+                  ◈
+                </span>
+                <span class="vulpi-rail-btn" title="Code IDE">
+                  ⌘
+                </span>
+                <span class="vulpi-rail-btn" title="Mission Control">
+                  ☷
+                </span>
+                <span class="vulpi-rail-btn" title="World">
+                  ⌂
+                </span>
+                <span class="vulpi-rail-btn" title="Providers">
+                  ✳
+                </span>
+              </div>
+
+              <div class="vulpi-workspace">
+                <div class="vulpi-file-tabs">
+                  <span class="vulpi-tab is-active">sandbox_policy.v</span>
+                  <span class="vulpi-tab vulpi-tab-diff">Diff · +4 -1</span>
+                  <span class="vulpi-tab">wt-sandbox-audit</span>
+                </div>
+
+                <div class="vulpi-split-panes">
+                  <div class="vulpi-code-pane">
+                    <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
+<span class="ln">42</span>   <span class="cm">// Fail-closed default on 3 OSes</span>
+<span class="ln">43</span> <span class="d-del">- if mode == '' &#123; return .auto &#125;</span>
+<span class="ln">44</span> <span class="d-add">+ if mode == '' &#123; return .require &#125;</span>
+<span class="ln">45</span>   <span class="kw">return match</span> mode &#123;
+<span class="ln">46</span>     <span class="str">'require'</span> &#123; .require &#125;
+<span class="ln">47</span>     <span class="str">'auto'</span>    &#123; .auto &#125;
+<span class="ln">48</span>     <span class="str">'off'</span>     &#123; .off &#125;
+<span class="ln">49</span>     <span class="kw">else</span>      &#123; <span class="kw">error</span>(<span class="str">'invalid mode'</span>) &#125;
+<span class="ln">50</span>   &#125;
+<span class="ln">51</span> &#125;</code></pre>
+                  </div>
+
+                  <div class="vulpi-agent-pane">
+                    <div class="vulpi-agent-head">
+                      <span>AGENT STREAM</span>
+                      <b>Claude Code</b>
+                    </div>
+                    <div class="vulpi-stream-card">
+                      <strong>Fail-closed MCP stdio containment</strong>
+                      Parallel repo map &amp; policy audit finished. Patch
+                      queued for your review.
+                    </div>
+                    <div class="vulpi-tool-chip">
+                      <span>⌕ read · search · /map</span>
+                      <b>done</b>
+                    </div>
+                    <div class="vulpi-gate-box">
+                      <small>APPROVAL GATE · WAITING</small>
+                      <p>
+                        Apply 1 patch to <code>sandbox_policy.v</code> in
+                        isolated CoW worktree?
+                      </p>
+                      <div class="vulpi-gate-btns" aria-hidden="true">
+                        <span class="vulpi-btn-ok">Approve [a]</span>
+                        <span class="vulpi-btn-no">Reject [x]</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="vulpi-statusbar">
+                  <span>
+                    <b>●</b> loopback · 95.9 µs IPC
+                  </span>
+                  <span>4.4 MB Vulpi</span>
+                  <span>2.94 ms CLI</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <BigNumbersStrip basePath={basePath} />
+
+  <section class="band-canvas" aria-labelledby="workbench-stage-title">
+    <div class="wrap-wide section-pad">
+      <div class="bento-head">
+        <div>
+          <p class="kicker">INTERACTIVE WORKBENCH</p>
+          <h2 id="workbench-stage-title">
+            One local V runtime.
+            <br />
+            <span>Every surface you work in.</span>
+          </h2>
+        </div>
+        <p class="section-lede">
+          Switch between <strong>Focus</strong>,{" "}
+          <strong>Mission Control</strong>, <strong>World</strong> (Cozy Valley
+          &amp; Cyberpunk City), <strong>Providers</strong>, and the{" "}
+          <strong>SolidJS + OpenTUI</strong> terminal client—all backed by one
+          compiled V daemon and one approval queue. Deeper native IDE &amp; LSP
+          workspace editing is in active development.
+        </p>
       </div>
 
       <ProductStage basePath={basePath}>
@@ -210,463 +339,455 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
           </div>
         </div>
       </ProductStage>
-    </section>
-  </div>
-
-  <BigNumbersStrip basePath={basePath} />
+    </div>
+  </section>
 
   <BenchmarkCharts basePath={basePath} />
 
-  <section class="bento-section wrap section-pad" aria-labelledby="bento-title">
-    <div class="bento-head">
-      <div>
-        <p class="kicker">WHY DEVELOPERS SWITCH TO VEASEL</p>
-        <h2 id="bento-title">
-          Designed for local control.
-          <br />
-          <span>Built in V from day one.</span>
-        </h2>
+  <section class="band-canvas" aria-labelledby="bento-title">
+    <div class="wrap-wide section-pad">
+      <div class="bento-head">
+        <div>
+          <p class="kicker">WHY DEVELOPERS SWITCH TO VEASEL</p>
+          <h2 id="bento-title">
+            Designed for local control.
+            <br />
+            <span>Built in V from day one.</span>
+          </h2>
+        </div>
+        <p class="section-lede">
+          Every layer—from fail-closed OS containment and multi-harness routing
+          to CoW worktrees, MCP skills, and ATIF trace grading—lives in one
+          verifiable local runtime.
+        </p>
       </div>
-      <p class="section-lede">
-        Every layer—from fail-closed OS containment and multi-harness routing to
-        CoW worktrees, MCP skills, and ATIF trace grading—lives in one
-        verifiable local runtime.
-      </p>
-    </div>
 
-    <div class="bento-grid">
-      <article class="bento-card bento-span-7 bento-card-amber">
-        <div class="bento-top">
-          <p class="card-label">FAIL-CLOSED OS SANDBOXING</p>
-          <span class="bento-badge">3-OS CONTAINMENT</span>
-        </div>
-        <h3>Bubblewrap, Seatbelt, and Windows AppContainer+Job by default.</h3>
-        <p>
-          Loopback-only HTTP daemon with OS keychain secret storage and
-          graduated <code>ask</code> → <code>auto-edit</code> →{" "}
-          <code>sandbox-auto</code> policies. Shell and trusted MCP stdio
-          sandboxes default to fail-closed <code>require</code>; explicit{" "}
-          <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> controls fallback.
-        </p>
-        <a href={`${basePath}/docs/security/`} class="bento-inline-link">
-          Read the security model <span aria-hidden="true">→</span>
-        </a>
-      </article>
+      <div class="bento-grid">
+        <article class="bento-card bento-span-7 bento-card-amber">
+          <div class="bento-top">
+            <p class="card-label">FAIL-CLOSED OS SANDBOXING</p>
+            <span class="bento-badge">3-OS CONTAINMENT</span>
+          </div>
+          <h3>
+            Bubblewrap, Seatbelt, and Windows AppContainer+Job by default.
+          </h3>
+          <p>
+            Loopback-only HTTP daemon with OS keychain secret storage and
+            graduated <code>ask</code> → <code>auto-edit</code> →{" "}
+            <code>sandbox-auto</code> policies. Shell and trusted MCP stdio
+            sandboxes default to fail-closed <code>require</code>; explicit{" "}
+            <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> controls fallback.
+          </p>
+          <a href={`${basePath}/docs/security/`} class="bento-inline-link">
+            Read the security model <span aria-hidden="true">→</span>
+          </a>
+        </article>
 
-      <article class="bento-card bento-span-5 bento-card-accent">
-        <div class="bento-top">
-          <p class="card-label">MULTI-HARNESS FREEDOM</p>
-          <span class="bento-badge">5 CLIs + 200+ PRESETS</span>
-        </div>
-        <h3>Bring Claude Code, Codex, OpenCode, Muse &amp; direct APIs.</h3>
-        <p>
-          Auto-detects installed CLI harnesses alongside direct OpenAI,
-          Anthropic, and Gemini endpoints—keeping billing routes, adapter
-          protocols, and verified sign-in state strictly distinct.
-        </p>
-        <div class="bento-chip-row">
-          <span class="bento-chip">Claude Code</span>
-          <span class="bento-chip">OpenAI Codex</span>
-          <span class="bento-chip">OpenCode</span>
-          <span class="bento-chip">Muse Code</span>
-        </div>
-      </article>
+        <article class="bento-card bento-span-5 bento-card-accent">
+          <div class="bento-top">
+            <p class="card-label">MULTI-HARNESS FREEDOM</p>
+            <span class="bento-badge">5 CLIs + 200+ PRESETS</span>
+          </div>
+          <h3>Bring Claude Code, Codex, OpenCode, Muse &amp; direct APIs.</h3>
+          <p>
+            Auto-detects installed CLI harnesses alongside direct OpenAI,
+            Anthropic, and Gemini endpoints—keeping billing routes, adapter
+            protocols, and verified sign-in state strictly distinct.
+          </p>
+          <div class="bento-chip-row">
+            <span class="bento-chip">Claude Code</span>
+            <span class="bento-chip">OpenAI Codex</span>
+            <span class="bento-chip">OpenCode</span>
+            <span class="bento-chip">Muse Code</span>
+          </div>
+        </article>
 
-      <article class="bento-card bento-span-6">
-        <div class="bento-top">
-          <p class="card-label">COW WORKTREES &amp; SHADOW CHECKPOINTS</p>
-          <span class="bento-badge">/TEAMWORK · ROLLBACK</span>
-        </div>
-        <h3>
-          Parallel <code>/teamwork</code> orchestration with instant safety
-          nets.
-        </h3>
-        <p>
-          Isolate multi-provider branches in copy-on-write Git worktrees with
-          shadow checkpoints, parallel read-only tools, adaptive compaction,
-          extractive <code>/map</code>, and honest USD cost tracking from the
-          pinned schedule.
-        </p>
-        <div class="bento-chip-row">
-          <span class="bento-chip">CoW worktrees</span>
-          <span class="bento-chip">Shadow checkpoints</span>
-          <span class="bento-chip">Extractive /map</span>
-          <span class="bento-chip">SSE resume</span>
-        </div>
-      </article>
+        <article class="bento-card bento-span-4">
+          <div class="bento-top">
+            <p class="card-label">COW WORKTREES &amp; CHECKPOINTS</p>
+            <span class="bento-badge">/TEAMWORK</span>
+          </div>
+          <h3>
+            Parallel <code>/teamwork</code> with instant safety nets.
+          </h3>
+          <p>
+            Isolate multi-provider branches in copy-on-write Git worktrees with
+            shadow checkpoints, parallel read-only tools, extractive{" "}
+            <code>/map</code>, and honest USD cost tracking from the pinned
+            schedule.
+          </p>
+          <div class="bento-chip-row">
+            <span class="bento-chip">CoW worktrees</span>
+            <span class="bento-chip">Shadow checkpoints</span>
+            <span class="bento-chip">SSE resume</span>
+          </div>
+        </article>
 
-      <article class="bento-card bento-span-6 bento-card-accent">
-        <div class="bento-top">
-          <p class="card-label">NATIVE V PERFORMANCE</p>
-          <span class="bento-badge">VULPI + OPENTUI</span>
-        </div>
-        <h3>2.94 ms CLI, 4.4 MB native Vulpi Desktop, 95.9 µs local IPC.</h3>
-        <p>
-          <code>veasel</code> (SolidJS + OpenTUI) and{" "}
-          <code>veasel-desktop</code> (native Vulpi shell, zero Electron) share
-          one compiled V backend with <code>Builder · SSE · json2</code> and
-          SQLite WAL persistence.
-        </p>
-        <a href={`${basePath}/docs/architecture/`} class="bento-inline-link">
-          Inspect runtime architecture <span aria-hidden="true">→</span>
-        </a>
-      </article>
+        <article class="bento-card bento-span-4 bento-card-accent">
+          <div class="bento-top">
+            <p class="card-label">NATIVE V PERFORMANCE</p>
+            <span class="bento-badge">VULPI + OPENTUI</span>
+          </div>
+          <h3>2.94 ms CLI, 4.4 MB Vulpi Desktop, 95.9 µs IPC.</h3>
+          <p>
+            <code>veasel</code> (SolidJS + OpenTUI) and{" "}
+            <code>veasel-desktop</code> (native Vulpi shell, zero Electron)
+            share one compiled V backend with <code>Builder · SSE · json2</code>{" "}
+            and SQLite WAL persistence.
+          </p>
+          <a href={`${basePath}/docs/architecture/`} class="bento-inline-link">
+            Inspect runtime architecture <span aria-hidden="true">→</span>
+          </a>
+        </article>
 
-      <article class="bento-card bento-span-7 bento-card-accent">
-        <div class="bento-top">
-          <p class="card-label">AGENT TOOLKIT · MCP · SKILLS · EVALS</p>
-          <span class="bento-badge">ATIF-V1.8 · OTEL</span>
-        </div>
-        <h3>
-          Universal <code>SKILL.md</code>, MCP OAuth, and native{" "}
-          <code>veasel eval</code>.
-        </h3>
-        <p>
-          Discover skills from Claude, Codex, Cursor, OpenCode, and Gemini with
-          one-shot invoke and MCP OAuth PKCE refresh. Grade sanitized{" "}
-          <code>ATIF-v1.8</code> trajectories with <code>pass@k</code>,{" "}
-          <code>pass^k</code>, and OpenTelemetry export—without inventing
-          leaderboard scores.
-        </p>
-        <a href={`${basePath}/evals/`} class="bento-inline-link">
-          Explore ATIF trace inspector <span aria-hidden="true">→</span>
-        </a>
-      </article>
-
-      <article class="bento-card bento-span-5">
-        <div class="bento-top">
-          <p class="card-label">OPEN SOURCE MIT · SPATIAL WORLD</p>
-          <span class="bento-badge">CODE MIT · REAL STATE</span>
-        </div>
-        <h3>Open source, checksum-verified, with optional pixel-art World.</h3>
-        <p>
-          Switch between Cozy Valley and Cyberpunk City skins in Veasel Desktop
-          to visualize live workspace activity across real registered
-          repositories—never simulated progress.
-        </p>
-        <a href={`${basePath}/docs/desktop/`} class="bento-inline-link">
-          See Desktop &amp; World guide <span aria-hidden="true">→</span>
-        </a>
-      </article>
+        <article class="bento-card bento-span-4 bento-card-amber">
+          <div class="bento-top">
+            <p class="card-label">MCP · SKILLS · NATIVE EVALS</p>
+            <span class="bento-badge">ATIF-V1.8 · OTEL</span>
+          </div>
+          <h3>
+            Universal <code>SKILL.md</code> &amp; native{" "}
+            <code>veasel eval</code>.
+          </h3>
+          <p>
+            Discover skills from Claude, Codex, Cursor, OpenCode, and Gemini
+            with one-shot invoke and MCP OAuth PKCE refresh. Grade sanitized{" "}
+            <code>ATIF-v1.8</code> trajectories with <code>pass@k</code>,{" "}
+            <code>pass^k</code>, and OpenTelemetry—without inventing leaderboard
+            scores.
+          </p>
+          <a href={`${basePath}/evals/`} class="bento-inline-link">
+            Explore ATIF trace inspector <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
     </div>
   </section>
 
   <WorldGallery basePath={basePath} />
 
-  <section
-    class="reality-showcase wrap section-pad"
-    aria-labelledby="reality-title"
-  >
-    <div class="reality-showcase-head">
-      <div>
-        <p class="kicker">FOCUS &amp; MULTI-PROVIDER REALITY</p>
-        <h2 id="reality-title">
-          Honest agent state.
+  <section class="band-canvas" aria-labelledby="reality-title">
+    <div class="reality-showcase wrap-wide section-pad">
+      <div class="reality-showcase-head">
+        <div>
+          <p class="kicker">FOCUS &amp; MULTI-PROVIDER REALITY</p>
+          <h2 id="reality-title">
+            Honest agent state.
+            <br />
+            <span>Before turn one.</span>
+          </h2>
+        </div>
+        <p class="section-lede">
+          Start a session against a real folder with an explicit permission
+          mode, then inspect every detected local CLI without faking sign-in
+          checks or hidden quotas.
+        </p>
+      </div>
+
+      <div class="showcase-grid">
+        <article class="showcase-card">
+          <button
+            type="button"
+            class="showcase-shot"
+            data-lightbox-src={`${basePath}/screenshots/desktop-focus-setup.webp`}
+            data-lightbox-alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
+            data-lightbox-title="Focus · Session Setup & Permissions"
+            data-lightbox-caption="Choose a repository, pick an execution policy like Ask before changes, and select any verified agent runner."
+            data-lightbox-group="focus-reality"
+            aria-label="Zoom Focus session setup screenshot"
+          >
+            <img
+              src={`${basePath}/screenshots/desktop-focus-setup.webp`}
+              alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
+              width="2880"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="showcase-zoom" aria-hidden="true">
+              Zoom ↗
+            </span>
+          </button>
+          <div class="showcase-body">
+            <p class="card-label">FOCUS COMPOSER</p>
+            <h3>Project, permissions, and runner in one frame.</h3>
+            <p>
+              Select a workspace folder, lock the execution policy to{" "}
+              <code>ask</code> before changes, and see which local CLIs can
+              launch before writing a prompt.
+            </p>
+          </div>
+        </article>
+
+        <article class="showcase-card">
+          <button
+            type="button"
+            class="showcase-shot"
+            data-lightbox-src={`${basePath}/screenshots/desktop-providers.webp`}
+            data-lightbox-alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
+            data-lightbox-title="Providers · Live CLI Inspection"
+            data-lightbox-caption="Veasel inspects installed CLIs and distinguishes verified native sign-in from probe-only or unlaunchable states."
+            data-lightbox-group="focus-reality"
+            aria-label="Zoom Providers screen screenshot"
+          >
+            <img
+              src={`${basePath}/screenshots/desktop-providers.webp`}
+              alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
+              width="2880"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="showcase-zoom" aria-hidden="true">
+              Zoom ↗
+            </span>
+          </button>
+          <div class="showcase-body">
+            <p class="card-label">PROVIDER STATUS</p>
+            <h3>Verified checks, never guessed capabilities.</h3>
+            <p>
+              See installed versions, adapter protocols, permission modes, and
+              exact sign-in verification status across Claude Code, Codex,
+              OpenCode, Muse Code, and Cursor Agent.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-alt" aria-labelledby="welcome-title">
+    <div class="welcome wrap-wide section-pad">
+      <div class="section-intro">
+        <p class="kicker">WHAT SHIPS</p>
+        <h2 id="welcome-title">
+          Declarative claims.
           <br />
-          <span>Before turn one.</span>
+          <span>Real capabilities.</span>
         </h2>
       </div>
       <p class="section-lede">
-        Start a session against a real folder with an explicit permission mode,
-        then inspect every detected local CLI without faking sign-in checks or
-        hidden quotas.
+        These capabilities map to the Veasel source and release metadata for{" "}
+        <code>{release}</code>. Footnotes stay honest where platforms differ or
+        conformance is still partial.
       </p>
-    </div>
-
-    <div class="showcase-grid">
-      <article class="showcase-card">
-        <button
-          type="button"
-          class="showcase-shot"
-          data-lightbox-src={`${basePath}/screenshots/desktop-focus-setup.webp`}
-          data-lightbox-alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
-          data-lightbox-title="Focus · Session Setup & Permissions"
-          data-lightbox-caption="Choose a repository, pick an execution policy like Ask before changes, and select any verified agent runner."
-          data-lightbox-group="focus-reality"
-          aria-label="Zoom Focus session setup screenshot"
-        >
-          <img
-            src={`${basePath}/screenshots/desktop-focus-setup.webp`}
-            alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
-            width="2880"
-            height="1800"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="showcase-zoom" aria-hidden="true">
-            Zoom ↗
+      <div class="value-grid value-grid-quad">
+        <article class="value-card card-mint">
+          <span class="doodle" aria-hidden="true">
+            ✳
           </span>
-        </button>
-        <div class="showcase-body">
-          <p class="card-label">FOCUS COMPOSER</p>
-          <h3>Project, permissions, and runner in one frame.</h3>
-          <p>
-            Select a workspace folder, lock the execution policy to{" "}
-            <code>ask</code> before changes, and see which local CLIs can launch
-            before writing a prompt.
-          </p>
-        </div>
-      </article>
-
-      <article class="showcase-card">
-        <button
-          type="button"
-          class="showcase-shot"
-          data-lightbox-src={`${basePath}/screenshots/desktop-providers.webp`}
-          data-lightbox-alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
-          data-lightbox-title="Providers · Live CLI Inspection"
-          data-lightbox-caption="Veasel inspects installed CLIs and distinguishes verified native sign-in from probe-only or unlaunchable states."
-          data-lightbox-group="focus-reality"
-          aria-label="Zoom Providers screen screenshot"
-        >
-          <img
-            src={`${basePath}/screenshots/desktop-providers.webp`}
-            alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
-            width="2880"
-            height="1800"
-            loading="lazy"
-            decoding="async"
-          />
-          <span class="showcase-zoom" aria-hidden="true">
-            Zoom ↗
-          </span>
-        </button>
-        <div class="showcase-body">
-          <p class="card-label">PROVIDER STATUS</p>
-          <h3>Verified checks, never guessed capabilities.</h3>
-          <p>
-            See installed versions, adapter protocols, permission modes, and
-            exact sign-in verification status across Claude Code, Codex,
-            OpenCode, Muse Code, and Cursor Agent.
-          </p>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="welcome wrap section-pad" aria-labelledby="welcome-title">
-    <div class="section-intro">
-      <p class="kicker">WHAT SHIPS</p>
-      <h2 id="welcome-title">
-        Declarative claims.
-        <br />
-        <span>Real capabilities.</span>
-      </h2>
-    </div>
-    <p class="section-lede">
-      These capabilities map to the Veasel source and release metadata for{" "}
-      <code>{release}</code>. Footnotes stay honest where platforms differ or
-      conformance is still partial.
-    </p>
-    <div class="value-grid value-grid-quad">
-      <article class="value-card card-mint">
-        <span class="doodle" aria-hidden="true">
-          ✳
-        </span>
-        <p class="card-label">SKILLS · CATALOG · TRUST</p>
-        <h3>
-          Universal skills.
-          <br />
-          One-shot invoke.
-        </h3>
-        <p>
-          Discover <code>SKILL.md</code> roots from Claude, Codex, Cursor,
-          OpenCode, Gemini, and more. Model catalog + <code>/connect</code>,
-          curated Plugin Library, session trust, and{" "}
-          <code>POST …/skills/invoke</code> for a single turn. Scripts never
-          auto-run.
-        </p>
-      </article>
-      <article class="value-card card-yellow">
-        <span class="doodle" aria-hidden="true">
-          ⌂
-        </span>
-        <p class="card-label">SANDBOX · MCP · POLICY</p>
-        <h3>
-          Graduated policy.
-          <br />
-          Three-OS containment.
-        </h3>
-        <p>
-          <code>ask</code> → <code>auto-edit</code> → <code>sandbox-auto</code>.
-          Shell and trusted MCP stdio sandboxes default to fail-closed{" "}
-          <code>require</code> on all three OSes; explicit{" "}
-          <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> permits fallback or no
-          wrap.
-        </p>
-      </article>
-      <article class="value-card card-lilac">
-        <span class="doodle" aria-hidden="true">
-          ☷
-        </span>
-        <p class="card-label">CONTEXT · JOBS · COST</p>
-        <h3>
-          Compaction. Repo map.
-          <br />
-          Honest dollars.
-        </h3>
-        <p>
-          Adaptive compaction, extractive repository map, prompt-cache
-          accounting, parallel read-only tools, durable async jobs. USD cost
-          only from the pinned schedule, never invented savings.
-        </p>
-      </article>
-      <article class="value-card card-sage">
-        <span class="doodle" aria-hidden="true">
-          ◈
-        </span>
-        <p class="card-label">EVALS · ATIF-V1.8 · PROVENANCE</p>
-        <h3>
-          Native veasel eval.
-          <br />
-          pass@k and pass^k.
-        </h3>
-        <p>
-          Inspect, grade, and score <code>ATIF-v1.8</code> trajectories directly
-          in the V binary via <code>veasel eval inspect|grade|score</code>—with
-          credential redaction and zero Python runner dependencies.{" "}
-          <a href={`${basePath}/evals/`} class="card-inline-link">
-            Explore traces ↗
-          </a>
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section class="how wrap section-pad" aria-labelledby="claims-title">
-    <div class="how-heading">
-      <p class="kicker">SCAN THE STANDARD</p>
-      <h2 id="claims-title">
-        Feature claims
-        <br />
-        <span>you can verify.</span>
-      </h2>
-      <p>Product language first. Technical footnotes where honesty matters.</p>
-    </div>
-    <div class="flow-list">
-      <article>
-        <span class="flow-icon icon-lime">01</span>
-        <div>
-          <small>SKILLS &amp; MODELS</small>
-          <h3>Universal discovery · catalog · trust · one-shot invoke</h3>
-          <p>
-            Standalone skills from the roots you already keep;{" "}
-            <code>/skills</code> / <code>veasel skills list</code>; session
-            enable or one-shot <code>…/skills/invoke</code>. Two-hundred-plus
-            endpoint presets across four protocols. Presets are not
-            vendor-native SDKs.
-          </p>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">
-          ↓
-        </span>
-      </article>
-      <article>
-        <span class="flow-icon icon-lavender">02</span>
-        <div>
-          <small>EXECUTION BOUNDARY</small>
-          <h3>Graduated sandbox policy · MCP stdio on Linux/macOS/Windows</h3>
-          <p>
-            Default <code>ask</code> pauses edits, shell, and MCP. Opt into
-            auto-edit or sandbox-auto with explicit env gates. Shell and trusted
-            MCP stdio wrap in Bubblewrap / Seatbelt / AppContainer+Job by
-            default. Missing backends refuse to start unless explicit{" "}
-            <code>auto|off</code> permits fallback or no wrap.
-          </p>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">
-          ↓
-        </span>
-      </article>
-      <article>
-        <span class="flow-icon icon-peach">03</span>
-        <div>
-          <small>LONG WORK</small>
-          <h3>Compaction · repo map · prompt cache · parallel reads · jobs</h3>
-          <p>
-            Measured compaction events, extractive <code>/map</code>,
-            provider-reported cache counters (Anthropic/OpenAI markers by
-            default), concurrent list/read/search, durable{" "}
-            <code>Prefer: respond-async</code> recovery after restart.
-          </p>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">
-          ↓
-        </span>
-      </article>
-      <article>
-        <span class="flow-icon icon-lime">04</span>
-        <div>
-          <small>OPERATOR SURFACE</small>
-          <h3>Cost honesty · OAuth refresh · plugins</h3>
-          <p>
-            Pinned USD schedule when every reported turn matches; otherwise
-            unavailable, never guessed. MCP OAuth PKCE with refresh + one-shot
-            401 auto-refresh. Local Agent Plugins READY (durable links,
-            component toggles, CI fixtures); no remote marketplace claim.
-          </p>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">
-          ↓
-        </span>
-      </article>
-      <article>
-        <span class="flow-icon icon-lavender">05</span>
-        <div>
-          <small>TERMINAL UI</small>
+          <p class="card-label">SKILLS · CATALOG · TRUST</p>
           <h3>
-            SolidJS + OpenTUI · mint · Ctrl+P · reviews · / @ $ autocomplete
+            Universal skills.
+            <br />
+            One-shot invoke.
           </h3>
           <p>
-            Veasel-branded Solid shell on OpenTUI: mint identity, pixel splash,
-            Compose drafts (Shift+Enter), <kbd>Ctrl+P</kbd> command palette,
-            review overlays, slash / <code>@</code> path / <code>$</code> skill
-            autocomplete, MarkdownRenderable replies, DiffRenderable washes,
-            context footers, builtin + custom JSON themes, and{" "}
-            <code>VEASEL_TUI_REDUCED_MOTION</code>.
+            Discover <code>SKILL.md</code> roots from Claude, Codex, Cursor,
+            OpenCode, Gemini, and more. Model catalog + <code>/connect</code>,
+            curated Plugin Library, session trust, and{" "}
+            <code>POST …/skills/invoke</code> for a single turn. Scripts never
+            auto-run.
           </p>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">
-          ↓
-        </span>
-      </article>
-      <article>
-        <span class="flow-icon icon-peach">06</span>
-        <div>
-          <small>V-NATIVE RUNTIME</small>
-          <h3>Builder · SSE · json2. Performance without fake numbers</h3>
+        </article>
+        <article class="value-card card-yellow">
+          <span class="doodle" aria-hidden="true">
+            ⌂
+          </span>
+          <p class="card-label">SANDBOX · MCP · POLICY</p>
+          <h3>
+            Graduated policy.
+            <br />
+            Three-OS containment.
+          </h3>
           <p>
-            The agent core is V: string builders for hot paths, SSE for
-            resumable events, <code>json2</code> for contracts. We publish
-            process-startup microbenchmarks when measured, never invented
-            agent-quality scores or Harbor Index claims.
+            <code>ask</code> → <code>auto-edit</code> →{" "}
+            <code>sandbox-auto</code>. Shell and trusted MCP stdio sandboxes
+            default to fail-closed <code>require</code> on all three OSes;
+            explicit <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> permits
+            fallback or no wrap.
           </p>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">
-          ↓
-        </span>
-      </article>
-      <article>
-        <span class="flow-icon icon-lime">07</span>
-        <div>
-          <small>NATIVE EVALS</small>
-          <h3>veasel eval · ATIF-v1.8 · pass@k and pass^k</h3>
+        </article>
+        <article class="value-card card-lilac">
+          <span class="doodle" aria-hidden="true">
+            ☷
+          </span>
+          <p class="card-label">CONTEXT · JOBS · COST</p>
+          <h3>
+            Compaction. Repo map.
+            <br />
+            Honest dollars.
+          </h3>
           <p>
-            Record trajectories with <code>veasel run --trace-file</code>, then
-            run <code>veasel eval inspect|grade|score</code> against{" "}
-            <code>agent-toolkit/eval-suite@1</code> suites. Inspect sanitized
-            traces on <a href={`${basePath}/evals/`}>Evals</a>.
+            Adaptive compaction, extractive repository map, prompt-cache
+            accounting, parallel read-only tools, durable async jobs. USD cost
+            only from the pinned schedule, never invented savings.
           </p>
-        </div>
-        <span class="flow-arrow" aria-hidden="true">
-          ✦
-        </span>
-      </article>
+        </article>
+        <article class="value-card card-sage">
+          <span class="doodle" aria-hidden="true">
+            ◈
+          </span>
+          <p class="card-label">EVALS · ATIF-V1.8 · PROVENANCE</p>
+          <h3>
+            Native veasel eval.
+            <br />
+            pass@k and pass^k.
+          </h3>
+          <p>
+            Inspect, grade, and score <code>ATIF-v1.8</code> trajectories
+            directly in the V binary via{" "}
+            <code>veasel eval inspect|grade|score</code>—with credential
+            redaction and zero Python runner dependencies.{" "}
+            <a href={`${basePath}/evals/`} class="card-inline-link">
+              Explore traces ↗
+            </a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-canvas" aria-labelledby="claims-title">
+    <div class="how wrap-wide section-pad">
+      <div class="how-heading">
+        <p class="kicker">SCAN THE STANDARD</p>
+        <h2 id="claims-title">
+          Feature claims
+          <br />
+          <span>you can verify.</span>
+        </h2>
+        <p>
+          Product language first. Technical footnotes where honesty matters.
+        </p>
+      </div>
+      <div class="flow-list">
+        <article>
+          <span class="flow-icon icon-lime">01</span>
+          <div>
+            <small>SKILLS &amp; MODELS</small>
+            <h3>Universal discovery · catalog · trust · one-shot invoke</h3>
+            <p>
+              Standalone skills from the roots you already keep;{" "}
+              <code>/skills</code> / <code>veasel skills list</code>; session
+              enable or one-shot <code>…/skills/invoke</code>. Two-hundred-plus
+              endpoint presets across four protocols. Presets are not
+              vendor-native SDKs.
+            </p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </article>
+        <article>
+          <span class="flow-icon icon-lavender">02</span>
+          <div>
+            <small>EXECUTION BOUNDARY</small>
+            <h3>Graduated sandbox policy · MCP stdio on Linux/macOS/Windows</h3>
+            <p>
+              Default <code>ask</code> pauses edits, shell, and MCP. Opt into
+              auto-edit or sandbox-auto with explicit env gates. Shell and
+              trusted MCP stdio wrap in Bubblewrap / Seatbelt / AppContainer+Job
+              by default. Missing backends refuse to start unless explicit{" "}
+              <code>auto|off</code> permits fallback or no wrap.
+            </p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </article>
+        <article>
+          <span class="flow-icon icon-peach">03</span>
+          <div>
+            <small>LONG WORK</small>
+            <h3>
+              Compaction · repo map · prompt cache · parallel reads · jobs
+            </h3>
+            <p>
+              Measured compaction events, extractive <code>/map</code>,
+              provider-reported cache counters (Anthropic/OpenAI markers by
+              default), concurrent list/read/search, durable{" "}
+              <code>Prefer: respond-async</code> recovery after restart.
+            </p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </article>
+        <article>
+          <span class="flow-icon icon-lime">04</span>
+          <div>
+            <small>OPERATOR SURFACE</small>
+            <h3>Cost honesty · OAuth refresh · plugins</h3>
+            <p>
+              Pinned USD schedule when every reported turn matches; otherwise
+              unavailable, never guessed. MCP OAuth PKCE with refresh + one-shot
+              401 auto-refresh. Local Agent Plugins READY (durable links,
+              component toggles, CI fixtures); no remote marketplace claim.
+            </p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </article>
+        <article>
+          <span class="flow-icon icon-lavender">05</span>
+          <div>
+            <small>TERMINAL UI</small>
+            <h3>
+              SolidJS + OpenTUI · mint · Ctrl+P · reviews · / @ $ autocomplete
+            </h3>
+            <p>
+              Veasel-branded Solid shell on OpenTUI: mint identity, pixel
+              splash, Compose drafts (Shift+Enter), <kbd>Ctrl+P</kbd> command
+              palette, review overlays, slash / <code>@</code> path /{" "}
+              <code>$</code> skill autocomplete, MarkdownRenderable replies,
+              DiffRenderable washes, context footers, builtin + custom JSON
+              themes, and <code>VEASEL_TUI_REDUCED_MOTION</code>.
+            </p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </article>
+        <article>
+          <span class="flow-icon icon-peach">06</span>
+          <div>
+            <small>V-NATIVE RUNTIME</small>
+            <h3>Builder · SSE · json2. Performance without fake numbers</h3>
+            <p>
+              The agent core is V: string builders for hot paths, SSE for
+              resumable events, <code>json2</code> for contracts. We publish
+              process-startup microbenchmarks when measured, never invented
+              agent-quality scores or Harbor Index claims.
+            </p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            ↓
+          </span>
+        </article>
+        <article>
+          <span class="flow-icon icon-lime">07</span>
+          <div>
+            <small>NATIVE EVALS</small>
+            <h3>veasel eval · ATIF-v1.8 · pass@k and pass^k</h3>
+            <p>
+              Record trajectories with <code>veasel run --trace-file</code>,
+              then run <code>veasel eval inspect|grade|score</code> against{" "}
+              <code>agent-toolkit/eval-suite@1</code> suites. Inspect sanitized
+              traces on <a href={`${basePath}/evals/`}>Evals</a>.
+            </p>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">
+            ✦
+          </span>
+        </article>
+      </div>
     </div>
   </section>
 
   <section class="reality-band">
-    <div class="wrap reality-inner">
+    <div class="wrap-wide reality-inner">
       <div>
         <p class="kicker">READY NOW</p>
         <h2>
@@ -757,73 +878,78 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
     </div>
   </section>
 
-  <section class="start wrap section-pad" id="get-started">
-    <div class="start-copy">
-      <p class="kicker">GET STARTED</p>
-      <h2>
-        Install the standard.
-        <br />
-        <span>Connect a model.</span>
-      </h2>
-      <p>
-        {immutableRelease
-          ? "Download the verified prerelease, run /connect, and work inside your repository with approvals you can see."
-          : "Explore the product and security guides. Download links will return after an immutable release is verified."}
-      </p>
-      <div class="start-actions">
-        <a
-          class="button button-dark"
-          href={basePath + "/downloads/#desktop-installers"}
-        >
-          Get Veasel Desktop <span aria-hidden="true">→</span>
-        </a>
-        <a class="text-link" href={basePath + "/downloads/#terminal-downloads"}>
-          Get Veasel Terminal <span aria-hidden="true">↗</span>
-        </a>
-        <a class="text-link" href={`${basePath}/demo/`}>
-          Interactive walkthrough <span aria-hidden="true">↗</span>
-        </a>
-        <a class="text-link" href={`${basePath}/docs/quickstart/`}>
-          Read the quickstart <span aria-hidden="true">↗</span>
-        </a>
-        <a class="text-link" href={`${basePath}/docs/security/`}>
-          Security model <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </div>
-    <div class="install-card">
-      <div class="install-top">
-        <span class="live-dot"></span>
-        {immutableRelease
-          ? `VERIFIED PREVIEW · ${release}`
-          : `METADATA · ${release} · DOWNLOADS PAUSED`}
-      </div>
-      {immutableRelease ? (
-        <>
-          <div class="install-code">
-            <small>01&nbsp; DOWNLOAD FOR YOUR PLATFORM</small>
-            <code>veasel</code>
-            <small>02&nbsp; CONNECT A PROVIDER</small>
-            <code>/connect · paste key · pick model</code>
-            <small>03&nbsp; WORK WITH APPROVALS</small>
-            <code>/patches · /commands · /mcp · /skills</code>
-          </div>
-          <div class="install-foot">
-            V runtime · SolidJS + OpenTUI · local SQLite{" "}
-            <span aria-hidden="true">♥</span>
-          </div>
-        </>
-      ) : (
-        <p class="install-code">
-          The release tag can be inspected, but this site will not distribute
-          mutable assets.
+  <section class="band-canvas" id="get-started">
+    <div class="start wrap-wide section-pad">
+      <div class="start-copy">
+        <p class="kicker">GET STARTED</p>
+        <h2>
+          Install the standard.
+          <br />
+          <span>Connect a model.</span>
+        </h2>
+        <p>
+          {immutableRelease
+            ? "Download the verified prerelease, run /connect, and work inside your repository with approvals you can see."
+            : "Explore the product and security guides. Download links will return after an immutable release is verified."}
         </p>
-      )}
+        <div class="start-actions">
+          <a
+            class="button button-dark"
+            href={basePath + "/downloads/#desktop-installers"}
+          >
+            Get Veasel Desktop <span aria-hidden="true">→</span>
+          </a>
+          <a
+            class="text-link"
+            href={basePath + "/downloads/#terminal-downloads"}
+          >
+            Get Veasel Terminal <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href={`${basePath}/demo/`}>
+            Interactive walkthrough <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href={`${basePath}/docs/quickstart/`}>
+            Read the quickstart <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href={`${basePath}/docs/security/`}>
+            Security model <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+      <div class="install-card">
+        <div class="install-top">
+          <span class="live-dot"></span>
+          {immutableRelease
+            ? `VERIFIED PREVIEW · ${release}`
+            : `METADATA · ${release} · DOWNLOADS PAUSED`}
+        </div>
+        {immutableRelease ? (
+          <>
+            <div class="install-code">
+              <small>01&nbsp; DOWNLOAD FOR YOUR PLATFORM</small>
+              <code>veasel</code>
+              <small>02&nbsp; CONNECT A PROVIDER</small>
+              <code>/connect · paste key · pick model</code>
+              <small>03&nbsp; WORK WITH APPROVALS</small>
+              <code>/patches · /commands · /mcp · /skills</code>
+            </div>
+            <div class="install-foot">
+              V runtime · SolidJS + OpenTUI · local SQLite{" "}
+              <span aria-hidden="true">♥</span>
+            </div>
+          </>
+        ) : (
+          <p class="install-code">
+            The release tag can be inspected, but this site will not distribute
+            mutable assets.
+          </p>
+        )}
+      </div>
     </div>
   </section>
 
-  <section class="finale finale-obsidian">
-    <div class="wrap finale-inner">
+  <section class="finale-flagship">
+    <div class="wrap-wide finale-inner">
       <div class="finale-star" aria-hidden="true">
         ✳
       </div>
@@ -836,13 +962,13 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
       <div class="finale-actions">
         <a
           href={basePath + "/downloads/#desktop-installers"}
-          class="button button-amber"
+          class="button button-primary"
         >
           Download {release} <span aria-hidden="true">↓</span>
         </a>
         <a
           href="https://github.com/veasel-labs/veasel"
-          class="button button-obsidian-ghost"
+          class="button button-secondary"
         >
           Star on GitHub <span aria-hidden="true">↗</span>
         </a>

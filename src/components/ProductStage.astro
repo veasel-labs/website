@@ -94,29 +94,31 @@ const tabs = [
 ---
 
 <div class="product-stage" data-product-stage>
-  <div class="stage-glow" aria-hidden="true"></div>
-  <div
-    class="stage-tabs"
-    role="tablist"
-    aria-label="Veasel Obsidian workbench surfaces"
-  >
-    {tabs.map((tab, index) => (
-      <button
-        type="button"
-        role="tab"
-        id={`stage-tab-${tab.id}`}
-        class="stage-tab"
-        aria-selected={index === 0 ? "true" : "false"}
-        aria-controls={`stage-panel-${tab.id}`}
-        tabindex={index === 0 ? 0 : -1}
-        data-stage-tab={tab.id}
-      >
-        <span class="stage-tab-label">{tab.label}</span>
-        <span class:list={["stage-tab-badge", `badge-${tab.badgeTone}`]}>
-          {tab.badge}
-        </span>
-      </button>
-    ))}
+  <div class="stage-rail-wrap">
+    <p class="stage-rail-title">WORKBENCH SURFACES</p>
+    <div
+      class="stage-tabs"
+      role="tablist"
+      aria-label="Veasel workbench surfaces"
+    >
+      {tabs.map((tab, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`stage-tab-${tab.id}`}
+          class="stage-tab"
+          aria-selected={index === 0 ? "true" : "false"}
+          aria-controls={`stage-panel-${tab.id}`}
+          tabindex={index === 0 ? 0 : -1}
+          data-stage-tab={tab.id}
+        >
+          <span class="stage-tab-label">{tab.label}</span>
+          <span class:list={["stage-tab-badge", `badge-${tab.badgeTone}`]}>
+            {tab.badge}
+          </span>
+        </button>
+      ))}
+    </div>
   </div>
 
   <div class="stage-window">
@@ -348,9 +350,9 @@ const tabs = [
         const current = tabButtons.indexOf(button);
         if (current < 0) return;
         let next = -1;
-        if (event.key === "ArrowRight")
+        if (event.key === "ArrowRight" || event.key === "ArrowDown")
           next = (current + 1) % tabButtons.length;
-        else if (event.key === "ArrowLeft")
+        else if (event.key === "ArrowLeft" || event.key === "ArrowUp")
           next = (current - 1 + tabButtons.length) % tabButtons.length;
         else if (event.key === "Home") next = 0;
         else if (event.key === "End") next = tabButtons.length - 1;
@@ -368,73 +370,75 @@ const tabs = [
   .product-stage {
     position: relative;
     width: 100%;
-    margin-top: 34px;
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
   }
-  .stage-glow {
-    position: absolute;
-    inset: 22px 2% -26px;
-    z-index: 0;
-    border-radius: 38px;
-    background:
-      radial-gradient(
-        ellipse at 25% 20%,
-        rgba(245, 158, 11, 0.2),
-        transparent 58%
-      ),
-      radial-gradient(
-        ellipse at 75% 25%,
-        rgba(56, 189, 248, 0.18),
-        transparent 58%
-      ),
-      radial-gradient(
-        ellipse at 50% 60%,
-        rgba(16, 185, 129, 0.16),
-        transparent 68%
-      );
-    filter: blur(44px);
-    pointer-events: none;
+  .stage-rail-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--card-border);
+    background: var(--band-alt);
+    box-shadow: var(--shadow-sm);
+  }
+  .stage-rail-title {
+    margin: 2px 6px 4px;
+    color: var(--muted);
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
   .stage-tabs {
     position: relative;
     z-index: 1;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 7px;
-    margin-bottom: 18px;
+    flex-direction: column;
+    gap: 5px;
   }
   .stage-tab {
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 7px;
-    min-height: 36px;
-    padding: 0 13px;
-    border: 1px solid rgba(226, 238, 248, 0.12);
-    border-radius: 999px;
-    background: rgba(17, 21, 28, 0.9);
-    color: #94a3b8;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
     cursor: pointer;
-    font: 600 0.75rem var(--body);
+    text-align: left;
+    font: 600 0.8rem var(--body);
     transition:
       border-color 0.16s ease,
       background-color 0.16s ease,
       color 0.16s ease,
-      transform 0.16s ease,
       box-shadow 0.16s ease;
   }
   .stage-tab:hover {
-    border-color: rgba(226, 238, 248, 0.28);
-    color: #f8fafc;
-    transform: translateY(-1px);
+    background: var(--card-bg);
+    border-color: var(--card-border);
+    color: var(--ink);
   }
   .stage-tab[aria-selected="true"] {
-    border-color: rgba(245, 158, 11, 0.55);
+    border-color: var(--accent-amber-border);
+    background: var(--card-bg);
+    color: var(--ink);
+    box-shadow:
+      inset 3px 0 0 var(--accent-amber),
+      var(--shadow-sm);
+  }
+  :global(:root[data-theme="dark"]) .stage-tab[aria-selected="true"] {
     background: rgba(245, 158, 11, 0.12);
     color: #f8fafc;
-    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16);
   }
   .stage-tab:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid var(--accent-cyan);
     outline-offset: 2px;
   }
   .stage-tab-badge {
@@ -442,29 +446,28 @@ const tabs = [
     border-radius: 999px;
     font: 600 0.56rem var(--mono);
     letter-spacing: 0.06em;
+    white-space: nowrap;
   }
   .badge-emerald {
-    background: rgba(16, 185, 129, 0.14);
-    color: #3ef0a8;
+    background: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
   }
   .badge-amber {
-    background: rgba(245, 158, 11, 0.18);
-    color: #fbbf24;
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
   }
   .badge-cyan {
-    background: rgba(56, 189, 248, 0.16);
-    color: #38bdf8;
+    background: var(--accent-cyan-soft);
+    color: var(--accent-cyan);
   }
   .stage-window {
     position: relative;
     z-index: 1;
     overflow: hidden;
-    border: 1px solid rgba(226, 238, 248, 0.15);
-    border-radius: 20px;
+    border: 1px solid var(--card-border-strong);
+    border-radius: 18px;
     background: #0b0d11;
-    box-shadow:
-      0 32px 96px -18px rgba(0, 0, 0, 0.78),
-      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    box-shadow: var(--shadow-stage);
   }
   .stage-chrome {
     display: flex;
@@ -902,6 +905,29 @@ const tabs = [
     color: #94a3b8;
     font: 500 0.64rem var(--mono);
     white-space: nowrap;
+  }
+  @media (max-width: 1023px) {
+    .product-stage {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .stage-rail-title {
+      display: none;
+    }
+    .stage-tabs {
+      flex-direction: row;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .stage-tab {
+      width: auto;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+    }
+    .stage-tab[aria-selected="true"] {
+      box-shadow: var(--shadow-sm);
+    }
   }
   @media (max-width: 900px) {
     .ide-layout,

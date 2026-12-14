@@ -19,7 +19,7 @@ const metrics = [
     unit: "MB",
     accent: "amber",
     label: "Native Vulpi desktop binary",
-    detail: "vs 187.2 MB Electron baseline — 42× smaller footprint",
+    detail: "vs 187.2 MB Electron framework baseline — 42× smaller footprint",
     href: `${basePath}/docs/architecture/`,
   },
   {
@@ -42,7 +42,7 @@ const metrics = [
 ---
 
 <section class="impact-strip-shell" aria-labelledby="impact-strip-heading">
-  <div class="wrap impact-strip-inner">
+  <div class="wrap-wide impact-strip-inner">
     <div class="impact-strip-header">
       <p class="impact-eyebrow">
         <span class="impact-dot" aria-hidden="true"></span>
@@ -86,10 +86,10 @@ const metrics = [
 <style>
   .impact-strip-shell {
     position: relative;
-    background: #0b0d11;
-    border-top: 1px solid rgba(226, 238, 248, 0.08);
-    border-bottom: 1px solid rgba(226, 238, 248, 0.1);
-    color: #f8fafc;
+    width: 100%;
+    background: var(--band-alt);
+    border-bottom: 1px solid var(--card-border);
+    color: var(--ink);
     padding: 44px 0 40px;
   }
 
@@ -112,7 +112,7 @@ const metrics = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: #94a3b8;
+    color: var(--muted);
     font: 600 0.68rem var(--mono);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -122,20 +122,19 @@ const metrics = [
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #10b981;
-    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+    background: var(--accent-emerald);
+    box-shadow: 0 0 0 3px var(--accent-emerald-soft);
   }
 
   .impact-method-link {
-    color: #38bdf8;
+    color: var(--accent-cyan);
     font: 600 0.72rem var(--mono);
     text-decoration: none;
     letter-spacing: 0.02em;
-    transition: color 0.15s ease;
+    transition: opacity 0.15s ease;
   }
 
   .impact-method-link:hover {
-    color: #7dd3fc;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -143,24 +142,25 @@ const metrics = [
   .impact-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid rgba(226, 238, 248, 0.1);
-    border-radius: 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
     overflow: hidden;
-    background: rgba(226, 238, 248, 0.08);
+    background: var(--card-border);
     gap: 1px;
+    box-shadow: var(--shadow-sm);
   }
 
   .impact-cell {
     position: relative;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
     gap: 8px;
-    padding: 28px 24px 26px;
-    background: #11151c;
+    padding: 28px 26px 26px;
+    background: var(--card-bg);
     text-decoration: none;
-    transition:
-      background-color 0.18s ease,
-      transform 0.18s ease;
+    transition: background-color 0.18s ease;
   }
 
   .impact-cell::before {
@@ -168,24 +168,24 @@ const metrics = [
     position: absolute;
     inset: 0 0 auto 0;
     height: 2px;
-    opacity: 0.75;
+    opacity: 0.85;
     transition: opacity 0.18s ease;
   }
 
   .impact-accent-emerald::before {
-    background: linear-gradient(90deg, #10b981, transparent 85%);
+    background: linear-gradient(90deg, var(--accent-emerald), transparent 85%);
   }
 
   .impact-accent-amber::before {
-    background: linear-gradient(90deg, #f59e0b, transparent 85%);
+    background: linear-gradient(90deg, var(--accent-amber), transparent 85%);
   }
 
   .impact-accent-cyan::before {
-    background: linear-gradient(90deg, #38bdf8, transparent 85%);
+    background: linear-gradient(90deg, var(--accent-cyan), transparent 85%);
   }
 
   .impact-cell:hover {
-    background: #161c26;
+    background: var(--card-elevated);
   }
 
   .impact-cell:hover::before {
@@ -193,7 +193,7 @@ const metrics = [
   }
 
   .impact-cell:focus-visible {
-    outline: 2px solid #38bdf8;
+    outline: 2px solid var(--accent-cyan);
     outline-offset: -2px;
     z-index: 2;
   }
@@ -207,7 +207,7 @@ const metrics = [
 
   .impact-number {
     font-family: var(--display);
-    font-size: clamp(2.35rem, 4vw, 3.4rem);
+    font-size: clamp(2.4rem, 3.8vw, 3.45rem);
     font-weight: 800;
     line-height: 0.98;
     letter-spacing: -0.045em;
@@ -215,56 +215,57 @@ const metrics = [
   }
 
   .impact-accent-emerald .impact-number {
-    color: #3ef0a8;
+    color: var(--accent-emerald);
   }
 
   .impact-accent-amber .impact-number {
-    color: #fbbf24;
+    color: var(--accent-amber);
   }
 
   .impact-accent-cyan .impact-number {
-    color: #38bdf8;
+    color: var(--accent-cyan);
   }
 
   .impact-unit {
-    color: #cbd5e1;
+    color: var(--muted);
     font: 600 1.05rem var(--mono);
     letter-spacing: -0.02em;
   }
 
   .impact-label {
     margin: 4px 0 0;
-    color: #f1f5f9;
-    font-size: 0.92rem;
+    color: var(--ink);
+    font-size: 0.94rem;
     font-weight: 600;
     line-height: 1.35;
   }
 
   .impact-detail {
     margin: 0;
-    color: #94a3b8;
+    color: var(--muted);
     font: 400 0.74rem / 1.5 var(--mono);
   }
 
   .impact-footnote {
     margin: 0;
-    color: #94a3b8;
+    color: var(--muted);
     font-size: 0.78rem;
     line-height: 1.6;
   }
 
   .impact-footnote strong {
-    color: #cbd5e1;
+    color: var(--ink);
   }
 
   .impact-footnote code {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(226, 238, 248, 0.14);
-    color: #e2e8f0;
+    background: var(--band-tint);
+    border-color: var(--card-border);
+    color: var(--ink);
   }
 
   .impact-footnote a {
-    color: #3ef0a8;
+    color: var(--accent-emerald);
+    font-weight: 600;
     text-underline-offset: 3px;
   }
 

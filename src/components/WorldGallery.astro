@@ -37,85 +37,87 @@ const scenes = [
 ---
 
 <section
-  class="world-gallery wrap section-pad"
+  class="world-band"
   aria-labelledby="world-gallery-title"
   data-world-gallery
 >
-  <div class="world-header">
-    <div>
-      <p class="kicker">VEASEL DESKTOP · OPTIONAL WORLD</p>
-      <h2 id="world-gallery-title">
-        Two biomes.
-        <br />
-        <span>Real projects.</span>
-      </h2>
-    </div>
-    <div class="world-summary">
-      <p>
-        Every building maps to a real workspace or service. No fake activity.
-        Open World when you want a spatial map of your repositories, then drop
-        straight back into Focus with one click.
-      </p>
-      <div class="world-switcher" role="tablist" aria-label="World scenes">
-        {scenes.map((scene, index) => (
-          <button
-            type="button"
-            role="tab"
-            id={`world-tab-${scene.id}`}
-            class="world-pill"
-            aria-selected={index === 0 ? "true" : "false"}
-            aria-controls={`world-panel-${scene.id}`}
-            data-world-tab={scene.id}
-          >
-            <span>{scene.name}</span>
-            <small>{scene.tag}</small>
-          </button>
-        ))}
+  <div class="world-gallery wrap-wide section-pad">
+    <div class="world-header">
+      <div>
+        <p class="kicker">VEASEL DESKTOP · OPTIONAL WORLD</p>
+        <h2 id="world-gallery-title">
+          Two biomes.
+          <br />
+          <span>Real projects.</span>
+        </h2>
+      </div>
+      <div class="world-summary">
+        <p>
+          Every building maps to a real workspace or service. No fake activity.
+          Open World when you want a spatial map of your repositories, then drop
+          straight back into Focus with one click.
+        </p>
+        <div class="world-switcher" role="tablist" aria-label="World scenes">
+          {scenes.map((scene, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`world-tab-${scene.id}`}
+              class="world-pill"
+              aria-selected={index === 0 ? "true" : "false"}
+              aria-controls={`world-panel-${scene.id}`}
+              data-world-tab={scene.id}
+            >
+              <span>{scene.name}</span>
+              <small>{scene.tag}</small>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
-  </div>
 
-  <div class="world-stage">
-    {scenes.map((scene, index) => (
-      <figure
-        id={`world-panel-${scene.id}`}
-        role="tabpanel"
-        aria-labelledby={`world-tab-${scene.id}`}
-        class="world-figure"
-        hidden={index !== 0}
-        data-world-panel={scene.id}
-      >
-        <button
-          type="button"
-          class="world-shot-btn"
-          data-lightbox-src={scene.src}
-          data-lightbox-alt={scene.alt}
-          data-lightbox-title={`World · ${scene.name}`}
-          data-lightbox-caption={scene.summary}
-          data-lightbox-group="world-biomes"
-          aria-label={`Open full-size ${scene.name} screenshot`}
+    <div class="world-stage">
+      {scenes.map((scene, index) => (
+        <figure
+          id={`world-panel-${scene.id}`}
+          role="tabpanel"
+          aria-labelledby={`world-tab-${scene.id}`}
+          class="world-figure"
+          hidden={index !== 0}
+          data-world-panel={scene.id}
         >
-          <img
-            src={scene.src}
-            alt={scene.alt}
-            width="2880"
-            height="1800"
-            loading="eager"
-            decoding="async"
-          />
-          <span class="world-zoom-chip" aria-hidden="true">
-            Inspect full capture ↗
-          </span>
-        </button>
-        <figcaption class="world-figcaption">
-          <div>
-            <strong>{scene.name}</strong>
-            <span>{scene.tag}</span>
-          </div>
-          <p>{scene.summary}</p>
-        </figcaption>
-      </figure>
-    ))}
+          <button
+            type="button"
+            class="world-shot-btn"
+            data-lightbox-src={scene.src}
+            data-lightbox-alt={scene.alt}
+            data-lightbox-title={`World · ${scene.name}`}
+            data-lightbox-caption={scene.summary}
+            data-lightbox-group="world-biomes"
+            aria-label={`Open full-size ${scene.name} screenshot`}
+          >
+            <img
+              src={scene.src}
+              alt={scene.alt}
+              width="2880"
+              height="1800"
+              loading="eager"
+              decoding="async"
+            />
+            <span class="world-zoom-chip" aria-hidden="true">
+              Inspect full capture ↗
+            </span>
+          </button>
+          <figcaption class="world-figcaption">
+            <div>
+              <strong>{scene.name}</strong>
+              <span>{scene.tag}</span>
+            </div>
+            <p>{scene.summary}</p>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
   </div>
 </section>
 
@@ -147,6 +149,11 @@ const scenes = [
 </script>
 
 <style>
+  .world-band {
+    width: 100%;
+    background: var(--band-alt);
+    border-bottom: 1px solid var(--card-border);
+  }
   .world-header {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
@@ -216,10 +223,10 @@ const scenes = [
     color: var(--green-dark);
   }
   .world-stage {
-    border: 1px solid rgba(226, 238, 248, 0.14);
+    border: 1px solid var(--card-border-strong);
     border-radius: 18px;
     overflow: hidden;
-    background: #0b0f14;
+    background: var(--card-bg);
     box-shadow: var(--shadow-stage);
   }
   .world-figure {
@@ -267,25 +274,25 @@ const scenes = [
     gap: 16px 28px;
     align-items: center;
     padding: 18px 22px;
-    border-top: 1px solid rgba(226, 238, 248, 0.09);
-    background: #111720;
-    color: #eef4f8;
+    border-top: 1px solid var(--card-border);
+    background: var(--card-bg);
+    color: var(--ink);
   }
   .world-figcaption strong {
     display: block;
     font: 600 1.02rem var(--display);
-    color: #ffffff;
+    color: var(--ink);
   }
   .world-figcaption span {
     display: inline-block;
     margin-top: 3px;
-    color: #7ee8b7;
-    font: 500 0.6rem var(--mono);
+    color: var(--accent-emerald);
+    font: 600 0.6rem var(--mono);
     letter-spacing: 0.08em;
   }
   .world-figcaption p {
     margin: 0;
-    color: #cbd5e1;
+    color: var(--muted);
     font-size: 0.86rem;
     line-height: 1.6;
   }
