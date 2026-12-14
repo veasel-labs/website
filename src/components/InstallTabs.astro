@@ -6,9 +6,16 @@ interface Props {
   release: string;
   immutableRelease: boolean;
   linuxArchiveUrl?: string;
+  windowsArchiveUrl?: string;
 }
 
-const { basePath, release, immutableRelease, linuxArchiveUrl } = Astro.props;
+const {
+  basePath,
+  release,
+  immutableRelease,
+  linuxArchiveUrl,
+  windowsArchiveUrl,
+} = Astro.props;
 
 const linuxCmd =
   immutableRelease && linuxArchiveUrl
@@ -16,6 +23,10 @@ const linuxCmd =
     : "";
 const brewCmd = "brew tap veasel-labs/tap && brew install --cask veasel-code";
 const aurCmd = "yay -S veasel-code-bin";
+const windowsCmd =
+  immutableRelease && windowsArchiveUrl
+    ? `Invoke-WebRequest -Uri ${windowsArchiveUrl} -OutFile veasel-Windows.zip; Expand-Archive veasel-Windows.zip .`
+    : "";
 const sourceCmd =
   "git clone https://github.com/veasel-labs/veasel.git && cd veasel && v run .";
 
@@ -55,6 +66,18 @@ const tabs = [
     footnote:
       "Tracks verified prereleases via veasel-code-bin. Desktop installers live on",
     linkLabel: "Downloads",
+    linkHref: `${basePath}/downloads/#desktop-installers`,
+  },
+  {
+    id: "windows",
+    label: "Windows (.zip)",
+    badge: "ARCHIVE",
+    command: windowsCmd,
+    pausedText:
+      "Windows archive downloads are paused until an immutable release is verified.",
+    footnote:
+      "Downloads the verified Windows terminal archive. For the graphical .exe installer see",
+    linkLabel: "Desktop installers",
     linkHref: `${basePath}/downloads/#desktop-installers`,
   },
   {
@@ -177,17 +200,17 @@ const tabs = [
 
 <style>
   .install-tabs-shell {
-    width: min(760px, 100%);
-    margin: 22px auto 0;
+    width: min(820px, 100%);
+    margin: 26px auto 0;
     border: 1px solid rgba(226, 238, 248, 0.14);
     border-radius: 16px;
-    background: #0f141b;
+    background: #11151c;
     color: #eef4f8;
     text-align: left;
     overflow: hidden;
     box-shadow:
-      0 1px 2px rgba(15, 23, 42, 0.08),
-      0 20px 44px -16px rgba(15, 23, 42, 0.34);
+      0 1px 2px rgba(0, 0, 0, 0.25),
+      0 24px 56px -16px rgba(0, 0, 0, 0.65);
   }
   .install-tab-list {
     display: flex;
@@ -195,7 +218,7 @@ const tabs = [
     gap: 4px;
     padding: 8px 10px;
     border-bottom: 1px solid rgba(226, 238, 248, 0.09);
-    background: #151c25;
+    background: #171c26;
   }
   .install-tab-btn {
     display: inline-flex;
@@ -219,12 +242,12 @@ const tabs = [
     background: rgba(255, 255, 255, 0.06);
   }
   .install-tab-btn[aria-selected="true"] {
-    background: rgba(62, 240, 168, 0.12);
-    border-color: rgba(126, 232, 183, 0.38);
-    color: #ecfdf5;
+    background: rgba(245, 158, 11, 0.14);
+    border-color: rgba(245, 158, 11, 0.45);
+    color: #fef3c7;
   }
   .install-tab-btn:focus-visible {
-    outline: 2px solid #3ef0a8;
+    outline: 2px solid #38bdf8;
     outline-offset: 2px;
   }
   .install-tab-btn small {
@@ -236,8 +259,8 @@ const tabs = [
     letter-spacing: 0.06em;
   }
   .install-tab-btn[aria-selected="true"] small {
-    background: rgba(126, 232, 183, 0.18);
-    color: #7ee8b7;
+    background: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
   }
   .install-tab-panel {
     padding: 14px 16px 13px;

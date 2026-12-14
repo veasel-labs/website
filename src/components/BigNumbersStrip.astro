@@ -1,0 +1,308 @@
+---
+interface Props {
+  basePath: string;
+}
+
+const { basePath } = Astro.props;
+
+const metrics = [
+  {
+    value: "2.94",
+    unit: "ms",
+    accent: "emerald",
+    label: "Native V CLI startup (p50)",
+    detail: "14.3 MB (14.2 MiB) peak launch RSS on Linux x64 · 30 samples",
+    href: `${basePath}/benchmarks/`,
+  },
+  {
+    value: "4.4",
+    unit: "MB",
+    accent: "amber",
+    label: "Native Vulpi desktop binary",
+    detail: "vs 187.2 MB Electron baseline — 42× smaller footprint",
+    href: `${basePath}/docs/architecture/`,
+  },
+  {
+    value: "95.9",
+    unit: "µs",
+    accent: "cyan",
+    label: "Local IPC latency (p50)",
+    detail: "~4 GiB/s BinaryStore throughput on loopback daemon",
+    href: `${basePath}/docs/architecture/`,
+  },
+  {
+    value: "0",
+    unit: "",
+    accent: "emerald",
+    label: "Mandatory Electron runtimes",
+    detail: "100% local-first · fail-closed OS sandbox (3 OSes)",
+    href: `${basePath}/docs/security/`,
+  },
+];
+---
+
+<section class="impact-strip-shell" aria-labelledby="impact-strip-heading">
+  <div class="wrap impact-strip-inner">
+    <div class="impact-strip-header">
+      <p class="impact-eyebrow">
+        <span class="impact-dot" aria-hidden="true"></span>
+        MEASURED ENGINEERING · ZERO FABRICATED STATS
+      </p>
+      <h2 id="impact-strip-heading" class="sr-only">
+        Verified Veasel runtime performance metrics
+      </h2>
+      <a class="impact-method-link" href={`${basePath}/benchmarks/`}>
+        Inspect raw benchmark JSON <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+
+    <div class="impact-grid">
+      {metrics.map((metric) => (
+        <a
+          href={metric.href}
+          class:list={["impact-cell", `impact-accent-${metric.accent}`]}
+        >
+          <div class="impact-number-row">
+            <strong class="impact-number">{metric.value}</strong>
+            {metric.unit && <span class="impact-unit">{metric.unit}</span>}
+          </div>
+          <p class="impact-label">{metric.label}</p>
+          <p class="impact-detail">{metric.detail}</p>
+        </a>
+      ))}
+    </div>
+
+    <p class="impact-footnote">
+      <strong>Methodology:</strong> CLI startup &amp; RSS measured on Linux x64
+      (30 warm/cold samples, <code>RUSAGE_CHILDREN.ru_maxrss</code>). Vulpi
+      desktop footprint compares minimal native Vulpi binary vs Electron
+      reference shell; local IPC measured on loopback BinaryStore. Process speed
+      does not measure coding-task accuracy—see{" "}
+      <a href={`${basePath}/evals/`}>ATIF-v1.8 Evals</a>.
+    </p>
+  </div>
+</section>
+
+<style>
+  .impact-strip-shell {
+    position: relative;
+    background: #0b0d11;
+    border-top: 1px solid rgba(226, 238, 248, 0.08);
+    border-bottom: 1px solid rgba(226, 238, 248, 0.1);
+    color: #f8fafc;
+    padding: 44px 0 40px;
+  }
+
+  .impact-strip-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .impact-strip-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .impact-eyebrow {
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #94a3b8;
+    font: 600 0.68rem var(--mono);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .impact-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #10b981;
+    box-shadow: 0 0 10px rgba(16, 185, 129, 0.7);
+  }
+
+  .impact-method-link {
+    color: #38bdf8;
+    font: 600 0.72rem var(--mono);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.15s ease;
+  }
+
+  .impact-method-link:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid rgba(226, 238, 248, 0.1);
+    border-radius: 18px;
+    overflow: hidden;
+    background: rgba(226, 238, 248, 0.08);
+    gap: 1px;
+  }
+
+  .impact-cell {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 28px 24px 26px;
+    background: #11151c;
+    text-decoration: none;
+    transition:
+      background-color 0.18s ease,
+      transform 0.18s ease;
+  }
+
+  .impact-cell::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    opacity: 0.75;
+    transition: opacity 0.18s ease;
+  }
+
+  .impact-accent-emerald::before {
+    background: linear-gradient(90deg, #10b981, transparent 85%);
+  }
+
+  .impact-accent-amber::before {
+    background: linear-gradient(90deg, #f59e0b, transparent 85%);
+  }
+
+  .impact-accent-cyan::before {
+    background: linear-gradient(90deg, #38bdf8, transparent 85%);
+  }
+
+  .impact-cell:hover {
+    background: #161c26;
+  }
+
+  .impact-cell:hover::before {
+    opacity: 1;
+  }
+
+  .impact-cell:focus-visible {
+    outline: 2px solid #38bdf8;
+    outline-offset: -2px;
+    z-index: 2;
+  }
+
+  .impact-number-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .impact-number {
+    font-family: var(--display);
+    font-size: clamp(2.35rem, 4vw, 3.4rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .impact-accent-emerald .impact-number {
+    color: #3ef0a8;
+  }
+
+  .impact-accent-amber .impact-number {
+    color: #fbbf24;
+  }
+
+  .impact-accent-cyan .impact-number {
+    color: #38bdf8;
+  }
+
+  .impact-unit {
+    color: #cbd5e1;
+    font: 600 1.05rem var(--mono);
+    letter-spacing: -0.02em;
+  }
+
+  .impact-label {
+    margin: 4px 0 0;
+    color: #f1f5f9;
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .impact-detail {
+    margin: 0;
+    color: #94a3b8;
+    font: 400 0.74rem / 1.5 var(--mono);
+  }
+
+  .impact-footnote {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 0.78rem;
+    line-height: 1.6;
+  }
+
+  .impact-footnote strong {
+    color: #cbd5e1;
+  }
+
+  .impact-footnote code {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(226, 238, 248, 0.14);
+    color: #e2e8f0;
+  }
+
+  .impact-footnote a {
+    color: #3ef0a8;
+    text-underline-offset: 3px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 980px) {
+    .impact-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 560px) {
+    .impact-strip-shell {
+      padding: 32px 0;
+    }
+    .impact-grid {
+      grid-template-columns: 1fr;
+    }
+    .impact-cell {
+      padding: 22px 20px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .impact-cell,
+    .impact-cell::before,
+    .impact-method-link {
+      transition: none;
+    }
+  }
+</style>
