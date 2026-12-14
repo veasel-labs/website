@@ -465,11 +465,14 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
           also need exact review of the command, working directory, and timeout.
           Approved commands default to fail-closed platform sandboxes
           (Bubblewrap, Seatbelt, or Windows AppContainer+Job); missing backends
-          refuse execution unless explicit <code>auto|off</code> is selected.
-          The loopback API has no application token, so same-user processes can
-          also call its review and approval routes. Prompts, requested excerpts,
-          and tool results go to your provider. Agent Plugins support is
-          experimental and does not claim full v1.0.0 compatibility.
+          refuse execution, and unsandboxed execution on macOS/Windows requires
+          explicit <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>. The loopback
+          backend requires a bearer token on every API route except the
+          unauthenticated health probe, with Host and Origin checks in force
+          (same-user processes remain within the local trust boundary). Prompts,
+          requested excerpts, and tool results go to your provider. Agent
+          Plugins support is experimental and does not claim full v1.0.0
+          compatibility.
         </p>
         <div class="note-links">
           <a href={`${basePath}/docs/quickstart/`}>

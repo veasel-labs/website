@@ -248,3 +248,90 @@ test("includes desktop installers only when the manifest and both hash indexes a
   );
   assert.equal(verifiedPreviewRelease(candidate, verification), null);
 });
+
+test("accepts linux-x86_64.deb desktop installers shipped by Vulpi releases", () => {
+  const tag = "v0.129.2-next.0";
+  const installerNames = [
+    `veasel-desktop-${tag.slice(1)}-linux-x86_64.AppImage`,
+    `veasel-desktop-${tag.slice(1)}-linux-x86_64.deb`,
+    `veasel-desktop-${tag.slice(1)}-mac-arm64.dmg`,
+    `veasel-desktop-${tag.slice(1)}-win-x64.exe`,
+  ];
+  const installerDigest = "d".repeat(64);
+  const candidate = release(tag, {
+    assets: [
+      ...release(tag).assets,
+      ...installerNames.map((name) => ({
+        name,
+        digest: `sha256:${installerDigest}`,
+      })),
+    ],
+  });
+  const manifest = {
+    version: tag.slice(1),
+    tag,
+    source_commit: "a9047eab1a4423accabab16fada34aa14af9beb1",
+    channel: "next",
+    prerelease: true,
+    assets: [
+      ...assetNames.slice(2).map((name) => ({
+        name,
+        sha256: "a".repeat(64),
+      })),
+      ...installerNames.map((name) => ({
+        name,
+        sha256: installerDigest,
+      })),
+    ],
+    platforms: {
+      linux: {
+        desktop: {
+          status: "published",
+          ci_result: "success",
+          arch: "x86_64",
+          kind: "desktop-installer",
+          signed: false,
+          assets: installerNames.slice(0, 2),
+        },
+      },
+      macos: {
+        desktop: {
+          status: "published",
+          ci_result: "success",
+          arch: "arm64",
+          kind: "desktop-installer",
+          signed: false,
+          assets: installerNames.slice(2, 3),
+        },
+      },
+      windows: {
+        desktop: {
+          status: "published",
+          ci_result: "success",
+          arch: "x86_64",
+          kind: "desktop-installer",
+          signed: false,
+          assets: installerNames.slice(3),
+        },
+      },
+    },
+  };
+  const verification = {
+    checksums: [
+      ...assetNames.slice(2).map((name) => `${"a".repeat(64)}  ${name}`),
+      ...installerNames.map((name) => `${installerDigest}  ${name}`),
+    ].join("\n"),
+    manifest,
+    metadataDigests: {
+      SHA256SUMS: "a".repeat(64),
+      "release.json": "a".repeat(64),
+    },
+  };
+
+  const verified = verifiedPreviewRelease(candidate, verification);
+  assert.deepEqual(verified.desktop.linux.assets, installerNames.slice(0, 2));
+  assert.equal(
+    verified.assets[`veasel-desktop-${tag.slice(1)}-linux-x86_64.deb`],
+    `https://github.com/veasel-labs/veasel/releases/download/${tag}/veasel-desktop-${tag.slice(1)}-linux-x86_64.deb`,
+  );
+});

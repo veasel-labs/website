@@ -66,6 +66,8 @@ describe("Marketing claims stay declarative and honest", () => {
     assert.doesNotMatch(index, /Harbor Index score of|#\d+ on Harbor/i);
     assert.doesNotMatch(index, /v0\.43\.0|v1\.0\.0-next/);
     assert.doesNotMatch(index, /ConPTY.*(done|complete|READY)/i);
+    assert.match(index, /Vulpi/);
+    assert.doesNotMatch(index, /OPENTUI \+ ELECTRON/i);
   });
 
   it("docs hub and trust surfaces cover shipped capabilities", async () => {
