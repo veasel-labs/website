@@ -8,19 +8,47 @@ const { basePath } = Astro.props;
 const tabs = [
   {
     id: "focus",
-    label: "Desktop · Focus",
+    label: "Focus",
     badge: "ASK POLICY",
+    badgeTone: "emerald",
     windowTitle: "veasel-desktop · Focus · calc.v",
+    pill: "REAL CAPTURE",
     src: `${basePath}/screenshots/desktop-focus-session.webp`,
     alt: "Veasel Desktop Focus workspace showing a coding session fixing a subtraction bug in calc.v under the ask execution policy",
     caption:
       "Active Focus thread fixing calc.v. File edits wait for explicit approval under the ask execution policy.",
   },
   {
+    id: "code-ide",
+    label: "Code IDE",
+    badge: "IN PROGRESS",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · Code IDE · active roadmap preview",
+    pill: "IN PROGRESS",
+    src: "",
+    alt: "",
+    caption:
+      "Native Vulpi Code IDE & LSP workspace surface — currently in active development on the roadmap (not yet shipped as GA).",
+  },
+  {
+    id: "mission-control",
+    label: "Mission Control",
+    badge: "MULTI-AGENT",
+    badgeTone: "cyan",
+    windowTitle: "veasel-desktop · Mission Control · CoW worktrees",
+    pill: "WORKBENCH PREVIEW",
+    src: "",
+    alt: "",
+    caption:
+      "Triage parallel /teamwork sessions across Claude Code, Codex, OpenCode, and Muse in isolated CoW worktrees with one approval queue.",
+  },
+  {
     id: "cozy",
-    label: "World · Cozy Valley",
-    badge: "37 PLACES",
+    label: "World",
+    badge: "COZY VALLEY",
+    badgeTone: "emerald",
     windowTitle: "veasel-desktop · World · Cozy Valley",
+    pill: "REAL CAPTURE",
     src: `${basePath}/screenshots/desktop-world-cozy.webp`,
     alt: "Veasel Desktop Cozy Valley top-down pixel-art World with a river, wooden bridge, Library building, trees, and cottages mapped to real repositories",
     caption:
@@ -28,60 +56,50 @@ const tabs = [
   },
   {
     id: "cyberpunk",
-    label: "World · Cyberpunk City",
-    badge: "NIGHT SKIN",
+    label: "World · Night",
+    badge: "CYBERPUNK",
+    badgeTone: "cyan",
     windowTitle: "veasel-desktop · World · Cyberpunk City",
+    pill: "REAL CAPTURE",
     src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
     alt: "Veasel Desktop Cyberpunk City pixel-art World skin with neon towers and glowing foliage representing local workspaces",
     caption:
       "Cyberpunk City World skin. Neon towers and glowing foliage map the same 37 local destinations.",
   },
   {
-    id: "interior",
-    label: "World · Interior",
-    badge: "COTTAGE",
-    windowTitle: "veasel-desktop · World · .ai-workspace interior",
-    src: `${basePath}/screenshots/desktop-world-interior.webp`,
-    alt: "Inside the .ai-workspace cottage interior in Veasel World with pixel characters, an overview bulletin board, and a workstation desk",
-    caption:
-      "Step inside any repository cottage to inspect its overview board, attention state, and local session desk.",
-  },
-  {
     id: "providers",
     label: "Providers",
     badge: "5 CLIs",
+    badgeTone: "emerald",
     windowTitle: "veasel-desktop · Providers",
+    pill: "REAL CAPTURE",
     src: `${basePath}/screenshots/desktop-providers.webp`,
     alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent",
     caption:
       "Live local CLI inspection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent.",
   },
   {
-    id: "setup",
-    label: "Session Setup",
-    badge: "PERMISSIONS",
-    windowTitle: "veasel-desktop · New Focus Session",
-    src: `${basePath}/screenshots/desktop-focus-setup.webp`,
-    alt: "Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents",
-    caption:
-      "Choose a repository folder, lock execution policy to Ask before changes, and pick a verified runner before turn one.",
-  },
-  {
     id: "terminal",
-    label: "Terminal · TUI",
+    label: "Obsidian TUI",
     badge: "OPENTUI",
+    badgeTone: "emerald",
     windowTitle: "veasel · SolidJS + OpenTUI",
+    pill: "HTML TUI PREVIEW",
     src: "",
     alt: "",
     caption:
-      "Keyboard-first terminal client built with SolidJS + OpenTUI. Same local runtime and approval queue.",
+      "Keyboard-first terminal client built with SolidJS + OpenTUI. Same local V runtime and approval queue.",
   },
 ];
 ---
 
 <div class="product-stage" data-product-stage>
   <div class="stage-glow" aria-hidden="true"></div>
-  <div class="stage-tabs" role="tablist" aria-label="Veasel product surfaces">
+  <div
+    class="stage-tabs"
+    role="tablist"
+    aria-label="Veasel Obsidian workbench surfaces"
+  >
     {tabs.map((tab, index) => (
       <button
         type="button"
@@ -94,7 +112,9 @@ const tabs = [
         data-stage-tab={tab.id}
       >
         <span class="stage-tab-label">{tab.label}</span>
-        <span class="stage-tab-badge">{tab.badge}</span>
+        <span class:list={["stage-tab-badge", `badge-${tab.badgeTone}`]}>
+          {tab.badge}
+        </span>
       </button>
     ))}
   </div>
@@ -109,7 +129,9 @@ const tabs = [
       <span class="stage-window-title" data-stage-title>
         {tabs[0].windowTitle}
       </span>
-      <span class="stage-dpi-pill">REAL CAPTURE</span>
+      <span class="stage-dpi-pill" data-stage-pill>
+        {tabs[0].pill}
+      </span>
     </div>
 
     <div class="stage-panels">
@@ -125,6 +147,130 @@ const tabs = [
           {tab.id === "terminal" ? (
             <div class="stage-tui-wrap">
               <slot name="tui" />
+            </div>
+          ) : tab.id === "code-ide" ? (
+            <div
+              class="workbench-mock workbench-ide"
+              aria-label="In-progress preview of the native Vulpi Code IDE and LSP workspace"
+            >
+              <div class="mock-banner mock-banner-amber">
+                <span class="mock-badge-amber">IN PROGRESS · ROADMAP</span>
+                <span>
+                  Native Code IDE &amp; LSP workspace integration is actively
+                  being built in Vulpi. Track milestones on the{" "}
+                  <a href={`${basePath}/docs/roadmap/`}>roadmap →</a>
+                </span>
+              </div>
+              <div class="ide-layout">
+                <aside class="ide-tree" aria-label="Workspace file tree">
+                  <div class="ide-pane-title">WORKSPACE · veasel</div>
+                  <div class="ide-tree-item">▾ src/runtime/</div>
+                  <div class="ide-tree-item is-active">
+                    &nbsp;&nbsp;● sandbox_policy.v
+                  </div>
+                  <div class="ide-tree-item">&nbsp;&nbsp;○ cow_worktree.v</div>
+                  <div class="ide-tree-item">&nbsp;&nbsp;○ event_bus.v</div>
+                  <div class="ide-tree-item">▾ src/eval/</div>
+                  <div class="ide-tree-item">&nbsp;&nbsp;○ atif_scorer.v</div>
+                </aside>
+                <div class="ide-editor">
+                  <div class="ide-tabs">
+                    <span class="ide-tab is-active">sandbox_policy.v</span>
+                    <span class="ide-tab">Diff · +8 -2</span>
+                    <span class="ide-lsp-pill">vls · 0 errors</span>
+                  </div>
+                  <pre class="ide-code"><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(env_mode <span class="ty">string</span>) !SandboxMode &#123;
+<span class="ln">42</span>     <span class="cm">// Fail-closed default across Linux, macOS, and Windows</span>
+<span class="ln diff-del">43</span> <span class="diff-del">-   if env_mode == '' &#123; return .auto &#125;</span>
+<span class="ln diff-add">44</span> <span class="diff-add">+   if env_mode == '' &#123; return .require &#125;</span>
+<span class="ln">45</span>     <span class="kw">return match</span> env_mode &#123;
+<span class="ln">46</span>         <span class="str">'require'</span> &#123; .require &#125;
+<span class="ln">47</span>         <span class="str">'auto'</span>    &#123; .auto &#125;
+<span class="ln">48</span>         <span class="str">'off'</span>     &#123; .off &#125;
+<span class="ln">49</span>         <span class="kw">else</span>      &#123; <span class="kw">error</span>(<span class="str">'invalid VEASEL_MCP_STDIO_SANDBOX'</span>) &#125;
+<span class="ln">50</span>     &#125;
+<span class="ln">51</span> &#125;</code></pre>
+                </div>
+                <aside class="ide-inspector">
+                  <div class="ide-pane-title">APPROVAL GATE</div>
+                  <div class="ide-gate-card">
+                    <span class="gate-status">WAITING · ASK MODE</span>
+                    <strong>1 file patch · sandbox_policy.v</strong>
+                    <p>
+                      Enforces fail-closed <code>require</code> when{" "}
+                      <code>VEASEL_MCP_STDIO_SANDBOX</code> is unset.
+                    </p>
+                    <div class="gate-actions" aria-hidden="true">
+                      <span class="gate-btn-approve">Approve [a]</span>
+                      <span class="gate-btn-reject">Reject [x]</span>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          ) : tab.id === "mission-control" ? (
+            <div
+              class="workbench-mock workbench-mission"
+              aria-label="Preview of Veasel Mission Control multi-harness orchestration view"
+            >
+              <div class="mission-topbar">
+                <div>
+                  <span class="mission-kicker">
+                    MISSION CONTROL · /TEAMWORK
+                  </span>
+                  <strong>
+                    3 Isolated CoW Worktrees · 1 Local Approval Queue
+                  </strong>
+                </div>
+                <span class="mission-cost">Pinned cost · $0.14</span>
+              </div>
+              <div class="mission-grid">
+                <div class="mission-lane">
+                  <div class="mission-lane-head">
+                    <span class="lane-dot lane-emerald"></span>
+                    <strong>wt-sandbox-audit</strong>
+                    <small>Claude Code · ASK</small>
+                  </div>
+                  <p>
+                    Verified Bubblewrap &amp; Seatbelt profiles across 14 MCP
+                    stdio test cases.
+                  </p>
+                  <div class="mission-meta">
+                    <span>✓ 14/14 tests</span>
+                    <span class="meta-amber">1 patch awaiting review</span>
+                  </div>
+                </div>
+                <div class="mission-lane">
+                  <div class="mission-lane-head">
+                    <span class="lane-dot lane-cyan"></span>
+                    <strong>wt-atif-scorer</strong>
+                    <small>OpenAI Codex · AUTO-EDIT</small>
+                  </div>
+                  <p>
+                    Running <code>veasel eval score</code> on sanitized{" "}
+                    <code>ATIF-v1.8</code> trajectory batch.
+                  </p>
+                  <div class="mission-meta">
+                    <span>SSE streaming</span>
+                    <span class="meta-cyan">pass@k · OTel export</span>
+                  </div>
+                </div>
+                <div class="mission-lane">
+                  <div class="mission-lane-head">
+                    <span class="lane-dot lane-amber"></span>
+                    <strong>wt-vulpi-ipc</strong>
+                    <small>OpenCode · SANDBOX-AUTO</small>
+                  </div>
+                  <p>
+                    Benchmarking BinaryStore loopback frames (95.9 µs p50) with
+                    shadow checkpoint active.
+                  </p>
+                  <div class="mission-meta">
+                    <span>Checkpoint #12</span>
+                    <span class="meta-emerald">0 failures</span>
+                  </div>
+                </div>
+              </div>
             </div>
           ) : (
             <button
@@ -170,7 +316,7 @@ const tabs = [
     const panels = Array.from(stage.querySelectorAll("[data-stage-panel]"));
     const titleEl = stage.querySelector("[data-stage-title]");
     const captionEl = stage.querySelector("[data-stage-caption]");
-    const dpiEl = stage.querySelector(".stage-dpi-pill");
+    const pillEl = stage.querySelector("[data-stage-pill]");
 
     const activate = (id, { focus = false } = {}) => {
       const meta = tabs.find((item) => item.id === id);
@@ -187,9 +333,9 @@ const tabs = [
       }
       if (titleEl) titleEl.textContent = meta.windowTitle;
       if (captionEl) captionEl.textContent = meta.caption;
-      if (dpiEl) {
-        dpiEl.textContent =
-          id === "terminal" ? "HTML TUI PREVIEW" : "REAL CAPTURE";
+      if (pillEl) {
+        pillEl.textContent = meta.pill;
+        pillEl.classList.toggle("is-amber", meta.id === "code-ide");
       }
     };
 
@@ -222,20 +368,30 @@ const tabs = [
   .product-stage {
     position: relative;
     width: 100%;
-    margin-top: 28px;
+    margin-top: 34px;
   }
   .stage-glow {
     position: absolute;
-    inset: 24px 4% -22px;
+    inset: 22px 2% -26px;
     z-index: 0;
-    border-radius: 36px;
-    background: radial-gradient(
-      ellipse at 50% 24%,
-      color-mix(in srgb, var(--green) 20%, transparent),
-      color-mix(in srgb, var(--amber) 10%, transparent) 55%,
-      transparent 78%
-    );
-    filter: blur(36px);
+    border-radius: 38px;
+    background:
+      radial-gradient(
+        ellipse at 25% 20%,
+        rgba(245, 158, 11, 0.2),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse at 75% 25%,
+        rgba(56, 189, 248, 0.18),
+        transparent 58%
+      ),
+      radial-gradient(
+        ellipse at 50% 60%,
+        rgba(16, 185, 129, 0.16),
+        transparent 68%
+      );
+    filter: blur(44px);
     pointer-events: none;
   }
   .stage-tabs {
@@ -244,22 +400,21 @@ const tabs = [
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 6px;
-    margin-bottom: 16px;
+    gap: 7px;
+    margin-bottom: 18px;
   }
   .stage-tab {
     display: inline-flex;
     align-items: center;
     gap: 7px;
     min-height: 36px;
-    padding: 0 12px;
-    border: 1px solid var(--line);
+    padding: 0 13px;
+    border: 1px solid rgba(226, 238, 248, 0.12);
     border-radius: 999px;
-    background: var(--surface);
-    color: var(--muted);
+    background: rgba(17, 21, 28, 0.9);
+    color: #94a3b8;
     cursor: pointer;
-    font: 600 0.74rem var(--body);
-    box-shadow: var(--shadow-sm);
+    font: 600 0.75rem var(--body);
     transition:
       border-color 0.16s ease,
       background-color 0.16s ease,
@@ -268,48 +423,57 @@ const tabs = [
       box-shadow 0.16s ease;
   }
   .stage-tab:hover {
-    border-color: var(--line-strong);
-    color: var(--ink);
+    border-color: rgba(226, 238, 248, 0.28);
+    color: #f8fafc;
     transform: translateY(-1px);
   }
   .stage-tab[aria-selected="true"] {
-    border-color: var(--green-dark);
-    background: var(--mint);
-    color: var(--green-dark);
-    box-shadow: 0 4px 14px color-mix(in srgb, var(--green) 16%, transparent);
+    border-color: rgba(245, 158, 11, 0.55);
+    background: rgba(245, 158, 11, 0.12);
+    color: #f8fafc;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.16);
   }
   .stage-tab:focus-visible {
-    outline: 2px solid var(--green);
+    outline: 2px solid #38bdf8;
     outline-offset: 2px;
   }
   .stage-tab-badge {
-    padding: 2px 6px;
+    padding: 2px 7px;
     border-radius: 999px;
-    background: color-mix(in srgb, var(--ink) 7%, transparent);
     font: 600 0.56rem var(--mono);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
-  .stage-tab[aria-selected="true"] .stage-tab-badge {
-    background: color-mix(in srgb, var(--green-dark) 14%, transparent);
-    color: var(--green-dark);
+  .badge-emerald {
+    background: rgba(16, 185, 129, 0.14);
+    color: #3ef0a8;
+  }
+  .badge-amber {
+    background: rgba(245, 158, 11, 0.18);
+    color: #fbbf24;
+  }
+  .badge-cyan {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
   }
   .stage-window {
     position: relative;
     z-index: 1;
     overflow: hidden;
-    border: 1px solid rgba(226, 238, 248, 0.14);
-    border-radius: 18px;
-    background: #0b0f14;
-    box-shadow: var(--shadow-stage);
+    border: 1px solid rgba(226, 238, 248, 0.15);
+    border-radius: 20px;
+    background: #0b0d11;
+    box-shadow:
+      0 32px 96px -18px rgba(0, 0, 0, 0.78),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
   }
   .stage-chrome {
     display: flex;
     align-items: center;
     gap: 12px;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0 16px;
     border-bottom: 1px solid rgba(226, 238, 248, 0.09);
-    background: #111720;
+    background: #11151c;
   }
   .stage-dots {
     display: flex;
@@ -322,10 +486,10 @@ const tabs = [
     background: #ff6b6b;
   }
   .stage-dots span:nth-child(2) {
-    background: #f0b860;
+    background: #f59e0b;
   }
   .stage-dots span:nth-child(3) {
-    background: #3ef0a8;
+    background: #10b981;
   }
   .stage-window-title {
     color: #cbd5e1;
@@ -336,17 +500,22 @@ const tabs = [
   }
   .stage-dpi-pill {
     margin-left: auto;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
-    border: 1px solid rgba(62, 240, 168, 0.25);
-    background: rgba(62, 240, 168, 0.1);
-    color: #7ee8b7;
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    background: rgba(16, 185, 129, 0.12);
+    color: #3ef0a8;
     font: 600 0.58rem var(--mono);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     white-space: nowrap;
   }
+  .stage-dpi-pill.is-amber {
+    border-color: rgba(245, 158, 11, 0.45);
+    background: rgba(245, 158, 11, 0.14);
+    color: #fbbf24;
+  }
   .stage-panels {
-    background: #090c10;
+    background: #0b0d11;
   }
   .stage-panel[hidden] {
     display: none;
@@ -370,7 +539,7 @@ const tabs = [
     width: 100%;
     padding: 0;
     border: 0;
-    background: #090c10;
+    background: #0b0d11;
     cursor: zoom-in;
     text-align: left;
   }
@@ -382,18 +551,18 @@ const tabs = [
     object-fit: cover;
   }
   .stage-shot-button:focus-visible {
-    outline: 3px solid var(--green);
+    outline: 3px solid #38bdf8;
     outline-offset: -3px;
   }
   .shot-zoom-badge {
     position: absolute;
     right: 16px;
     bottom: 16px;
-    padding: 7px 13px;
-    border: 1px solid rgba(126, 232, 183, 0.36);
+    padding: 7px 14px;
+    border: 1px solid rgba(56, 189, 248, 0.4);
     border-radius: 999px;
-    background: rgba(9, 12, 16, 0.86);
-    color: #ecfdf5;
+    background: rgba(11, 13, 17, 0.88);
+    color: #f8fafc;
     font: 600 0.68rem var(--mono);
     backdrop-filter: blur(8px);
     transition:
@@ -402,11 +571,299 @@ const tabs = [
   }
   .stage-shot-button:hover .shot-zoom-badge {
     transform: translateY(-2px);
-    border-color: #7ee8b7;
+    border-color: #fbbf24;
   }
+
+  /* Obsidian Workbench Previews (Code IDE IN PROGRESS & Mission Control) */
+  .workbench-mock {
+    min-height: 440px;
+    padding: 18px;
+    background: #0b0d11;
+    color: #e2e8f0;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mock-banner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+  }
+  .mock-banner-amber {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid rgba(245, 158, 11, 0.34);
+    color: #fde68a;
+  }
+  .mock-banner-amber a {
+    color: #fbbf24;
+    font-weight: 600;
+  }
+  .mock-badge-amber {
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #f59e0b;
+    color: #0b0d11;
+    font: 700 0.62rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+  .ide-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr) 240px;
+    gap: 12px;
+  }
+  .ide-tree,
+  .ide-editor,
+  .ide-inspector {
+    border-radius: 12px;
+    border: 1px solid rgba(226, 238, 248, 0.09);
+    background: #11151c;
+    overflow: hidden;
+  }
+  .ide-pane-title {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(226, 238, 248, 0.08);
+    color: #94a3b8;
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.1em;
+  }
+  .ide-tree-item {
+    padding: 7px 12px;
+    color: #94a3b8;
+    font: 500 0.74rem var(--mono);
+  }
+  .ide-tree-item.is-active {
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    font-weight: 600;
+  }
+  .ide-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-bottom: 1px solid rgba(226, 238, 248, 0.08);
+    background: #0e1218;
+  }
+  .ide-tab {
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: #94a3b8;
+    font: 500 0.7rem var(--mono);
+  }
+  .ide-tab.is-active {
+    background: #171c26;
+    color: #f8fafc;
+  }
+  .ide-lsp-pill {
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    color: #3ef0a8;
+    font: 600 0.62rem var(--mono);
+  }
+  .ide-code {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font: 500 0.76rem / 1.7 var(--mono);
+    color: #cbd5e1;
+  }
+  .ide-code .ln {
+    display: inline-block;
+    width: 24px;
+    color: #475569;
+    user-select: none;
+  }
+  .ide-code .kw {
+    color: #38bdf8;
+  }
+  .ide-code .fn {
+    color: #fbbf24;
+  }
+  .ide-code .ty {
+    color: #3ef0a8;
+  }
+  .ide-code .cm {
+    color: #64748b;
+  }
+  .ide-code .str {
+    color: #fde68a;
+  }
+  .ide-code .diff-del {
+    color: #fca5a5;
+    background: rgba(239, 68, 68, 0.14);
+  }
+  .ide-code .diff-add {
+    color: #6ee7b7;
+    background: rgba(16, 185, 129, 0.14);
+  }
+  .ide-gate-card {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .gate-status {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.16);
+    color: #fbbf24;
+    font: 600 0.6rem var(--mono);
+  }
+  .ide-gate-card strong {
+    font-size: 0.85rem;
+    color: #f8fafc;
+  }
+  .ide-gate-card p {
+    margin: 0;
+    font-size: 0.76rem;
+    line-height: 1.5;
+    color: #94a3b8;
+  }
+  .ide-gate-card code {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(226, 238, 248, 0.14);
+    color: #e2e8f0;
+  }
+  .gate-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 6px;
+  }
+  .gate-btn-approve {
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: #10b981;
+    color: #0b0d11;
+    font: 700 0.68rem var(--mono);
+  }
+  .gate-btn-reject {
+    padding: 5px 10px;
+    border-radius: 7px;
+    border: 1px solid rgba(226, 238, 248, 0.16);
+    color: #cbd5e1;
+    font: 600 0.68rem var(--mono);
+  }
+
+  /* Mission Control Preview */
+  .mission-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 16px;
+    border-radius: 12px;
+    background: #11151c;
+    border: 1px solid rgba(226, 238, 248, 0.09);
+  }
+  .mission-kicker {
+    display: block;
+    color: #38bdf8;
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.12em;
+    margin-bottom: 3px;
+  }
+  .mission-topbar strong {
+    color: #f8fafc;
+    font-size: 0.94rem;
+  }
+  .mission-cost {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14);
+    border: 1px solid rgba(16, 185, 129, 0.34);
+    color: #3ef0a8;
+    font: 600 0.68rem var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  .mission-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .mission-lane {
+    padding: 16px;
+    border-radius: 12px;
+    background: #11151c;
+    border: 1px solid rgba(226, 238, 248, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .mission-lane-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lane-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+  .lane-emerald {
+    background: #10b981;
+  }
+  .lane-cyan {
+    background: #38bdf8;
+  }
+  .lane-amber {
+    background: #f59e0b;
+  }
+  .mission-lane-head strong {
+    color: #f8fafc;
+    font: 600 0.8rem var(--mono);
+  }
+  .mission-lane-head small {
+    width: 100%;
+    color: #94a3b8;
+    font: 500 0.66rem var(--mono);
+  }
+  .mission-lane p {
+    margin: 0;
+    color: #cbd5e1;
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+  .mission-lane code {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(226, 238, 248, 0.14);
+    color: #e2e8f0;
+  }
+  .mission-meta {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid rgba(226, 238, 248, 0.08);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    font: 600 0.66rem var(--mono);
+    color: #94a3b8;
+  }
+  .meta-amber {
+    color: #fbbf24;
+  }
+  .meta-cyan {
+    color: #38bdf8;
+  }
+  .meta-emerald {
+    color: #3ef0a8;
+  }
+
   .stage-tui-wrap {
     padding: 0;
-    background: #090c10;
+    background: #0b0d11;
   }
   .stage-tui-wrap :global(.tui-preview) {
     width: 100%;
@@ -419,7 +876,7 @@ const tabs = [
     display: none;
   }
   .stage-tui-wrap :global(.tui-titlebar) {
-    background: #0f141b;
+    background: #11151c;
     min-height: 38px;
   }
   .stage-tui-wrap :global(.tui-screen) {
@@ -432,7 +889,7 @@ const tabs = [
     gap: 16px;
     padding: 13px 18px;
     border-top: 1px solid rgba(226, 238, 248, 0.09);
-    background: #111720;
+    background: #11151c;
   }
   .stage-caption {
     margin: 0;
@@ -446,25 +903,14 @@ const tabs = [
     font: 500 0.64rem var(--mono);
     white-space: nowrap;
   }
-  :global(:root[data-theme="dark"]) .stage-tab {
-    background: var(--surface);
-    border-color: var(--line);
-    box-shadow: none;
-  }
-  :global(:root[data-theme="dark"]) .stage-tab[aria-selected="true"] {
-    background: rgba(62, 240, 168, 0.12);
-    border-color: rgba(126, 232, 183, 0.45);
-    color: #7ee8b7;
-  }
-  :global(:root[data-theme="dark"])
-    .stage-tab[aria-selected="true"]
-    .stage-tab-badge {
-    background: rgba(126, 232, 183, 0.16);
-    color: #7ee8b7;
-  }
-  :global(:root[data-theme="dark"]) .stage-window {
-    border-color: rgba(226, 238, 248, 0.12);
-    box-shadow: 0 32px 90px rgba(0, 0, 0, 0.68);
+  @media (max-width: 900px) {
+    .ide-layout,
+    .mission-grid {
+      grid-template-columns: 1fr;
+    }
+    .ide-tree {
+      display: none;
+    }
   }
   @media (max-width: 720px) {
     .stage-tabs {

@@ -2814,6 +2814,240 @@ pre {
   }
 }
 
+/* ── Veasel Obsidian Flagship Launch Theme ───────────────────────── */
+
+.hero-obsidian {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse 72% 48% at 50% -6%,
+      rgba(245, 158, 11, 0.16),
+      transparent 66%
+    ),
+    radial-gradient(
+      ellipse 52% 42% at 15% 18%,
+      rgba(56, 189, 248, 0.13),
+      transparent 62%
+    ),
+    radial-gradient(
+      ellipse 50% 44% at 85% 22%,
+      rgba(16, 185, 129, 0.12),
+      transparent 64%
+    ),
+    #0b0d11;
+  color: #f8fafc;
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+
+.hero-grid-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(226, 238, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(226, 238, 248, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(
+    ellipse 85% 68% at 50% 24%,
+    #000 35%,
+    transparent 100%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 68% at 50% 24%,
+    #000 35%,
+    transparent 100%
+  );
+}
+
+.hero-obsidian .hero {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-obsidian-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.36);
+  background: rgba(17, 21, 28, 0.88);
+  color: #fde68a;
+  font: 600 0.69rem var(--mono);
+  letter-spacing: 0.1em;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+.hero-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.85);
+}
+
+.hero-monumental {
+  margin: 18px auto 0;
+  max-width: 1020px;
+  font-family: var(--display);
+  font-size: clamp(2.85rem, 6.4vw, 5.25rem);
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  color: #f8fafc;
+}
+
+.hero-eyebrow-line {
+  display: block;
+  margin-bottom: 10px;
+  color: #94a3b8;
+  font-size: clamp(0.88rem, 1.4vw, 1.08rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-family: var(--mono);
+}
+
+.hero-gradient-accent {
+  background: linear-gradient(
+    95deg,
+    #fbbf24 0%,
+    #f59e0b 32%,
+    #38bdf8 72%,
+    #3ef0a8 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-text-obsidian {
+  max-width: 780px;
+  margin: 22px auto 0;
+  color: #cbd5e1;
+  font-size: clamp(1rem, 1.55vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.hero-text-obsidian strong {
+  color: #f8fafc;
+}
+
+.hero-text-obsidian code {
+  background: rgba(56, 189, 248, 0.12);
+  border-color: rgba(56, 189, 248, 0.3);
+  color: #7dd3fc;
+}
+
+.button-amber {
+  background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+  color: #0b0d11;
+  border: 1px solid rgba(251, 191, 36, 0.85);
+  font-weight: 700;
+  box-shadow:
+    0 12px 32px -10px rgba(245, 158, 11, 0.55),
+    0 1px 0 rgba(255, 255, 255, 0.35) inset;
+}
+
+.button-amber:hover {
+  background: linear-gradient(135deg, #fbbf24 0%, #fde68a 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 16px 38px -10px rgba(245, 158, 11, 0.7);
+}
+
+.button-obsidian-ghost {
+  background: rgba(17, 21, 28, 0.85);
+  color: #f8fafc;
+  border: 1px solid rgba(226, 238, 248, 0.22);
+}
+
+.button-obsidian-ghost:hover {
+  background: #171c26;
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #f8fafc;
+  transform: translateY(-1px);
+}
+
+.hero-eval-obsidian {
+  color: #38bdf8;
+}
+
+.hero-eval-obsidian:hover {
+  color: #7dd3fc;
+}
+
+.hero-meta-obsidian {
+  color: #94a3b8;
+}
+
+.hero-proof-obsidian {
+  margin-top: 22px;
+}
+
+.hero-proof-obsidian .proof-pill {
+  background: rgba(17, 21, 28, 0.9);
+  border-color: rgba(226, 238, 248, 0.12);
+  color: #cbd5e1;
+  box-shadow: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-proof-obsidian .proof-pill strong {
+  color: #3ef0a8;
+  font-variant-numeric: tabular-nums;
+}
+
+.hero-proof-obsidian .proof-pill span {
+  color: #94a3b8;
+}
+
+.hero-proof-obsidian .proof-pill:hover {
+  border-color: rgba(56, 189, 248, 0.45);
+  background: #171c26;
+}
+
+.finale-obsidian {
+  background:
+    radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      rgba(245, 158, 11, 0.15),
+      transparent 65%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 50% 100%,
+      rgba(16, 185, 129, 0.12),
+      transparent 65%
+    ),
+    #0b0d11;
+  border-top: 1px solid rgba(226, 238, 248, 0.1);
+}
+
+.finale-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+@media (max-width: 640px) {
+  .hero-obsidian {
+    padding-top: 18px;
+    padding-bottom: 44px;
+  }
+  .hero-obsidian-pill {
+    font-size: 0.6rem;
+    padding: 6px 12px;
+  }
+  .hero-monumental {
+    font-size: clamp(2.15rem, 9.5vw, 3rem);
+    line-height: 1.03;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
