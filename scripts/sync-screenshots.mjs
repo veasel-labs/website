@@ -33,6 +33,8 @@ export const SLOT_ALIASES = Object.freeze({
   "desktop-focus": "desktop-focus-session",
   "desktop-focus-obsidian": "desktop-focus-session",
   "focus-obsidian": "desktop-focus-session",
+  "desktop-focus-daylight": "desktop-focus-daylight",
+  "focus-daylight": "desktop-focus-daylight",
   "desktop-focus-session-light": "desktop-focus-session-light",
   "focus-session-light": "desktop-focus-session-light",
   "focus-light": "desktop-focus-session-light",
@@ -46,6 +48,8 @@ export const SLOT_ALIASES = Object.freeze({
   "focus-composer": "desktop-focus-setup",
   "desktop-composer": "desktop-focus-setup",
   "desktop-code": "desktop-code",
+  "desktop-code-obsidian": "desktop-code",
+  "code-obsidian": "desktop-code",
   code: "desktop-code",
   "code-ide": "desktop-code",
   "desktop-code-ide": "desktop-code",
@@ -56,6 +60,8 @@ export const SLOT_ALIASES = Object.freeze({
   "desktop-code-dark": "desktop-code-dark",
   "code-dark": "desktop-code-dark",
   "desktop-mission-control": "desktop-mission-control",
+  "desktop-mission-control-obsidian": "desktop-mission-control",
+  "mission-control-obsidian": "desktop-mission-control",
   "mission-control": "desktop-mission-control",
   mission: "desktop-mission-control",
   "desktop-mission-control-light": "desktop-mission-control-light",
@@ -77,7 +83,11 @@ export const SLOT_ALIASES = Object.freeze({
   interior: "desktop-world-interior",
   "cottage-interior": "desktop-world-interior",
   "desktop-interior": "desktop-world-interior",
+  "desktop-world-obsidian": "desktop-world-obsidian",
+  "world-obsidian": "desktop-world-obsidian",
   "desktop-providers": "desktop-providers",
+  "desktop-providers-obsidian": "desktop-providers",
+  "providers-obsidian": "desktop-providers",
   providers: "desktop-providers",
   "desktop-providers-light": "desktop-providers-light",
   "providers-light": "desktop-providers-light",
@@ -154,20 +164,24 @@ export function validateManifest(raw) {
   ) {
     throw new Error("Manifest captured_at must be a valid ISO timestamp");
   }
-  if (!Array.isArray(raw.files) || raw.files.length === 0) {
-    throw new Error("Manifest files must be a non-empty array");
+  const rawEntries = Object.hasOwn(raw, "files") ? raw.files : raw.screenshots;
+  if (!Array.isArray(rawEntries) || rawEntries.length === 0) {
+    throw new Error("Manifest files/screenshots must be a non-empty array");
   }
 
   const seenSlots = new Set();
   const seenTargets = new Set();
-  const normalizedFiles = raw.files.map((entry, index) => {
+  const normalizedFiles = rawEntries.map((entry, index) => {
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
       throw new Error(`Manifest files[${index}] must be an object`);
     }
-    const ext = assertSafeFilename(entry.name);
+    const entryName = Object.hasOwn(entry, "name")
+      ? entry.name
+      : entry.filename;
+    const ext = assertSafeFilename(entryName);
     if (typeof entry.sha256 !== "string" || !SHA256_RE.test(entry.sha256)) {
       throw new Error(
-        `Manifest files[${index}] (${entry.name}) has invalid sha256`,
+        `Manifest files[${index}] (${entryName}) has invalid sha256`,
       );
     }
     if (
@@ -176,7 +190,7 @@ export function validateManifest(raw) {
       entry.width > 32768
     ) {
       throw new Error(
-        `Manifest files[${index}] (${entry.name}) has invalid width`,
+        `Manifest files[${index}] (${entryName}) has invalid width`,
       );
     }
     if (
@@ -185,7 +199,7 @@ export function validateManifest(raw) {
       entry.height > 32768
     ) {
       throw new Error(
-        `Manifest files[${index}] (${entry.name}) has invalid height`,
+        `Manifest files[${index}] (${entryName}) has invalid height`,
       );
     }
     if (
@@ -193,11 +207,11 @@ export function validateManifest(raw) {
       (typeof entry.slot !== "string" || entry.slot.trim().length === 0)
     ) {
       throw new Error(
-        `Manifest files[${index}] (${entry.name}) has invalid slot`,
+        `Manifest files[${index}] (${entryName}) has invalid slot`,
       );
     }
 
-    const slot = resolveTargetSlot(entry.name, entry.slot);
+    const slot = resolveTargetSlot(entryName, entry.slot);
     const targetName = `${slot}${ext}`;
     if (seenSlots.has(slot)) {
       throw new Error(`Duplicate screenshot slot in manifest: ${slot}`);
@@ -210,7 +224,7 @@ export function validateManifest(raw) {
 
     return {
       slot,
-      sourceName: entry.name,
+      sourceName: entryName,
       targetName,
       sha256: entry.sha256.toLowerCase(),
       width: entry.width,

@@ -98,6 +98,30 @@ describe("screenshots manifest validation and slot mapping", () => {
     );
     assert.equal(resolveTargetSlot("code-light.png"), "desktop-code-light");
     assert.equal(resolveTargetSlot("tui-light.png"), "tui-obsidian-light");
+    assert.equal(
+      resolveTargetSlot("desktop-code-obsidian.png"),
+      "desktop-code",
+    );
+    assert.equal(
+      resolveTargetSlot("desktop-focus-obsidian.png"),
+      "desktop-focus-session",
+    );
+    assert.equal(
+      resolveTargetSlot("desktop-focus-daylight.png"),
+      "desktop-focus-daylight",
+    );
+    assert.equal(
+      resolveTargetSlot("desktop-mission-control-obsidian.png"),
+      "desktop-mission-control",
+    );
+    assert.equal(
+      resolveTargetSlot("desktop-providers-obsidian.png"),
+      "desktop-providers",
+    );
+    assert.equal(
+      resolveTargetSlot("desktop-world-obsidian.png"),
+      "desktop-world-obsidian",
+    );
   });
 
   it("validates required manifest fields and rejects malformed or unsafe entries", () => {
@@ -468,6 +492,100 @@ describe("syncScreenshots fail-closed verification and idempotent sync", () => {
       );
     } finally {
       await server.close();
+      await rm(ws.dir, { recursive: true, force: true });
+    }
+  });
+
+  it("supports live screenshots[] + filename schema without touching public/world-art", async () => {
+    const ws = await createTempWorkspace();
+    const worldArtDir = path.join(ws.targetRoot, "public/world-art");
+    await mkdir(worldArtDir, { recursive: true });
+    await writeFile(
+      path.join(worldArtDir, "village.webp"),
+      Buffer.from("hd2d"),
+    );
+    await writeFile(
+      path.join(ws.srcDir, "Stage.astro"),
+      [
+        'resolveScreenshot("desktop-focus-session", basePath)',
+        'resolveScreenshot("desktop-focus-setup", basePath)',
+        'resolveScreenshot("desktop-code", basePath)',
+        'resolveScreenshot("desktop-mission-control", basePath)',
+        'resolveScreenshot("desktop-providers", basePath)',
+        'resolveScreenshot("tui-obsidian", basePath)',
+      ].join("\n"),
+    );
+    await writeFile(
+      path.join(ws.outDir, "desktop-focus-setup.webp"),
+      Buffer.from("kept-setup"),
+    );
+    await writeFile(
+      path.join(ws.outDir, "desktop-code.webp"),
+      Buffer.from("superseded-code"),
+    );
+
+    const liveFixtures = [
+      ["desktop-code-obsidian.png", 2880, 1800],
+      ["desktop-focus-daylight.png", 2880, 1800],
+      ["desktop-focus-obsidian.png", 2880, 1800],
+      ["desktop-mission-control-obsidian.png", 2880, 1800],
+      ["desktop-providers-obsidian.png", 2880, 1800],
+      ["desktop-world-obsidian.png", 2880, 1800],
+      ["tui-obsidian.png", 2400, 1360],
+    ];
+
+    const screenshots = [];
+    for (const [filename, width, height] of liveFixtures) {
+      const bytes = makePngBytes(filename);
+      await writeFile(path.join(ws.fixtureDir, filename), bytes);
+      screenshots.push({
+        filename,
+        surface: filename.startsWith("tui-") ? "tui" : "desktop",
+        theme: filename.includes("daylight") ? "daylight" : "obsidian",
+        width,
+        height,
+        bytes: bytes.byteLength,
+        sha256: sha256(bytes),
+      });
+    }
+
+    await writeFile(
+      path.join(ws.fixtureDir, "screenshots-manifest.json"),
+      JSON.stringify({
+        schema_version: 1,
+        commit_sha: "8ccfc8b2d58b5929e402781f6b3238ee45983fa9",
+        version: "1.47.5",
+        captured_at: "2026-12-15T05:46:11Z",
+        count: screenshots.length,
+        screenshots,
+      }),
+    );
+
+    try {
+      const result = await syncScreenshots({
+        manifestDir: ws.fixtureDir,
+        repoRoot: ws.targetRoot,
+        outDir: ws.outDir,
+        manifestOut: ws.manifestOut,
+      });
+      assert.equal(result.status, "updated");
+      assert.equal(result.synced, true);
+      assert.deepEqual((await readdir(ws.outDir)).sort(), [
+        "desktop-code.png",
+        "desktop-focus-daylight.png",
+        "desktop-focus-session.png",
+        "desktop-focus-setup.webp",
+        "desktop-mission-control.png",
+        "desktop-providers.png",
+        "desktop-world-obsidian.png",
+        "tui-obsidian.png",
+      ]);
+      assert.deepEqual(await readdir(worldArtDir), ["village.webp"]);
+      const written = JSON.parse(await readFile(ws.manifestOut, "utf8"));
+      assert.equal(written.files.length, 7);
+      assert.equal(written.files[0].slot, "desktop-code");
+      assert.equal(written.files[0].name, "desktop-code.png");
+    } finally {
       await rm(ws.dir, { recursive: true, force: true });
     }
   });
