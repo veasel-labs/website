@@ -45,28 +45,49 @@ const tabs = [
       "Triage parallel sessions, pending edit/shell/MCP approvals, git worktrees, and provider health from one local command center.",
   },
   {
-    id: "cozy",
-    label: "World",
-    badge: "COZY VALLEY",
-    badgeTone: "emerald",
-    windowTitle: "veasel-desktop · World · Cozy Valley",
-    pill: "REAL CAPTURE",
-    ...resolveScreenshot("desktop-world-cozy", basePath),
-    alt: "Veasel Desktop Cozy Valley top-down pixel-art World with cottages mapped to real local repositories and the Library",
+    id: "world-village",
+    label: "World · Village",
+    badge: "HD-2D MAP",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · World · Engineering Village",
+    pill: "HD-2D DIORAMA",
+    pillTone: "amber",
+    src: `${basePath}/world-art/village.webp`,
+    width: 1344,
+    height: 756,
+    alt: "Veasel World Engineering Village HD-2D isometric diorama showing the observatory tower, forge workshop, guild hall, and archive cottage mapped to real repositories and worktrees",
     caption:
-      "Cozy Valley top-down pixel-art World. Cottages, the Library, and paths map directly to local projects.",
+      "Engineering Village HD-2D isometric map. Cottages, worktree forges, and the watchtower map directly to real local repositories.",
   },
   {
-    id: "cyberpunk",
-    label: "World · Night",
-    badge: "CYBERPUNK",
-    badgeTone: "cyan",
-    windowTitle: "veasel-desktop · World · Cyberpunk City",
-    pill: "REAL CAPTURE",
-    ...resolveScreenshot("desktop-world-cyberpunk", basePath),
-    alt: "Veasel Desktop Cyberpunk City pixel-art World skin with neon towers and glowing foliage representing local workspaces",
+    id: "world-studio",
+    label: "World · Studio",
+    badge: "PROJECT ROOM",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · World · Guild Studio",
+    pill: "HD-2D DIORAMA",
+    pillTone: "amber",
+    src: `${basePath}/world-art/studio.webp`,
+    width: 1344,
+    height: 756,
+    alt: "Veasel World Guild Studio HD-2D isometric project room showing the strategy table, sandboxed alchemist test lab, tinkerer workbench, and MCP provision stall",
     caption:
-      "Cyberpunk City World skin. Neon towers and glowing foliage map the same registered local workspaces.",
+      "Guild Studio project room. Coordinate multi-agent planning, parallel batch reads, sandboxed tests, and MCP tools inside any active repository.",
+  },
+  {
+    id: "world-forge",
+    label: "World · Forge",
+    badge: "MERGE QUEUE",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · World · Refinery Forge",
+    pill: "HD-2D DIORAMA",
+    pillTone: "amber",
+    src: `${basePath}/world-art/forge.webp`,
+    width: 1344,
+    height: 756,
+    alt: "Veasel World Refinery Forge HD-2D isometric diorama showing the furnace hearth, master anvil, quenching basin, and vault door representing the serialized merge queue and CI verification gate",
+    caption:
+      "Refinery Forge merge queue. Serialized rebase, two-stage spec-to-quality review, and hermetic sandbox checks before landing to main.",
   },
   {
     id: "providers",
@@ -209,7 +230,7 @@ const tabs = [
       if (captionEl) captionEl.textContent = meta.caption;
       if (pillEl) {
         pillEl.textContent = meta.pill;
-        pillEl.classList.remove("is-amber");
+        pillEl.classList.toggle("is-amber", meta.pillTone === "amber");
       }
     };
 
@@ -340,6 +361,9 @@ const tabs = [
     border-radius: 18px;
     background: #0b0d11;
     box-shadow: var(--shadow-stage);
+  }
+  :global(:root[data-theme="dark"]) .stage-window {
+    border-color: var(--hearth-hairline, rgba(245, 158, 11, 0.2));
   }
   .stage-chrome {
     display: flex;
