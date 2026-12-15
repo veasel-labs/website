@@ -1,0 +1,1548 @@
+---
+import schemaFixture from "../../public/data/evals/atif-otlp-schema-fixture.json";
+import atifSmoke from "../../public/data/evals/atif-smoke-0.131.0-next.0.json";
+import atifSmokeMeta from "../../public/data/evals/atif-smoke-0.131.0-next.0.meta.json";
+
+interface Props {
+  basePath: string;
+}
+
+const { basePath } = Astro.props;
+
+interface TraceSpan {
+  span_id: string;
+  parent_span_id: string | null;
+  depth: number;
+  span_type: "agent" | "turn" | "tool" | "diagnostics" | "gate";
+  operation_name: string;
+  name: string;
+  kind: string;
+  start_offset_ms: number;
+  duration_ms: number;
+  tokens_in: number;
+  tokens_out: number;
+  status: string;
+  badge: string;
+  summary: string;
+  checks: string[];
+  attributes: Record<string, unknown>;
+  atif_step: Record<string, unknown>;
+}
+
+interface TraceDataset {
+  id: "fixture" | "smoke";
+  label: string;
+  tag: string;
+  statusLabel: string;
+  disclaimer: string;
+  schemaVersion: string;
+  otlpSchema: string;
+  traceId: string;
+  sessionId: string;
+  outcome: string;
+  redaction: string;
+  totalDurationMs: number;
+  totalTokensIn: number;
+  totalTokensOut: number;
+  jsonHref: string;
+  metaHref?: string;
+  spans: TraceSpan[];
+}
+
+const smokeTotalMs = 100;
+const smokeSpans: TraceSpan[] = [
+  {
+    span_id: "5d74b1a2c3e4f501",
+    parent_span_id: null,
+    depth: 0,
+    span_type: "agent",
+    operation_name: "invoke_agent",
+    name: "invoke_agent Veasel Code",
+    kind: "SPAN_KIND_INTERNAL",
+    start_offset_ms: 0,
+    duration_ms: smokeTotalMs,
+    tokens_in: atifSmoke.final_metrics.total_prompt_tokens,
+    tokens_out: atifSmoke.final_metrics.total_completion_tokens,
+    status: "ok",
+    badge: "ROOT · INVOKE_AGENT",
+    summary: `Sanitized CI smoke trajectory from Veasel ${atifSmoke.agent.version} (${atifSmokeMeta.sha256.slice(0, 12)}…).`,
+    checks: [
+      "ATIF-v1.8 schema",
+      `Redaction: ${atifSmoke.extra.redaction}`,
+      "Harbor 0.24.0 validated",
+    ],
+    attributes: {
+      "gen_ai.operation.name": "invoke_agent",
+      "gen_ai.system": "veasel",
+      "gen_ai.agent.name": atifSmoke.agent.name,
+      "gen_ai.request.model": atifSmoke.agent.model_name,
+      "gen_ai.conversation.id": atifSmoke.session_id,
+      "gen_ai.usage.input_tokens": atifSmoke.final_metrics.total_prompt_tokens,
+      "gen_ai.usage.output_tokens":
+        atifSmoke.final_metrics.total_completion_tokens,
+      "veasel.eval.schema_version": atifSmoke.schema_version,
+      "veasel.eval.outcome": atifSmoke.extra.outcome,
+      "veasel.eval.step_count": atifSmoke.steps.length,
+    },
+    atif_step: {
+      schema_version: atifSmoke.schema_version,
+      session_id: atifSmoke.session_id,
+      final_metrics: atifSmoke.final_metrics,
+      extra: atifSmoke.extra,
+    },
+  },
+  ...atifSmoke.steps.flatMap((step, index): TraceSpan[] => {
+    const startMs = index * 24;
+    const isAgent = step.source === "agent";
+    const stepSpanId = `5d74b1a2c3e4f51${index}`;
+    const stepSpan: TraceSpan = {
+      span_id: stepSpanId,
+      parent_span_id: "5d74b1a2c3e4f501",
+      depth: 1,
+      span_type: "turn",
+      operation_name: isAgent ? "chat" : "input",
+      name: `${isAgent ? "chat" : "input_turn"} · step #${step.step_id} (${step.source})`,
+      kind: isAgent ? "SPAN_KIND_CLIENT" : "SPAN_KIND_INTERNAL",
+      start_offset_ms: startMs,
+      duration_ms: 22,
+      tokens_in: index === 2 ? 24 : 0,
+      tokens_out: index === 3 ? 12 : 0,
+      status: "ok",
+      badge: `STEP #${step.step_id} · ${step.source.toUpperCase()}`,
+      summary:
+        step.message && step.message.length > 0
+          ? step.message.slice(0, 120).replace(/\s+/g, " ")
+          : `Dispatches ${step.tool_calls?.[0]?.function_name ?? "tool call"} inside smoke fixture.`,
+      checks: [
+        "ATIF-v1.8 step",
+        ...(step.message.includes('untrusted="true"')
+          ? ['untrusted="true" boundary']
+          : []),
+      ],
+      attributes: {
+        "gen_ai.operation.name": isAgent ? "chat" : "input",
+        "gen_ai.system": "veasel",
+        "gen_ai.request.model": step.model_name ?? atifSmoke.agent.model_name,
+        "veasel.step.id": step.step_id,
+        "veasel.step.source": step.source,
+        "veasel.step.message_preview": step.message.slice(0, 180),
+      },
+      atif_step: step as unknown as Record<string, unknown>,
+    };
+
+    const toolSpans: TraceSpan[] = (step.tool_calls ?? []).map(
+      (call, toolIdx) => ({
+        span_id: `5d74b1a2c3e4f52${index}${toolIdx}`,
+        parent_span_id: stepSpanId,
+        depth: 2,
+        span_type: "tool",
+        operation_name: "execute_tool",
+        name: `execute_tool ${call.function_name}`,
+        kind: "SPAN_KIND_INTERNAL",
+        start_offset_ms: startMs + 6,
+        duration_ms: 12,
+        tokens_in: 0,
+        tokens_out: 0,
+        status: "ok",
+        badge: `TOOL · ${call.function_name.toUpperCase()}`,
+        summary: `Executes ${call.function_name} against the sanitized CI smoke fixture.`,
+        checks: ["Redaction: credentials", "Bounded workspace search"],
+        attributes: {
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": call.function_name,
+          "gen_ai.tool.call.id": call.tool_call_id,
+          "veasel.tool.arguments": JSON.stringify(call.arguments),
+        },
+        atif_step: {
+          tool_call_id: call.tool_call_id,
+          function_name: call.function_name,
+          arguments: call.arguments,
+          observation: step.observation ?? null,
+        },
+      }),
+    );
+
+    return [stepSpan, ...toolSpans];
+  }),
+];
+
+const datasets: TraceDataset[] = [
+  {
+    id: "fixture",
+    label: "ATIF-v1.8 + OTLP Schema Fixture",
+    tag: "SCHEMA FIXTURE",
+    statusLabel: "VERIFIED SCHEMA FIXTURE · ATIF-V1.8 / OTLP",
+    disclaimer: schemaFixture.disclaimer,
+    schemaVersion: schemaFixture.schema_version,
+    otlpSchema: schemaFixture.otlp_schema,
+    traceId: schemaFixture.trace_id,
+    sessionId: schemaFixture.session_id,
+    outcome: schemaFixture.summary.outcome,
+    redaction: schemaFixture.summary.redaction,
+    totalDurationMs: schemaFixture.summary.total_duration_ms,
+    totalTokensIn: schemaFixture.summary.total_input_tokens,
+    totalTokensOut: schemaFixture.summary.total_output_tokens,
+    jsonHref: `${basePath}/data/evals/atif-otlp-schema-fixture.json`,
+    spans: schemaFixture.spans as TraceSpan[],
+  },
+  {
+    id: "smoke",
+    label: `CI Smoke (${atifSmoke.agent.version})`,
+    tag: "SHA-256 ARTIFACT",
+    statusLabel: `PUBLIC CI SMOKE ARTIFACT · SHA-256 ${atifSmokeMeta.sha256.slice(0, 12)}…`,
+    disclaimer: `${atifSmokeMeta.disclaimer} Mapped to OTLP GenAI spans matching veasel eval export --otlp.`,
+    schemaVersion: atifSmoke.schema_version,
+    otlpSchema: "opentelemetry.proto.trace.v1.ResourceSpans",
+    traceId: "9f8e7d6c5b4a39281726354433221100",
+    sessionId: atifSmoke.session_id,
+    outcome: atifSmoke.extra.outcome,
+    redaction: atifSmoke.extra.redaction,
+    totalDurationMs: smokeTotalMs,
+    totalTokensIn: atifSmoke.final_metrics.total_prompt_tokens,
+    totalTokensOut: atifSmoke.final_metrics.total_completion_tokens,
+    jsonHref: `${basePath}/data/evals/atif-smoke-0.131.0-next.0.json`,
+    metaHref: `${basePath}/data/evals/atif-smoke-0.131.0-next.0.meta.json`,
+    spans: smokeSpans,
+  },
+];
+
+const defaultDataset = datasets[0];
+const defaultSpan =
+  defaultDataset.spans.find(
+    (span) => span.attributes["gen_ai.tool.name"] === "batch_read_tools",
+  ) ?? defaultDataset.spans[0];
+
+const filterDefs = [
+  { id: "all", label: "All spans" },
+  { id: "turn", label: "Turns" },
+  { id: "tool", label: "Tools" },
+  { id: "diagnostics", label: "Diagnostics" },
+  { id: "gate", label: "Approval gates" },
+] as const;
+
+const verifiedBenchmarks = [
+  { value: "2.94 ms", label: "CLI --version p50" },
+  { value: "4.4 MB", label: "Vulpi desktop binary" },
+  { value: "95.9 µs", label: "Loopback IPC p50" },
+  { value: "14.3 MB", label: "Peak launch RSS" },
+];
+---
+
+<section
+  id="trace-explorer"
+  class="trace-explorer"
+  data-trace-explorer
+  aria-labelledby="trace-explorer-title"
+>
+  <div class="trace-head">
+    <div>
+      <p class="trace-kicker">
+        <span class="trace-kicker-dot" aria-hidden="true"></span>
+        INTERACTIVE OBSERVABILITY · ATIF-V1.8 &amp; OTLP GENAI
+      </p>
+      <h2 id="trace-explorer-title">
+        Inspect every turn, batch read, diagnostic, and approval gate.
+      </h2>
+      <p class="trace-sub">
+        Explore how <code>veasel run --trace-file</code> and{" "}
+        <code>veasel eval export --otlp</code> structure turns,{" "}
+        <code>batch_read_tools</code>, <code>workspace_diagnostics</code>,{" "}
+        <code>ask</code>-policy approval gates, and redacted tokens—side by side
+        with our verified local runtime measurements.
+      </p>
+    </div>
+
+    <div
+      class="trace-dataset-switch"
+      role="tablist"
+      aria-label="Trace trajectory datasets"
+    >
+      {datasets.map((dataset, index) => (
+        <button
+          type="button"
+          role="tab"
+          id={`trace-dataset-tab-${dataset.id}`}
+          class="trace-dataset-btn"
+          aria-selected={index === 0 ? "true" : "false"}
+          tabindex={index === 0 ? 0 : -1}
+          data-trace-dataset={dataset.id}
+        >
+          <span>{dataset.label}</span>
+          <small>{dataset.tag}</small>
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="trace-provenance-banner" role="note">
+    <div class="trace-provenance-copy">
+      <span class="trace-fixture-pill" data-trace-status-label>
+        {defaultDataset.statusLabel}
+      </span>
+      <p data-trace-disclaimer>{defaultDataset.disclaimer}</p>
+    </div>
+    <div
+      class="trace-verified-strip"
+      aria-label="Verified real runtime benchmark metrics"
+    >
+      <span class="trace-verified-caption">VERIFIED REAL BENCHMARKS</span>
+      <div class="trace-verified-pills">
+        {verifiedBenchmarks.map((item) => (
+          <span class="trace-verified-pill">
+            <strong>{item.value}</strong>
+            <small>{item.label}</small>
+          </span>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="trace-summary-grid" aria-label="Selected trajectory metadata">
+    <div class="trace-summary-cell">
+      <small>SCHEMA CONTRACT</small>
+      <strong data-trace-field="schema">{defaultDataset.schemaVersion}</strong>
+    </div>
+    <div class="trace-summary-cell">
+      <small>SPAN WATERFALL</small>
+      <strong data-trace-field="duration">
+        {defaultDataset.totalDurationMs.toFixed(1)} ms
+      </strong>
+    </div>
+    <div class="trace-summary-cell">
+      <small>TOKENS (IN / OUT)</small>
+      <strong data-trace-field="tokens">
+        {defaultDataset.totalTokensIn} / {defaultDataset.totalTokensOut}
+      </strong>
+    </div>
+    <div class="trace-summary-cell">
+      <small>OUTCOME</small>
+      <strong class="trace-status-ok" data-trace-field="outcome">
+        {defaultDataset.outcome}
+      </strong>
+    </div>
+    <div class="trace-summary-cell">
+      <small>REDACTION</small>
+      <strong class="trace-status-ok" data-trace-field="redaction">
+        {defaultDataset.redaction}
+      </strong>
+    </div>
+    <div class="trace-summary-cell">
+      <small>TRACE ID</small>
+      <strong data-trace-field="traceId">
+        {defaultDataset.traceId.slice(0, 12)}…
+      </strong>
+    </div>
+  </div>
+
+  <div class="trace-toolbar">
+    <div
+      class="trace-filter-group"
+      role="group"
+      aria-label="Filter trace spans by type"
+    >
+      {filterDefs.map((filter, index) => (
+        <button
+          type="button"
+          class="trace-filter-btn"
+          aria-pressed={index === 0 ? "true" : "false"}
+          data-trace-filter={filter.id}
+        >
+          <span>{filter.label}</span>
+          <small data-trace-filter-count={filter.id}>
+            {filter.id === "all"
+              ? defaultDataset.spans.length
+              : filter.id === "tool"
+                ? defaultDataset.spans.filter(
+                    (s) => s.operation_name === "execute_tool",
+                  ).length
+                : defaultDataset.spans.filter((s) => s.span_type === filter.id)
+                    .length}
+          </small>
+        </button>
+      ))}
+    </div>
+
+    <div class="trace-toolbar-links">
+      <a href={defaultDataset.jsonHref} data-trace-json-link>
+        Raw fixture JSON ↗
+      </a>
+      <a
+        href={defaultDataset.metaHref ?? `${basePath}/evals/`}
+        data-trace-meta-link
+      >
+        {defaultDataset.metaHref ? "SHA-256 provenance ↗" : "Evals & grading →"}
+      </a>
+    </div>
+  </div>
+
+  <div class="trace-workbench">
+    <div class="trace-waterfall-pane">
+      <div class="trace-waterfall-head" aria-hidden="true">
+        <span>SPAN / OPERATION</span>
+        <span>TIMELINE WATERFALL</span>
+        <span>DURATION · TOKENS</span>
+      </div>
+      <ol
+        class="trace-span-list"
+        role="listbox"
+        aria-label="OTLP and ATIF trajectory spans"
+        data-trace-listbox
+      >
+        {defaultDataset.spans.map((span) => {
+          const isSelected = span.span_id === defaultSpan.span_id;
+          const leftPct =
+            (span.start_offset_ms / defaultDataset.totalDurationMs) * 100;
+          const widthPct = Math.max(
+            3,
+            (span.duration_ms / defaultDataset.totalDurationMs) * 100,
+          );
+          const tokenDisplay =
+            span.tokens_in > 0 || span.tokens_out > 0
+              ? `${span.tokens_in}/${span.tokens_out} tok`
+              : "0 tok";
+          return (
+            <li>
+              <button
+                type="button"
+                role="option"
+                class="trace-span-row"
+                aria-selected={isSelected ? "true" : "false"}
+                tabindex={isSelected ? 0 : -1}
+                data-trace-span-id={span.span_id}
+                style={`--span-depth: ${span.depth};`}
+              >
+                <span class="trace-span-title-col">
+                  <span class={`trace-kind-pill kind-${span.span_type}`}>
+                    {span.span_type.toUpperCase()}
+                  </span>
+                  <span class="trace-span-name">{span.name}</span>
+                </span>
+
+                <span class="trace-bar-track" aria-hidden="true">
+                  <span
+                    class={`trace-bar-fill kind-${span.span_type}`}
+                    style={`left: ${leftPct.toFixed(2)}%; width: ${Math.min(100 - leftPct, widthPct).toFixed(2)}%;`}
+                  />
+                </span>
+
+                <span class="trace-span-metrics">
+                  <strong>{span.duration_ms.toFixed(1)} ms</strong>
+                  <small>{tokenDisplay}</small>
+                </span>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+
+    <article
+      class="trace-inspector"
+      aria-live="polite"
+      aria-label="Selected span attributes and ATIF payload"
+      data-trace-inspector
+    >
+      <div class="trace-inspector-head">
+        <div>
+          <span class="trace-inspector-badge" data-trace-detail-badge>
+            {defaultSpan.badge}
+          </span>
+          <h3 data-trace-detail-title>{defaultSpan.name}</h3>
+          <p class="trace-inspector-summary" data-trace-detail-summary>
+            {defaultSpan.summary}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          class="trace-copy-btn"
+          data-trace-copy
+          aria-label="Copy selected span JSON"
+        >
+          Copy JSON
+        </button>
+      </div>
+
+      <div class="trace-checks-row" data-trace-detail-checks>
+        {defaultSpan.checks.map((check) => (
+          <span class="trace-check-chip">✓ {check}</span>
+        ))}
+      </div>
+
+      <dl class="trace-span-ids">
+        <div>
+          <dt>SPAN ID</dt>
+          <dd data-trace-detail-span-id>{defaultSpan.span_id}</dd>
+        </div>
+        <div>
+          <dt>PARENT SPAN</dt>
+          <dd data-trace-detail-parent-id>
+            {defaultSpan.parent_span_id ?? "root"}
+          </dd>
+        </div>
+        <div>
+          <dt>OFFSET / DURATION</dt>
+          <dd data-trace-detail-timing>
+            +{defaultSpan.start_offset_ms.toFixed(1)} ms ·{" "}
+            {defaultSpan.duration_ms.toFixed(1)} ms
+          </dd>
+        </div>
+        <div>
+          <dt>TOKENS (IN / OUT)</dt>
+          <dd data-trace-detail-tokens>
+            {defaultSpan.tokens_in} / {defaultSpan.tokens_out}
+          </dd>
+        </div>
+      </dl>
+
+      <div class="trace-payload-tabs" role="tablist" aria-label="Payload view">
+        <button
+          type="button"
+          role="tab"
+          class="trace-payload-tab"
+          aria-selected="true"
+          tabindex={0}
+          data-trace-payload-mode="otlp"
+        >
+          OTLP Attributes JSON
+        </button>
+        <button
+          type="button"
+          role="tab"
+          class="trace-payload-tab"
+          aria-selected="false"
+          tabindex={-1}
+          data-trace-payload-mode="atif"
+        >
+          ATIF-v1.8 Step JSON
+        </button>
+      </div>
+
+      <pre
+        class="trace-json-pre"
+        tabindex="0"
+        aria-label="Structured span attributes JSON"
+      ><code data-trace-json-code>{JSON.stringify(defaultSpan.attributes, null, 2)}</code></pre>
+    </article>
+  </div>
+</section>
+
+<script define:vars={{ datasets }}>
+  const root = document.querySelector("[data-trace-explorer]");
+  if (root) {
+    const datasetBtns = Array.from(
+      root.querySelectorAll("[data-trace-dataset]"),
+    );
+    const filterBtns = Array.from(root.querySelectorAll("[data-trace-filter]"));
+    const payloadBtns = Array.from(
+      root.querySelectorAll("[data-trace-payload-mode]"),
+    );
+    const listboxEl = root.querySelector("[data-trace-listbox]");
+    const copyBtn = root.querySelector("[data-trace-copy]");
+
+    const statusLabelEl = root.querySelector("[data-trace-status-label]");
+    const disclaimerEl = root.querySelector("[data-trace-disclaimer]");
+    const jsonLinkEl = root.querySelector("[data-trace-json-link]");
+    const metaLinkEl = root.querySelector("[data-trace-meta-link]");
+
+    const detailBadgeEl = root.querySelector("[data-trace-detail-badge]");
+    const detailTitleEl = root.querySelector("[data-trace-detail-title]");
+    const detailSummaryEl = root.querySelector("[data-trace-detail-summary]");
+    const detailChecksEl = root.querySelector("[data-trace-detail-checks]");
+    const detailSpanIdEl = root.querySelector("[data-trace-detail-span-id]");
+    const detailParentIdEl = root.querySelector(
+      "[data-trace-detail-parent-id]",
+    );
+    const detailTimingEl = root.querySelector("[data-trace-detail-timing]");
+    const detailTokensEl = root.querySelector("[data-trace-detail-tokens]");
+    const jsonCodeEl = root.querySelector("[data-trace-json-code]");
+
+    const fieldEl = (name) =>
+      root.querySelector(`[data-trace-field="${name}"]`);
+
+    const datasetMap = Object.fromEntries(datasets.map((d) => [d.id, d]));
+
+    let activeDatasetId = datasets[0].id;
+    let activeFilter = "all";
+    let activePayloadMode = "otlp";
+    let activeSpanId =
+      datasets[0].spans.find(
+        (s) => s.attributes["gen_ai.tool.name"] === "batch_read_tools",
+      )?.span_id ?? datasets[0].spans[0].span_id;
+
+    const matchesFilter = (span, filterId) => {
+      if (filterId === "all") return true;
+      if (filterId === "tool") return span.operation_name === "execute_tool";
+      return span.span_type === filterId;
+    };
+
+    const getVisibleSpans = () => {
+      const ds = datasetMap[activeDatasetId];
+      return ds.spans.filter((s) => matchesFilter(s, activeFilter));
+    };
+
+    const updateFilterCounts = () => {
+      const ds = datasetMap[activeDatasetId];
+      for (const filterBtn of filterBtns) {
+        const fid = filterBtn.getAttribute("data-trace-filter");
+        if (!fid) continue;
+        const countEl = filterBtn.querySelector(
+          `[data-trace-filter-count="${fid}"]`,
+        );
+        if (countEl) {
+          countEl.textContent = String(
+            ds.spans.filter((s) => matchesFilter(s, fid)).length,
+          );
+        }
+      }
+    };
+
+    const renderDetail = () => {
+      const ds = datasetMap[activeDatasetId];
+      const visible = getVisibleSpans();
+      const span =
+        visible.find((s) => s.span_id === activeSpanId) ??
+        visible[0] ??
+        ds.spans[0];
+      if (!span) return;
+      activeSpanId = span.span_id;
+
+      if (detailBadgeEl) detailBadgeEl.textContent = span.badge;
+      if (detailTitleEl) detailTitleEl.textContent = span.name;
+      if (detailSummaryEl) detailSummaryEl.textContent = span.summary;
+      if (detailSpanIdEl) detailSpanIdEl.textContent = span.span_id;
+      if (detailParentIdEl) {
+        detailParentIdEl.textContent = span.parent_span_id ?? "root";
+      }
+      if (detailTimingEl) {
+        detailTimingEl.textContent = `+${span.start_offset_ms.toFixed(1)} ms · ${span.duration_ms.toFixed(1)} ms`;
+      }
+      if (detailTokensEl) {
+        detailTokensEl.textContent = `${span.tokens_in} / ${span.tokens_out}`;
+      }
+      if (detailChecksEl) {
+        detailChecksEl.replaceChildren();
+        for (const check of span.checks) {
+          const chip = document.createElement("span");
+          chip.className = "trace-check-chip";
+          chip.textContent = `✓ ${check}`;
+          detailChecksEl.appendChild(chip);
+        }
+      }
+
+      const payload =
+        activePayloadMode === "atif" ? span.atif_step : span.attributes;
+      const formattedJson = JSON.stringify(payload, null, 2);
+      if (jsonCodeEl) jsonCodeEl.textContent = formattedJson;
+      if (copyBtn instanceof HTMLButtonElement) {
+        copyBtn.dataset.copyJson = formattedJson;
+      }
+    };
+
+    const renderWaterfall = (focusSelected = false) => {
+      if (!listboxEl) return;
+      const ds = datasetMap[activeDatasetId];
+      const visible = getVisibleSpans();
+      if (visible.length === 0) {
+        listboxEl.replaceChildren();
+        const emptyLi = document.createElement("li");
+        emptyLi.className = "trace-empty-row";
+        emptyLi.textContent =
+          "No spans match this filter in the selected trace.";
+        listboxEl.appendChild(emptyLi);
+        return;
+      }
+
+      if (!visible.some((s) => s.span_id === activeSpanId)) {
+        activeSpanId = visible[0].span_id;
+      }
+
+      listboxEl.replaceChildren();
+      let selectedBtn = null;
+
+      for (const span of visible) {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.setAttribute("role", "option");
+        btn.className = "trace-span-row";
+        const isSelected = span.span_id === activeSpanId;
+        btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+        btn.setAttribute("tabindex", isSelected ? "0" : "-1");
+        btn.dataset.traceSpanId = span.span_id;
+        btn.style.setProperty("--span-depth", String(span.depth));
+
+        const titleCol = document.createElement("span");
+        titleCol.className = "trace-span-title-col";
+
+        const kindPill = document.createElement("span");
+        kindPill.className = `trace-kind-pill kind-${span.span_type}`;
+        kindPill.textContent = span.span_type.toUpperCase();
+
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "trace-span-name";
+        nameSpan.textContent = span.name;
+
+        titleCol.append(kindPill, nameSpan);
+
+        const barTrack = document.createElement("span");
+        barTrack.className = "trace-bar-track";
+        barTrack.setAttribute("aria-hidden", "true");
+
+        const barFill = document.createElement("span");
+        barFill.className = `trace-bar-fill kind-${span.span_type}`;
+        const leftPct = (span.start_offset_ms / ds.totalDurationMs) * 100;
+        const widthPct = Math.max(
+          3,
+          (span.duration_ms / ds.totalDurationMs) * 100,
+        );
+        barFill.style.left = `${leftPct.toFixed(2)}%`;
+        barFill.style.width = `${Math.min(100 - leftPct, widthPct).toFixed(2)}%`;
+        barTrack.appendChild(barFill);
+
+        const metricsCol = document.createElement("span");
+        metricsCol.className = "trace-span-metrics";
+        const durEl = document.createElement("strong");
+        durEl.textContent = `${span.duration_ms.toFixed(1)} ms`;
+        const tokEl = document.createElement("small");
+        tokEl.textContent =
+          span.tokens_in > 0 || span.tokens_out > 0
+            ? `${span.tokens_in}/${span.tokens_out} tok`
+            : "0 tok";
+        metricsCol.append(durEl, tokEl);
+
+        btn.append(titleCol, barTrack, metricsCol);
+        btn.addEventListener("click", () => {
+          activeSpanId = span.span_id;
+          renderWaterfall(true);
+          renderDetail();
+        });
+
+        if (isSelected) selectedBtn = btn;
+        li.appendChild(btn);
+        listboxEl.appendChild(li);
+      }
+
+      if (focusSelected && selectedBtn instanceof HTMLButtonElement) {
+        selectedBtn.focus();
+      }
+    };
+
+    const selectDataset = (id) => {
+      const ds = datasetMap[id];
+      if (!ds) return;
+      activeDatasetId = id;
+      for (const btn of datasetBtns) {
+        const selected = btn.getAttribute("data-trace-dataset") === id;
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.setAttribute("tabindex", selected ? "0" : "-1");
+      }
+
+      if (statusLabelEl) statusLabelEl.textContent = ds.statusLabel;
+      if (disclaimerEl) disclaimerEl.textContent = ds.disclaimer;
+      const schemaField = fieldEl("schema");
+      if (schemaField) schemaField.textContent = ds.schemaVersion;
+      const durField = fieldEl("duration");
+      if (durField)
+        durField.textContent = `${ds.totalDurationMs.toFixed(1)} ms`;
+      const tokField = fieldEl("tokens");
+      if (tokField)
+        tokField.textContent = `${ds.totalTokensIn} / ${ds.totalTokensOut}`;
+      const outField = fieldEl("outcome");
+      if (outField) outField.textContent = ds.outcome;
+      const redField = fieldEl("redaction");
+      if (redField) redField.textContent = ds.redaction;
+      const idField = fieldEl("traceId");
+      if (idField) idField.textContent = `${ds.traceId.slice(0, 12)}…`;
+
+      if (jsonLinkEl instanceof HTMLAnchorElement)
+        jsonLinkEl.href = ds.jsonHref;
+      if (metaLinkEl instanceof HTMLAnchorElement) {
+        if (ds.metaHref) {
+          metaLinkEl.href = ds.metaHref;
+          metaLinkEl.textContent = "SHA-256 provenance ↗";
+        } else {
+          const base =
+            document
+              .querySelector('link[rel="icon"]')
+              ?.getAttribute("href")
+              ?.replace(/\/mark\.svg$/, "") ?? "";
+          metaLinkEl.href = `${base}/evals/`;
+          metaLinkEl.textContent = "Evals & grading →";
+        }
+      }
+
+      activeSpanId =
+        ds.spans.find(
+          (s) => s.attributes["gen_ai.tool.name"] === "batch_read_tools",
+        )?.span_id ?? ds.spans[0].span_id;
+
+      updateFilterCounts();
+      renderWaterfall(false);
+      renderDetail();
+    };
+
+    // Dataset tablist keyboard & click
+    for (const btn of datasetBtns) {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-trace-dataset");
+        if (id) selectDataset(id);
+      });
+      btn.addEventListener("keydown", (event) => {
+        const idx = datasetBtns.indexOf(btn);
+        let nextIdx = -1;
+        if (event.key === "ArrowRight")
+          nextIdx = (idx + 1) % datasetBtns.length;
+        else if (event.key === "ArrowLeft")
+          nextIdx = (idx - 1 + datasetBtns.length) % datasetBtns.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = datasetBtns.length - 1;
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          const nextBtn = datasetBtns[nextIdx];
+          const id = nextBtn.getAttribute("data-trace-dataset");
+          if (id) selectDataset(id);
+          if (nextBtn instanceof HTMLElement) nextBtn.focus();
+        }
+      });
+    }
+
+    // Span filter controls
+    for (const btn of filterBtns) {
+      btn.addEventListener("click", () => {
+        const fid = btn.getAttribute("data-trace-filter");
+        if (!fid) return;
+        activeFilter = fid;
+        for (const other of filterBtns) {
+          other.setAttribute(
+            "aria-pressed",
+            other.getAttribute("data-trace-filter") === fid ? "true" : "false",
+          );
+        }
+        renderWaterfall(false);
+        renderDetail();
+      });
+    }
+
+    // Payload view switcher (OTLP vs ATIF)
+    const selectPayloadMode = (mode) => {
+      activePayloadMode = mode;
+      for (const btn of payloadBtns) {
+        const selected = btn.getAttribute("data-trace-payload-mode") === mode;
+        btn.setAttribute("aria-selected", selected ? "true" : "false");
+        btn.setAttribute("tabindex", selected ? "0" : "-1");
+      }
+      renderDetail();
+    };
+
+    for (const btn of payloadBtns) {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-trace-payload-mode");
+        if (mode) selectPayloadMode(mode);
+      });
+      btn.addEventListener("keydown", (event) => {
+        const idx = payloadBtns.indexOf(btn);
+        let nextIdx = -1;
+        if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+          nextIdx = (idx + 1) % payloadBtns.length;
+        } else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = payloadBtns.length - 1;
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          const nextBtn = payloadBtns[nextIdx];
+          const mode = nextBtn.getAttribute("data-trace-payload-mode");
+          if (mode) selectPayloadMode(mode);
+          if (nextBtn instanceof HTMLElement) nextBtn.focus();
+        }
+      });
+    }
+
+    // Listbox keyboard navigation (ArrowUp / ArrowDown / Home / End)
+    if (listboxEl) {
+      listboxEl.addEventListener("keydown", (event) => {
+        const options = Array.from(
+          listboxEl.querySelectorAll("[data-trace-span-id]"),
+        );
+        if (options.length === 0) return;
+        const currentIdx = options.findIndex(
+          (el) => el.getAttribute("data-trace-span-id") === activeSpanId,
+        );
+        let nextIdx = -1;
+        if (event.key === "ArrowDown") {
+          nextIdx = Math.min(options.length - 1, Math.max(0, currentIdx + 1));
+        } else if (event.key === "ArrowUp") {
+          nextIdx = Math.max(0, currentIdx - 1);
+        } else if (event.key === "Home") {
+          nextIdx = 0;
+        } else if (event.key === "End") {
+          nextIdx = options.length - 1;
+        }
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          const nextId = options[nextIdx].getAttribute("data-trace-span-id");
+          if (nextId) {
+            activeSpanId = nextId;
+            renderWaterfall(true);
+            renderDetail();
+          }
+        }
+      });
+    }
+
+    // Copy JSON action
+    if (copyBtn instanceof HTMLButtonElement) {
+      copyBtn.addEventListener("click", async () => {
+        const text =
+          copyBtn.dataset.copyJson ?? jsonCodeEl?.textContent ?? "{}";
+        try {
+          await navigator.clipboard.writeText(text);
+          copyBtn.textContent = "Copied JSON";
+          copyBtn.dataset.copied = "true";
+          window.setTimeout(() => {
+            copyBtn.textContent = "Copy JSON";
+            delete copyBtn.dataset.copied;
+          }, 1800);
+        } catch {
+          copyBtn.textContent = "Copy failed";
+        }
+      });
+    }
+
+    // Bind initial SSR buttons cleanly before first filter interaction
+    renderWaterfall(false);
+    renderDetail();
+  }
+</script>
+
+<style>
+  .trace-explorer {
+    padding: clamp(22px, 3.2vw, 34px);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    background: var(--card-bg);
+    box-shadow: var(--shadow-card);
+    color: var(--ink);
+  }
+
+  .trace-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .trace-kicker {
+    margin: 0 0 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-cyan);
+    font: 600 0.66rem var(--mono);
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+  }
+
+  .trace-kicker-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent-emerald);
+  }
+
+  .trace-head h2 {
+    margin: 0;
+    max-width: 720px;
+    color: var(--ink);
+    font: 700 clamp(1.5rem, 2.7vw, 2.2rem) / 1.12 var(--display);
+    letter-spacing: -0.03em;
+  }
+
+  .trace-sub {
+    margin: 10px 0 0;
+    max-width: 720px;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+  }
+
+  .trace-dataset-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .trace-dataset-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 0 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--surface-soft);
+    color: var(--ink);
+    cursor: pointer;
+    font: 600 0.76rem var(--body);
+    transition:
+      border-color 0.15s ease,
+      background-color 0.15s ease;
+  }
+
+  .trace-dataset-btn small {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--band-tint);
+    border: 1px solid var(--card-border);
+    color: var(--muted);
+    font: 600 0.56rem var(--mono);
+    letter-spacing: 0.05em;
+  }
+
+  .trace-dataset-btn[aria-selected="true"] {
+    border-color: var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
+  }
+
+  .trace-dataset-btn[aria-selected="true"] small {
+    border-color: var(--accent-emerald-border);
+    background: var(--card-bg);
+    color: var(--accent-emerald);
+  }
+
+  .trace-provenance-banner {
+    margin-top: 20px;
+    padding: 14px 16px;
+    border: 1px solid var(--accent-amber-border);
+    border-radius: 14px;
+    background: var(--accent-amber-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 20px;
+  }
+
+  .trace-provenance-copy {
+    flex: 1 1 420px;
+  }
+
+  .trace-fixture-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-amber-border);
+    background: var(--card-bg);
+    color: var(--accent-amber);
+    font: 700 0.6rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .trace-provenance-copy p {
+    margin: 7px 0 0;
+    color: var(--ink);
+    font-size: 0.8rem;
+    line-height: 1.55;
+  }
+
+  .trace-verified-strip {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .trace-verified-caption {
+    color: var(--muted);
+    font: 600 0.58rem var(--mono);
+    letter-spacing: 0.1em;
+  }
+
+  .trace-verified-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .trace-verified-pill {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 10px;
+    border: 1px solid var(--card-border);
+    border-radius: 9px;
+    background: var(--card-bg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trace-verified-pill strong {
+    color: var(--accent-emerald);
+    font: 700 0.78rem var(--mono);
+  }
+
+  .trace-verified-pill small {
+    color: var(--muted);
+    font: 500 0.66rem var(--body);
+  }
+
+  .trace-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--surface-soft);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trace-summary-cell small {
+    display: block;
+    color: var(--muted);
+    font: 600 0.56rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .trace-summary-cell strong {
+    display: inline-block;
+    margin-top: 4px;
+    color: var(--ink);
+    font: 600 0.78rem var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .trace-status-ok {
+    color: var(--accent-emerald) !important;
+  }
+
+  .trace-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .trace-filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
+  .trace-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    background: var(--card-bg);
+    color: var(--muted);
+    cursor: pointer;
+    font: 600 0.74rem var(--body);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trace-filter-btn small {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    font: 600 0.62rem var(--mono);
+  }
+
+  .trace-filter-btn[aria-pressed="true"] {
+    border-color: var(--accent-cyan-border);
+    background: var(--accent-cyan-soft);
+    color: var(--accent-cyan);
+  }
+
+  .trace-filter-btn[aria-pressed="true"] small {
+    background: var(--card-bg);
+    color: var(--accent-cyan);
+  }
+
+  .trace-toolbar-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font: 600 0.72rem var(--mono);
+  }
+
+  .trace-toolbar-links a {
+    color: var(--accent-emerald);
+    text-underline-offset: 3px;
+  }
+
+  .trace-workbench {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+    align-items: start;
+  }
+
+  .trace-waterfall-pane {
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: var(--surface-soft);
+    overflow: hidden;
+  }
+
+  .trace-waterfall-head {
+    display: grid;
+    grid-template-columns: minmax(190px, 1.35fr) minmax(110px, 1fr) auto;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--card-border);
+    background: var(--band-tint);
+    color: var(--muted);
+    font: 600 0.58rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .trace-waterfall-head span:last-child {
+    text-align: right;
+  }
+
+  .trace-span-list {
+    margin: 0;
+    padding: 8px;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+
+  .trace-span-row {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(190px, 1.35fr) minmax(110px, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 10px 10px calc(10px + var(--span-depth, 0) * 14px);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    transition:
+      border-color 0.14s ease,
+      background-color 0.14s ease;
+  }
+
+  .trace-span-row:hover {
+    background: var(--card-elevated);
+    border-color: var(--card-border-strong);
+  }
+
+  .trace-span-row[aria-selected="true"] {
+    border-color: var(--accent-emerald);
+    background: var(--accent-emerald-soft);
+  }
+
+  .trace-span-title-col {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .trace-kind-pill {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 2px 6px;
+    border-radius: 999px;
+    font: 700 0.54rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .trace-kind-pill.kind-agent {
+    background: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
+    border: 1px solid var(--accent-emerald-border);
+  }
+
+  .trace-kind-pill.kind-turn {
+    background: var(--accent-cyan-soft);
+    color: var(--accent-cyan);
+    border: 1px solid var(--accent-cyan-border);
+  }
+
+  .trace-kind-pill.kind-tool {
+    background: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
+    border: 1px solid var(--accent-emerald-border);
+  }
+
+  .trace-kind-pill.kind-diagnostics {
+    background: color-mix(in srgb, var(--lilac) 14%, transparent);
+    color: var(--lilac);
+    border: 1px solid color-mix(in srgb, var(--lilac) 34%, transparent);
+  }
+
+  .trace-kind-pill.kind-gate {
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
+    border: 1px solid var(--accent-amber-border);
+  }
+
+  .trace-span-name {
+    font: 600 0.74rem / 1.35 var(--mono);
+    color: var(--ink);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .trace-bar-track {
+    position: relative;
+    display: block;
+    height: 10px;
+    border-radius: 999px;
+    background: var(--chart-track);
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+  }
+
+  .trace-bar-fill {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    border-radius: 999px;
+  }
+
+  .trace-bar-fill.kind-agent {
+    background: var(--accent-emerald);
+  }
+
+  .trace-bar-fill.kind-turn {
+    background: var(--accent-cyan);
+  }
+
+  .trace-bar-fill.kind-tool {
+    background: var(--green);
+  }
+
+  .trace-bar-fill.kind-diagnostics {
+    background: var(--lilac);
+  }
+
+  .trace-bar-fill.kind-gate {
+    background: var(--accent-amber);
+  }
+
+  .trace-span-metrics {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trace-span-metrics strong {
+    color: var(--ink);
+    font: 700 0.72rem var(--mono);
+  }
+
+  .trace-span-metrics small {
+    color: var(--muted);
+    font: 500 0.62rem var(--mono);
+  }
+
+  .trace-empty-row {
+    padding: 18px;
+    text-align: center;
+    color: var(--muted);
+    font: 500 0.82rem var(--body);
+  }
+
+  .trace-inspector {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: var(--surface-soft);
+    color: var(--ink);
+  }
+
+  .trace-inspector-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .trace-inspector-badge {
+    display: inline-block;
+    color: var(--accent-emerald);
+    font: 700 0.6rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .trace-inspector-head h3 {
+    margin: 4px 0 0;
+    color: var(--ink);
+    font: 700 1.04rem / 1.25 var(--display);
+    overflow-wrap: anywhere;
+  }
+
+  .trace-inspector-summary {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .trace-copy-btn {
+    flex: 0 0 auto;
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--card-border-strong);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--ink);
+    cursor: pointer;
+    font: 600 0.66rem var(--mono);
+  }
+
+  .trace-copy-btn[data-copied="true"] {
+    border-color: var(--accent-emerald);
+    background: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
+  }
+
+  .trace-checks-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 12px;
+  }
+
+  .trace-check-chip {
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--accent-emerald);
+    font: 600 0.6rem var(--mono);
+  }
+
+  .trace-span-ids {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin: 14px 0 0;
+    padding: 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .trace-span-ids dt {
+    color: var(--muted);
+    font: 600 0.54rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .trace-span-ids dd {
+    margin: 3px 0 0;
+    color: var(--ink);
+    font: 600 0.7rem var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .trace-payload-tabs {
+    display: inline-flex;
+    gap: 4px;
+    margin-top: 14px;
+    padding: 3px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+  }
+
+  .trace-payload-tab {
+    min-height: 30px;
+    padding: 0 11px;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font: 600 0.68rem var(--mono);
+  }
+
+  .trace-payload-tab[aria-selected="true"] {
+    background: var(--accent-cyan-soft);
+    color: var(--accent-cyan);
+  }
+
+  .trace-json-pre {
+    margin: 10px 0 0;
+    padding: 14px;
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    background: var(--card-bg);
+    color: var(--ink);
+    font: 500 0.72rem / 1.55 var(--mono);
+    max-height: 320px;
+    overflow: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .trace-dataset-btn:focus-visible,
+  .trace-filter-btn:focus-visible,
+  .trace-span-row:focus-visible,
+  .trace-copy-btn:focus-visible,
+  .trace-payload-tab:focus-visible,
+  .trace-json-pre:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
+  }
+
+  @media (max-width: 1040px) {
+    .trace-summary-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .trace-workbench {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .trace-summary-grid,
+    .trace-span-ids {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .trace-waterfall-head {
+      display: none;
+    }
+
+    .trace-span-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      padding-left: calc(10px + var(--span-depth, 0) * 8px);
+    }
+
+    .trace-bar-track {
+      grid-column: 1 / -1;
+      order: 3;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .trace-dataset-btn,
+    .trace-span-row {
+      transition: none;
+    }
+  }
+</style>

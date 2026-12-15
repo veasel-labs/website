@@ -168,6 +168,7 @@ describe("Marketing claims stay declarative and honest", () => {
       "src/components/ProductStage.astro",
       "src/components/WorldGallery.astro",
       "src/components/AtifExplorer.astro",
+      "src/components/TraceExplorer.astro",
     ];
     for (const rel of pagesAndComponents) {
       const content = await readDoc(rel);
