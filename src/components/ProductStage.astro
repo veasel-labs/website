@@ -1,4 +1,6 @@
 ---
+import { resolveScreenshot } from "../scripts/screenshots.js";
+
 interface Props {
   basePath: string;
 }
@@ -13,7 +15,7 @@ const tabs = [
     badgeTone: "emerald",
     windowTitle: "veasel-desktop · Focus · src/main.v",
     pill: "REAL CAPTURE",
-    src: `${basePath}/screenshots/desktop-focus-session.webp`,
+    ...resolveScreenshot("desktop-focus-session", basePath),
     alt: "Veasel Desktop Focus workspace in Obsidian theme showing a coding session proposing a focused edit to src/main.v under the ask execution policy",
     caption:
       "Active Focus thread proposing an edit to src/main.v. File edits wait for explicit approval under the ask execution policy.",
@@ -25,7 +27,7 @@ const tabs = [
     badgeTone: "cyan",
     windowTitle: "veasel-desktop · Code IDE · sandbox_policy.v",
     pill: "REAL CAPTURE",
-    src: `${basePath}/screenshots/desktop-code.webp`,
+    ...resolveScreenshot("desktop-code", basePath),
     alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, V syntax highlighting in sandbox_policy.v, LSP status, and terminal/diagnostics drawer",
     caption:
       "Native V CoW rope editor & LSP workspace surface with multi-tab syntax highlighting, git diff inspection, and integrated diagnostics.",
@@ -37,7 +39,7 @@ const tabs = [
     badgeTone: "cyan",
     windowTitle: "veasel-desktop · Mission Control",
     pill: "REAL CAPTURE",
-    src: `${basePath}/screenshots/desktop-mission-control.webp`,
+    ...resolveScreenshot("desktop-mission-control", basePath),
     alt: "Veasel Desktop Mission Control telemetry dashboard showing live agent sessions, pending approvals, git worktrees, and provider health",
     caption:
       "Triage parallel sessions, pending edit/shell/MCP approvals, git worktrees, and provider health from one local command center.",
@@ -49,7 +51,7 @@ const tabs = [
     badgeTone: "emerald",
     windowTitle: "veasel-desktop · World · Cozy Valley",
     pill: "REAL CAPTURE",
-    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    ...resolveScreenshot("desktop-world-cozy", basePath),
     alt: "Veasel Desktop Cozy Valley top-down pixel-art World with cottages mapped to real local repositories and the Library",
     caption:
       "Cozy Valley top-down pixel-art World. Cottages, the Library, and paths map directly to local projects.",
@@ -61,7 +63,7 @@ const tabs = [
     badgeTone: "cyan",
     windowTitle: "veasel-desktop · World · Cyberpunk City",
     pill: "REAL CAPTURE",
-    src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
+    ...resolveScreenshot("desktop-world-cyberpunk", basePath),
     alt: "Veasel Desktop Cyberpunk City pixel-art World skin with neon towers and glowing foliage representing local workspaces",
     caption:
       "Cyberpunk City World skin. Neon towers and glowing foliage map the same registered local workspaces.",
@@ -73,7 +75,7 @@ const tabs = [
     badgeTone: "emerald",
     windowTitle: "veasel-desktop · Providers",
     pill: "REAL CAPTURE",
-    src: `${basePath}/screenshots/desktop-providers.webp`,
+    ...resolveScreenshot("desktop-providers", basePath),
     alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent",
     caption:
       "Live local CLI inspection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent.",
@@ -85,7 +87,7 @@ const tabs = [
     badgeTone: "emerald",
     windowTitle: "veasel-tui · Obsidian TUI",
     pill: "REAL CAPTURE",
-    src: `${basePath}/screenshots/tui-obsidian.webp`,
+    ...resolveScreenshot("tui-obsidian", basePath),
     alt: "Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts",
     caption:
       "Keyboard-first Obsidian terminal client built with SolidJS + OpenTUI. Same local V runtime and approval queue.",
@@ -159,8 +161,8 @@ const tabs = [
             <img
               src={tab.src}
               alt={tab.alt}
-              width="2880"
-              height="1800"
+              width={tab.width}
+              height={tab.height}
               loading={index === 0 ? "eager" : "lazy"}
               decoding="async"
             />
