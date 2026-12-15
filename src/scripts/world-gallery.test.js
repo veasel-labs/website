@@ -76,4 +76,30 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       "ProductStage must not reference legacy World screenshots",
     );
   });
+
+  it("embeds the mini live hero agent roster strip in index.astro and npm CLI wrapper in downloads.astro", async () => {
+    const index = await readDoc("src/pages/index.astro");
+    const downloads = await readDoc("src/pages/downloads.astro");
+    const globalCss = await readDoc("src/styles/global.css");
+
+    assert.match(index, /vulpi-roster-strip/);
+    for (const portrait of [
+      "portrait-architect.webp",
+      "portrait-implementer.webp",
+      "portrait-reviewer.webp",
+      "portrait-security.webp",
+    ]) {
+      assert.match(index, new RegExp(`world-art/${portrait}`));
+    }
+
+    assert.match(downloads, /npm i -g veasel-code/);
+    assert.match(downloads, /npx veasel-code/);
+    assert.match(downloads, /NPM CLI WRAPPER/i);
+
+    const hearthMatches = globalCss.match(/--hearth-hairline:/g) ?? [];
+    assert.ok(
+      hearthMatches.length >= 2,
+      "global.css must define --hearth-hairline for both light and dark themes",
+    );
+  });
 });

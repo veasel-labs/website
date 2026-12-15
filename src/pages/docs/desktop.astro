@@ -316,11 +316,21 @@ const galleryItems = [
   .desktop-gallery-card {
     margin: 0;
     overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface-soft);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
+    transition:
+      border-color 0.18s ease,
+      transform 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .desktop-gallery-card:hover {
+    border-color: var(--hearth-hairline-strong);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
   }
   .desktop-gallery-shot {
     position: relative;
@@ -347,10 +357,10 @@ const galleryItems = [
     right: 10px;
     bottom: 10px;
     padding: 5px 10px;
-    border: 1px solid rgba(155, 228, 180, 0.35);
+    border: 1px solid rgba(245, 158, 11, 0.42);
     border-radius: 99px;
-    background: rgba(16, 20, 32, 0.86);
-    color: #e9fff2;
+    background: rgba(11, 13, 17, 0.88);
+    color: #fef3c7;
     font: 600 0.62rem var(--mono);
   }
   .desktop-gallery-card figcaption {
@@ -368,8 +378,12 @@ const galleryItems = [
     color: var(--ink);
   }
   .desktop-gallery-meta span {
-    color: var(--green-dark);
-    font: 500 0.56rem var(--mono);
+    padding: 2px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--hearth-hairline);
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
+    font: 600 0.56rem var(--mono);
     letter-spacing: 0.08em;
     white-space: nowrap;
   }

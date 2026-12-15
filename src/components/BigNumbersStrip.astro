@@ -112,9 +112,13 @@ const metrics = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--muted);
-    font: 600 0.68rem var(--mono);
-    letter-spacing: 0.14em;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--hearth-hairline);
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
+    font: 600 0.66rem var(--mono);
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
@@ -142,12 +146,12 @@ const metrics = [
   .impact-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid var(--card-border);
+    border: 1px solid var(--hearth-hairline);
     border-radius: 16px;
     overflow: hidden;
     background: var(--card-border);
     gap: 1px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-card);
   }
 
   .impact-cell {
