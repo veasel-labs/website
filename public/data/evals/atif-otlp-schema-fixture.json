@@ -1,0 +1,426 @@
+{
+  "schema": "veasel-atif-otlp-schema-fixture/v1",
+  "fixture_status": "verified-schema-fixture",
+  "schema_version": "ATIF-v1.8",
+  "otlp_schema": "opentelemetry.proto.trace.v1.ResourceSpans",
+  "title": "ATIF-v1.8 + OTLP GenAI verified schema fixture",
+  "disclaimer": "Verified ATIF-v1.8 / OTLP GenAI schema fixture matching veasel run --trace-file and veasel eval export --otlp. Span timings and token counts illustrate the wire schema; they are not a live model capability score or Harbor Index result.",
+  "session_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "agent": {
+    "name": "Veasel Code",
+    "version": "0.134.2-next.0",
+    "model_name": "schema-fixture-model"
+  },
+  "summary": {
+    "total_duration_ms": 412.4,
+    "total_input_tokens": 1840,
+    "total_output_tokens": 312,
+    "cache_read_tokens": 960,
+    "outcome": "completed",
+    "redaction": "credentials",
+    "execution_policy": "ask",
+    "sandbox_backend": "bubblewrap"
+  },
+  "resource": {
+    "service.name": "veasel",
+    "service.version": "0.134.2-next.0",
+    "telemetry.sdk.name": "veasel",
+    "telemetry.sdk.language": "v"
+  },
+  "scope": {
+    "name": "veasel.eval",
+    "version": "1.0.0"
+  },
+  "spans": [
+    {
+      "span_id": "a100000000000001",
+      "parent_span_id": null,
+      "depth": 0,
+      "span_type": "agent",
+      "operation_name": "invoke_agent",
+      "name": "invoke_agent Veasel Code",
+      "kind": "SPAN_KIND_INTERNAL",
+      "start_offset_ms": 0.0,
+      "duration_ms": 412.4,
+      "tokens_in": 1840,
+      "tokens_out": 312,
+      "status": "ok",
+      "badge": "ROOT · INVOKE_AGENT",
+      "summary": "Root session trace covering repository inspection, VLS diagnostics, ask-policy approval gate, and sandboxed verification.",
+      "checks": [
+        "ATIF-v1.8 schema",
+        "OTLP GenAI semantic conventions",
+        "Redaction: credentials"
+      ],
+      "attributes": {
+        "gen_ai.operation.name": "invoke_agent",
+        "gen_ai.system": "veasel",
+        "gen_ai.agent.name": "Veasel Code",
+        "gen_ai.request.model": "schema-fixture-model",
+        "gen_ai.conversation.id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "gen_ai.usage.input_tokens": 1840,
+        "gen_ai.usage.output_tokens": 312,
+        "gen_ai.usage.cache_read.input_tokens": 960,
+        "veasel.eval.schema_version": "ATIF-v1.8",
+        "veasel.eval.outcome": "completed",
+        "veasel.eval.step_count": 5,
+        "veasel.redaction": "credentials",
+        "veasel.execution_policy": "ask"
+      },
+      "atif_step": {
+        "schema_version": "ATIF-v1.8",
+        "session_id": "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "final_metrics": {
+          "total_prompt_tokens": 1840,
+          "total_completion_tokens": 312,
+          "cache_read_tokens": 960
+        },
+        "extra": {
+          "veasel_trace_schema": "veasel-trace-v1",
+          "outcome": "completed",
+          "token_usage": "reported",
+          "prompt_cache": "reported",
+          "redaction": "credentials"
+        }
+      }
+    },
+    {
+      "span_id": "a100000000000002",
+      "parent_span_id": "a100000000000001",
+      "depth": 1,
+      "span_type": "turn",
+      "operation_name": "input",
+      "name": "input_turn · system + repo map",
+      "kind": "SPAN_KIND_INTERNAL",
+      "start_offset_ms": 0.0,
+      "duration_ms": 4.2,
+      "tokens_in": 310,
+      "tokens_out": 0,
+      "status": "ok",
+      "badge": "STEP #1 · SYSTEM / USER",
+      "summary": "Loads execution policy (ask) and wraps extractive repository map in untrusted=\"true\" boundaries.",
+      "checks": [
+        "untrusted=\"true\" boundary",
+        "Ask policy enforced",
+        "Redaction: credentials"
+      ],
+      "attributes": {
+        "gen_ai.operation.name": "input",
+        "gen_ai.system": "veasel",
+        "veasel.step.id": 1,
+        "veasel.step.source": "system",
+        "veasel.repository_map.untrusted": true,
+        "veasel.repository_map.budget_bytes": 12288,
+        "veasel.execution_policy": "ask",
+        "veasel.step.message_preview": "Verify sandbox_policy.v fail-closed defaults and run tests in CoW worktree."
+      },
+      "atif_step": {
+        "step_id": 1,
+        "source": "system",
+        "message": "Execution policy is ask. <veasel-repository-map untrusted=\"true\">src/sandbox_policy.v\nsrc/sandbox_policy_test.v</veasel-repository-map>"
+      }
+    },
+    {
+      "span_id": "a100000000000003",
+      "parent_span_id": "a100000000000001",
+      "depth": 1,
+      "span_type": "turn",
+      "operation_name": "chat",
+      "name": "chat · Turn 1 workspace inspection",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_offset_ms": 4.2,
+      "duration_ms": 138.6,
+      "tokens_in": 920,
+      "tokens_out": 108,
+      "status": "ok",
+      "badge": "STEP #2 · CHAT TURN",
+      "summary": "Model plans bounded read-only inspection via batch_read_tools before proposing any edit.",
+      "checks": ["Read-before-edit invariant", "Prompt cache hit: 960 tokens"],
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.system": "veasel",
+        "gen_ai.request.model": "schema-fixture-model",
+        "gen_ai.usage.input_tokens": 920,
+        "gen_ai.usage.output_tokens": 108,
+        "veasel.step.id": 2,
+        "veasel.step.source": "agent",
+        "veasel.step.message_preview": "Batching read-only workspace inspection and VLS diagnostics."
+      },
+      "atif_step": {
+        "step_id": 2,
+        "source": "agent",
+        "model_name": "schema-fixture-model",
+        "message": "",
+        "tool_calls": [
+          {
+            "tool_call_id": "call_batch_01",
+            "function_name": "batch_read_tools",
+            "arguments": {
+              "calls": [
+                {
+                  "id": "r1",
+                  "tool": "workspace_list_files",
+                  "arguments": { "path": "src" }
+                },
+                {
+                  "id": "r2",
+                  "tool": "workspace_read_file",
+                  "arguments": { "path": "src/sandbox_policy.v" }
+                },
+                {
+                  "id": "r3",
+                  "tool": "workspace_search",
+                  "arguments": { "query": "resolve_mcp_sandbox" }
+                }
+              ]
+            }
+          },
+          {
+            "tool_call_id": "call_diag_02",
+            "function_name": "workspace_diagnostics",
+            "arguments": { "path": "src/sandbox_policy.v" }
+          }
+        ]
+      }
+    },
+    {
+      "span_id": "a100000000000004",
+      "parent_span_id": "a100000000000003",
+      "depth": 2,
+      "span_type": "tool",
+      "operation_name": "execute_tool",
+      "name": "execute_tool batch_read_tools",
+      "kind": "SPAN_KIND_INTERNAL",
+      "start_offset_ms": 142.8,
+      "duration_ms": 33.6,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "status": "ok",
+      "badge": "TOOL · BATCH_READ_TOOLS",
+      "summary": "Executes 3 bounded read-only workspace tools in a single round-trip with canonical name allowlisting.",
+      "checks": [
+        "3/3 read-only calls ok",
+        "Bounded output < 262,144 B",
+        "Fail-closed allowlist"
+      ],
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "batch_read_tools",
+        "gen_ai.tool.call.id": "call_batch_01",
+        "veasel.batch.total_calls": 3,
+        "veasel.batch.succeeded_calls": 3,
+        "veasel.batch.failed_calls": 0,
+        "veasel.batch.total_bytes": 4812,
+        "veasel.batch.tools": [
+          "workspace_list_files",
+          "workspace_read_file",
+          "workspace_search"
+        ],
+        "veasel.tool.arguments": "{\"calls\":[{\"id\":\"r1\",\"tool\":\"workspace_list_files\",\"arguments\":{\"path\":\"src\"}},{\"id\":\"r2\",\"tool\":\"workspace_read_file\",\"arguments\":{\"path\":\"src/sandbox_policy.v\"}},{\"id\":\"r3\",\"tool\":\"workspace_search\",\"arguments\":{\"query\":\"resolve_mcp_sandbox\"}}]}"
+      },
+      "atif_step": {
+        "tool_call_id": "call_batch_01",
+        "function_name": "batch_read_tools",
+        "observation": {
+          "total_calls": 3,
+          "succeeded_calls": 3,
+          "failed_calls": 0,
+          "total_bytes": 4812,
+          "truncated": false
+        }
+      }
+    },
+    {
+      "span_id": "a100000000000005",
+      "parent_span_id": "a100000000000003",
+      "depth": 2,
+      "span_type": "diagnostics",
+      "operation_name": "execute_tool",
+      "name": "execute_tool workspace_diagnostics",
+      "kind": "SPAN_KIND_INTERNAL",
+      "start_offset_ms": 176.4,
+      "duration_ms": 32.7,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "status": "ok",
+      "badge": "DIAGNOSTICS · VLS",
+      "summary": "Runs language-server diagnostics on src/sandbox_policy.v before proposing the edit.",
+      "checks": ["vls: 0 errors", "vls: 0 warnings", "Serial execution"],
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "workspace_diagnostics",
+        "gen_ai.tool.call.id": "call_diag_02",
+        "veasel.diagnostics.path": "src/sandbox_policy.v",
+        "veasel.diagnostics.engine": "vls",
+        "veasel.diagnostics.errors": 0,
+        "veasel.diagnostics.warnings": 0,
+        "veasel.tool.arguments": "{\"path\":\"src/sandbox_policy.v\"}"
+      },
+      "atif_step": {
+        "tool_call_id": "call_diag_02",
+        "function_name": "workspace_diagnostics",
+        "observation": {
+          "engine": "vls",
+          "files_checked": 1,
+          "errors": 0,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "span_id": "a100000000000006",
+      "parent_span_id": "a100000000000001",
+      "depth": 1,
+      "span_type": "turn",
+      "operation_name": "chat",
+      "name": "chat · Turn 2 edit & verify proposal",
+      "kind": "SPAN_KIND_CLIENT",
+      "start_offset_ms": 209.1,
+      "duration_ms": 127.4,
+      "tokens_in": 610,
+      "tokens_out": 204,
+      "status": "ok",
+      "badge": "STEP #3 · CHAT TURN",
+      "summary": "Proposes focused replacement on sandbox_policy.v and queues a Bubblewrap test command for user review.",
+      "checks": ["Focused replacement queued", "Pending human approval"],
+      "attributes": {
+        "gen_ai.operation.name": "chat",
+        "gen_ai.system": "veasel",
+        "gen_ai.request.model": "schema-fixture-model",
+        "gen_ai.usage.input_tokens": 610,
+        "gen_ai.usage.output_tokens": 204,
+        "veasel.step.id": 3,
+        "veasel.step.source": "agent",
+        "veasel.step.message_preview": "Queued focused edit to src/sandbox_policy.v and test verification."
+      },
+      "atif_step": {
+        "step_id": 3,
+        "source": "agent",
+        "model_name": "schema-fixture-model",
+        "message": "",
+        "tool_calls": [
+          {
+            "tool_call_id": "call_edit_03",
+            "function_name": "workspace_propose_file_edit",
+            "arguments": {
+              "path": "src/sandbox_policy.v",
+              "old_text": "if mode == '' { return .auto }",
+              "new_text": "if mode == '' { return .require }"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "span_id": "a100000000000007",
+      "parent_span_id": "a100000000000006",
+      "depth": 2,
+      "span_type": "gate",
+      "operation_name": "approval_gate",
+      "name": "approval_gate · workspace_propose_file_edit",
+      "kind": "SPAN_KIND_INTERNAL",
+      "start_offset_ms": 336.5,
+      "duration_ms": 27.7,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "status": "gated",
+      "badge": "APPROVAL GATE · ASK POLICY",
+      "summary": "Permission-before-effect boundary pauses edit until operator inspects diff and grants one-time approval.",
+      "checks": [
+        "Ask policy: reviewed",
+        "Snapshot SHA-256 verified",
+        "CoW worktree atomic write"
+      ],
+      "attributes": {
+        "gen_ai.operation.name": "approval_gate",
+        "gen_ai.tool.name": "workspace_propose_file_edit",
+        "gen_ai.tool.call.id": "call_edit_03",
+        "veasel.execution_policy": "ask",
+        "veasel.gate.decision": "approved_once",
+        "veasel.gate.surface": "desktop_focus",
+        "veasel.worktree.isolated": true,
+        "veasel.snapshot_verified": true,
+        "veasel.edit.path": "src/sandbox_policy.v"
+      },
+      "atif_step": {
+        "step_id": 4,
+        "source": "agent",
+        "tool_calls": [
+          {
+            "tool_call_id": "call_edit_03",
+            "function_name": "workspace_propose_file_edit",
+            "arguments": {
+              "path": "src/sandbox_policy.v",
+              "old_text": "if mode == '' { return .auto }",
+              "new_text": "if mode == '' { return .require }"
+            }
+          }
+        ],
+        "observation": {
+          "results": [
+            {
+              "source_call_id": "call_edit_03",
+              "content": "{\"applied\":true,\"path\":\"src/sandbox_policy.v\",\"approval\":\"approved_once\"}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "span_id": "a100000000000008",
+      "parent_span_id": "a100000000000006",
+      "depth": 2,
+      "span_type": "gate",
+      "operation_name": "execute_tool",
+      "name": "execute_tool workspace_propose_shell_command",
+      "kind": "SPAN_KIND_INTERNAL",
+      "start_offset_ms": 364.2,
+      "duration_ms": 48.2,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "status": "redacted",
+      "badge": "SANDBOXED SHELL · BUBBLEWRAP",
+      "summary": "Runs v test inside fail-closed Bubblewrap sandbox with provider credentials stripped from child env.",
+      "checks": [
+        "Sandbox: bubblewrap (require)",
+        "Secrets stripped from env",
+        "Exit code: 0"
+      ],
+      "attributes": {
+        "gen_ai.operation.name": "execute_tool",
+        "gen_ai.tool.name": "workspace_propose_shell_command",
+        "gen_ai.tool.call.id": "call_shell_04",
+        "veasel.execution_policy": "ask",
+        "veasel.gate.decision": "approved_once",
+        "veasel.sandbox.backend": "bubblewrap",
+        "veasel.sandbox.mode": "require",
+        "veasel.tool.exit_code": 0,
+        "veasel.redaction.env_secrets_stripped": true,
+        "veasel.tool.arguments": "{\"command\":\"v test sandbox_policy_test.v\",\"timeout_ms\":15000}"
+      },
+      "atif_step": {
+        "step_id": 5,
+        "source": "agent",
+        "tool_calls": [
+          {
+            "tool_call_id": "call_shell_04",
+            "function_name": "workspace_propose_shell_command",
+            "arguments": {
+              "command": "v test sandbox_policy_test.v",
+              "timeout_ms": 15000
+            }
+          }
+        ],
+        "observation": {
+          "results": [
+            {
+              "source_call_id": "call_shell_04",
+              "content": "{\"exit_code\":0,\"sandbox\":\"bubblewrap\",\"stdout\":\"OK sandbox_policy_test.v\"}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
