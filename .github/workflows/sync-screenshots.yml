@@ -46,9 +46,24 @@ jobs:
         id: sync
         env:
           GH_TOKEN: ${{ github.token }}
+          DISPATCH_TAG: ${{ github.event.client_payload.tag }}
         run: |
           set -euo pipefail
-          node scripts/sync-screenshots.mjs
+          tag="${DISPATCH_TAG:-}"
+          if [[ -n "$tag" ]]; then
+            [[ "$tag" =~ ^screenshots-[a-zA-Z0-9._-]+$ ]] || {
+              echo "::error::Refusing unexpected screenshot release tag: $tag"
+              exit 1
+            }
+          else
+            tag="$(
+              gh api "repos/veasel-labs/veasel/releases?per_page=30" \
+                --jq '[.[] | select(.tag_name | startswith("screenshots-"))][0].tag_name // "screenshots-latest"'
+            )"
+          fi
+          echo "Syncing screenshots from veasel-labs/veasel release tag: $tag"
+          node scripts/sync-screenshots.mjs \
+            --base-url "https://github.com/veasel-labs/veasel/releases/download/${tag}"
           if git diff --quiet -- public/screenshots src/data/screenshots-manifest.json && \
              [[ -z "$(git ls-files --others --exclude-standard -- public/screenshots src/data/screenshots-manifest.json)" ]]; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
