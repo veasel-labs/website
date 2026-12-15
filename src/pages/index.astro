@@ -151,6 +151,82 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
               </div>
 
               <div class="vulpi-workspace">
+                <div
+                  class="vulpi-roster-strip"
+                  aria-label="Live hero agent roster"
+                >
+                  <div class="vulpi-roster-chip">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-architect.webp`}
+                        alt="Architect agent portrait"
+                        width="24"
+                        height="24"
+                        decoding="async"
+                      />
+                      <span class="vulpi-roster-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Architect</span>
+                      <span class="vulpi-roster-state">spec ok</span>
+                    </span>
+                  </div>
+                  <div class="vulpi-roster-chip is-active">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-implementer.webp`}
+                        alt="Implementer agent portrait"
+                        width="24"
+                        height="24"
+                        decoding="async"
+                      />
+                      <span
+                        class="vulpi-roster-dot is-waiting"
+                        aria-hidden="true"
+                      ></span>
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Implementer</span>
+                      <span class="vulpi-roster-state">diff +4 -1</span>
+                    </span>
+                  </div>
+                  <div class="vulpi-roster-chip">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-reviewer.webp`}
+                        alt="Reviewer agent portrait"
+                        width="24"
+                        height="24"
+                        decoding="async"
+                      />
+                      <span
+                        class="vulpi-roster-dot is-waiting"
+                        aria-hidden="true"
+                      ></span>
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Reviewer</span>
+                      <span class="vulpi-roster-state">ask gate</span>
+                    </span>
+                  </div>
+                  <div class="vulpi-roster-chip">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-security.webp`}
+                        alt="Security agent portrait"
+                        width="24"
+                        height="24"
+                        decoding="async"
+                      />
+                      <span class="vulpi-roster-dot" aria-hidden="true"></span>
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Security</span>
+                      <span class="vulpi-roster-state">sandbox</span>
+                    </span>
+                  </div>
+                </div>
+
                 <div class="vulpi-file-tabs">
                   <span class="vulpi-tab is-active">sandbox_policy.v</span>
                   <span class="vulpi-tab vulpi-tab-diff">Diff · +4 -1</span>
