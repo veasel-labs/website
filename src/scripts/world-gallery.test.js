@@ -102,4 +102,77 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       "global.css must define --hearth-hairline for both light and dark themes",
     );
   });
+
+  it("promotes WorldGallery above ProductStage and BenchmarkCharts right after BigNumbersStrip in index.astro", async () => {
+    const index = await readDoc("src/pages/index.astro");
+    const bigNumbersPos = index.indexOf("<BigNumbersStrip");
+    const worldGalleryPos = index.indexOf("<WorldGallery");
+    const productStagePos = index.indexOf("<ProductStage");
+    const benchmarkChartsPos = index.indexOf("<BenchmarkCharts");
+
+    assert.ok(bigNumbersPos > -1, "index.astro must render BigNumbersStrip");
+    assert.ok(worldGalleryPos > -1, "index.astro must render WorldGallery");
+    assert.ok(productStagePos > -1, "index.astro must render ProductStage");
+    assert.ok(
+      benchmarkChartsPos > -1,
+      "index.astro must render BenchmarkCharts",
+    );
+    assert.ok(
+      bigNumbersPos < worldGalleryPos,
+      "WorldGallery must render after BigNumbersStrip",
+    );
+    assert.ok(
+      worldGalleryPos < productStagePos,
+      "WorldGallery must render before ProductStage",
+    );
+    assert.ok(
+      worldGalleryPos < benchmarkChartsPos,
+      "WorldGallery must render before BenchmarkCharts",
+    );
+  });
+
+  it("renders all 4 visible interactive agent tokens with portraits and activity bubbles across all 3 dioramas", async () => {
+    const worldGallery = await readDoc("src/components/WorldGallery.astro");
+
+    assert.match(worldGallery, /id="world"/);
+    assert.match(worldGallery, /scroll-margin-top:\s*84px/);
+    assert.match(worldGallery, /data-archetype-card=/);
+    assert.match(worldGallery, /data-agent-token=/);
+    assert.match(worldGallery, /world-agent-bubble/);
+    assert.match(worldGallery, /world-agent-avatar/);
+    assert.match(worldGallery, /world-agent-beacon/);
+
+    const expectedActivities = [
+      // Engineering Village
+      "Routing spec · ModelRoleRouter",
+      "Editing editor_buffer.v",
+      "Spec → Quality gate",
+      "Bubblewrap sandbox · OK",
+      // Guild Studio
+      "Synthesizing ADR-0002",
+      "batch_read_tools (12 files)",
+      "Auditing PR #940 diff",
+      "Verifying SHA-256 digests",
+      // Refinery Forge
+      "Forging worktree commit",
+      "Running 138 V test suites",
+      "Checking O_CLOEXEC & ACLs",
+      "Queued FIFO merge #940",
+    ];
+    for (const activity of expectedActivities) {
+      assert.ok(
+        worldGallery.includes(activity),
+        `WorldGallery must include visible agent activity bubble "${activity}"`,
+      );
+    }
+
+    // All 4 hero agents must be placed in all 3 scenes (3 placements per hero ID)
+    for (const heroId of ["architect", "implementer", "reviewer", "security"]) {
+      const matches = worldGallery.match(new RegExp(`id:\\s*"${heroId}"`, "g"));
+      assert.ok(
+        (matches?.length ?? 0) >= 4,
+        `Hero "${heroId}" must appear in archetypes and all 3 diorama scenes`,
+      );
+    }
+  });
 });
