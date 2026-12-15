@@ -1,69 +1,55 @@
 {
-  "commit_sha": null,
-  "captured_at": null,
+  "commit_sha": "8ccfc8b2d58b5929e402781f6b3238ee45983fa9",
+  "captured_at": "2026-12-15T05:46:11Z",
   "files": [
     {
       "slot": "desktop-code",
-      "name": "desktop-code.webp",
-      "sha256": "d8ca8fe09f8cce217df57096b2e958e807a51688d3a82a2b9a719aca995b10ab",
+      "name": "desktop-code.png",
+      "sha256": "c51a4e8a5a273a6909f14aeb5762a7a60d0711ea9fedc1b46d10ca24119244fb",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-focus-daylight",
+      "name": "desktop-focus-daylight.png",
+      "sha256": "4981812f5c3e1c3d2ef13fc4851248eb85676f17b991a010a3635d00f130ab96",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-focus-session",
-      "name": "desktop-focus-session.webp",
-      "sha256": "df055baa11c4bc59a3662c6af2cbb8829103ba1d688f54c8044457196d3a6a2e",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-focus-setup",
-      "name": "desktop-focus-setup.webp",
-      "sha256": "ab17085c6b91e18f84db9ee94d0780cd6ce117491ca6c149f4bfad2bbed1defe",
+      "name": "desktop-focus-session.png",
+      "sha256": "08b13768ceaacd135fa94a57b2f7705789a8270864db7c2db94a300d6bbd6e64",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-mission-control",
-      "name": "desktop-mission-control.webp",
-      "sha256": "0ee1329a94c634aab13328f25643caaa5c3642fcd3fe26e2831918137ba61cd1",
+      "name": "desktop-mission-control.png",
+      "sha256": "e674a0ed24d4eea71010369f13fe7839cc79d0d36f4e17c0df7fa3f20061b5b0",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-providers",
-      "name": "desktop-providers.webp",
-      "sha256": "02a44ae19b087d0db0f1a296264f4671369a99052b66d1bd86a041948581bf35",
+      "name": "desktop-providers.png",
+      "sha256": "4d30c9e2d4c8e45d2be0fb707e0f335ea05d67f75f045016e96d506cfbf4242c",
       "width": 2880,
       "height": 1800
     },
     {
-      "slot": "desktop-world-cozy",
-      "name": "desktop-world-cozy.webp",
-      "sha256": "749d92420189c0183513e6febf9438ffe9fc0d2629931bfd6dc7bc9990226291",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-world-cyberpunk",
-      "name": "desktop-world-cyberpunk.webp",
-      "sha256": "20a771c32537c225660a19b50da3806b197c88754bb0801ec170838a0225d924",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-world-interior",
-      "name": "desktop-world-interior.webp",
-      "sha256": "3c65c8b20ee8966d17775b3364fdb2f2c7a4a2c708d493c17133b62b89fc2c9f",
+      "slot": "desktop-world-obsidian",
+      "name": "desktop-world-obsidian.png",
+      "sha256": "5f643ee67e9dd8a9f2368e9bf0bb34eed0b8e5a08ffef846d2444d6557f5622b",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "tui-obsidian",
-      "name": "tui-obsidian.webp",
-      "sha256": "2ff2df8954573676d271e6440e38683b457d716f42181885145386dcdc075e43",
-      "width": 2880,
-      "height": 1800
+      "name": "tui-obsidian.png",
+      "sha256": "1f5a01de8fdab7322ba530921fec44015b28d7b527cff2c225e0c9abb5e2c4d0",
+      "width": 2400,
+      "height": 1360
     }
   ]
 }
