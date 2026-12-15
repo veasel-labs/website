@@ -6,8 +6,11 @@ import BigNumbersStrip from "../components/BigNumbersStrip.astro";
 import BenchmarkCharts from "../components/BenchmarkCharts.astro";
 import WorldGallery from "../components/WorldGallery.astro";
 import verifiedRelease from "../data/verified-release.json";
+import { resolveScreenshot } from "../scripts/screenshots.js";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const focusSetupShot = resolveScreenshot("desktop-focus-setup", basePath);
+const providersShot = resolveScreenshot("desktop-providers", basePath);
 const release = verifiedRelease.tag;
 const immutableRelease = verifiedRelease.immutable === true;
 const assets = verifiedRelease.assets as Record<string, string>;
@@ -385,7 +388,7 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
           <button
             type="button"
             class="showcase-shot"
-            data-lightbox-src={`${basePath}/screenshots/desktop-focus-setup.webp`}
+            data-lightbox-src={focusSetupShot.src}
             data-lightbox-alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
             data-lightbox-title="Focus · Session Setup & Permissions"
             data-lightbox-caption="Choose a repository, pick an execution policy like Ask before changes, and select any verified agent runner."
@@ -393,10 +396,10 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
             aria-label="Zoom Focus session setup screenshot"
           >
             <img
-              src={`${basePath}/screenshots/desktop-focus-setup.webp`}
+              src={focusSetupShot.src}
               alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
-              width="2880"
-              height="1800"
+              width={focusSetupShot.width}
+              height={focusSetupShot.height}
               loading="lazy"
               decoding="async"
             />
@@ -419,7 +422,7 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
           <button
             type="button"
             class="showcase-shot"
-            data-lightbox-src={`${basePath}/screenshots/desktop-providers.webp`}
+            data-lightbox-src={providersShot.src}
             data-lightbox-alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
             data-lightbox-title="Providers · Live CLI Inspection"
             data-lightbox-caption="Veasel inspects installed CLIs and distinguishes verified native sign-in from probe-only or unlaunchable states."
@@ -427,10 +430,10 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
             aria-label="Zoom Providers screen screenshot"
           >
             <img
-              src={`${basePath}/screenshots/desktop-providers.webp`}
+              src={providersShot.src}
               alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
-              width="2880"
-              height="1800"
+              width={providersShot.width}
+              height={providersShot.height}
               loading="lazy"
               decoding="async"
             />

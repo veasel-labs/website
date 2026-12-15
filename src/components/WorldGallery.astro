@@ -1,4 +1,6 @@
 ---
+import { resolveScreenshot } from "../scripts/screenshots.js";
+
 interface Props {
   basePath: string;
 }
@@ -12,7 +14,7 @@ const scenes = [
     tag: "NIGHT BIOME",
     summary:
       "Switch the skin at any time to Cyberpunk City. Neon towers and glowing trees mirror the same 37 workspace destinations without changing your sessions.",
-    src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
+    ...resolveScreenshot("desktop-world-cyberpunk", basePath),
     alt: "Cyberpunk City top-down pixel-art World skin showing neon towers, glowing trees, and workspace labels",
   },
   {
@@ -21,7 +23,7 @@ const scenes = [
     tag: "DAYLIGHT BIOME",
     summary:
       "Warm pixel-art cottages, stone paths, a river bridge, and the Library catalog. Every cottage corresponds to a real project registered on your machine.",
-    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    ...resolveScreenshot("desktop-world-cozy", basePath),
     alt: "Cozy Valley top-down pixel-art World showing cottages for local repositories, a river bridge, lantern paths, and the Library",
   },
   {
@@ -30,7 +32,7 @@ const scenes = [
     tag: "INSIDE A COTTAGE",
     summary:
       "Step inside any workspace cottage, such as .ai-workspace, to check its project overview board, attention state, and local session desk.",
-    src: `${basePath}/screenshots/desktop-world-interior.webp`,
+    ...resolveScreenshot("desktop-world-interior", basePath),
     alt: "Inside the .ai-workspace cottage interior in Veasel World with pixel characters, an overview bulletin board, and a workstation desk",
   },
 ];
@@ -99,8 +101,8 @@ const scenes = [
             <img
               src={scene.src}
               alt={scene.alt}
-              width="2880"
-              height="1800"
+              width={scene.width}
+              height={scene.height}
               loading="eager"
               decoding="async"
             />

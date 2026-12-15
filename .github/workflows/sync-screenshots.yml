@@ -1,0 +1,268 @@
+# Automated Obsidian Desktop & TUI screenshot sync (veasel-labs/website).
+#
+# Loop-safety guarantee:
+#   This workflow triggers ONLY on `schedule`, `repository_dispatch`
+#   (type: `veasel-screenshots-updated`), and `workflow_dispatch` (never on
+#   `push` or `pull_request`), and `.github/workflows/ci.yml` never pushes
+#   commits or opens PRs. Using `RELEASE_AUTOMATION_TOKEN` (fine-grained PAT or
+#   GitHub App installation token with contents:write + pull-requests:write)
+#   to push `automation/sync-screenshots` and open/update the PR triggers the
+#   required `pull_request` `build` check immediately without recursive loops.
+name: Sync Veasel screenshots
+
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  repository_dispatch:
+    types: [veasel-screenshots-updated]
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-screenshots
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.RELEASE_AUTOMATION_TOKEN || github.token }}
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .node-version
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync SHA-256 verified screenshots
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/sync-screenshots.mjs
+          if git diff --quiet -- public/screenshots src/data/screenshots-manifest.json && \
+             [[ -z "$(git ls-files --others --exclude-standard -- public/screenshots src/data/screenshots-manifest.json)" ]]; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "Checked-in screenshots are already up to date."
+            exit 0
+          fi
+          commit_sha="$(node -e 'process.stdout.write(JSON.parse(require("node:fs").readFileSync("src/data/screenshots-manifest.json", "utf8")).commit_sha || "")')"
+          captured_at="$(node -e 'process.stdout.write(JSON.parse(require("node:fs").readFileSync("src/data/screenshots-manifest.json", "utf8")).captured_at || "")')"
+          [[ "$commit_sha" =~ ^[0-9a-f]{7,64}$ ]] || {
+            echo "::error::Unexpected screenshot manifest commit_sha: $commit_sha"
+            exit 1
+          }
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "commit_sha=$commit_sha" >> "$GITHUB_OUTPUT"
+          echo "short_sha=${commit_sha:0:7}" >> "$GITHUB_OUTPUT"
+          echo "captured_at=$captured_at" >> "$GITHUB_OUTPUT"
+          echo "branch=automation/sync-screenshots" >> "$GITHUB_OUTPUT"
+
+      - name: Validate updated screenshots with tests, check, and build
+        if: steps.sync.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          npm run format:check
+          npm test
+          npm run check
+          npm run build
+
+      - name: Prepare sync-screenshots branch
+        id: branch
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN || github.token }}
+          SYNC_BRANCH: ${{ steps.sync.outputs.branch }}
+          SHORT_SHA: ${{ steps.sync.outputs.short_sha }}
+          COMMIT_SHA: ${{ steps.sync.outputs.commit_sha }}
+          CAPTURED_AT: ${{ steps.sync.outputs.captured_at }}
+        run: |
+          set -euo pipefail
+          stage_dir="$RUNNER_TEMP/synced-screenshots"
+          rm -rf "$stage_dir"
+          mkdir -p "$stage_dir/public" "$stage_dir/src/data"
+          cp -a public/screenshots "$stage_dir/public/screenshots"
+          cp -a src/data/screenshots-manifest.json "$stage_dir/src/data/screenshots-manifest.json"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          pull_request="$(gh pr list --repo "$GITHUB_REPOSITORY" --state open \
+            --head "$SYNC_BRANCH" \
+            --json number --jq '.[0].number // empty')"
+
+          if [[ -n "$pull_request" ]]; then
+            git restore -- public/screenshots src/data/screenshots-manifest.json
+            git clean -fd -- public/screenshots
+            gh pr update-branch "$pull_request" --repo "$GITHUB_REPOSITORY" --rebase || true
+            git fetch origin "+refs/heads/$SYNC_BRANCH:refs/remotes/origin/$SYNC_BRANCH"
+            git switch --create "$SYNC_BRANCH" --track "origin/$SYNC_BRANCH"
+            rm -rf public/screenshots
+            cp -a "$stage_dir/public/screenshots" public/screenshots
+            cp -a "$stage_dir/src/data/screenshots-manifest.json" src/data/screenshots-manifest.json
+            git add -A public/screenshots src/data/screenshots-manifest.json
+            if git diff --cached --quiet; then
+              echo "Open PR #$pull_request already contains screenshots for $SHORT_SHA."
+              echo "pushed=false" >> "$GITHUB_OUTPUT"
+            else
+              git commit -m "chore(screenshots): sync Desktop & TUI captures ($SHORT_SHA)"
+              git push origin "HEAD:refs/heads/$SYNC_BRANCH"
+              echo "pushed=true" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            if git ls-remote --exit-code origin "refs/heads/$SYNC_BRANCH" >/dev/null 2>&1; then
+              git push origin --delete "$SYNC_BRANCH"
+            fi
+            git switch --create "$SYNC_BRANCH"
+            git add -A public/screenshots src/data/screenshots-manifest.json
+            git commit -m "chore(screenshots): sync Desktop & TUI captures ($SHORT_SHA)"
+            git push origin "HEAD:refs/heads/$SYNC_BRANCH"
+            echo "pushed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+          branch_sha="$(git show HEAD:src/data/screenshots-manifest.json | python3 -c 'import json, sys; print(json.load(sys.stdin)["commit_sha"])')"
+          [[ "$branch_sha" == "$COMMIT_SHA" ]] || {
+            echo "::error::Prepared branch contains $branch_sha, expected $COMMIT_SHA."
+            exit 1
+          }
+          echo "number=$pull_request" >> "$GITHUB_OUTPUT"
+          echo "head_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Open or reuse sync-screenshots pull request
+        id: pull-request
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN || github.token }}
+          HAS_AUTOMATION_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN != '' }}
+          SYNC_BRANCH: ${{ steps.sync.outputs.branch }}
+          SHORT_SHA: ${{ steps.sync.outputs.short_sha }}
+          COMMIT_SHA: ${{ steps.sync.outputs.commit_sha }}
+          CAPTURED_AT: ${{ steps.sync.outputs.captured_at }}
+          EXISTING_PR: ${{ steps.branch.outputs.number }}
+          PUSHED: ${{ steps.branch.outputs.pushed }}
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/sync-screenshots-pr.md" <<EOF
+          ## Summary
+
+          Sync fresh Obsidian Desktop and TUI screenshots from \`veasel-labs/veasel\` commit \`$COMMIT_SHA\` (captured \`$CAPTURED_AT\`).
+
+          ## Verification
+
+          - Verified exact SHA-256 digests from \`screenshots-latest\` \`screenshots-manifest.json\` before updating \`public/screenshots/\` and \`src/data/screenshots-manifest.json\`.
+          - Ran \`npm run format:check\`, \`npm test\`, \`npm run check\`, and \`npm run build\`.
+
+          ## Scope
+
+          Generated screenshot assets and \`src/data/screenshots-manifest.json\` only; no application logic or credentials changed.
+          EOF
+          pull_request="$EXISTING_PR"
+          if [[ -z "$pull_request" ]]; then
+            pull_request_url="$(gh pr create --repo "$GITHUB_REPOSITORY" --base main --draft \
+              --head "$SYNC_BRANCH" \
+              --title "chore(screenshots): sync Desktop & TUI captures ($SHORT_SHA)" \
+              --body-file "$RUNNER_TEMP/sync-screenshots-pr.md")"
+            pull_request="${pull_request_url##*/}"
+          elif [[ "$PUSHED" == "true" ]]; then
+            gh pr edit "$pull_request" --repo "$GITHUB_REPOSITORY" \
+              --title "chore(screenshots): sync Desktop & TUI captures ($SHORT_SHA)" \
+              --body-file "$RUNNER_TEMP/sync-screenshots-pr.md"
+          fi
+          echo "number=$pull_request" >> "$GITHUB_OUTPUT"
+          echo "uses_automation_token=$HAS_AUTOMATION_TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Validate sync-screenshots branch via workflow_dispatch (fallback)
+        if: steps.sync.outputs.changed == 'true' && steps.branch.outputs.pushed == 'true' && steps.pull-request.outputs.uses_automation_token != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH_HEAD_SHA: ${{ steps.branch.outputs.head_sha }}
+          SYNC_BRANCH: ${{ steps.sync.outputs.branch }}
+        run: |
+          set -euo pipefail
+          echo "::notice::RELEASE_AUTOMATION_TOKEN is not configured; falling back to workflow_dispatch CI validation. Configure RELEASE_AUTOMATION_TOKEN to trigger the required pull_request build check automatically."
+          previous_run_id="$(
+            gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
+              --branch "$SYNC_BRANCH" --event workflow_dispatch \
+              --limit 20 --json databaseId,headSha \
+              | jq -r \
+                --arg expected_sha "$BRANCH_HEAD_SHA" \
+                '[.[] | select(.headSha == $expected_sha) | .databaseId] | max // 0'
+          )"
+          gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$SYNC_BRANCH"
+          run_id=""
+          delay=15
+          for _ in $(seq 1 12); do
+            run_id="$(
+              gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
+                --branch "$SYNC_BRANCH" --event workflow_dispatch \
+                --limit 20 --json databaseId,event,headSha,createdAt \
+                | jq -r \
+                  --arg expected_sha "$BRANCH_HEAD_SHA" \
+                  --argjson previous_run_id "$previous_run_id" \
+                  '
+                    [
+                      .[] | select(
+                        .event == "workflow_dispatch"
+                        and .headSha == $expected_sha
+                        and .databaseId > $previous_run_id
+                      )
+                    ][0].databaseId // empty
+                  '
+            )"
+            if [[ -n "$run_id" ]]; then
+              break
+            fi
+            sleep "$delay"
+            if (( delay < 60 )); then
+              delay=$((delay * 2 > 60 ? 60 : delay * 2))
+            fi
+          done
+          if [[ -z "$run_id" ]]; then
+            echo "::error::Website CI did not start for $BRANCH_HEAD_SHA."
+            exit 1
+          fi
+          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
+
+      - name: Verify required pull_request build check
+        if: steps.sync.outputs.changed == 'true' && steps.branch.outputs.pushed == 'true' && steps.pull-request.outputs.uses_automation_token == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_AUTOMATION_TOKEN }}
+          BRANCH_HEAD_SHA: ${{ steps.branch.outputs.head_sha }}
+          SYNC_BRANCH: ${{ steps.sync.outputs.branch }}
+          PR_NUMBER: ${{ steps.pull-request.outputs.number }}
+        run: |
+          set -euo pipefail
+          run_id=""
+          delay=15
+          for _ in $(seq 1 12); do
+            run_id="$(
+              gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml \
+                --branch "$SYNC_BRANCH" --event pull_request \
+                --limit 20 --json databaseId,headSha \
+                | jq -r \
+                  --arg expected_sha "$BRANCH_HEAD_SHA" \
+                  '[.[] | select(.headSha == $expected_sha)][0].databaseId // empty'
+            )"
+            if [[ -n "$run_id" ]]; then
+              break
+            fi
+            sleep "$delay"
+            if (( delay < 60 )); then
+              delay=$((delay * 2 > 60 ? 60 : delay * 2))
+            fi
+          done
+          if [[ -z "$run_id" ]]; then
+            echo "::error::Required pull_request CI did not start for PR #$PR_NUMBER ($BRANCH_HEAD_SHA)."
+            exit 1
+          fi
+          gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --exit-status
+          gh pr checks "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --watch

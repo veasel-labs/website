@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import walkthrough from "../data/demo-walkthrough.json";
 import verifiedRelease from "../data/verified-release.json";
 import recordingMeta from "../../public/demo/recording.meta.json";
+import { resolveScreenshot } from "../scripts/screenshots.js";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const verifiedVersion = verifiedRelease.tag.replace(/^v/, "");
@@ -23,7 +24,7 @@ const desktopTourShots = [
   {
     title: "Focus · Active Session",
     tag: "ASK POLICY",
-    src: `${basePath}/screenshots/desktop-focus-session.webp`,
+    ...resolveScreenshot("desktop-focus-session", basePath),
     alt: "Veasel Desktop Focus thread fixing a subtraction bug in calc.v under the ask execution policy",
     caption:
       "Active Focus thread proposing a fix to calc.v while holding edits for approval under the ask policy.",
@@ -31,7 +32,7 @@ const desktopTourShots = [
   {
     title: "Focus · Session Setup",
     tag: "NEW SESSION",
-    src: `${basePath}/screenshots/desktop-focus-setup.webp`,
+    ...resolveScreenshot("desktop-focus-setup", basePath),
     alt: "Veasel Desktop session composer with repository, Ask before changes policy, and local CLI agent picker",
     caption:
       "Session setup choosing a repository, explicit permission policy, and detected agent runner.",
@@ -39,7 +40,7 @@ const desktopTourShots = [
   {
     title: "World · Cozy Valley",
     tag: "DAYLIGHT BIOME",
-    src: `${basePath}/screenshots/desktop-world-cozy.webp`,
+    ...resolveScreenshot("desktop-world-cozy", basePath),
     alt: "Cozy Valley top-down pixel-art World with cottages mapped to real workspaces and the Library",
     caption:
       "Optional Cozy Valley pixel-art World where every cottage maps to a registered project.",
@@ -47,7 +48,7 @@ const desktopTourShots = [
   {
     title: "World · Cyberpunk City",
     tag: "NIGHT BIOME",
-    src: `${basePath}/screenshots/desktop-world-cyberpunk.webp`,
+    ...resolveScreenshot("desktop-world-cyberpunk", basePath),
     alt: "Cyberpunk City pixel-art World skin with neon towers and glowing trees",
     caption:
       "Cyberpunk City World skin rendering the same 37 workspace destinations in neon.",
@@ -55,7 +56,7 @@ const desktopTourShots = [
   {
     title: "World · Project Interior",
     tag: "INSIDE COTTAGE",
-    src: `${basePath}/screenshots/desktop-world-interior.webp`,
+    ...resolveScreenshot("desktop-world-interior", basePath),
     alt: "Inside the .ai-workspace cottage interior in Veasel World with overview board and local desk",
     caption:
       "Inside a project cottage viewing the overview board, attention state, and local desk.",
@@ -63,7 +64,7 @@ const desktopTourShots = [
   {
     title: "Code · Obsidian IDE",
     tag: "COW ROPE · LSP",
-    src: `${basePath}/screenshots/desktop-code.webp`,
+    ...resolveScreenshot("desktop-code", basePath),
     alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, V syntax highlighting, and LSP status",
     caption:
       "Native V CoW rope editor, file explorer, git diff inspection, and integrated LSP diagnostics.",
@@ -71,7 +72,7 @@ const desktopTourShots = [
   {
     title: "Mission Control · Telemetry",
     tag: "MULTI-AGENT",
-    src: `${basePath}/screenshots/desktop-mission-control.webp`,
+    ...resolveScreenshot("desktop-mission-control", basePath),
     alt: "Veasel Desktop Mission Control showing live sessions, pending approvals, git worktrees, and provider health",
     caption:
       "Live fleet telemetry for parallel sessions, pending approvals, git worktrees, and provider health.",
@@ -79,7 +80,7 @@ const desktopTourShots = [
   {
     title: "Providers · Live CLI Status",
     tag: "5 CLIs",
-    src: `${basePath}/screenshots/desktop-providers.webp`,
+    ...resolveScreenshot("desktop-providers", basePath),
     alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, Codex, OpenCode, Muse, and Cursor Agent",
     caption:
       "Live CLI status inspection across Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent.",
@@ -157,8 +158,8 @@ const desktopTourShots = [
               <img
                 src={shot.src}
                 alt={shot.alt}
-                width="2880"
-                height="1800"
+                width={shot.width}
+                height={shot.height}
                 loading="eager"
                 decoding="async"
               />
