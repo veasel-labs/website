@@ -914,7 +914,7 @@ const scenes = [
   <div class="world-gallery wrap-wide section-pad">
     <div class="world-header">
       <div>
-        <p class="kicker">VEASEL WORLD · SPATIAL AGENT COMMAND</p>
+        <p class="kicker">02 / VEASEL WORLD · SPATIAL AGENT COMMAND</p>
         <h2 id="world-gallery-title">
           Enter Veasel World.
           <br />
@@ -923,10 +923,9 @@ const scenes = [
       </div>
       <div class="world-summary">
         <p>
-          Mainstream engineering precision paired with warm HD-2D craftsmanship.
-          Every building and station maps to real repositories, Git worktrees,
-          and live agent sessions—open World for spatial clarity, then drop
-          straight back into Focus or Code IDE with one click.
+          HD-2D spatial command over the same local daemon. Every building maps
+          to a real project, Git worktree, or live session—switch between World,
+          Focus, and Code IDE in one click.
         </p>
         <div class="world-switcher" role="tablist" aria-label="World dioramas">
           {scenes.map((scene, index) => (
@@ -1004,13 +1003,25 @@ const scenes = [
           data-scene-bounds={JSON.stringify(scene.bounds)}
         >
           <div class="world-chrome">
-            <div class="world-chrome-dots" aria-hidden="true">
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
+            <span class="world-chrome-reticle" aria-hidden="true">
+              <svg
+                viewBox="0 0 16 16"
+                width="14"
+                height="14"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+              >
+                <circle cx="8" cy="8" r="5" />
+                <path d="M8 1v3M8 12v3M1 8h3M12 8h3" />
+              </svg>
+            </span>
             <span class="world-chrome-title">{scene.windowTitle}</span>
-            <span class="world-chrome-badge">
+            <span class="world-chrome-telemetry tabular-nums">
+              SCENE {String(index + 1).padStart(2, "0")}/04 · {scene.width}×
+              {scene.height}
+            </span>
+            <span class="world-chrome-badge tabular-nums">
               {scene.agents.length} AGENTS · {scene.stations.length} STATIONS
             </span>
             <button
@@ -1029,6 +1040,7 @@ const scenes = [
 
           <div class="world-canvas" data-world-canvas>
             <img
+              class="world-diorama-img"
               src={scene.src}
               alt={scene.alt}
               width={scene.width}
@@ -1036,6 +1048,7 @@ const scenes = [
               loading={index === 0 ? "eager" : "lazy"}
               decoding="async"
             />
+            <canvas class="world-atmosphere-canvas" aria-hidden="true"></canvas>
 
             <div class="world-pins" aria-label={`${scene.name} stations`}>
               {scene.stations.map((station, sIdx) => (
@@ -2398,6 +2411,32 @@ const scenes = [
         startPatrol();
       }
     });
+
+    let atmosphereBooted = false;
+    const loadAtmosphere = () => {
+      if (atmosphereBooted) return;
+      atmosphereBooted = true;
+      void import("../scripts/world-atmosphere.js").then(
+        ({ mountWorldAtmosphere }) => {
+          mountWorldAtmosphere(gallery);
+        },
+      );
+    };
+
+    if ("IntersectionObserver" in window) {
+      const worldObserver = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((entry) => entry.isIntersecting)) {
+            worldObserver.disconnect();
+            loadAtmosphere();
+          }
+        },
+        { rootMargin: "200px", threshold: 0.01 },
+      );
+      worldObserver.observe(gallery);
+    } else {
+      loadAtmosphere();
+    }
   }
 </script>
 
@@ -2409,72 +2448,76 @@ const scenes = [
   .world-band {
     width: 100%;
     background: var(--band-alt);
-    border-bottom: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--line);
   }
   .world-header {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;
     gap: 24px 8%;
     align-items: end;
-    margin-bottom: 30px;
+    margin-bottom: 28px;
   }
   .world-header h2 {
     margin: 14px 0 0;
-    font: 600 clamp(2.4rem, 4.6vw, 4rem) / 1.02 var(--display);
-    letter-spacing: -0.045em;
+    font: 700 clamp(2.1rem, 4.1vw, 3.5rem) / 1.02 var(--display);
+    letter-spacing: -0.04em;
+    color: var(--ink);
   }
   .world-header h2 span {
     color: var(--accent-amber);
   }
   .world-summary p {
     margin: 0 0 18px;
-    max-width: 600px;
+    max-width: 60ch;
     color: var(--muted);
     font-size: 0.95rem;
-    line-height: 1.72;
+    line-height: 1.65;
   }
   .world-switcher {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 10px;
+    gap: 0;
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+    background: var(--canvas);
   }
   .world-pill {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
     padding: 12px 14px;
-    border: 1px solid var(--card-border);
-    border-radius: 12px;
-    background: var(--card-bg);
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--surface);
     color: var(--ink);
     cursor: pointer;
     text-align: left;
     transition:
-      border-color 0.16s ease,
-      background-color 0.16s ease,
-      box-shadow 0.16s ease;
+      background-color 0.16s var(--ease-studio),
+      color 0.16s var(--ease-studio);
   }
   .world-pill:hover {
-    border-color: var(--accent-amber-border);
+    background: var(--card-elevated);
   }
   .world-pill[aria-selected="true"] {
-    border-color: var(--accent-amber-border);
-    background: var(--card-bg);
-    box-shadow:
-      inset 0 2px 0 var(--accent-amber),
-      var(--shadow-sm);
+    background: var(--accent-amber-soft);
+    box-shadow: inset 0 2px 0 var(--accent-amber);
   }
   .world-pill:focus-visible {
     outline: 2px solid var(--accent-amber);
-    outline-offset: 2px;
+    outline-offset: -2px;
+    z-index: 2;
   }
   .world-pill span {
     font: 700 0.84rem var(--display);
     color: var(--ink);
   }
   .world-pill small {
-    color: var(--muted);
+    color: var(--ink-subtle);
     font: 600 0.56rem var(--mono);
     letter-spacing: 0.06em;
   }
@@ -2485,74 +2528,67 @@ const scenes = [
     color: var(--accent-amber);
   }
 
-  /* ── Agent Archetype Roster Strip ─────────────────────────────── */
+  /* ── Agent Archetype Roster Strip (Hairline Matrix) ─────────────── */
   .roster-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    gap: 0;
     margin-bottom: 24px;
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+    background: var(--surface);
   }
   .roster-strip[hidden] {
     display: none;
   }
   .roster-card {
     display: grid;
-    grid-template-columns: 60px minmax(0, 1fr);
+    grid-template-columns: 56px minmax(0, 1fr);
     gap: 14px;
     align-items: start;
     width: 100%;
-    padding: 14px;
-    border-radius: 14px;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
-    box-shadow: var(--shadow-sm);
+    padding: 15px 16px;
+    border: 0;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    border-radius: 0;
+    background: var(--surface);
     color: inherit;
     font: inherit;
     text-align: left;
     cursor: pointer;
     transition:
-      border-color 0.16s ease,
-      box-shadow 0.16s ease,
-      transform 0.16s ease;
+      background-color 0.16s var(--ease-studio),
+      box-shadow 0.16s var(--ease-studio);
   }
   .roster-card:hover {
-    border-color: var(--accent-amber-border);
-    transform: translateY(-1px);
+    background: var(--card-elevated);
   }
   .roster-card.is-active {
-    border-color: var(--accent-amber);
-    box-shadow:
-      0 0 0 2px rgba(245, 158, 11, 0.22),
-      var(--shadow-sm);
+    background: var(--accent-amber-soft);
+    box-shadow: inset 0 2px 0 var(--accent-amber);
   }
   .roster-card.roster-accent-cyan.is-active {
-    border-color: #38bdf8;
-    box-shadow:
-      0 0 0 2px rgba(56, 189, 248, 0.24),
-      var(--shadow-sm);
+    background: var(--accent-cyan-soft);
+    box-shadow: inset 0 2px 0 var(--accent-cyan);
   }
   .roster-card.roster-accent-emerald.is-active {
-    border-color: #3ef0a8;
-    box-shadow:
-      0 0 0 2px rgba(62, 240, 168, 0.24),
-      var(--shadow-sm);
+    background: var(--accent-emerald-soft);
+    box-shadow: inset 0 2px 0 var(--accent-emerald);
   }
   .roster-card:focus-visible {
     outline: 2px solid var(--accent-amber);
-    outline-offset: 2px;
+    outline-offset: -2px;
+    z-index: 2;
   }
   .roster-portrait-bezel {
     display: block;
-    width: 60px;
-    height: 60px;
+    width: 56px;
+    height: 56px;
     padding: 2px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
     border: 1px solid var(--accent-amber-border);
-    background: linear-gradient(
-      145deg,
-      rgba(245, 158, 11, 0.24),
-      rgba(15, 23, 42, 0.08)
-    );
+    background: var(--band-tint);
     overflow: hidden;
     flex-shrink: 0;
   }
@@ -2560,9 +2596,9 @@ const scenes = [
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 9px;
+    border-radius: 4px;
     object-fit: cover;
-    background: #0a0d12;
+    background: #090c10;
   }
   .roster-meta {
     display: block;
@@ -2573,7 +2609,7 @@ const scenes = [
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
   }
   .roster-name {
     margin: 0;
@@ -2583,7 +2619,8 @@ const scenes = [
   }
   .roster-role {
     padding: 2px 6px;
-    border-radius: 999px;
+    border: 1px solid var(--accent-amber-border);
+    border-radius: 3px;
     background: var(--accent-amber-soft);
     color: var(--accent-amber);
     font: 600 0.54rem var(--mono);
@@ -2593,7 +2630,7 @@ const scenes = [
   .roster-capability {
     display: block;
     margin: 0 0 5px;
-    color: var(--accent-emerald);
+    color: var(--green-ink);
     font: 600 0.68rem var(--mono);
     letter-spacing: 0.01em;
   }
@@ -2605,15 +2642,15 @@ const scenes = [
     line-height: 1.5;
   }
 
-  /* ── Widescreen Diorama Stage ─────────────────────────────────── */
+  /* ── Dark-Bezel Cartography Viewport ──────────────────────────── */
   .world-stage {
     position: relative;
     z-index: 1;
     isolation: isolate;
-    border: 1px solid var(--card-border-strong);
-    border-radius: 18px;
+    border: 1px solid var(--hearth-hairline-strong);
+    border-radius: var(--radius-md);
     overflow: hidden;
-    background: #0a0d12;
+    background: #090c10;
     box-shadow: var(--shadow-stage);
   }
   .world-figure {
@@ -2628,62 +2665,59 @@ const scenes = [
     gap: 12px;
     min-height: 44px;
     padding: 0 16px;
-    border-bottom: 1px solid rgba(226, 232, 240, 0.09);
-    background: #11151c;
+    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
+    background: #11161c;
   }
-  .world-chrome-dots {
-    display: flex;
-    gap: 6px;
-  }
-  .world-chrome-dots span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ff6b6b;
-  }
-  .world-chrome-dots span:nth-child(2) {
-    background: #f59e0b;
-  }
-  .world-chrome-dots span:nth-child(3) {
-    background: #10b981;
+  .world-chrome-reticle {
+    display: inline-grid;
+    place-items: center;
+    color: #e59a3c;
+    flex-shrink: 0;
   }
   .world-chrome-title {
-    color: #cbd5e1;
-    font: 500 0.72rem var(--mono);
+    color: #edf1ee;
+    font: 600 0.72rem var(--mono);
+    letter-spacing: 0.03em;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .world-chrome-badge {
+  .world-chrome-telemetry {
     margin-left: auto;
-    padding: 3px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(245, 158, 11, 0.34);
-    background: rgba(245, 158, 11, 0.12);
-    color: #fbbf24;
+    color: #8d9993;
+    font: 500 0.62rem var(--mono);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .world-chrome-badge {
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(229, 154, 60, 0.36);
+    background: rgba(229, 154, 60, 0.12);
+    color: #f0b454;
     font: 600 0.58rem var(--mono);
     letter-spacing: 0.07em;
     white-space: nowrap;
   }
   .world-zoom-btn {
     padding: 5px 11px;
-    border-radius: 999px;
-    border: 1px solid rgba(226, 232, 240, 0.18);
-    background: rgba(255, 255, 255, 0.04);
-    color: #e2e8f0;
+    border-radius: 4px;
+    border: 1px solid rgba(237, 241, 238, 0.2);
+    background: rgba(237, 241, 238, 0.05);
+    color: #edf1ee;
     font: 600 0.64rem var(--mono);
     cursor: pointer;
     white-space: nowrap;
     transition:
-      border-color 0.16s ease,
-      color 0.16s ease;
+      border-color 0.16s var(--ease-studio),
+      color 0.16s var(--ease-studio);
   }
   .world-zoom-btn:hover {
-    border-color: rgba(245, 158, 11, 0.55);
-    color: #fde68a;
+    border-color: rgba(229, 154, 60, 0.65);
+    color: #f0b454;
   }
   .world-zoom-btn:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #e59a3c;
     outline-offset: 2px;
   }
 
@@ -2692,66 +2726,80 @@ const scenes = [
     background: #090c10;
     overflow: hidden;
   }
-  .world-canvas > img {
+  .world-canvas > img,
+  .world-diorama-img {
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 16 / 9;
     object-fit: cover;
+    transform: translate3d(var(--world-px, 0px), var(--world-py, 0px), 0)
+      scale(1.018);
+    will-change: transform;
+  }
+  .world-atmosphere-canvas {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
   }
 
   /* ── Subtle Clickable Station Callout Pins ────────────────────── */
   .world-pins {
     position: absolute;
     inset: 0;
-    z-index: 2;
+    z-index: 3;
     pointer-events: none;
   }
   .world-pin {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
     transform: translate(-50%, -50%);
     pointer-events: auto;
     display: inline-flex;
     align-items: center;
     gap: 7px;
     padding: 5px 10px 5px 7px;
-    border-radius: 999px;
-    border: 1px solid rgba(245, 158, 11, 0.38);
-    background: rgba(11, 13, 17, 0.82);
-    color: #f1f5f9;
+    border-radius: 4px;
+    border: 1px solid rgba(229, 154, 60, 0.44);
+    background: rgba(12, 16, 20, 0.88);
+    color: #edf1ee;
     font: 600 0.66rem var(--mono);
     letter-spacing: 0.02em;
     cursor: pointer;
     backdrop-filter: blur(8px);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     transition:
-      transform 0.16s ease,
-      border-color 0.16s ease,
-      background-color 0.16s ease,
-      box-shadow 0.16s ease;
+      transform 0.16s var(--ease-studio),
+      border-color 0.16s var(--ease-studio),
+      background-color 0.16s var(--ease-studio),
+      box-shadow 0.16s var(--ease-studio);
   }
   .world-pin:hover,
   .world-pin.is-active {
-    z-index: 3;
+    z-index: 4;
     transform: translate(-50%, -50%) scale(1.04);
-    border-color: #fbbf24;
-    background: rgba(17, 21, 28, 0.95);
-    color: #fef3c7;
+    border-color: #f0b454;
+    background: rgba(17, 22, 28, 0.96);
+    color: #fff6e0;
     box-shadow:
-      0 0 0 3px rgba(245, 158, 11, 0.2),
-      0 10px 26px rgba(0, 0, 0, 0.6);
+      0 0 0 2px rgba(229, 154, 60, 0.24),
+      0 10px 26px rgba(0, 0, 0, 0.65);
   }
   .world-pin:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #e59a3c;
     outline-offset: 2px;
   }
   .world-pin-dot {
-    width: 8px;
-    height: 8px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: #f59e0b;
-    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.25);
+    background: #e59a3c;
+    box-shadow: 0 0 0 3px rgba(229, 154, 60, 0.25);
     flex-shrink: 0;
   }
   .world-pin.is-active .world-pin-dot {
@@ -2766,15 +2814,15 @@ const scenes = [
   .world-agents {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 4;
     pointer-events: none;
   }
   .world-agent-token {
-    --agent-ring: #fbbf24;
-    --agent-glow: rgba(245, 158, 11, 0.45);
-    --agent-dot: #fbbf24;
+    --agent-ring: #f0b454;
+    --agent-glow: rgba(229, 154, 60, 0.45);
+    --agent-dot: #f0b454;
     position: absolute;
-    z-index: 4;
+    z-index: 5;
     transform: translate(-50%, -72%);
     pointer-events: auto;
     display: inline-flex;
@@ -2787,17 +2835,17 @@ const scenes = [
     transition:
       left 2.1s linear,
       top 2.1s linear,
-      transform 0.18s ease;
+      transform 0.18s var(--ease-studio);
   }
   .world-agent-amber {
-    --agent-ring: #fbbf24;
-    --agent-glow: rgba(251, 191, 36, 0.48);
-    --agent-dot: #fbbf24;
+    --agent-ring: #f0b454;
+    --agent-glow: rgba(229, 154, 60, 0.48);
+    --agent-dot: #f0b454;
   }
   .world-agent-cyan {
-    --agent-ring: #38bdf8;
-    --agent-glow: rgba(56, 189, 248, 0.48);
-    --agent-dot: #38bdf8;
+    --agent-ring: #6cb8cf;
+    --agent-glow: rgba(108, 184, 207, 0.48);
+    --agent-dot: #6cb8cf;
   }
   .world-agent-emerald {
     --agent-ring: #3ef0a8;
@@ -2805,9 +2853,9 @@ const scenes = [
     --agent-dot: #3ef0a8;
   }
   .world-agent-bronze {
-    --agent-ring: #fb923c;
-    --agent-glow: rgba(251, 146, 60, 0.48);
-    --agent-dot: #fb923c;
+    --agent-ring: #e59a3c;
+    --agent-glow: rgba(229, 154, 60, 0.48);
+    --agent-dot: #e59a3c;
   }
   .world-agent-token:hover,
   .world-agent-token.is-highlighted {
@@ -2818,7 +2866,7 @@ const scenes = [
     z-index: 6;
     outline: 2px solid var(--agent-ring);
     outline-offset: 6px;
-    border-radius: 14px;
+    border-radius: var(--radius-sm);
   }
   .world-agent-bubble {
     position: absolute;
@@ -2828,25 +2876,25 @@ const scenes = [
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(226, 232, 240, 0.2);
-    background: rgba(10, 13, 18, 0.9);
-    color: #f1f5f9;
+    padding: 4px 8px;
+    border-radius: 4px;
+    border: 1px solid rgba(237, 241, 238, 0.2);
+    background: rgba(12, 16, 20, 0.92);
+    color: #edf1ee;
     font: 600 0.6rem var(--mono);
     letter-spacing: 0.01em;
     white-space: nowrap;
     backdrop-filter: blur(8px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58);
     transition:
-      border-color 0.16s ease,
-      box-shadow 0.16s ease,
-      background-color 0.16s ease;
+      border-color 0.16s var(--ease-studio),
+      box-shadow 0.16s var(--ease-studio),
+      background-color 0.16s var(--ease-studio);
   }
   .world-agent-token:hover .world-agent-bubble,
   .world-agent-token.is-highlighted .world-agent-bubble {
     border-color: var(--agent-ring);
-    background: rgba(12, 16, 23, 0.96);
+    background: rgba(17, 22, 28, 0.97);
     box-shadow:
       0 0 0 2px var(--agent-glow),
       0 8px 22px rgba(0, 0, 0, 0.68);
@@ -2865,14 +2913,14 @@ const scenes = [
     box-shadow: 0 0 6px var(--agent-ring);
   }
   .world-agent-bubble-name {
-    color: #f8fafc;
+    color: #edf1ee;
     font-weight: 700;
   }
   .world-agent-bubble-sep {
-    color: rgba(148, 163, 184, 0.7);
+    color: #8d9993;
   }
   .world-agent-bubble-text {
-    color: #cbd5e1;
+    color: #b7c2bc;
     font-weight: 500;
   }
   .world-agent-avatar-wrap {
@@ -3077,9 +3125,9 @@ const scenes = [
     gap: 18px 28px;
     align-items: start;
     padding: 20px 22px;
-    border-top: 1px solid rgba(226, 232, 240, 0.09);
-    background: #11151c;
-    color: #eef2f6;
+    border-top: 1px solid rgba(237, 241, 238, 0.1);
+    background: #11161c;
+    color: #edf1ee;
   }
   .world-inspector-heading {
     display: flex;
@@ -3090,16 +3138,16 @@ const scenes = [
   }
   .world-inspector-heading strong {
     font: 700 1.02rem var(--display);
-    color: #f8fafc;
+    color: #edf1ee;
   }
   .world-inspector-heading span {
-    color: #fbbf24;
+    color: #e59a3c;
     font: 600 0.58rem var(--mono);
     letter-spacing: 0.08em;
   }
   .world-inspector-scene p {
     margin: 0;
-    color: #94a3b8;
+    color: #98a49e;
     font-size: 0.84rem;
     line-height: 1.62;
   }
@@ -3108,9 +3156,9 @@ const scenes = [
     flex-direction: column;
     gap: 10px;
     padding: 12px 14px;
-    border-radius: 12px;
-    border: 1px solid rgba(245, 158, 11, 0.2);
-    background: rgba(11, 13, 17, 0.65);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(229, 154, 60, 0.25);
+    background: rgba(12, 16, 20, 0.72);
   }
   .world-station-chips {
     display: flex;
@@ -3119,28 +3167,28 @@ const scenes = [
   }
   .world-station-chip {
     padding: 4px 9px;
-    border-radius: 999px;
-    border: 1px solid rgba(226, 232, 240, 0.12);
-    background: rgba(255, 255, 255, 0.03);
-    color: #94a3b8;
+    border-radius: 4px;
+    border: 1px solid rgba(237, 241, 238, 0.14);
+    background: rgba(237, 241, 238, 0.03);
+    color: #98a49e;
     font: 600 0.62rem var(--mono);
     cursor: pointer;
     transition:
-      border-color 0.14s ease,
-      color 0.14s ease,
-      background-color 0.14s ease;
+      border-color 0.14s var(--ease-studio),
+      color 0.14s var(--ease-studio),
+      background-color 0.14s var(--ease-studio);
   }
   .world-station-chip:hover {
-    border-color: rgba(245, 158, 11, 0.4);
-    color: #f8fafc;
+    border-color: rgba(229, 154, 60, 0.44);
+    color: #edf1ee;
   }
   .world-station-chip.is-active {
-    border-color: rgba(245, 158, 11, 0.55);
-    background: rgba(245, 158, 11, 0.14);
-    color: #fde68a;
+    border-color: rgba(229, 154, 60, 0.58);
+    background: rgba(229, 154, 60, 0.14);
+    color: #f0b454;
   }
   .world-station-chip:focus-visible {
-    outline: 2px solid #fbbf24;
+    outline: 2px solid #e59a3c;
     outline-offset: 2px;
   }
   .world-station-system {
@@ -3151,35 +3199,31 @@ const scenes = [
   }
   .world-station-copy {
     margin: 0;
-    color: #cbd5e1;
+    color: #c5d0ca;
     font-size: 0.82rem;
     line-height: 1.55;
   }
 
   /* ── Dark Mode Obsidian & Hearth Polish ───────────────────────── */
   :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] {
-    background: rgba(245, 158, 11, 0.11);
-    border-color: rgba(245, 158, 11, 0.4);
+    background: var(--accent-amber-soft);
+    border-color: var(--accent-amber-border);
   }
   :global(:root[data-theme="dark"]) .world-pill[aria-selected="true"] small {
-    color: #fbbf24;
+    color: var(--accent-amber);
   }
   :global(:root[data-theme="dark"]) .roster-card {
-    border-color: rgba(226, 232, 240, 0.09);
+    border-color: var(--line-strong);
   }
   :global(:root[data-theme="dark"]) .roster-card:hover {
-    border-color: var(--hearth-hairline-strong, rgba(245, 158, 11, 0.34));
+    border-color: var(--hearth-hairline-strong);
   }
   :global(:root[data-theme="dark"]) .roster-portrait-bezel {
-    border-color: rgba(245, 158, 11, 0.36);
-    background: linear-gradient(
-      145deg,
-      rgba(245, 158, 11, 0.28),
-      rgba(226, 232, 240, 0.08)
-    );
+    border-color: var(--accent-amber-border);
+    background: var(--band-tint);
   }
   :global(:root[data-theme="dark"]) .world-stage {
-    border-color: var(--hearth-hairline, rgba(245, 158, 11, 0.2));
+    border-color: var(--hearth-hairline-strong);
   }
 
   @media (max-width: 1120px) {
@@ -3203,6 +3247,7 @@ const scenes = [
     .world-switcher {
       grid-template-columns: 1fr;
     }
+    .world-chrome-telemetry,
     .world-chrome-badge {
       display: none;
     }
@@ -3233,6 +3278,9 @@ const scenes = [
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    .world-diorama-img {
+      transform: none;
+    }
     .world-pill,
     .roster-card,
     .world-pin,

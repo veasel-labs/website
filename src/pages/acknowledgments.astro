@@ -15,27 +15,27 @@ const dependencies: Ack[] = [
     href: "https://github.com/anomalyco/opentui",
     license: "MIT",
     learned:
-      "The terminal renderer under Veasel's interface: SolidJS bindings, focus/blur events, and OS notifications through triggerNotification.",
+      "SolidJS terminal bindings, focus/blur events, and OS notifications via triggerNotification.",
     veasel:
-      "Direct dependency (@opentui/core and @opentui/solid 0.6.2). Veasel builds its own components, theme, and attention behavior on top of it.",
+      "Direct dependency (@opentui/core and @opentui/solid 0.6.2). Veasel builds its own chrome, themes, and attention layer on top.",
   },
   {
     name: "SolidJS",
     href: "https://github.com/solidjs/solid",
     license: "MIT",
     learned:
-      "Fine-grained reactivity without a virtual DOM, which keeps streaming transcript updates cheap in a terminal.",
+      "Fine-grained reactivity without a virtual DOM, keeping streaming transcript updates fast in the terminal.",
     veasel:
-      "Direct dependency (solid-js 1.9.17). Every production TUI screen is Solid; the legacy renderer was removed.",
+      "Direct dependency (solid-js 1.9.17). Every production TUI screen runs on SolidJS.",
   },
   {
     name: "V",
     href: "https://github.com/vlang/v",
     license: "MIT",
     learned:
-      "A small native language with fast builds and a batteries-included standard library for HTTP, SQLite, and subprocesses.",
+      "Fast native compilation with standard-library primitives for HTTP, SQLite, and subprocesses.",
     veasel:
-      "The whole backend — agent loop, tools, store, and versioned HTTP API — is written in V (pinned to 0.5.2 abc7886 in CI).",
+      "The entire backend—agent loop, tools, SQLite store, and versioned HTTP API—is written in V (pinned in .v-version, currently 0.5.3).",
   },
 ];
 
@@ -45,27 +45,27 @@ const standards: Ack[] = [
     href: "https://github.com/anomalyco/models.dev",
     license: "MIT",
     learned:
-      "A community-maintained catalog of provider endpoints, model capabilities, context limits, and pricing.",
+      "Community catalog of provider endpoints, model capabilities, context limits, and pricing.",
     veasel:
-      "Pinned snapshots generate Veasel's model context and cost-schedule tables; unknown models stay unknown instead of inventing limits.",
+      "Pinned snapshots generate Veasel's model context and cost-schedule tables; unknown models stay unknown.",
   },
   {
     name: "Agent Skills",
     href: "https://github.com/agentskills/agentskills",
     license: "Apache-2.0",
     learned:
-      "The SKILL.md format: discoverable skill packages with progressive disclosure of instructions and resources.",
+      "The SKILL.md format for discoverable skill packages with progressive instruction disclosure.",
     veasel:
-      "Veasel discovers, validates, enables, and one-shot invokes SKILL.md packages from project and user roots, with its own trust model.",
+      "Veasel discovers, validates, enables, and one-shot invokes SKILL.md packages from project and user roots.",
   },
   {
     name: "Agent Plugins spec",
     href: "https://github.com/agentplugins/agent-plugins-spec",
-    license: "Spec CC BY 4.0 · software Apache-2.0",
+    license: "CC BY 4.0 / Apache-2.0",
     learned:
-      "Portable plugin manifests and schemas so agent extensions can move between tools.",
+      "Portable plugin manifests and schemas for moving extensions across tools.",
     veasel:
-      "Veasel's plugin linking, MCP server declarations, and per-session Skill enablement follow the spec's manifest ideas with Veasel-specific review gates.",
+      "Plugin linking, MCP declarations, and per-session skill toggles follow the manifest schema with Veasel review gates.",
   },
 ];
 
@@ -75,27 +75,27 @@ const adapted: Ack[] = [
     href: "https://github.com/Aider-AI/aider",
     license: "Apache-2.0",
     learned:
-      "RepoMap: rank repository files by a PageRank-style graph over cross-file symbol references, not just text matches.",
+      "RepoMap ranking of repository files over cross-file symbol references rather than raw text matches.",
     veasel:
-      "Reimplemented natively in V (repository_map.v): one bounded cross-reference boost over Veasel's extractive symbol index, with definer caps and no tree-sitter dependency.",
+      "Reimplemented natively in V (repository_map.v) as a bounded cross-reference boost without tree-sitter.",
   },
   {
     name: "OpenCode",
     href: "https://github.com/anomalyco/opencode",
     license: "MIT",
     learned:
-      "Its SolidJS + OpenTUI client sets the bar: session UX, permissions, and an attention system that notifies when a turn finishes while the terminal is blurred.",
+      "SolidJS + OpenTUI session UX, review flows, and blurred-terminal turn notifications.",
     veasel:
-      "Veasel's attention.ts is an original implementation on the same OpenTUI primitives (focus/blur + triggerNotification), tuned to Veasel's turn lifecycle. OpenCode is a studied reference, not a dependency.",
+      "Veasel's attention.ts builds on OpenTUI focus/blur + triggerNotification primitives; OpenCode is a reference, not a dependency.",
   },
   {
     name: "Pi",
     href: "https://github.com/earendil-works/pi",
     license: "MIT",
     learned:
-      "A minimal agent core with session branching: fork a conversation to explore another direction without losing the original.",
+      "Minimal agent core with session branching to explore alternatives without losing the main thread.",
     veasel:
-      "POST /v1/sessions/{id}/fork and the TUI /fork command copy chat history under a new id on Veasel's own store; usage and tool state stay with the source session.",
+      "POST /v1/sessions/{id}/fork and /fork copy chat history to a new session while preserving source usage state.",
   },
 ];
 
@@ -107,91 +107,81 @@ const inspiration: Ack[] = [
     learned:
       "Sandboxed execution, approval flows, and a disciplined app-server event model.",
     veasel:
-      "Studied for Veasel's fail-closed tool review and durable operation states; no code shared.",
+      "Studied for fail-closed tool review and durable operation states; no code shared.",
   },
   {
     name: "mini-SWE-agent",
     href: "https://github.com/SWE-agent/mini-swe-agent",
     license: "MIT",
-    learned:
-      "How far a minimal execution loop with honest cost accounting can go.",
+    learned: "Minimal execution loops paired with strict cost accounting.",
     veasel:
-      "Veasel's deterministic harness compares against it with scripted providers; real same-model runs wait for an authorized budget.",
+      "Included in deterministic fixture comparisons using scripted providers.",
   },
   {
     name: "Goose",
     href: "https://github.com/aaif-goose/goose",
     license: "Apache-2.0",
     learned: "MCP-first extensibility, recipes, and durable sessions.",
-    veasel:
-      "Informed Veasel's MCP trust and review design; implementation is Veasel-native.",
+    veasel: "Informed Veasel's native MCP trust and per-call review model.",
   },
   {
     name: "SWE-agent",
     href: "https://github.com/SWE-agent/SWE-agent",
     license: "MIT",
-    learned:
-      "The agent-computer interface and task-verification discipline behind SWE-bench results.",
+    learned: "Agent-computer interface design and external verification.",
     veasel:
-      "Shaped Veasel's verify-after-edit loop: scripted checks must fail first, pass after, on external state.",
+      "Shaped Veasel's verify-after-edit discipline on real workspace state.",
   },
   {
     name: "Gemini CLI",
     href: "https://github.com/google-gemini/gemini-cli",
     license: "Apache-2.0",
-    learned: "Tool breadth, checkpoints, and security policy surface at scale.",
-    veasel:
-      "Studied for gaps in Veasel's tool catalog and policy docs; no code shared.",
+    learned: "Tool breadth, checkpoints, and security policy surfaces.",
+    veasel: "Studied during Veasel's tool and policy audits; no code shared.",
   },
   {
     name: "Cline",
     href: "https://github.com/cline/cline",
     license: "Apache-2.0",
-    learned: "Approvals and checkpoints shared between IDE and CLI runtimes.",
-    veasel:
-      "Contrasted with Veasel's HTTP-first session model during the tools audit.",
+    learned: "Shared approval and checkpoint surfaces between IDE and CLI.",
+    veasel: "Contrasted with Veasel's HTTP-first session architecture.",
   },
   {
     name: "Continue",
     href: "https://github.com/continuedev/continue",
     license: "Apache-2.0",
-    learned: "Codebase indexing and context providers as composable pieces.",
+    learned: "Composable codebase indexing and context providers.",
     veasel:
-      "Informed the repository-map roadmap (labeled recall before embeddings); current map stays extractive.",
+      "Informed the repository-map roadmap; current map stays extractive.",
   },
   {
     name: "Kilo Code",
     href: "https://github.com/Kilo-Org/kilocode",
     license: "MIT",
-    learned: "Agent modes, model selection, and onboarding polish.",
-    veasel:
-      "Benchmarked as UX reference for provider setup; Veasel keeps its own flow.",
+    learned: "Agent modes, model selection, and onboarding clarity.",
+    veasel: "Reviewed as a UX reference for provider setup.",
   },
   {
     name: "Qwen Code",
     href: "https://github.com/QwenLM/qwen-code",
     license: "Apache-2.0",
-    learned: "Skills, automatic memory, and subagent teams in one CLI.",
-    veasel:
-      "Studied while scoping Veasel's bounded delegation spike; isolation design remains Veasel's.",
+    learned: "Skills, memory, and subagent workflows in a single CLI.",
+    veasel: "Studied while scoping Veasel's bounded delegation isolation.",
   },
   {
-    name: "OpenHands + software-agent-sdk",
+    name: "OpenHands",
     href: "https://github.com/OpenHands/OpenHands",
     license: "MIT",
-    learned:
-      "Workspace/session experience and a typed, sandboxed agent server with event streams.",
-    veasel:
-      "Contrasted with Veasel's single-binary local-first design; no code shared.",
+    learned: "Typed, sandboxed agent servers with structured event streams.",
+    veasel: "Contrasted with Veasel's single-binary local-first runtime.",
   },
   {
     name: "Crush",
     href: "https://github.com/charmbracelet/crush",
     license: "FSL-1.1-MIT",
-    learned:
-      "Exceptional terminal craft: keyboard handling, rendering, and themes.",
+    learned: "Keyboard responsiveness, rendering polish, and terminal themes.",
     veasel:
-      "UX inspiration only. Crush's Functional Source License is not MIT, so Veasel reimplements any similar ideas from scratch.",
+      "UX inspiration only. Because FSL-1.1-MIT is not MIT, any comparable behavior is written from scratch.",
   },
 ];
 
@@ -200,69 +190,72 @@ const evaluation: Ack[] = [
     name: "Harbor",
     href: "https://github.com/harbor-framework/harbor",
     license: "Apache-2.0",
-    learned:
-      "Isolated agent evaluation with ATIF trajectory traces and reproducible scoring.",
+    learned: "Isolated agent evaluation with ATIF traces and external scoring.",
     veasel:
-      "Veasel ships a Harbor installed-agent adapter and validates ATIF traces in CI; no leaderboard score is claimed yet.",
+      "Veasel ships a local Harbor adapter and validates ATIF traces in CI; no Index placement is claimed.",
   },
   {
     name: "SWE-bench",
     href: "https://github.com/SWE-bench/SWE-bench",
     license: "MIT",
-    learned:
-      "Real GitHub issues with external patch verification as the ground truth for coding agents.",
+    learned: "Real repository issues scored strictly on external patch tests.",
     veasel:
-      "The methodology behind Veasel's deterministic fixtures: success is scored on workspace state, never on agent prose.",
+      "Basis for Veasel's deterministic fixtures: outcomes score workspace state, never prose.",
   },
   {
     name: "HorneroOS/qa",
     href: "https://github.com/HorneroOS/qa",
     license: "MIT",
     learned:
-      "Real interactive QA journeys with screenshots and reproducible acceptance tests.",
+      "Interactive QA journeys backed by screenshots and reproducible checks.",
     veasel:
-      "The model for Veasel's PTY startup measurements and interactive TUI validation roadmap.",
+      "Model for PTY startup benchmarks and interactive TUI verification.",
   },
   {
     name: "agent-toolkit",
     href: "https://github.com/ulises-jeremias/agent-toolkit",
     license: "MIT",
     learned:
-      "Reusable Skills, orchestration conventions, and workspace knowledge management.",
+      "Reusable Skills, orchestration conventions, and workspace knowledge.",
     veasel:
-      "Veasel itself is developed with agent-toolkit workflows; the projects share an author, listed here for completeness.",
+      "Used to develop Veasel itself; shares an author and is listed for completeness.",
   },
 ];
 
 const groups = [
   {
     id: "dependencies",
+    code: "01",
     title: "Direct dependencies",
-    note: "Code Veasel actually runs. Thank you for shipping it.",
+    note: "Code Veasel runs in production.",
     items: dependencies,
   },
   {
     id: "standards",
+    code: "02",
     title: "Data & standards",
-    note: "Shared catalogs and formats Veasel implements or pins.",
+    note: "Open formats and catalogs Veasel implements or pins.",
     items: standards,
   },
   {
     id: "adapted",
+    code: "03",
     title: "Adapted ideas, reimplemented natively",
-    note: "Concepts traced in their source, then written from scratch in V or TypeScript for Veasel's architecture.",
+    note: "Designs studied in source and written from scratch in V or TypeScript.",
     items: adapted,
   },
   {
     id: "inspiration",
+    code: "04",
     title: "Conceptual inspiration",
-    note: "Source we studied closely while designing Veasel. No code is copied; the lessons are architectural.",
+    note: "Architectural references studied closely; zero copied code.",
     items: inspiration,
   },
   {
     id: "evaluation",
+    code: "05",
     title: "Evaluation & workflow",
-    note: "How Veasel proves (and refuses to fake) its results.",
+    note: "Harnesses and conventions that keep verification honest.",
     items: evaluation,
   },
 ];
@@ -270,114 +263,180 @@ const groups = [
 
 <SiteLayout
   title="Built on open source — Acknowledgments"
-  description="The open-source projects Veasel Code depends on, implements, adapts, and learns from — with licenses and honest notes on what was borrowed and what is original."
+  description="The open-source projects Veasel Code depends on, implements, adapts, and learns from — with licenses and precise attribution."
 >
-  <section class="doc-page ack-page">
-    <p class="kicker">
-      <span class="sparkle" aria-hidden="true">
-        ✳
-      </span>{" "}
-      ACKNOWLEDGMENTS
-    </p>
-    <h1>
-      Built on open source.
-      <br />
-      <em>Proudly, and by name.</em>
-    </h1>
-    <p class="lede">
-      Veasel Code did not appear by magic. It stands on renderers, languages,
-      standards, and hard-won agent designs from an incredible community. This
-      page separates what Veasel <strong>depends on</strong>, what it
-      <strong>implements</strong>, what it <strong>adapted</strong> from ideas
-      traced in source, and what it merely <strong>studied</strong> — because
-      credit is only meaningful when it is precise.
-    </p>
+  <section class="band-canvas section-pad">
+    <div class="wrap ack-wrap">
+      <p class="kicker">ACKNOWLEDGMENTS</p>
+      <h1 class="ack-title">
+        Built on open source.
+        <br />
+        <em>Proudly, and by name.</em>
+      </h1>
+      <p class="lede">
+        Credit only matters when it is exact. This ledger separates what Veasel{" "}
+        <strong>depends on</strong>, what it <strong>implements</strong>, what
+        it <strong>adapted</strong> from source, and what it{" "}
+        <strong>studied</strong>.
+      </p>
 
-    {groups.map((group) => (
-      <section class="ack-group" aria-labelledby={`ack-${group.id}`}>
-        <h2 id={`ack-${group.id}`}>{group.title}</h2>
-        <p class="ack-note">{group.note}</p>
-        <div class="ack-grid">
-          {group.items.map((item) => (
-            <article class="ack-card">
-              <header>
-                <h3>
-                  <a href={item.href}>{item.name}</a>
-                </h3>
-                <span class="ack-license">{item.license}</span>
-              </header>
-              <p>
-                <strong>What we learned:</strong> {item.learned}
-              </p>
-              <p>
-                <strong>In Veasel:</strong> {item.veasel}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
-    ))}
+      {groups.map((group) => (
+        <section class="ack-group" aria-labelledby={`ack-${group.id}`}>
+          <div class="ack-group-head">
+            <span class="ack-index">{group.code}</span>
+            <div>
+              <h2 id={`ack-${group.id}`}>{group.title}</h2>
+              <p class="ack-note">{group.note}</p>
+            </div>
+          </div>
 
-    <aside class="compatibility-banner" role="note">
-      <span class="compatibility-mark" aria-hidden="true">
-        ⌀
-      </span>
-      <p>
-        <strong>License accuracy matters.</strong> Every license label above was
-        read from the project's own LICENSE file at the revision Veasel studied.
-        Where a license restricts reuse (for example Crush's FSL-1.1-MIT),
-        Veasel treats the project as inspiration only. If you maintain one of
-        these projects and want a correction,{" "}
+          <div class="studio-ledger ack-ledger">
+            {group.items.map((item) => (
+              <article class="studio-ledger-row ack-row">
+                <div class="ack-identity">
+                  <h3>
+                    <a href={item.href}>{item.name}</a>
+                  </h3>
+                  <span class="ack-license">{item.license}</span>
+                </div>
+                <div class="ack-details">
+                  <p>
+                    <strong>Learned:</strong> {item.learned}
+                  </p>
+                  <p>
+                    <strong>In Veasel:</strong> {item.veasel}
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <aside class="callout ack-callout" role="note">
+        <strong>License accuracy matters.</strong> Every license above was
+        verified against the upstream repository at the studied revision. Where
+        reuse is restricted (such as Crush's FSL-1.1-MIT), Veasel treats the
+        project as inspiration only. Maintainers can{" "}
         <a href="https://github.com/veasel-labs/website/issues">
           open an issue
         </a>{" "}
-        — we will fix it fast.
-      </p>
-    </aside>
+        for any correction.
+      </aside>
+    </div>
   </section>
 </SiteLayout>
 
 <style>
-  .ack-group {
-    margin-top: 44px;
+  .ack-wrap {
+    max-width: 960px;
   }
-  .ack-note {
-    color: var(--muted, #535c55);
-    margin-top: 4px;
-  }
-  .ack-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-    gap: 16px;
-    margin-top: 18px;
-  }
-  .ack-card {
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    padding: 22px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-  }
-  .ack-card header {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 12px;
-  }
-  .ack-card h3 {
-    margin: 0;
-    font-family: var(--display);
-  }
-  .ack-license {
-    font: 600 0.66rem var(--mono);
-    white-space: nowrap;
-    border: 1px solid var(--line-strong);
-    background: var(--surface-soft);
+
+  .ack-title {
+    margin: 14px 0 18px;
+    font: 700 clamp(2.25rem, 4.4vw, 3.5rem) / 1.03 var(--display);
+    letter-spacing: -0.035em;
     color: var(--ink);
-    border-radius: 999px;
-    padding: 3px 9px;
   }
-  .ack-card p {
-    margin: 10px 0 0;
+
+  .ack-title em {
+    color: var(--green-dark);
+    font-style: normal;
+  }
+
+  .ack-group {
+    margin-top: 48px;
+  }
+
+  .ack-group-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .ack-index {
+    color: var(--accent-amber);
+    font: 700 0.78rem var(--mono);
+    letter-spacing: 0.08em;
+    flex: 0 0 auto;
+  }
+
+  .ack-group-head h2 {
+    margin: 0;
+    font: 700 1.45rem/1.2 var(--display);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .ack-note {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .ack-row {
+    grid-template-columns: minmax(190px, 0.34fr) minmax(0, 1fr);
+    gap: 12px 28px;
+    align-items: start;
+    padding: 18px 8px;
+  }
+
+  .ack-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .ack-identity h3 {
+    margin: 0;
+    font: 700 1.04rem/1.25 var(--display);
+    color: var(--ink);
+  }
+
+  .ack-identity a {
+    color: var(--ink);
+    text-decoration: none;
+    text-underline-offset: 4px;
+  }
+
+  .ack-identity a:hover {
+    color: var(--green-dark);
+    text-decoration: underline;
+  }
+
+  .ack-license {
+    color: var(--ink-subtle);
+    font: 600 0.68rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .ack-details {
+    display: grid;
+    gap: 6px;
+  }
+
+  .ack-details p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .ack-details strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .ack-callout {
+    margin-top: 40px;
+  }
+
+  @media (max-width: 640px) {
+    .ack-row {
+      grid-template-columns: 1fr;
+      gap: 8px;
+    }
   }
 </style>

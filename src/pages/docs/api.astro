@@ -16,11 +16,12 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>workspace API.</em>
     </h1>
     <p class="lede">
-      The versioned HTTP API connects the terminal client to the V server. It
-      listens on loopback and currently covers health, capabilities, sessions,
-      bounded workspace inspection, reviewed edits and commands, streaming chat,
-      per-call MCP approval, and replayable events.
+      The versioned HTTP/SSE API connects Vulpi Desktop, the SolidJS + OpenTUI
+      client, and headless CLI tools to the V daemon on loopback. Every route
+      except the unauthenticated health probe requires a bearer token, with{" "}
+      <code>Host</code> and <code>Origin</code> checks enforced.
     </p>
+
     <div class="doc-panel">
       <h2>Endpoints</h2>
       <div
@@ -35,474 +36,219 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET</b>
-          <code role="cell">/v1/health</code>
-          <span role="cell">Check the local server.</span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">/v1/capabilities</code>
-          <span role="cell">Discover implemented features.</span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET · POST</b>
-          <code role="cell">/v1/config/model</code>
+          <code role="cell">/v1/health · /v1/capabilities</code>
           <span role="cell">
-            Read or update provider profiles; responses never include API keys.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">/v1/config/models?provider=&#123;id&#125;</code>
-          <span role="cell">
-            Fetch a bounded model list from the configured provider endpoint.
+            Server liveness probe and runtime feature flags.
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">/v1/sessions</code>
+          <code role="cell">
+            /v1/config/model · /v1/config/models?provider=&#123;id&#125;
+          </code>
           <span role="cell">
-            List sessions or create one for an existing directory.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">{"/v1/sessions/{id}"}</code>
-          <span role="cell">Read session metadata.</span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">{"/v1/sessions/{id}/usage"}</code>
-          <span role="cell">
-            Provider-reported token totals for one session. Nothing is
-            estimated; cost is USD only when every reported turn matches the
-            pinned schedule, otherwise unavailable.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">/v1/usage</code>
-          <span role="cell">
-            The same reported-only aggregation across every session: session and
-            turn counts, token, cache and reasoning totals, and the
-            pinned-schedule cost label.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">{"/v1/sessions/{id}/fork"}</code>
-          <span role="cell">
-            Fork a session: its chat history is copied into a new session (title
-            suffixed “ (fork)”) so you can explore another direction without
-            losing the original. Usage and tool state stay with the source. In
-            the TUI, run /fork to fork and switch in one step.
+            Read/save provider profiles (keys never returned) or list models.
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">{"/v1/sessions/{id}/messages"}</code>
+          <code role="cell">/v1/sessions · /v1/sessions/&#123;id&#125;</code>
           <span role="cell">
-            Page chat history or complete and persist one exchange.
+            List, create, or inspect sessions bound to a root directory.
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET</b>
-          <code role="cell">/v1/plugins</code>
-          <span role="cell">Discover local plugin and Skill metadata.</span>
+          <code role="cell">/v1/usage · /v1/sessions/&#123;id&#125;/usage</code>
+          <span role="cell">
+            Reported token/cache totals and pinned-schedule USD cost.
+          </span>
         </div>
         <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">/v1/skills</code>
+          <b role="cell">POST</b>
+          <code role="cell">/v1/sessions/&#123;id&#125;/fork</code>
           <span role="cell">
-            List standalone discovered Skills across configured roots.
+            Copy chat history into a new session (usage stays with source).
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">/v1/mcp-servers</code>
+          <code role="cell">/v1/sessions/&#123;id&#125;/messages</code>
           <span role="cell">
-            List or upsert configured MCP servers (user/project; optional{" "}
-            <code>directory</code> adds project + <code>.mcp.json</code> import;
-            <code>mcp.servers.configured</code>).
+            Page message history or run a turn (supports{" "}
+            <code>Prefer: respond-async</code>).
           </span>
         </div>
         <div class="provider-table-row" role="row">
-          <b role="cell">PATCH · DELETE</b>
-          <code role="cell">{"/v1/mcp-servers/{name}"}</code>
+          <b role="cell">GET</b>
+          <code role="cell">/v1/plugins · /v1/skills</code>
           <span role="cell">
-            Enable/disable or remove; <code>scope</code> /{" "}
-            <code>directory</code> select user or project.
+            Discover local plugins and standalone <code>SKILL.md</code>{" "}
+            metadata.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · PATCH · POST · DELETE</b>
+          <code role="cell">/v1/plugins/components · /v1/plugins/links</code>
+          <span role="cell">
+            Toggle plugin components or manage local directory symlinks.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · POST · PATCH · DELETE</b>
+          <code role="cell">
+            /v1/mcp-servers · /v1/mcp-servers/&#123;name&#125;
+          </code>
+          <span role="cell">
+            Manage user/project MCP servers and read-only <code>.mcp.json</code>{" "}
+            imports.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · POST · DELETE</b>
+          <code role="cell">
+            /v1/mcp-credentials · /v1/mcp-credentials/&#123;name&#125;
+          </code>
+          <span role="cell">
+            Manage named HTTP credentials (secret values never returned).
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">POST</b>
+          <code role="cell">/v1/mcp-oauth/authorize · complete · refresh</code>
+          <span role="cell">
+            PKCE S256 OAuth flow and token refresh (<code>mcp.oauth</code>).
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">/v1/mcp-credentials</code>
+          <code role="cell">
+            /v1/sessions/&#123;id&#125;/mcp-servers ·
+            /v1/sessions/&#123;id&#125;/mcp-tool-calls
+          </code>
           <span role="cell">
-            Named Streamable HTTP credentials (<code>mcp.credentials</code>;
-            header names only in responses).
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">DELETE</b>
-          <code role="cell">{"/v1/mcp-credentials/{name}"}</code>
-          <span role="cell">Remove a named MCP credential.</span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">/v1/mcp-oauth/authorize</code>
-          <span role="cell">
-            PKCE S256 authorize (<code>mcp.oauth</code>); returns browser URL.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">/v1/mcp-oauth/complete</code>
-          <span role="cell">
-            Finish OAuth with code/state or loopback <code>callback_url</code>.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET · PATCH</b>
-          <code role="cell">/v1/plugins/components</code>
-          <span role="cell">
-            List or toggle plugin skill/MCP components (
-            <code>plugins.components</code>).
+            Per-session server trust and per-call inspect/approve/reject routes.
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">/v1/plugins/links</code>
+          <code role="cell">
+            /v1/sessions/&#123;id&#125;/skills ·
+            /v1/sessions/&#123;id&#125;/skills/invoke
+          </code>
           <span role="cell">
-            List or add local Agent Plugin directory links (no remote fetch).
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">DELETE</b>
-          <code role="cell">{"/v1/plugins/links/{name}"}</code>
-          <span role="cell">
-            Remove a managed plugin symlink by package name.
+            Session skill activation or one-shot next-turn skill injection.
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">{"/v1/sessions/{id}/mcp-servers"}</code>
-          <span role="cell">
-            List or update per-session trust for MCP servers (
-            <code>configured/&lt;name&gt;</code> for user-added servers).
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">{"/v1/sessions/{id}/mcp-tool-calls"}</code>
-          <span role="cell">
-            List recent MCP tool call approvals and outcomes.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
           <code role="cell">
-            {"/v1/sessions/{id}/mcp-tool-calls/{call_id}"}
+            /v1/sessions/&#123;id&#125;/workspace/files · file · search · map
           </code>
           <span role="cell">
-            Inspect bounded arguments and record review before approval.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/mcp-tool-calls/{call_id}/approve"}
-          </code>
-          <span role="cell">Approve one inspected call for one execution.</span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/mcp-tool-calls/{call_id}/reject"}
-          </code>
-          <span role="cell">
-            Reject a pending call without sending it to the MCP server.
+            Bounded file listing, UTF-8 read (&le;512 KB), literal search, and
+            repo map.
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">{"/v1/sessions/{id}/skills"}</code>
+          <code role="cell">
+            /v1/sessions/&#123;id&#125;/workspace/edits[/:edit_id/approve|reject]
+          </code>
           <span role="cell">
-            List, enable, or disable Skills for one session.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/files"}</code>
-          <span role="cell">
-            List up to 500 workspace files; generated directories and symlinks
-            are skipped.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/file"}</code>
-          <span role="cell">
-            Read one UTF-8 text file up to 512 KB within the selected root.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/search"}</code>
-          <span role="cell">
-            Search literal text with bounded file, byte, and result counts.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/map"}</code>
-          <span role="cell">
-            Extractive repository map for context selection (also{" "}
-            <code>/map</code> in the TUI).
+            Inspect saved single-file diffs and approve/reject atomic writes.
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/edits"}</code>
+          <code role="cell">
+            /v1/sessions/&#123;id&#125;/workspace/commands[/:command_id/approve|reject]
+          </code>
           <span role="cell">
-            List saved proposals or save a bounded single-file diff for review.
+            Inspect command, cwd, and timeout before sandboxed execution.
           </span>
         </div>
         <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
+          <b role="cell">GET · POST · PATCH · DELETE</b>
           <code role="cell">
-            {"/v1/sessions/{id}/workspace/edits/{edit_id}"}
+            /v1/sessions/&#123;id&#125;/workspace/git/worktrees
           </code>
           <span role="cell">
-            Open a proposal diff; this records that it was reviewed.
+            List git worktrees or add/lock/unlock/remove via argv-only git.
           </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/workspace/edits/{edit_id}/approve"}
-          </code>
-          <span role="cell">
-            Apply the reviewed proposal if the file has not changed.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/workspace/edits/{edit_id}/reject"}
-          </code>
-          <span role="cell">Reject a pending proposal without writing.</span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/commands"}</code>
-          <span role="cell">List proposed shell commands for review.</span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/workspace/commands/{command_id}"}
-          </code>
-          <span role="cell">
-            Open and inspect the exact command, working directory, and timeout.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/workspace/commands/{command_id}/approve"}
-          </code>
-          <span role="cell">
-            Run the command after its review is opened and approval recorded.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/workspace/commands/{command_id}/reject"}
-          </code>
-          <span role="cell">Reject a proposed command.</span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">GET · POST</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/git/worktrees"}</code>
-          <span role="cell">
-            List git worktrees (filesystem) or add one (argv-only{" "}
-            <code>git worktree</code>).
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">PATCH · DELETE</b>
-          <code role="cell">{"/v1/sessions/{id}/workspace/git/worktrees"}</code>
-          <span role="cell">
-            Lock/unlock or remove a worktree by absolute path.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
           <code role="cell">
-            {"/v1/sessions/{id}/operations/{operation_id}"}
+            /v1/sessions/&#123;id&#125;/operations/&#123;operation_id&#125;[/cancel]
           </code>
           <span role="cell">
-            Read durable status for an asynchronous session turn, scoped to its
-            session.
+            Poll durable async turn status or request cancellation.
           </span>
         </div>
         <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">
-            {"/v1/sessions/{id}/operations/{operation_id}/cancel"}
-          </code>
+          <b role="cell">GET · POST</b>
+          <code role="cell">/v1/events · /v1/chat/completions</code>
           <span role="cell">
-            Request cancellation of an active session turn.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">{"/v1/operations/{operation_id}/cancel"}</code>
-          <span role="cell">
-            Request cancellation of a completion operation.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">POST</b>
-          <code role="cell">/v1/chat/completions</code>
-          <span role="cell">
-            Request a provider response without a session.
-          </span>
-        </div>
-        <div class="provider-table-row" role="row">
-          <b role="cell">GET</b>
-          <code role="cell">/v1/events</code>
-          <span role="cell">
-            Replay events and continue with server-sent events.
+            Cursor-resumable SSE event stream and sessionless completion
+            endpoint.
           </span>
         </div>
       </div>
     </div>
+
     <div class="doc-panel">
-      <h2>Page session history</h2>
+      <h2>Message pagination &amp; SSE resume</h2>
       <p>
         <code>GET /v1/sessions/&#123;id&#125;/messages</code> returns the latest
-        100 messages by default, in chronological order. Set <code>limit</code>{" "}
-        to a value from 1 to 100 to choose a page size. To fetch an earlier
-        page, pass the first message ID from the current page as the exclusive
-        <code>before</code> cursor:
+        100 messages in chronological order. Pass <code>limit</code> (1–100) and{" "}
+        <code>before</code> (exclusive message ID cursor) for earlier pages, or{" "}
+        <code>/history older</code> in the TUI.
       </p>
-      <pre><code>curl 'http://127.0.0.1:4097/v1/sessions/SESSION_ID/messages?limit=100&before=101'</code></pre>
       <p>
-        An empty array means there are no earlier messages. In the terminal
-        client, enter <code>/history older</code> to load and merge the previous
-        page while keeping the messages already on screen.
+        <code>GET /v1/events</code> accepts a digit-only{" "}
+        <code>Last-Event-ID</code> header (up to 500 events per catch-up poll)
+        and emits <code>event: heartbeat</code> every ~15 seconds on quiet
+        streams.
       </p>
-    </div>
-    <div class="doc-panel">
-      <h2>Headless CLI</h2>
-      <p>
-        Run a single turn against the same local server. Default policy is{" "}
-        <code>ask</code> (same review gates as the TUI):
-      </p>
-      <pre><code>veasel run --prompt "Explain the request flow in this repository" \
-  --workspace . --json
+      <pre><code>curl -H "Authorization: Bearer $VEASEL_API_TOKEN" \
+  'http://127.0.0.1:4097/v1/sessions/SESSION_ID/messages?limit=100&amp;before=101'
 
-# sandbox-auto (danger: disposable sandboxes only; server must allow):
-# VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1 veasel serve
-# veasel run --autonomous --prompt "…" --workspace . --json
-</code></pre>
-      <p>
-        HTTP turns accept optional <code>execution_policy</code>:{" "}
-        <code>ask</code> (default), <code>auto-edit</code>, or{" "}
-        <code>sandbox-auto</code> (<code>autonomous: true</code> aliases
-        sandbox-auto). Server gates: <code>VEASEL_ALLOW_AUTO_EDIT=1</code>,{" "}
-        <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code>. Prefer{" "}
-        <code>veasel serve</code> when another client owns the API. Full OpenAPI
-        contract:{" "}
-        <a href="https://github.com/veasel-labs/veasel/blob/main/docs/openapi.yaml">
-          docs/openapi.yaml
-        </a>
-        . Capability discovery lists <code>agent.execution_policy</code> (and{" "}
-        <code>.auto_edit</code> / <code>.sandbox_auto</code> when enabled).
-      </p>
-    </div>
-    <aside class="callout">
-      <strong>Review each effect unless a gated policy says otherwise.</strong>{" "}
-      Session chat can let the configured provider request bounded file listing,
-      reads, and literal search, or propose one text-file replacement. The
-      normal TUI flow opens the saved diff before approval. Veasel checks for
-      file changes since review. Shell commands require a separate review of the
-      exact command, working directory, and timeout; they may wrap in a platform
-      sandbox when available. Under <code>sandbox-auto</code>, MCP stays denied
-      and shell auto-apply requires a fail-closed OS sandbox. The loopback API
-      requires a bearer token on every route except the unauthenticated health
-      capability probe (with Host and Origin checks in force); same-user
-      processes remain within the local trust boundary. Requested content and
-      tool output are sent to your provider.
-    </aside>
-    <div class="doc-panel">
-      <h2>Resume the event stream</h2>
-      <p>
-        Events use increasing numeric IDs. Send the last event ID you handled to
-        replay newer events after a reconnect. <code>Last-Event-ID</code> must
-        be a digit-only non-negative integer (no sign, spaces, or leading zeros
-        except <code>0</code>); omit it or send <code>0</code> to start from the
-        beginning. Catch-up returns at most 500 events per poll. Quiet streams
-        emit <code>event: heartbeat</code> with <code>data: &#123;&#125;</code>{" "}
-        about every 15 seconds so clients can detect a live connection without
-        inventing session events.
-      </p>
-      <pre><code>curl -N -H 'Last-Event-ID: 12' \
+curl -N -H "Authorization: Bearer $VEASEL_API_TOKEN" -H 'Last-Event-ID: 12' \
   http://127.0.0.1:4097/v1/events</code></pre>
-      <p>
-        Each session event includes its session ID and type. Keep the cursor
-        supplied by the server; IDs are created by the local event database.
-      </p>
     </div>
+
     <div class="doc-panel">
-      <h2>Wait for an asynchronous turn</h2>
+      <h2>Async turns &amp; MCP review</h2>
       <p>
-        Session message requests are synchronous by default. Send
-        <code>Prefer: respond-async</code> to receive <code>202 Accepted</code>
-        and a durable operation ID immediately. Follow the replayable event
-        stream for <code>assistant.delta</code> and
-        <code>session.turn_completed</code>, or query
-        <code>/v1/sessions/SESSION_ID/operations/OPERATION_ID</code> after
-        reconnecting. A completed turn stores its operation status and chat
-        history together. Queued async turns resume after restart (at most 32
-        queued rows per session) when request, workspace, and model still
-        validate. <code>autonomous:true</code> queued rows resume only when{" "}
-        <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code> is set — otherwise they
-        cancel without claim. If the server restarts after a worker claimed the
-        turn but before recording a result, the operation becomes{" "}
-        <code>uncertain</code>; Veasel never repeats possible provider or tool
-        effects. Operation history management and retention policy remain ahead.
+        Send <code>Prefer: respond-async</code> to receive{" "}
+        <code>202 Accepted</code> and a durable operation ID (up to 32 queued
+        per session). Queued turns resume after restart if valid; claimed turns
+        interrupted mid-flight become <code>uncertain</code> and never replay.
       </p>
       <pre><code>curl -X POST \
+  -H "Authorization: Bearer $VEASEL_API_TOKEN" \
   -H 'Content-Type: application/json' \
   -H 'Prefer: respond-async' \
-  -d '&#123;&quot;content&quot;:&quot;Inspect this project&quot;&#125;' \
+  -d '&#123;"content":"Inspect this project"&#125;' \
   http://127.0.0.1:4097/v1/sessions/SESSION_ID/messages</code></pre>
-    </div>
-    <div class="doc-panel">
-      <h2>Approve MCP calls individually</h2>
       <p>
-        Add user- or project-scoped servers with{" "}
-        <code>POST /v1/mcp-servers</code> or{" "}
-        <code>veasel mcp add [user|project]</code> (see the{" "}
-        <a href={`${basePath}/docs/mcp/`}>MCP guide</a>). Named credentials and
-        OAuth PKCE use <code>/v1/mcp-credentials</code> and{" "}
-        <code>/v1/mcp-oauth/*</code>. Per-session trust lets a configured server
-        connect; it does not approve tool effects. Each model-requested call
-        pauses the active turn. Inspect its exact arguments before approval.
-        Rejected calls never reach the server and are not retried.
+        For MCP, configure servers via <code>POST /v1/mcp-servers</code> or{" "}
+        <code>veasel mcp add [user|project]</code>, trust per session, and
+        review each tool call with <code>/mcp calls</code> or <kbd>Ctrl+R</kbd>.
       </p>
-      <pre><code>/mcp calls
-Ctrl+R   # select the call to inspect its arguments, approve, or reject</code></pre>
     </div>
+
     <div class="doc-panel">
       <h2>Headless CLI companions</h2>
       <p>
-        These commands talk to the same loopback API as the TUI (no invented
-        scores):
+        Headless commands use the same loopback API and default <code>ask</code>{" "}
+        execution policy (<code>auto-edit</code> requires{" "}
+        <code>VEASEL_ALLOW_AUTO_EDIT=1</code>; <code>sandbox-auto</code>{" "}
+        requires <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code> and a
+        fail-closed OS sandbox):
       </p>
-      <pre><code>veasel run --prompt "…" --workspace . --json
+      <pre><code>veasel run --prompt "Explain the request flow in this repository" --workspace . --json
 veasel mcp list
 veasel mcp credentials list
 veasel mcp oauth authorize &lt;cred&gt; … --listen   # prints URL; no auto browser
@@ -510,21 +256,23 @@ veasel skills list [--directory .]
 veasel worktrees list
 veasel plugins components list</code></pre>
     </div>
+
     <aside class="callout">
-      <strong>Loopback is the boundary.</strong> The API has no application
-      token and must not be exposed to a network. Other processes running under
-      the same operating-system account can reach session, inspection, and
-      approval routes.
+      <strong>Loopback is the boundary.</strong> The loopback API requires a
+      bearer token on every route except the unauthenticated health probe, with{" "}
+      <code>Host</code> and <code>Origin</code> checks in force. Never expose it
+      to a network; same-user processes remain within the local trust boundary.
     </aside>
+
     <p class="doc-next">
       <a
         class="text-link"
         href="https://github.com/veasel-labs/veasel/blob/main/docs/openapi.yaml"
       >
-        Open the OpenAPI 3.1 document <span aria-hidden="true">↗</span>
+        OpenAPI 3.1 contract <span aria-hidden="true">↗</span>
       </a>
       <a class="text-link" href={`${basePath}/docs/architecture/`}>
-        See the request architecture <span aria-hidden="true">→</span>
+        Request architecture <span aria-hidden="true">→</span>
       </a>
     </p>
   </section>

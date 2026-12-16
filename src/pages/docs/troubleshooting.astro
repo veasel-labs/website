@@ -16,53 +16,55 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>stalls.</em>
     </h1>
     <p class="lede">
-      Short checks for the paths people hit first. For deeper contracts, open
-      the linked runtime docs.
+      Targeted checks for common startup, connection, sandbox, and session
+      recovery states.
     </p>
 
     <div class="doc-panel faq-panel">
-      <h2>veasel cannot find a server / health fails</h2>
+      <h2>veasel cannot reach the daemon / health fails</h2>
       <p>
-        Default listen address is <code>127.0.0.1:4097</code>. Run{" "}
-        <code>veasel serve</code> alone if another client needs the API. Only
-        unauthenticated loopback HTTP is accepted for{" "}
-        <code>VEASEL_API_URL</code>. Non-loopback <code>Host</code> and browser{" "}
-        <code>Origin</code> values are rejected.
+        Default listen address is <code>127.0.0.1:4097</code>. Start{" "}
+        <code>veasel serve</code> explicitly when sharing one daemon across
+        clients. <code>VEASEL_API_URL</code> accepts loopback HTTP only;
+        non-loopback <code>Host</code> and browser <code>Origin</code> headers
+        are rejected.
       </p>
     </div>
 
     <div class="doc-panel faq-panel">
       <h2>/connect or model discovery fails</h2>
       <p>
-        Confirm the endpoint is HTTPS (or loopback HTTP for local servers).
-        Placeholders such as a Cloudflare account ID must be replaced (Ctrl+U in
-        full settings). A newly typed key is sent to the local server only for
-        discovery and is saved when you choose a model. Environment variables
-        are optional; a saved profile key wins for that provider.
+        Ensure custom endpoints use HTTPS (or loopback HTTP) and replace any
+        account-ID placeholders (<kbd>Ctrl+U</kbd> in Settings). Typed keys stay
+        local for discovery and save when you pick a model; saved profile keys
+        override environment variables.
       </p>
     </div>
 
     <div class="doc-panel faq-panel">
-      <h2>Shell review says no sandbox / unexpected wrap</h2>
+      <h2>Shell review reports missing sandbox / unexpected wrap</h2>
       <p>
-        Approval is always required. Platform sandboxes are defense-in-depth:
+        <code>VEASEL_SHELL_SANDBOX</code> defaults to <code>require</code> and
+        fails closed when a backend is missing:
       </p>
       <ul class="guide-list">
         <li>
-          Linux: Bubblewrap when <code>bwrap</code> is on <code>PATH</code>
+          <strong>Linux:</strong> Bubblewrap (<code>bwrap</code> on{" "}
+          <code>PATH</code>)
         </li>
         <li>
-          macOS: Seatbelt via <code>/usr/bin/sandbox-exec</code>
+          <strong>macOS:</strong> Seatbelt (<code>/usr/bin/sandbox-exec</code>)
         </li>
-        <li>Windows: AppContainer + Job Object when wrap can be created</li>
+        <li>
+          <strong>Windows:</strong> AppContainer + Job Object
+        </li>
       </ul>
       <p>
-        The default is <code>require</code>: a missing backend fails closed.
-        Explicit <code>VEASEL_SHELL_SANDBOX=auto</code> permits unsandboxed
-        fallback and does not advertise that capability. <code>off</code> never
-        wraps. Network is denied unless{" "}
-        <code>VEASEL_SHELL_SANDBOX_NETWORK=allow</code>. See{" "}
-        <a href={`${basePath}/docs/security/`}>security</a> and{" "}
+        Set <code>VEASEL_SHELL_SANDBOX=auto</code> (and{" "}
+        <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code> on macOS/Windows) only if
+        unsandboxed fallback is intentional, or{" "}
+        <code>VEASEL_SHELL_SANDBOX_NETWORK=allow</code> to permit network inside
+        the wrap. See <a href={`${basePath}/docs/security/`}>security</a> and{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/SHELL_COMMANDS.md">
           SHELL_COMMANDS.md
         </a>
@@ -71,33 +73,34 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     </div>
 
     <div class="doc-panel faq-panel">
-      <h2>Turn stuck as uncertain</h2>
+      <h2>Turn marked uncertain</h2>
       <p>
-        After a crash during claimed work, Veasel marks the operation{" "}
-        <code>uncertain</code> and never auto-retries. Inspect the workspace and
-        operation status before sending another prompt.
+        If the daemon exits after claiming an operation, Veasel marks it{" "}
+        <code>uncertain</code> and never auto-replays provider or tool calls.
+        Inspect the workspace and operation status before retrying.
       </p>
     </div>
 
     <div class="doc-panel faq-panel">
-      <h2>Skills or MCP missing</h2>
+      <h2>Skills or MCP tools missing</h2>
       <p>
-        Confirm skill folders sit under a discovered root or{" "}
-        <code>VEASEL_SKILLS_DIRS</code>. MCP needs per-session trust before tool
-        calls can be approved. Skill scripts are never auto-run.
+        Verify skill directories sit under a scanned root or{" "}
+        <code>VEASEL_SKILLS_DIRS</code>. Configured MCP servers need per-session
+        trust (<code>/mcp trust configured/&lt;name&gt;</code>) before calls
+        appear. Skill scripts never auto-run.
       </p>
     </div>
 
     <div class="doc-panel faq-panel">
-      <h2>Where to ask for help</h2>
+      <h2>Support channels</h2>
       <p>
         <a href="https://github.com/veasel-labs/veasel/discussions">
-          Discussions
-        </a>
+          GitHub Discussions
+        </a>{" "}
         ·{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/SUPPORT.md">
           SUPPORT.md
-        </a>
+        </a>{" "}
         · private security reports via{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/SECURITY.md">
           SECURITY.md

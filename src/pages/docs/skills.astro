@@ -16,70 +16,55 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>Explicit trust.</em>
     </h1>
     <p class="lede">
-      Veasel discovers standalone <code>SKILL.md</code> folders from the project
-      and user roots other agents already use, plus local Agent Plugin packages.
-      Instructions are reference context — scripts are never auto-executed.
-      Enable for a session, or one-shot invoke for the next turn only.
+      Veasel discovers <code>SKILL.md</code> folders across existing agent roots
+      and local Agent Plugin packages. Scripts never auto-execute; instructions
+      stay reference context enabled per session or invoked for a single turn.
     </p>
 
     <div class="compatibility-banner">
       <span class="compatibility-mark" aria-hidden="true">
-        ✳
+        //
       </span>
       <div>
         <strong>Discovery · catalog · trust · one-shot invoke</strong>
         <p>
-          Scan Claude/Codex/Cursor/OpenCode/Gemini/Pi/Qwen/GitHub roots (and{" "}
-          <code>VEASEL_SKILLS_DIRS</code>). List with <code>/skills</code> or{" "}
-          <code>veasel skills list</code>. Session enable via{" "}
-          <code>/skill on</code>, or queue{" "}
-          <code>POST /v1/sessions/&#123;id&#125;/skills/invoke</code> (
-          <code>sessions.skills.invoke</code>) for a single turn without lasting
-          activation.
+          Scans <code>.agents</code>, <code>.claude</code>, <code>.codex</code>,{" "}
+          <code>.cursor</code>, <code>.opencode</code>, <code>.gemini</code>,{" "}
+          <code>.pi</code>, <code>.qwen</code>, <code>.github</code>, and{" "}
+          <code>VEASEL_SKILLS_DIRS</code>. List with <code>/skills</code> or{" "}
+          <code>veasel skills list</code>; enable via <code>/skill on</code> or
+          queue one turn via{" "}
+          <code>POST /v1/sessions/&#123;id&#125;/skills/invoke</code>.
         </p>
       </div>
     </div>
 
     <div class="doc-panel">
       <h2>Standalone skill discovery</h2>
-      <p>Scanned roots include (project + matching home directories):</p>
-      <ul class="guide-list">
-        <li>
-          <code>.agents/skills</code>, <code>.claude/skills</code>,{" "}
-          <code>.codex/skills</code>, <code>.cursor/skills</code>
-        </li>
-        <li>
-          <code>.opencode/skills</code>, <code>.gemini/skills</code>,{" "}
-          <code>.pi/skills</code>, <code>.qwen/skills</code>,{" "}
-          <code>.github/skills</code>
-        </li>
-        <li>
-          Extra directories via <code>VEASEL_SKILLS_DIRS</code>
-        </li>
-      </ul>
+      <p>
+        Project and user skill roots resolve automatically alongside{" "}
+        <code>VEASEL_SKILLS_DIRS</code>. Headless listings return metadata only—
+        instruction bodies stay unloaded until enabled or invoked.
+      </p>
       <pre><code>/skills              # list discovered skills
 /skills auth         # filter
 /skill on my-skill   # enable for this session
 /skill off my-skill
 
-# Headless (metadata only — never prints instruction bodies)
+# Headless (metadata only)
 veasel skills list
 veasel skills list --directory /path/to/project --json</code></pre>
       <p>
         HTTP: <code>GET /v1/skills</code> (<code>skills.discovery</code>).
-        Capability discovery also lists synthetic plugin catalog entries when
-        skills exist without <code>plugin.json</code>. Skill scripts are never
-        auto-executed.
       </p>
     </div>
 
     <div class="doc-panel">
       <h2>One-shot invoke</h2>
       <p>
-        Queue instruction injection for the <strong>next turn only</strong>{" "}
-        without a lasting <code>/skill on</code>. Explicit user invoke is the
-        trust act for project-scoped skills that stay fail-closed for
-        progressive enable:
+        Inject instructions for the <strong>next turn only</strong> without
+        persisting <code>/skill on</code>. Explicit user invocation serves as
+        the trust boundary for project-scoped skills:
       </p>
       <pre><code
         >{`curl -sS -X POST http://127.0.0.1:4097/v1/sessions/$SESSION/skills/invoke \\
@@ -87,16 +72,15 @@ veasel skills list --directory /path/to/project --json</code></pre>
   -d '{"plugin_name":"$source","skill_name":"my-skill"}'`}</code
       ></pre>
       <p>
-        Capability <code>sessions.skills.invoke</code>. Bodies remain untrusted
-        reference context for the configured provider once invoked.
+        Capability: <code>sessions.skills.invoke</code>.
       </p>
     </div>
 
     <div class="doc-panel">
       <h2>Plugin component toggles</h2>
       <p>
-        Disable individual skill or MCP components from a linked Agent Plugin
-        without removing the package link. Overrides live in{" "}
+        Disable individual skill or MCP entries inside a linked Agent Plugin
+        without unlinking the package. Overrides persist in{" "}
         <code>$VEASEL_DATA_DIR/plugin-components.json</code> (
         <code>plugins.components</code>):
       </p>
@@ -104,21 +88,19 @@ veasel skills list --directory /path/to/project --json</code></pre>
 veasel plugins components disable demo mcp local
 veasel plugins components enable demo skill review</code></pre>
       <p>
-        Disabled skills cannot be session-activated; disabled MCP servers cannot
-        be trusted. HTTP: <code>GET/PATCH /v1/plugins/components</code>.
+        Disabled skills cannot activate; disabled MCP servers cannot be trusted.
+        HTTP: <code>GET/PATCH /v1/plugins/components</code>.
       </p>
     </div>
 
     <div class="doc-panel">
       <h2>Agent Plugins (local READY)</h2>
       <p>
-        Packages are discovered from <code>$VEASEL_PLUGIN_DIR</code> or{" "}
-        <code>$VEASEL_DATA_DIR/plugins</code>. Link a local package directory
-        with <code>/plugin add [--replace] &lt;path&gt;</code> (or{" "}
-        <code>/v1/plugins/links</code>) — Veasel does not fetch remote packages.
-        Support covers Skills plus trusted stdio / Streamable HTTP MCP with
-        durable links, install summaries, and component toggles. A remote
-        marketplace is <strong>not</strong> claimed. Track the ledger:{" "}
+        Packages resolve from <code>$VEASEL_PLUGIN_DIR</code>,{" "}
+        <code>$VEASEL_DATA_DIR/plugins</code>, or local directory links created
+        via <code>/plugin add [--replace] &lt;path&gt;</code> (
+        <code>/v1/plugins/links</code>). Veasel never downloads remote plugin
+        archives or claims an external marketplace. See{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/compatibility/agent-plugins.md">
           docs/compatibility/agent-plugins.md
         </a>
@@ -126,31 +108,30 @@ veasel plugins components enable demo skill review</code></pre>
       </p>
       <ul class="guide-list">
         <li>
-          Prefer standalone configured MCP when you only need a server: see the{" "}
-          <a href={`${basePath}/docs/mcp/`}>MCP guide</a> (
+          For standalone servers without a plugin wrapper, use{" "}
+          <a href={`${basePath}/docs/mcp/`}>configured MCP</a> (
           <code>veasel mcp add [user|project]</code>).
         </li>
         <li>
-          Plugin MCP servers need per-session trust (
-          <code>/mcp trust &lt;plugin&gt;/&lt;server&gt;</code>).
+          Plugin MCP servers require per-session trust (
+          <code>/mcp trust &lt;plugin&gt;/&lt;server&gt;</code>) and per-call
+          argument approval.
         </li>
         <li>
-          Every model-requested MCP tool call requires separate inspection and
-          one-time approval.
-        </li>
-        <li>
-          Trusted stdio MCP processes inherit the server user by default. Set{" "}
-          <code>VEASEL_MCP_STDIO_SANDBOX=auto|require</code> to wrap them in
-          Linux Bubblewrap, macOS Seatbelt, or Windows AppContainer + Job when
-          available. Streamable HTTP refuses redirects and validates TLS.
+          Trusted stdio MCP processes default to{" "}
+          <code>VEASEL_MCP_STDIO_SANDBOX=require</code> (Linux Bubblewrap, macOS
+          Seatbelt, or Windows AppContainer + Job; missing backends fail
+          closed). Explicit <code>auto</code> permits fallback and{" "}
+          <code>off</code> disables wrapping. Streamable HTTP validates TLS and
+          refuses redirects.
         </li>
       </ul>
     </div>
 
     <aside class="callout">
-      <strong>Untrusted instructions.</strong> Skill bodies and MCP results may
-      be sent to your configured provider once enabled or approved. Treat them
-      like any other untrusted tool output.
+      <strong>Untrusted instructions.</strong> Enabled skill text and approved
+      MCP responses are sent to your configured provider as untrusted reference
+      context.
     </aside>
 
     <p class="doc-next">
@@ -158,7 +139,7 @@ veasel plugins components enable demo skill review</code></pre>
         MCP servers <span aria-hidden="true">→</span>
       </a>
       <a class="text-link" href={`${basePath}/docs/plugins/`}>
-        Compatibility notes <span aria-hidden="true">→</span>
+        Plugins ledger <span aria-hidden="true">→</span>
       </a>
       <a class="text-link" href={`${basePath}/docs/security/`}>
         Security model <span aria-hidden="true">→</span>

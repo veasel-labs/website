@@ -22,51 +22,42 @@ const modelsDevCommit = catalog.source.commit;
       <em>Your credentials.</em>
     </h1>
     <p class="lede">
-      Veasel Code keeps model connections behind a small V provider interface.
-      Choose from {providers.length} endpoint presets across four wire protocols
-      and use the same persistent session workflow via <code>/connect</code>.
-      Presets are not independent native SDK integrations: {modelsDevCount}{" "}
-      entries from the pinned Models.dev catalog share Veasel's
-      OpenAI-compatible Chat Completions adapter.
+      Veasel routes {providers.length} endpoint presets through four wire
+      protocols behind one local session interface. All {modelsDevCount}{" "}
+      Models.dev catalog entries share Veasel's OpenAI-compatible Chat
+      Completions adapter—they are not separate third-party SDKs.
     </p>
+
     <div class="doc-panel">
-      <h2>Available in the current source build</h2>
+      <h2>Wire protocols</h2>
       <p>
-        The V backend streams bounded responses, keeps credentials server-side,
-        and stores each successful user/assistant exchange in the session
-        database. Provider-native tool calls can request bounded, workspace
-        listing, file reads, literal search, and a single-file edit proposal. A
-        proposal is a saved diff; it does not modify the workspace until a
-        person opens and approves it in the TUI. Requested file content and tool
-        results go back to the configured provider. Model responses stream
-        through durable session events. A model can also propose a shell
-        command; the TUI requires opening the exact command, working directory,
-        and timeout before approval. Approved commands may use a platform
-        sandbox when available. Shell output and requested file content are
-        returned to the configured provider.
+        The V backend keeps keys server-side, streams bounded responses, and
+        persists every exchange in SQLite. File edits and shell proposals pause
+        for inspection and explicit approval before touching disk; requested
+        file excerpts and tool output go to the active provider.
       </p>
       <div
         class="provider-table"
         role="table"
-        aria-label="Provider implementation status"
+        aria-label="Provider wire protocols"
       >
         <div class="provider-table-row provider-table-head" role="row">
-          <b role="columnheader">Provider</b>
+          <b role="columnheader">Protocol</b>
           <b role="columnheader">Status</b>
-          <b role="columnheader">Notes</b>
+          <b role="columnheader">Behavior</b>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">OpenAI-compatible</b>
           <span role="cell">Available</span>
           <span role="cell">
-            Default adapter; custom HTTPS or loopback endpoint
+            Default Chat Completions adapter; custom HTTPS or loopback URL
           </span>
         </div>
         <div class="provider-table-row" role="row">
           <b role="cell">OpenAI Responses</b>
           <span role="cell">Available</span>
           <span role="cell">
-            Responses API; reasoning only for supported models
+            Responses API; reasoning effort &amp; replay on supported families
           </span>
         </div>
         <div class="provider-table-row" role="row">
@@ -81,85 +72,49 @@ const modelsDevCommit = catalog.source.commit;
         </div>
       </div>
     </div>
+
     <div class="doc-panel">
-      <h2>Provider presets</h2>
+      <h2>Adapter notes &amp; searchable catalog</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>OpenCode Go:</strong> generate an API key in the{" "}
+          <a href="https://opencode.ai/console">OpenCode Console</a> and paste
+          it into <code>/connect</code>. Keys are independent of CLI logins.
+        </li>
+        <li>
+          <strong>OpenAI Responses:</strong> select{" "}
+          <code>OpenAI Responses</code> for GPT-5 and Codex models; high
+          reasoning effort and encrypted reasoning replay apply only where
+          supported.
+        </li>
+        <li>
+          <strong>Meta Muse:</strong> provider <code>meta</code> supports{" "}
+          <code>muse-spark-1.3</code> and <code>muse-wonder-1.0</code> via{" "}
+          <code>MODEL_API_KEY</code> (Muse Wonder Full subscription models are
+          not exposed). Current request/output bounds are lower than Muse's
+          1,048,576-token advertised window.
+        </li>
+      </ul>
       <p>
-        Anthropic and Gemini use their native HTTP APIs. Most remaining presets
-        use OpenAI Chat Completions. OpenAI Responses and Meta Model API use the
-        Responses API; the OpenAI Responses preset targets GPT-5 and Codex
-        models, while the original OpenAI Chat Completions preset remains
-        available. Provider-specific features are not implied. Choose an entry
-        in Settings with <kbd>s</kbd>
-        on the home screen or <code>/models</code> in a session. Search this
-        catalog by provider, ID, endpoint, or credential variable.
-      </p>
-      <h3>OpenCode Go</h3>
-      <p>
-        OpenCode Go is available as a provider preset. Create an API key in the
-        <a href="https://opencode.ai/console">OpenCode Console</a>, choose
-        <code>OpenCode Go</code> in <code>/connect</code>, paste the key, and
-        select a model. The OpenCode CLI login is separate from Veasel's
-        provider credential. If the API key expires, create a replacement in
-        Console; signing in again does not renew an expired key.
-      </p>
-      <h3>OpenAI Responses models</h3>
-      <p>
-        Choose <code>OpenAI Responses</code> to discover models from your OpenAI
-        account and use GPT-5 or Codex models with the Responses API. Veasel
-        requests high reasoning effort and encrypted reasoning replay only for
-        model families that support it; other models use the same Responses
-        transport without reasoning options. The existing OpenAI Chat
-        Completions preset remains available for models or endpoints that need
-        that protocol.
-      </p>
-      <h3>Meta Muse models</h3>
-      <p>
-        Veasel includes a native OpenAI Responses adapter for Meta's Model API.
-        Configure provider <code>meta</code>, model <code>muse-spark-1.3</code>
-        or <code>muse-wonder-1.0</code>, and the
-        <code>MODEL_API_KEY</code> credential. Spark 1.3 is Meta's recommended
-        coding model; Muse Wonder is also available on the Model API. Muse
-        Wonder Full is a Muse Code subscription model and is not exposed by this
-        API. Veasel currently uses high reasoning effort, streams text and tool
-        calls, and replays encrypted reasoning within a tool loop. Its request
-        and output limits are lower than the models' advertised context window,
-        so the full one-million-token context is not currently usable.
-      </p>
-      <pre><code>export VEASEL_MODEL_PROVIDER=meta
-export VEASEL_MODEL=muse-spark-1.3
-export MODEL_API_KEY=your-meta-model-api-key
-veasel</code></pre>
-      <p>
-        See Meta's{" "}
-        <a href="https://dev.meta.ai/docs/coding-agents">coding-agent setup</a>,
-        <a href="https://dev.meta.ai/docs/models">model list</a>, and
-        <a href="https://dev.meta.ai/docs/protocols/responses">Responses API</a>
-        documentation for account access and API behavior.
-      </p>
-      <p>
-        {modelsDevCount} compatible endpoint presets are sourced from the
-        MIT-licensed{" "}
+        {modelsDevCount} endpoint presets come from the pinned{" "}
         <a
           href={`https://github.com/anomalyco/models.dev/tree/${modelsDevCommit}`}
         >
           Models.dev snapshot {modelsDevCommit.slice(0, 12)}
-        </a>
-        , which OpenCode also uses for its provider catalog. They share the same
-        Veasel transport and do not represent independent SDKs or feature
-        parity. The catalog is compiled into Veasel; releases do not fetch
-        provider metadata at runtime. For the pinned source and selection rules,
-        see the{" "}
+        </a>{" "}
+        compiled directly into Veasel—no runtime metadata fetch occurs. See{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/PROVIDERS.md">
-          Veasel provider reference
+          PROVIDERS.md
         </a>
         .
       </p>
+
       <label class="provider-filter" for="provider-filter">
-        <span>Filter providers</span>
+        <span>Filter {providers.length} presets</span>
         <input
           id="provider-filter"
           type="search"
-          placeholder="Name, ID, endpoint, or environment variable"
+          placeholder="Name, ID, endpoint, or credential variable"
           autocomplete="off"
           aria-controls="provider-catalog-rows"
         />
@@ -226,71 +181,50 @@ veasel</code></pre>
           </tbody>
         </table>
       </div>
-      <h3>Model selection</h3>
-      <p>
-        Settings requests the provider's model list before the profile is saved.
-        It uses the key typed in this session, a saved profile, or the
-        provider's environment variable. This is a model-list request, not a
-        generation request. If the endpoint does not support listing or the
-        request fails, enter a model ID manually. Choosing a model saves the
-        profile. The output-token budget is already filled in;
-        <kbd>Ctrl+O</kbd> changes it, from 16 to 131,072 tokens. 0 selects
-        Veasel's 4,096-token default, except Meta, which omits{" "}
-        <code>max_output_tokens</code>. A chat message can contain up to 1 MiB
-        (1,048,576 bytes) of text. Veasel does not yet use Muse's full
-        advertised 1,048,576-token context window. API keys are never returned
-        by the settings API. See the{" "}
-        <a href={`${basePath}/docs/api/`}>model-list endpoint</a> for its
-        contract.
-      </p>
     </div>
+
     <div class="doc-panel">
-      <h2>Choose a provider in Veasel</h2>
+      <h2>Configure in TUI or headless env</h2>
       <p>
-        Press <kbd>s</kbd> on the home screen or enter <code>/models</code> in
-        an open session. Search the catalog and choose a provider. A known
-        endpoint is filled in; <kbd>Ctrl+U</kbd> replaces it. Enter a key only
-        when the provider requires one. Press <kbd>Ctrl+O</kbd> to change the
-        filled-in output-token budget. Veasel keeps a separate profile for each
-        provider. Leave the key blank to keep the saved value, or enter{" "}
-        <code>!clear</code> to remove it. Keys are never shown again in the TUI
-        or returned by the API.
+        Press <kbd>s</kbd> on home or run <code>/models</code> inside a session.
+        Use <kbd>Ctrl+U</kbd> to override the endpoint and <kbd>Ctrl+O</kbd> to
+        adjust output tokens (16–131,072; 0 selects the 4,096-token default,
+        except Meta which omits <code>max_output_tokens</code>). Chat messages
+        cap at 1 MiB (1,048,576 bytes). Enter <code>!clear</code> to erase a
+        saved key.
       </p>
       <p>
-        Profiles live in <code>$VEASEL_DATA_DIR/model-settings.json</code>; on
-        POSIX, the file is restricted to the current user. Values are stored in
-        plaintext on disk, so use environment variables when local policy
-        requires secrets to be managed by an OS keychain.
+        Profiles persist in <code>$VEASEL_DATA_DIR/model-settings.json</code>{" "}
+        with owner-only permissions (plaintext at rest). Use environment
+        variables when local policy requires OS keychain injection:
       </p>
-      <h3>Headless configuration</h3>
       <pre><code>export VEASEL_MODEL_PROVIDER=anthropic
 export VEASEL_MODEL=your-model-name
 export ANTHROPIC_API_KEY=your-api-key
 veasel</code></pre>
       <p>
-        Use <code>OPENAI_API_KEY</code> with
-        <code>openai-compatible</code>, or <code>GEMINI_API_KEY</code> with
-        <code>gemini</code>. Set <code>VEASEL_MODEL_BASE_URL</code> for a
-        compatible endpoint; custom endpoints require HTTPS or loopback HTTP.
-        Environment configuration remains available for scripts and automation.
+        Set <code>VEASEL_MODEL_BASE_URL</code> for custom OpenAI-compatible
+        endpoints (HTTPS or loopback HTTP required). See the{" "}
+        <a href={`${basePath}/docs/api/`}>model-list endpoint</a> for the HTTP
+        contract.
       </p>
     </div>
+
     <p class="callout">
-      <strong>Today:</strong> configured sessions can stream responses, inspect
-      the selected workspace through bounded tools, propose a single-file edit
-      for review, and restore recent history. Applying a proposal requires
-      opening its diff and explicitly approving it in the TUI. Proposed shell
-      commands require the same exact review and approval before running, and
-      may wrap in a platform sandbox when available. File excerpts and tool
-      output are sent to your configured provider. See the
+      <strong>Boundary reminder.</strong> Approved diffs, command outputs, and
+      requested file excerpts are transmitted to your configured provider. Track
+      implementation details in{" "}
       <a href="https://github.com/veasel-labs/veasel/blob/main/docs/IMPLEMENTATION_PLAN.md">
-        implementation plan
+        IMPLEMENTATION_PLAN.md
       </a>
-      for current progress.
+      .
     </p>
-    <a class="text-link" href={`${basePath}/docs/architecture/`}>
-      See the architecture <span aria-hidden="true">→</span>
-    </a>
+
+    <p class="doc-next">
+      <a class="text-link" href={`${basePath}/docs/architecture/`}>
+        See the architecture <span aria-hidden="true">→</span>
+      </a>
+    </p>
   </section>
 </DocsLayout>
 
@@ -321,85 +255,110 @@ veasel</code></pre>
     display: grid;
     gap: 8px;
     margin-top: 20px;
-    color: var(--muted);
-    font: 0.68rem var(--mono);
+    color: var(--ink-subtle);
+    font: 600 0.66rem var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
+
   .provider-filter input {
     width: 100%;
-    min-height: 46px;
-    padding: 10px 13px;
+    min-height: 44px;
+    padding: 10px 12px;
     color: var(--ink);
     background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 7px;
-    font: 0.76rem var(--body);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    font: 500 0.84rem var(--body);
+    text-transform: none;
+    letter-spacing: 0;
   }
+
   .provider-filter input:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 2px;
   }
+
   .provider-count {
-    color: var(--muted);
-    font: 0.62rem var(--mono);
+    margin: 10px 0;
+    color: var(--ink-subtle);
+    font: 500 0.72rem var(--mono);
+    font-variant-numeric: tabular-nums;
   }
+
   .provider-catalog-wrap {
     overflow: auto;
-    max-height: 68vh;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    scrollbar-color: var(--line) transparent;
+    max-height: 66vh;
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    scrollbar-color: var(--line-strong) transparent;
   }
+
   .provider-catalog-wrap:focus-visible {
     outline: 2px solid var(--green);
     outline-offset: 3px;
   }
+
   .provider-catalog {
     width: 100%;
-    min-width: 920px;
+    min-width: 860px;
     border-collapse: collapse;
     text-align: left;
-    font-size: 0.68rem;
+    font-size: 0.8rem;
   }
+
   .provider-catalog th,
   .provider-catalog td {
     padding: 11px 12px;
     vertical-align: top;
     border-bottom: 1px solid var(--line);
   }
-  .provider-catalog thead {
+
+  .provider-catalog thead th {
     position: sticky;
     z-index: 1;
     top: 0;
-    color: var(--muted);
-    background: var(--surface);
-    font: 0.56rem var(--mono);
-    letter-spacing: 0.04em;
+    color: var(--ink);
+    background: var(--band-alt);
+    border-bottom: 1px solid var(--line-strong);
+    font: 600 0.64rem var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
+
   .provider-catalog tbody th {
-    min-width: 145px;
-    font-weight: 650;
+    min-width: 150px;
+    font-weight: 600;
+    color: var(--ink);
   }
+
   .provider-catalog tbody th small {
     display: block;
-    margin-top: 4px;
+    margin-top: 3px;
     color: var(--muted);
-    font: 0.56rem var(--mono);
+    font: 500 0.68rem var(--mono);
   }
+
   .provider-catalog td {
     color: var(--muted);
   }
+
   .provider-catalog code {
     color: var(--green-dark);
     overflow-wrap: anywhere;
-    font: 0.57rem var(--mono);
+    font: 500 0.72rem var(--mono);
   }
+
   .provider-catalog a {
     color: var(--green-dark);
+    font-weight: 600;
     text-underline-offset: 3px;
   }
+
   .provider-catalog tr[hidden] {
     display: none;
   }
+
   @media (prefers-reduced-motion: reduce) {
     .provider-catalog-wrap {
       scroll-behavior: auto;

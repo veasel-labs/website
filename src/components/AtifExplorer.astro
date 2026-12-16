@@ -25,276 +25,316 @@ const defaultStep =
   defaultSample.trajectory.steps[2] ?? defaultSample.trajectory.steps[0];
 ---
 
-<div class="atif-explorer" data-atif-explorer>
-  <div class="atif-header">
-    <div>
-      <p class="atif-kicker">INTERACTIVE TRACE INSPECTOR</p>
-      <h2>Inspect a real sanitized ATIF-v1.8 trajectory</h2>
-      <p class="atif-sub">
-        Step through every event emitted by <code>veasel run --trace-file</code>
-        , verify credential redaction and untrusted repository-map boundaries,
-        and compare <code>pass@k</code> vs <code>pass^k</code> gating.
-      </p>
+<div class="atif-explorer studio-frame" data-atif-explorer>
+  <div class="studio-frame-bar">
+    <span>ATIF-V1.8 // TRAJECTORY &amp; GATE INSPECTOR</span>
+    <span class="tabular-nums">PASS@K · PASS^K</span>
+  </div>
+
+  <div class="atif-body">
+    <div class="atif-header">
+      <div>
+        <p class="kicker">02 / INTERACTIVE TRACE INSPECTOR</p>
+        <h2>Inspect a real sanitized ATIF-v1.8 trajectory</h2>
+        <p class="atif-sub">
+          Step through events from <code>veasel run --trace-file</code>, verify
+          credential redaction and untrusted repository-map boundaries, and
+          compare <code>pass@k</code> vs <code>pass^k</code> gating.
+        </p>
+      </div>
+      <div
+        class="atif-sample-switch"
+        role="tablist"
+        aria-label="Sanitized ATIF smoke samples"
+      >
+        {samples.map((sample, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`atif-sample-tab-${sample.id}`}
+            class="atif-sample-btn"
+            aria-selected={index === 0 ? "true" : "false"}
+            tabindex={index === 0 ? 0 : -1}
+            data-atif-sample={sample.id}
+          >
+            <span>{sample.label}</span>
+            <small>{sample.tag}</small>
+          </button>
+        ))}
+      </div>
     </div>
+
     <div
-      class="atif-sample-switch"
-      role="tablist"
-      aria-label="Sanitized ATIF smoke samples"
+      class="atif-metrics-strip tabular-nums"
+      aria-label="Trajectory metadata summary"
     >
-      {samples.map((sample, index) => (
+      <div class="atif-metric">
+        <small>SCHEMA</small>
+        <strong data-atif-field="schema">
+          {defaultSample.trajectory.schema_version}
+        </strong>
+      </div>
+      <div class="atif-metric">
+        <small>OUTCOME</small>
+        <strong class="atif-badge-ok" data-atif-field="outcome">
+          {defaultSample.trajectory.extra.outcome}
+        </strong>
+      </div>
+      <div class="atif-metric">
+        <small>REDACTION</small>
+        <strong class="atif-badge-ok" data-atif-field="redaction">
+          {defaultSample.trajectory.extra.redaction}
+        </strong>
+      </div>
+      <div class="atif-metric">
+        <small>TOKENS (IN / OUT)</small>
+        <strong data-atif-field="tokens">
+          {defaultSample.trajectory.final_metrics.total_prompt_tokens} /{" "}
+          {defaultSample.trajectory.final_metrics.total_completion_tokens}
+        </strong>
+      </div>
+      <div class="atif-metric">
+        <small>COST</small>
+        <strong data-atif-field="cost">
+          {defaultSample.trajectory.extra.cost}
+        </strong>
+      </div>
+      <div class="atif-metric">
+        <small>SHA-256</small>
+        <strong data-atif-field="sha256">
+          {defaultSample.meta.sha256.slice(0, 12)}…
+        </strong>
+      </div>
+    </div>
+
+    <div class="atif-controls-bar">
+      <div
+        class="atif-filter-group"
+        role="group"
+        aria-label="Filter trace steps"
+      >
         <button
           type="button"
-          role="tab"
-          id={`atif-sample-tab-${sample.id}`}
-          class="atif-sample-btn"
-          aria-selected={index === 0 ? "true" : "false"}
-          tabindex={index === 0 ? 0 : -1}
-          data-atif-sample={sample.id}
+          class="atif-filter-btn"
+          aria-pressed="true"
+          data-atif-filter="all"
         >
-          <span>{sample.label}</span>
-          <small>{sample.tag}</small>
+          All steps
         </button>
-      ))}
+        <button
+          type="button"
+          class="atif-filter-btn"
+          aria-pressed="false"
+          data-atif-filter="tools"
+        >
+          Tool calls
+        </button>
+        <button
+          type="button"
+          class="atif-filter-btn"
+          aria-pressed="false"
+          data-atif-filter="context"
+        >
+          System &amp; User
+        </button>
+      </div>
+      <div class="atif-doc-links">
+        <a class="text-link" href={defaultSample.jsonHref} data-atif-json-link>
+          Raw JSON <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link" href={defaultSample.metaHref} data-atif-meta-link>
+          Provenance <span aria-hidden="true">↗</span>
+        </a>
+      </div>
     </div>
-  </div>
 
-  <div class="atif-metrics-strip" aria-label="Trajectory metadata summary">
-    <div class="atif-metric">
-      <small>SCHEMA</small>
-      <strong data-atif-field="schema">
-        {defaultSample.trajectory.schema_version}
-      </strong>
-    </div>
-    <div class="atif-metric">
-      <small>OUTCOME</small>
-      <strong class="atif-badge-ok" data-atif-field="outcome">
-        {defaultSample.trajectory.extra.outcome}
-      </strong>
-    </div>
-    <div class="atif-metric">
-      <small>REDACTION</small>
-      <strong class="atif-badge-ok" data-atif-field="redaction">
-        {defaultSample.trajectory.extra.redaction}
-      </strong>
-    </div>
-    <div class="atif-metric">
-      <small>TOKENS (IN / OUT)</small>
-      <strong data-atif-field="tokens">
-        {defaultSample.trajectory.final_metrics.total_prompt_tokens} /{" "}
-        {defaultSample.trajectory.final_metrics.total_completion_tokens}
-      </strong>
-    </div>
-    <div class="atif-metric">
-      <small>COST</small>
-      <strong data-atif-field="cost">
-        {defaultSample.trajectory.extra.cost}
-      </strong>
-    </div>
-    <div class="atif-metric">
-      <small>SHA-256</small>
-      <strong data-atif-field="sha256">
-        {defaultSample.meta.sha256.slice(0, 12)}…
-      </strong>
-    </div>
-  </div>
-
-  <div class="atif-controls-bar">
-    <div class="atif-filter-group" role="group" aria-label="Filter trace steps">
-      <button
-        type="button"
-        class="atif-filter-btn"
-        aria-pressed="true"
-        data-atif-filter="all"
+    <div class="atif-workspace">
+      <ol
+        class="atif-timeline"
+        role="listbox"
+        aria-label="ATIF trajectory steps"
+        data-atif-timeline
       >
-        All steps
-      </button>
-      <button
-        type="button"
-        class="atif-filter-btn"
-        aria-pressed="false"
-        data-atif-filter="tools"
-      >
-        Tool calls
-      </button>
-      <button
-        type="button"
-        class="atif-filter-btn"
-        aria-pressed="false"
-        data-atif-filter="context"
-      >
-        System &amp; User
-      </button>
-    </div>
-    <div class="atif-doc-links">
-      <a href={defaultSample.jsonHref} data-atif-json-link>
-        Raw JSON ↗
-      </a>
-      <a href={defaultSample.metaHref} data-atif-meta-link>
-        Provenance ↗
-      </a>
-    </div>
-  </div>
-
-  <div class="atif-workspace">
-    <ol
-      class="atif-timeline"
-      role="listbox"
-      aria-label="ATIF trajectory steps"
-      data-atif-timeline
-    >
-      {defaultSample.trajectory.steps.map((step) => {
-        const hasTools = Boolean(step.tool_calls && step.tool_calls.length > 0);
-        const kindLabel = hasTools
-          ? `TOOL · ${step.tool_calls?.[0]?.function_name ?? "call"}`
-          : step.source.toUpperCase();
-        const isSelected = step.step_id === defaultStep.step_id;
-        return (
-          <li>
-            <button
-              type="button"
-              role="option"
-              class="atif-step-btn"
-              aria-selected={isSelected ? "true" : "false"}
-              data-atif-step-id={step.step_id}
-            >
-              <span class="atif-step-index">#{step.step_id}</span>
-              <span class="atif-step-meta">
-                <span class={`atif-source-pill source-${step.source}`}>
-                  {kindLabel}
+        {defaultSample.trajectory.steps.map((step) => {
+          const hasTools = Boolean(
+            step.tool_calls && step.tool_calls.length > 0,
+          );
+          const kindLabel = hasTools
+            ? `TOOL · ${step.tool_calls?.[0]?.function_name ?? "call"}`
+            : step.source.toUpperCase();
+          const isSelected = step.step_id === defaultStep.step_id;
+          return (
+            <li role="none">
+              <button
+                type="button"
+                role="option"
+                class="atif-step-btn tabular-nums"
+                aria-selected={isSelected ? "true" : "false"}
+                tabindex={isSelected ? 0 : -1}
+                data-atif-step-id={step.step_id}
+              >
+                <span class="atif-step-index">#{step.step_id}</span>
+                <span class="atif-step-meta">
+                  <span class={`atif-source-pill source-${step.source}`}>
+                    {kindLabel}
+                  </span>
+                  <small>
+                    {hasTools
+                      ? `${step.tool_calls?.[0]?.arguments ? JSON.stringify(step.tool_calls[0].arguments) : ""}`
+                      : (step.message ?? "").slice(0, 56).replace(/\s+/g, " ") +
+                        ((step.message ?? "").length > 56 ? "…" : "")}
+                  </small>
                 </span>
-                <small>
-                  {hasTools
-                    ? `${step.tool_calls?.[0]?.arguments ? JSON.stringify(step.tool_calls[0].arguments) : ""}`
-                    : (step.message ?? "").slice(0, 56).replace(/\s+/g, " ") +
-                      ((step.message ?? "").length > 56 ? "…" : "")}
-                </small>
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ol>
+              </button>
+            </li>
+          );
+        })}
+      </ol>
 
-    <article
-      class="atif-inspector"
-      aria-live="polite"
-      aria-label="Selected step payload"
-      data-atif-inspector
-    >
-      <div class="atif-inspector-head">
-        <div>
-          <span class="atif-inspector-badge" data-atif-detail-badge>
-            STEP #{defaultStep.step_id} · {defaultStep.source.toUpperCase()}
-          </span>
-          <h3 data-atif-detail-title>
-            {defaultStep.tool_calls?.length
-              ? `Tool invocation: ${defaultStep.tool_calls[0].function_name}`
-              : `${defaultStep.source} message`}
-          </h3>
+      <article
+        class="atif-inspector"
+        aria-live="polite"
+        aria-label="Selected step payload"
+        data-atif-inspector
+      >
+        <div class="atif-inspector-head">
+          <div>
+            <span class="atif-inspector-badge" data-atif-detail-badge>
+              STEP #{defaultStep.step_id} · {defaultStep.source.toUpperCase()}
+            </span>
+            <h3 data-atif-detail-title>
+              {defaultStep.tool_calls?.length
+                ? `Tool invocation: ${defaultStep.tool_calls[0].function_name}`
+                : `${defaultStep.source} message`}
+            </h3>
+          </div>
+          <button
+            type="button"
+            class="atif-copy-step"
+            data-atif-copy-step
+            aria-label="Copy selected ATIF step JSON"
+          >
+            Copy step JSON
+          </button>
         </div>
-        <button
-          type="button"
-          class="atif-copy-step"
-          data-atif-copy-step
-          aria-label="Copy selected ATIF step JSON"
-        >
-          Copy step JSON
-        </button>
-      </div>
 
-      <div class="atif-checks-row" data-atif-badges>
-        <span class="atif-check-chip">✓ ATIF-v1.8 schema</span>
-        <span class="atif-check-chip">✓ Credential redaction</span>
-        <span class="atif-check-chip">✓ Harbor 0.24.0 validated</span>
-      </div>
+        <div class="atif-checks-row" data-atif-badges>
+          <span class="atif-check-chip">✓ ATIF-v1.8 schema</span>
+          <span class="atif-check-chip">✓ Credential redaction</span>
+          <span class="atif-check-chip">✓ Harbor 0.24.0 validated</span>
+        </div>
 
-      <div class="atif-detail-body" data-atif-detail-body>
-        {defaultStep.tool_calls?.length ? (
-          <div class="atif-tool-block">
-            <p class="atif-block-label">TOOL CALL</p>
-            <pre><code>{JSON.stringify(defaultStep.tool_calls, null, 2)}</code></pre>
-            {defaultStep.observation && (
-              <>
-                <p class="atif-block-label">OBSERVATION RESULT</p>
-                <pre><code>{JSON.stringify(defaultStep.observation, null, 2)}</code></pre>
-              </>
-            )}
-          </div>
-        ) : (
-          <div class="atif-message-block">
-            <p class="atif-block-label">MESSAGE</p>
-            <pre><code>{defaultStep.message}</code></pre>
-          </div>
-        )}
-      </div>
-    </article>
-  </div>
-
-  <div class="atif-calc" data-eval-calc>
-    <div class="atif-calc-copy">
-      <p class="atif-kicker">PASS@K VS PASS^K · INTERACTIVE EXPLAINER</p>
-      <h3>Why autonomous loops gate on pass^k, not pass@k</h3>
-      <p>
-        <code>veasel eval score</code> computes unbiased <code>pass@k</code> (at
-        least one of <code>k</code> tries works) alongside strict{" "}
-        <code>pass^k</code> (all <code>k</code> consecutive runs succeed).
-        Adjust trials below to see why <code>80%</code> per-run reliability
-        passes <code>pass@3</code> at <code>99.2%</code> yet fails the{" "}
-        <code>0.90</code> autonomous <code>pass^3</code> promotion bar at{" "}
-        <code>51.2%</code>.
-      </p>
-      <div class="atif-presets" role="group" aria-label="Eval metric presets">
-        <button type="button" class="atif-preset-btn" data-preset="5,4,3">
-          Flaky 4/5 (k=3)
-        </button>
-        <button type="button" class="atif-preset-btn" data-preset="10,9,3">
-          9/10 runs (k=3)
-        </button>
-        <button type="button" class="atif-preset-btn" data-preset="5,5,3">
-          Gate ready 5/5 (k=3)
-        </button>
-      </div>
+        <div class="atif-detail-body" data-atif-detail-body>
+          {defaultStep.tool_calls?.length ? (
+            <div class="atif-tool-block">
+              <p class="atif-block-label">TOOL CALL</p>
+              <pre><code>{JSON.stringify(defaultStep.tool_calls, null, 2)}</code></pre>
+              {defaultStep.observation && (
+                <>
+                  <p class="atif-block-label">OBSERVATION RESULT</p>
+                  <pre><code>{JSON.stringify(defaultStep.observation, null, 2)}</code></pre>
+                </>
+              )}
+            </div>
+          ) : (
+            <div class="atif-message-block">
+              <p class="atif-block-label">MESSAGE</p>
+              <pre><code>{defaultStep.message}</code></pre>
+            </div>
+          )}
+        </div>
+      </article>
     </div>
 
-    <div class="atif-calc-panel">
-      <div class="atif-sliders">
-        <label>
-          <span>
-            Trials <code>n</code>
-          </span>
-          <input type="range" min="1" max="10" value="5" data-calc-input="n" />
-          <strong data-calc-val="n">5</strong>
-        </label>
-        <label>
-          <span>
-            Passing <code>c</code>
-          </span>
-          <input type="range" min="0" max="5" value="4" data-calc-input="c" />
-          <strong data-calc-val="c">4</strong>
-        </label>
-        <label>
-          <span>
-            Window <code>k</code>
-          </span>
-          <input type="range" min="1" max="5" value="3" data-calc-input="k" />
-          <strong data-calc-val="k">3</strong>
-        </label>
+    <div class="atif-calc" data-eval-calc>
+      <div class="atif-calc-copy">
+        <p class="kicker">PASS@K VS PASS^K · INTERACTIVE EXPLAINER</p>
+        <h3>Why autonomous loops gate on pass^k, not pass@k</h3>
+        <p>
+          <code>veasel eval score</code> computes unbiased <code>pass@k</code>{" "}
+          (at least one of <code>k</code> tries works) alongside strict{" "}
+          <code>pass^k</code> (all <code>k</code> consecutive runs succeed). An{" "}
+          <code>80%</code> per-run reliability passes <code>pass@3</code> at{" "}
+          <code>99.2%</code> yet fails the <code>0.90</code> autonomous{" "}
+          <code>pass^3</code> promotion bar at <code>51.2%</code>.
+        </p>
+        <div class="atif-presets" role="group" aria-label="Eval metric presets">
+          <button type="button" class="atif-preset-btn" data-preset="5,4,3">
+            Flaky 4/5 (k=3)
+          </button>
+          <button type="button" class="atif-preset-btn" data-preset="10,9,3">
+            9/10 runs (k=3)
+          </button>
+          <button type="button" class="atif-preset-btn" data-preset="5,5,3">
+            Gate ready 5/5 (k=3)
+          </button>
+        </div>
       </div>
 
-      <div class="atif-calc-results">
-        <div class="atif-score-box">
-          <small>INTERACTIVE · PASS@K</small>
-          <strong data-calc-out="passAtK">100.0%</strong>
-          <span>1 − C(n−c, k) / C(n, k)</span>
+      <div class="atif-calc-panel">
+        <div class="atif-sliders tabular-nums">
+          <div class="atif-slider-row">
+            <label for="atif-calc-n">
+              Trials <code>n</code>
+            </label>
+            <input
+              id="atif-calc-n"
+              type="range"
+              min="1"
+              max="10"
+              value="5"
+              aria-label="Total trials (n)"
+              data-calc-input="n"
+            />
+            <strong data-calc-val="n">5</strong>
+          </div>
+          <div class="atif-slider-row">
+            <label for="atif-calc-c">
+              Passing <code>c</code>
+            </label>
+            <input
+              id="atif-calc-c"
+              type="range"
+              min="0"
+              max="5"
+              value="4"
+              aria-label="Passing trials (c)"
+              data-calc-input="c"
+            />
+            <strong data-calc-val="c">4</strong>
+          </div>
+          <div class="atif-slider-row">
+            <label for="atif-calc-k">
+              Window <code>k</code>
+            </label>
+            <input
+              id="atif-calc-k"
+              type="range"
+              min="1"
+              max="5"
+              value="3"
+              aria-label="Sample k"
+              data-calc-input="k"
+            />
+            <strong data-calc-val="k">3</strong>
+          </div>
         </div>
-        <div class="atif-score-box">
-          <small>AUTONOMOUS · PASS^K</small>
-          <strong data-calc-out="passPowK">51.2%</strong>
-          <span>(c / n)^k</span>
-        </div>
-        <div class="atif-score-gate" data-calc-gate>
-          <small>PROMOTE GATE (≥ 90%)</small>
-          <strong data-calc-out="gate">HOLD · Below 0.90</strong>
+
+        <div class="atif-calc-results tabular-nums">
+          <div class="atif-score-box">
+            <small>INTERACTIVE · PASS@K</small>
+            <strong data-calc-out="passAtK">100.0%</strong>
+            <span>1 − C(n−c, k) / C(n, k)</span>
+          </div>
+          <div class="atif-score-box">
+            <small>AUTONOMOUS · PASS^K</small>
+            <strong data-calc-out="passPowK">51.2%</strong>
+            <span>(c / n)^k</span>
+          </div>
+          <div class="atif-score-gate" data-calc-gate>
+            <small>PROMOTE GATE (≥ 90%)</small>
+            <strong data-calc-out="gate">HOLD · Below 0.90</strong>
+          </div>
         </div>
       </div>
     </div>
@@ -443,23 +483,24 @@ const defaultStep =
       }
     };
 
-    const renderTimeline = () => {
+    const renderTimeline = (focusSelected = false) => {
       if (!timelineEl) return;
       const filtered = getFilteredSteps();
       if (!filtered.some((s) => s.step_id === activeStepId) && filtered[0]) {
         activeStepId = filtered[0].step_id;
       }
       timelineEl.replaceChildren();
+      let selectedBtn: HTMLButtonElement | null = null;
       for (const step of filtered) {
         const li = document.createElement("li");
+        li.setAttribute("role", "none");
         const btn = document.createElement("button");
         btn.type = "button";
         btn.setAttribute("role", "option");
-        btn.className = "atif-step-btn";
-        btn.setAttribute(
-          "aria-selected",
-          step.step_id === activeStepId ? "true" : "false",
-        );
+        btn.className = "atif-step-btn tabular-nums";
+        const isSelected = step.step_id === activeStepId;
+        btn.setAttribute("aria-selected", isSelected ? "true" : "false");
+        btn.setAttribute("tabindex", isSelected ? "0" : "-1");
         btn.dataset.atifStepId = String(step.step_id);
 
         const idxSpan = document.createElement("span");
@@ -488,11 +529,15 @@ const defaultStep =
         btn.append(idxSpan, metaSpan);
         btn.addEventListener("click", () => {
           activeStepId = step.step_id;
-          renderTimeline();
+          renderTimeline(true);
           renderDetail();
         });
+        if (isSelected) selectedBtn = btn;
         li.appendChild(btn);
         timelineEl.appendChild(li);
+      }
+      if (focusSelected && selectedBtn) {
+        selectedBtn.focus();
       }
     };
 
@@ -524,7 +569,7 @@ const defaultStep =
       if (metaLinkEl instanceof HTMLAnchorElement)
         metaLinkEl.href = sample.metaHref;
       activeStepId = 3;
-      renderTimeline();
+      renderTimeline(false);
       renderDetail();
     };
 
@@ -532,6 +577,58 @@ const defaultStep =
       btn.addEventListener("click", () => {
         const id = btn.getAttribute("data-atif-sample");
         if (id === "latest") renderSample(id);
+      });
+      btn.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent) || sampleBtns.length === 0)
+          return;
+        const idx = sampleBtns.indexOf(btn);
+        let nextIdx = -1;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % sampleBtns.length;
+        else if (event.key === "ArrowLeft")
+          nextIdx = (idx - 1 + sampleBtns.length) % sampleBtns.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = sampleBtns.length - 1;
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          const nextBtn = sampleBtns[nextIdx];
+          const id = nextBtn.getAttribute("data-atif-sample");
+          if (id === "latest") renderSample(id);
+          if (nextBtn instanceof HTMLElement) nextBtn.focus();
+        }
+      });
+    }
+
+    if (timelineEl) {
+      timelineEl.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        const options = Array.from(
+          timelineEl.querySelectorAll<HTMLButtonElement>("[data-atif-step-id]"),
+        );
+        if (options.length === 0) return;
+        const currentIdx = options.findIndex(
+          (el) => Number(el.getAttribute("data-atif-step-id")) === activeStepId,
+        );
+        let nextIdx = -1;
+        if (event.key === "ArrowDown") {
+          nextIdx = Math.min(options.length - 1, Math.max(0, currentIdx + 1));
+        } else if (event.key === "ArrowUp") {
+          nextIdx = Math.max(0, currentIdx - 1);
+        } else if (event.key === "Home") {
+          nextIdx = 0;
+        } else if (event.key === "End") {
+          nextIdx = options.length - 1;
+        }
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          const nextId = Number(
+            options[nextIdx].getAttribute("data-atif-step-id"),
+          );
+          if (!Number.isNaN(nextId)) {
+            activeStepId = nextId;
+            renderTimeline(true);
+            renderDetail();
+          }
+        }
       });
     }
 
@@ -581,7 +678,7 @@ const defaultStep =
         const stepId = Number(btn.getAttribute("data-atif-step-id"));
         if (!Number.isNaN(stepId)) {
           activeStepId = stepId;
-          renderTimeline();
+          renderTimeline(true);
           renderDetail();
         }
       });
@@ -668,12 +765,10 @@ const defaultStep =
 
 <style>
   .atif-explorer {
-    margin: 26px 0;
-    padding: 24px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: var(--surface);
-    box-shadow: var(--shadow-card);
+    margin: 28px 0;
+  }
+  .atif-body {
+    padding: clamp(20px, 3vw, 28px);
   }
   .atif-header {
     display: flex;
@@ -682,20 +777,15 @@ const defaultStep =
     align-items: flex-end;
     gap: 18px;
   }
-  .atif-kicker {
-    margin: 0 0 6px;
-    color: var(--green-dark);
-    font: 600 0.64rem var(--mono);
-    letter-spacing: 0.11em;
-  }
   .atif-header h2 {
-    margin: 0;
-    font: 600 clamp(1.35rem, 2.3vw, 1.85rem) / 1.15 var(--display);
+    margin: 12px 0 0;
+    font: 700 clamp(1.35rem, 2.3vw, 1.85rem) / 1.12 var(--display);
     letter-spacing: -0.03em;
+    color: var(--ink);
   }
   .atif-sub {
     margin: 8px 0 0;
-    max-width: 560px;
+    max-width: 58ch;
     color: var(--muted);
     font-size: 0.88rem;
     line-height: 1.6;
@@ -703,7 +793,7 @@ const defaultStep =
   .atif-sample-switch {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: 6px;
   }
   .atif-sample-btn {
     display: inline-flex;
@@ -711,51 +801,58 @@ const defaultStep =
     gap: 8px;
     min-height: 38px;
     padding: 0 12px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--band-alt);
     color: var(--ink);
     cursor: pointer;
     font: 600 0.74rem var(--body);
   }
   .atif-sample-btn small {
     padding: 2px 6px;
-    border-radius: 99px;
-    background: color-mix(in srgb, var(--ink) 8%, transparent);
+    border-radius: 3px;
+    background: var(--band-tint);
     color: var(--muted);
-    font: 500 0.56rem var(--mono);
+    font: 600 0.56rem var(--mono);
   }
   .atif-sample-btn[aria-selected="true"] {
     border-color: var(--green-dark);
-    background: var(--mint);
-    color: var(--green-dark);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
   }
   .atif-sample-btn[aria-selected="true"] small {
-    background: color-mix(in srgb, var(--green-dark) 16%, transparent);
-    color: var(--green-dark);
+    background: var(--surface);
+    color: var(--green-ink);
   }
   .atif-sample-btn:focus-visible,
   .atif-filter-btn:focus-visible,
   .atif-step-btn:focus-visible,
   .atif-copy-step:focus-visible,
   .atif-preset-btn:focus-visible {
-    outline: 3px solid var(--green);
+    outline: 2px solid var(--green);
     outline-offset: 2px;
   }
   .atif-metrics-strip {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
+    gap: 0;
     margin-top: 18px;
-    padding: 12px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--band-alt);
+    overflow: hidden;
+  }
+  .atif-metric {
+    padding: 10px 12px;
+    border-right: 1px solid var(--line);
+  }
+  .atif-metric:last-child {
+    border-right: 0;
   }
   .atif-metric small {
     display: block;
-    color: var(--muted);
-    font: 500 0.56rem var(--mono);
+    color: var(--ink-subtle);
+    font: 600 0.56rem var(--mono);
     letter-spacing: 0.08em;
   }
   .atif-metric strong {
@@ -766,7 +863,7 @@ const defaultStep =
     overflow-wrap: anywhere;
   }
   .atif-badge-ok {
-    color: var(--green-dark) !important;
+    color: var(--green-ink) !important;
   }
   .atif-controls-bar {
     display: flex;
@@ -784,26 +881,27 @@ const defaultStep =
   .atif-filter-btn {
     min-height: 32px;
     padding: 0 11px;
-    border: 1px solid var(--line);
-    border-radius: 99px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
     background: var(--surface);
     color: var(--muted);
     cursor: pointer;
     font: 600 0.72rem var(--body);
   }
   .atif-filter-btn[aria-pressed="true"] {
-    border-color: var(--green);
-    background: var(--mint);
-    color: var(--green-dark);
+    border-color: var(--green-dark);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
   }
   .atif-doc-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 14px;
-    font: 600 0.72rem var(--mono);
   }
-  .atif-doc-links a {
-    color: var(--green-dark);
-    text-underline-offset: 3px;
+  .atif-doc-links .text-link {
+    margin-inline-start: 0;
+    font-family: var(--mono);
+    font-size: 0.72rem;
   }
   .atif-workspace {
     display: grid;
@@ -816,8 +914,15 @@ const defaultStep =
     padding: 0;
     list-style: none;
     display: grid;
-    gap: 8px;
+    gap: 0;
     align-content: start;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface);
+  }
+  .atif-timeline li + li {
+    border-top: 1px solid var(--line);
   }
   .atif-step-btn {
     width: 100%;
@@ -825,21 +930,25 @@ const defaultStep =
     grid-template-columns: auto minmax(0, 1fr);
     gap: 10px;
     align-items: start;
-    padding: 10px 12px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--surface-soft);
+    padding: 11px 12px;
+    border: 0;
+    border-left: 2px solid transparent;
+    background: var(--surface);
     color: var(--ink);
     text-align: left;
     cursor: pointer;
+    transition: background-color 0.14s var(--ease-studio);
+  }
+  .atif-step-btn:hover {
+    background: var(--card-elevated);
   }
   .atif-step-btn[aria-selected="true"] {
-    border-color: var(--green-dark);
-    background: var(--mint);
+    border-left-color: var(--green-dark);
+    background: var(--accent-emerald-soft);
   }
   .atif-step-index {
     font: 700 0.72rem var(--mono);
-    color: var(--green-dark);
+    color: var(--green-ink);
     padding-top: 2px;
   }
   .atif-step-meta {
@@ -851,16 +960,18 @@ const defaultStep =
   .atif-source-pill {
     display: inline-block;
     align-self: flex-start;
-    padding: 2px 7px;
-    border-radius: 99px;
-    background: color-mix(in srgb, var(--ink) 9%, transparent);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: var(--band-alt);
     color: var(--ink);
     font: 600 0.58rem var(--mono);
     letter-spacing: 0.05em;
   }
   .atif-source-pill.source-agent {
-    background: rgba(36, 153, 107, 0.16);
-    color: var(--green-dark);
+    border-color: var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
   }
   .atif-step-meta small {
     color: var(--muted);
@@ -872,10 +983,10 @@ const defaultStep =
   .atif-inspector {
     min-width: 0;
     padding: 16px;
-    border: 1px solid rgba(226, 238, 248, 0.12);
-    border-radius: 14px;
-    background: #0f141b;
-    color: #eef4f8;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: #0c1014;
+    color: #edf1ee;
   }
   .atif-inspector-head {
     display: flex;
@@ -891,17 +1002,17 @@ const defaultStep =
   }
   .atif-inspector-head h3 {
     margin: 4px 0 0;
-    font: 600 1.05rem var(--display);
-    color: #ffffff;
+    font: 700 1.04rem var(--display);
+    color: #edf1ee;
   }
   .atif-copy-step {
     flex: 0 0 auto;
     min-height: 30px;
     padding: 0 10px;
-    border: 1px solid rgba(226, 238, 248, 0.18);
-    border-radius: 7px;
-    background: rgba(255, 255, 255, 0.06);
-    color: #e9fff2;
+    border: 1px solid rgba(237, 241, 238, 0.2);
+    border-radius: 4px;
+    background: rgba(237, 241, 238, 0.06);
+    color: #edf1ee;
     cursor: pointer;
     font: 600 0.64rem var(--mono);
   }
@@ -916,29 +1027,29 @@ const defaultStep =
     margin-top: 12px;
   }
   .atif-check-chip {
-    padding: 3px 8px;
-    border-radius: 99px;
-    border: 1px solid rgba(126, 232, 183, 0.28);
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid rgba(126, 232, 183, 0.3);
     background: rgba(62, 240, 168, 0.1);
     color: #7ee8b7;
-    font: 500 0.6rem var(--mono);
+    font: 600 0.6rem var(--mono);
   }
   .atif-detail-body {
     margin-top: 14px;
   }
   .atif-block-label {
     margin: 12px 0 6px;
-    color: #94a3b8;
+    color: #98a49e;
     font: 600 0.58rem var(--mono);
     letter-spacing: 0.09em;
   }
   .atif-detail-body pre {
     margin: 0;
     padding: 12px;
-    border: 1px solid rgba(226, 238, 248, 0.09);
-    border-radius: 10px;
+    border: 1px solid rgba(237, 241, 238, 0.1);
+    border-radius: 4px;
     background: #090c10;
-    color: #e9fff2;
+    color: #edf1ee;
     font: 500 0.72rem / 1.55 var(--mono);
     max-height: 280px;
     overflow: auto;
@@ -946,19 +1057,20 @@ const defaultStep =
     overflow-wrap: anywhere;
   }
   .atif-calc {
-    margin-top: 22px;
-    padding-top: 20px;
-    border-top: 1px solid var(--line);
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--line-strong);
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    gap: 24px;
     align-items: center;
   }
   .atif-calc-copy h3 {
-    margin: 0 0 8px;
-    font: 600 1.2rem / 1.2 var(--display);
+    margin: 10px 0 8px;
+    font: 700 1.2rem / 1.2 var(--display);
+    color: var(--ink);
   }
-  .atif-calc-copy p {
+  .atif-calc-copy p:not(.kicker) {
     margin: 0;
     color: var(--muted);
     font-size: 0.84rem;
@@ -968,32 +1080,32 @@ const defaultStep =
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    margin-top: 12px;
+    margin-top: 14px;
   }
   .atif-preset-btn {
     min-height: 30px;
     padding: 0 10px;
-    border: 1px solid var(--line);
-    border-radius: 99px;
-    background: var(--surface-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--band-alt);
     color: var(--ink);
     cursor: pointer;
     font: 600 0.68rem var(--mono);
   }
   .atif-preset-btn:hover {
-    border-color: var(--green);
+    border-color: var(--green-dark);
   }
   .atif-calc-panel {
     padding: 16px;
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    background: var(--surface-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--band-alt);
   }
   .atif-sliders {
     display: grid;
     gap: 10px;
   }
-  .atif-sliders label {
+  .atif-slider-row {
     display: grid;
     grid-template-columns: 92px minmax(0, 1fr) 28px;
     align-items: center;
@@ -1001,7 +1113,7 @@ const defaultStep =
     font-size: 0.78rem;
   }
   .atif-sliders input[type="range"] {
-    accent-color: var(--green);
+    accent-color: var(--green-dark);
     cursor: pointer;
   }
   .atif-sliders strong {
@@ -1011,20 +1123,26 @@ const defaultStep =
   .atif-calc-results {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: 0;
     margin-top: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--surface);
   }
   .atif-score-box,
   .atif-score-gate {
     padding: 10px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
+    border-right: 1px solid var(--line);
     background: var(--surface);
+  }
+  .atif-score-gate {
+    border-right: 0;
   }
   .atif-score-box small,
   .atif-score-gate small {
     display: block;
-    color: var(--muted);
+    color: var(--ink-subtle);
     font: 600 0.54rem var(--mono);
     letter-spacing: 0.06em;
   }
@@ -1042,32 +1160,17 @@ const defaultStep =
     font: 500 0.58rem var(--mono);
   }
   .atif-score-gate[data-pass="true"] {
-    border-color: var(--green);
-    background: var(--mint);
+    background: var(--accent-emerald-soft);
   }
   .atif-score-gate[data-pass="true"] strong {
-    color: var(--green-dark);
-  }
-  :global(:root[data-theme="dark"]) .atif-sample-btn[aria-selected="true"],
-  :global(:root[data-theme="dark"]) .atif-filter-btn[aria-pressed="true"],
-  :global(:root[data-theme="dark"]) .atif-step-btn[aria-selected="true"],
-  :global(:root[data-theme="dark"]) .atif-score-gate[data-pass="true"] {
-    background: rgba(62, 240, 168, 0.12);
-    border-color: rgba(126, 232, 183, 0.45);
-    color: #7ee8b7;
-  }
-  :global(:root[data-theme="dark"])
-    .atif-sample-btn[aria-selected="true"]
-    small,
-  :global(:root[data-theme="dark"])
-    .atif-step-btn[aria-selected="true"]
-    .atif-step-index,
-  :global(:root[data-theme="dark"]) .atif-score-gate[data-pass="true"] strong {
-    color: #7ee8b7;
+    color: var(--green-ink);
   }
   @media (max-width: 860px) {
     .atif-metrics-strip {
       grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .atif-metric {
+      border-bottom: 1px solid var(--line);
     }
     .atif-workspace,
     .atif-calc {
@@ -1075,14 +1178,19 @@ const defaultStep =
     }
   }
   @media (max-width: 580px) {
-    .atif-explorer {
-      padding: 16px;
-    }
     .atif-metrics-strip {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .atif-calc-results {
       grid-template-columns: 1fr;
+    }
+    .atif-score-box,
+    .atif-score-gate {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .atif-score-gate {
+      border-bottom: 0;
     }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import startupReport from "../../public/data/benchmarks/cli-startup-linux-x64-2026-10-18.json";
+import tuiStartupReport from "../../public/data/benchmarks/tui-startup-linux-x64-2026-10-19.json";
 
 interface Props {
   basePath: string;
@@ -14,9 +15,8 @@ const footprintBars = [
     value: 4.4,
     display: "4.4 MB",
     badge: "42× smaller",
-    color: "var(--accent-emerald)",
+    color: "var(--green-dark)",
     widthPct: (4.4 / 187.2) * 100,
-    note: "Native V + WebView shell, zero bundled Chromium",
   },
   {
     id: "vulpi-app",
@@ -26,7 +26,6 @@ const footprintBars = [
     badge: "31× smaller",
     color: "var(--accent-cyan)",
     widthPct: (6.0 / 187.2) * 100,
-    note: "Full desktop binary with Focus, World, Library & IPC",
   },
   {
     id: "tauri",
@@ -36,7 +35,6 @@ const footprintBars = [
     badge: "11× smaller",
     color: "var(--accent-amber)",
     widthPct: (16.7 / 187.2) * 100,
-    note: "Rust + OS webview desktop framework baseline",
   },
   {
     id: "chromium-shell",
@@ -46,9 +44,41 @@ const footprintBars = [
     badge: "1× baseline",
     color: "var(--chart-ref-bar)",
     widthPct: 100,
-    note: "Bundled browser + Node/TS runtime per app",
   },
 ];
+
+const veaselCliEntry =
+  startupReport.operations.version.find(
+    (entry) => entry.id === "veasel-code",
+  ) ?? startupReport.operations.version[0];
+const veaselCliMs = Number(veaselCliEntry.p50_ms.toFixed(2));
+const veaselCliRssMb = Number((veaselCliEntry.rss_kb.p50_kb / 1000).toFixed(1));
+const veaselCliRssMaxMb = Number(
+  (veaselCliEntry.rss_kb.max_kb / 1000).toFixed(1),
+);
+
+const tuiVersionMs = Number(
+  tuiStartupReport.cli.version.wall.medianMs.toFixed(1),
+);
+const tuiPtyMs = Number(
+  tuiStartupReport.ptyConnectedMs.wall.medianMs.toFixed(1),
+);
+const tuiRssMiB = Number(
+  (tuiStartupReport.cli.version.rssKb.medianKb / 1024).toFixed(1),
+);
+const tuiRssMb = Number(
+  (tuiStartupReport.cli.version.rssKb.medianKb / 1000).toFixed(1),
+);
+
+const logStartupWidth = (ms: number) =>
+  Math.max(
+    10,
+    Math.min(342, Math.round((Math.log10(ms) / Math.log10(1200)) * 342)),
+  );
+const veaselStartupWidth = logStartupWidth(veaselCliMs);
+const tuiStartupWidth = logStartupWidth(tuiVersionMs);
+const veaselMemWidth = Math.max(10, Math.round((veaselCliRssMb / 400) * 342));
+const tuiMemWidth = Math.max(10, Math.round((tuiRssMb / 400) * 342));
 
 const cliRows = startupReport.operations.version
   .slice()
@@ -67,31 +97,36 @@ const archNodes = [
     id: "core",
     title: "V Core Runtime (veasel)",
     tag: "SINGLE BINARY · V 0.5.3",
+    bus: "ALL BUSES · 127.0.0.1 LOOPBACK",
     desc: "One compiled V daemon owns auth, SQLite WAL state, resumable SSE EventBus, fail-closed OS sandboxes, CoW worktrees, and harness routing.",
   },
   {
     id: "vulpi",
     title: "Vulpi Desktop (veasel-desktop)",
     tag: "4.4 MB NATIVE · VULPI + V",
-    desc: "Native OS windowing + 95.9 µs local IPC BinaryStore powering Focus threads, Code IDE, Mission Control, Library, and optional pixel-art World.",
+    bus: "IPC BINARYSTORE · 95.9 µs P50 · ~4 GIB/S",
+    desc: "Native OS windowing over local IPC BinaryStore powering Focus threads, Code IDE, Mission Control, Studios, People, and optional HD-2D World.",
   },
   {
     id: "tui",
     title: "Obsidian TUI (SolidJS + OpenTUI)",
-    tag: "KEYBOARD-FIRST TERMINAL",
-    desc: "Terminal workspace with Ctrl+P command palette, DiffRenderable review washes, Compose drafts, and / @ $ autocomplete over the same local daemon.",
+    tag: `${tuiVersionMs.toFixed(1)} MS · ${tuiPtyMs.toFixed(1)} MS PTY · ${tuiRssMiB.toFixed(1)} MIB`,
+    bus: "SSE + JSON2 · CURSOR RESUME",
+    desc: "Keyboard-first terminal workspace with Ctrl+P palette, DiffRenderable review washes, Compose drafts, and / @ $ autocomplete on the same daemon.",
   },
   {
     id: "cli",
     title: "Headless CLI & Native Evals",
-    tag: "2.94 MS P50 · ATIF-V1.8",
+    tag: `${veaselCliMs.toFixed(2)} MS P50 · ATIF-V1.8`,
+    bus: "IN-PROCESS V · TRACE FILE",
     desc: "Scriptable veasel run --trace-file and native veasel eval inspect|grade|score with pass@k, pass^k, and OpenTelemetry trace export.",
   },
   {
     id: "remote",
     title: "Headless / Remote API Clients",
     tag: "LOOPBACK HTTP · SSE · JSON2",
-    desc: "Bearer-token authenticated loopback daemon (veasel serve) with durable Prefer: respond-async jobs and resumable event streams.",
+    bus: "BEARER AUTH · PREFER: RESPOND-ASYNC",
+    desc: "Bearer-token authenticated loopback daemon (veasel serve) with Host/Origin checks, durable async jobs, and resumable Last-Event-ID streams.",
   },
 ];
 ---
@@ -100,10 +135,7 @@ const archNodes = [
   <div class="wrap-wide charts-section-inner">
     <div class="charts-head">
       <div>
-        <p class="charts-kicker">
-          <span class="charts-kicker-dot" aria-hidden="true"></span>
-          ARCHITECTURE &amp; MEASURED TELEMETRY
-        </p>
+        <p class="kicker">04 / ARCHITECTURE &amp; TELEMETRY</p>
         <h2 id="charts-section-title">
           Native V speed.
           <br />
@@ -111,16 +143,14 @@ const archNodes = [
         </h2>
       </div>
       <p class="charts-lede">
-        Every bar below is drawn directly from measured binary footprints, Linux
-        x64 startup logs, and clearly labeled reference baselines—zero heavy
-        chart dependencies, instant SVG render.
+        Every bar renders directly from measured binary footprints and Linux x64
+        startup JSON logs—instant inline SVG, zero chart library overhead.
       </p>
     </div>
 
     <div class="charts-duo">
-      <!-- Chart 1: Binary Footprint Comparison -->
       <figure
-        class="chart-card"
+        class="chart-panel-box"
         aria-label="Horizontal bar chart comparing desktop binary footprint: Veasel Vulpi 4.4 MB, Vulpi full app 6.0 MB, Tauri 16.7 MB, and Chromium-shell IDE 187.2 MB"
       >
         <div class="chart-card-head">
@@ -128,7 +158,7 @@ const archNodes = [
             <span class="chart-eyebrow">CHART 01 · DESKTOP FOOTPRINT</span>
             <h3>Binary Footprint Comparison</h3>
           </div>
-          <span class="chart-pill chart-pill-amber">42× SMALLER</span>
+          <span class="chart-tag chart-tag-amber">42× SMALLER</span>
         </div>
 
         <svg
@@ -146,7 +176,6 @@ const archNodes = [
             baseline is 187.2 MB.
           </desc>
 
-          <!-- Vertical scale gridlines -->
           <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
             <line x1="168" y1="16" x2="168" y2="212"></line>
             <line x1="258" y1="16" x2="258" y2="212"></line>
@@ -155,10 +184,9 @@ const archNodes = [
             <line x1="528" y1="16" x2="528" y2="212"></line>
           </g>
 
-          <!-- Scale labels -->
           <g
             fill="var(--chart-axis)"
-            font-family="JetBrains Mono, monospace"
+            font-family="var(--mono)"
             font-size="10"
             text-anchor="middle"
           >
@@ -191,7 +219,7 @@ const archNodes = [
                   fill={
                     idx < 2 ? "var(--chart-label)" : "var(--chart-label-muted)"
                   }
-                  font-family="Inter, sans-serif"
+                  font-family="var(--body)"
                   font-size="12"
                   font-weight={idx < 2 ? "600" : "500"}
                   text-anchor="end"
@@ -203,7 +231,7 @@ const archNodes = [
                   y={y + 2}
                   width="360"
                   height="24"
-                  rx="6"
+                  rx="4"
                   fill="var(--chart-track)"
                 />
                 <rect
@@ -211,14 +239,14 @@ const archNodes = [
                   y={y + 2}
                   width={barWidth}
                   height="24"
-                  rx="6"
+                  rx="4"
                   fill={bar.color}
                 />
                 <text
                   x={idx === 3 ? 520 : textX}
                   y={y + 18}
                   fill={idx === 3 ? "var(--chart-ref-text)" : bar.color}
-                  font-family="JetBrains Mono, monospace"
+                  font-family="var(--mono)"
                   font-size="11.5"
                   font-weight="600"
                   text-anchor={idx === 3 ? "end" : "start"}
@@ -232,14 +260,13 @@ const archNodes = [
 
         <figcaption class="chart-caption">
           Linear scale (0–187.2 MB). Native Vulpi eliminates bundled browser and
-          Node.js runtimes, cutting desktop package weight by{" "}
+          JavaScript runtimes, cutting desktop binary weight by{" "}
           <strong>42×</strong> compared to Chromium-shell IDEs.
         </figcaption>
       </figure>
 
-      <!-- Chart 2: Cold Startup & Memory Profile -->
       <figure
-        class="chart-card"
+        class="chart-panel-box"
         data-profile-chart
         aria-label="Interactive cold startup latency and memory profile chart comparing Veasel Native V, OpenTUI, and reference baselines"
       >
@@ -256,7 +283,10 @@ const archNodes = [
             <button
               type="button"
               role="tab"
+              id="metric-tab-startup"
               aria-selected="true"
+              aria-controls="metric-panel-startup"
+              tabindex={0}
               class="chart-toggle-btn"
               data-metric-tab="startup"
             >
@@ -265,16 +295,22 @@ const archNodes = [
             <button
               type="button"
               role="tab"
+              id="metric-tab-memory"
               aria-selected="false"
+              aria-controls="metric-panel-memory"
+              tabindex={-1}
               class="chart-toggle-btn"
               data-metric-tab="memory"
             >
-              Memory (MB)
+              Memory (RSS)
             </button>
             <button
               type="button"
               role="tab"
+              id="metric-tab-cli"
               aria-selected="false"
+              aria-controls="metric-panel-cli"
+              tabindex={-1}
               class="chart-toggle-btn"
               data-metric-tab="cli"
             >
@@ -283,13 +319,18 @@ const archNodes = [
           </div>
         </div>
 
-        <!-- Panel 1: Cold Startup (ms, log scale for readability) -->
-        <div class="chart-panel" data-metric-panel="startup">
+        <div
+          id="metric-panel-startup"
+          role="tabpanel"
+          aria-labelledby="metric-tab-startup"
+          class="chart-panel"
+          data-metric-panel="startup"
+        >
           <svg
             class="chart-svg"
             viewBox="0 0 560 220"
             role="img"
-            aria-label="Cold startup time comparison: Veasel Native V 2.94 ms, OpenTUI 35.3 ms, Typical Chromium-shell IDE 1200+ ms reference baseline"
+            aria-label={`Cold startup time comparison: Veasel Native V ${veaselCliMs.toFixed(2)} ms, OpenTUI ${tuiVersionMs.toFixed(1)} ms (${tuiPtyMs.toFixed(1)} ms PTY), Chromium-shell IDE 1200+ ms reference`}
           >
             <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
               <line x1="176" y1="18" x2="176" y2="180"></line>
@@ -299,7 +340,7 @@ const archNodes = [
             </g>
             <g
               fill="var(--chart-axis)"
-              font-family="JetBrains Mono, monospace"
+              font-family="var(--mono)"
               font-size="10"
               text-anchor="middle"
             >
@@ -317,13 +358,12 @@ const archNodes = [
               </text>
             </g>
 
-            <!-- Veasel Native V: 2.94ms -->
             <g>
               <text
                 x="164"
                 y="50"
                 fill="var(--chart-label)"
-                font-family="Inter, sans-serif"
+                font-family="var(--body)"
                 font-size="12"
                 font-weight="600"
                 text-anchor="end"
@@ -335,36 +375,35 @@ const archNodes = [
                 y="32"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
                 y="32"
-                width="54"
+                width={veaselStartupWidth}
                 height="26"
-                rx="6"
-                fill="var(--accent-emerald)"
+                rx="4"
+                fill="var(--green-dark)"
               ></rect>
               <text
-                x="240"
+                x={176 + veaselStartupWidth + 10}
                 y="49"
-                fill="var(--accent-emerald)"
-                font-family="JetBrains Mono, monospace"
+                fill="var(--green-ink)"
+                font-family="var(--mono)"
                 font-size="11.5"
                 font-weight="600"
               >
-                2.94 ms p50 · measured
+                {veaselCliMs.toFixed(2)} ms p50 · measured
               </text>
             </g>
 
-            <!-- OpenTUI: 35.3ms -->
             <g>
               <text
                 x="164"
                 y="102"
                 fill="var(--chart-label)"
-                font-family="Inter, sans-serif"
+                font-family="var(--body)"
                 font-size="12"
                 font-weight="600"
                 text-anchor="end"
@@ -376,36 +415,35 @@ const archNodes = [
                 y="84"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
                 y="84"
-                width="172"
+                width={tuiStartupWidth}
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--accent-cyan)"
               ></rect>
               <text
-                x="358"
+                x={Math.min(510, 176 + tuiStartupWidth + 10)}
                 y="101"
                 fill="var(--accent-cyan)"
-                font-family="JetBrains Mono, monospace"
+                font-family="var(--mono)"
                 font-size="11.5"
                 font-weight="600"
               >
-                35.3 ms · standalone
+                {tuiVersionMs.toFixed(1)} ms · {tuiPtyMs.toFixed(1)} ms PTY
               </text>
             </g>
 
-            <!-- Typical Chromium-shell IDE: ~1,200+ ms -->
             <g>
               <text
                 x="164"
                 y="154"
                 fill="var(--chart-label-muted)"
-                font-family="Inter, sans-serif"
+                font-family="var(--body)"
                 font-size="12"
                 font-weight="500"
                 text-anchor="end"
@@ -417,7 +455,7 @@ const archNodes = [
                 y="136"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-track)"
               ></rect>
               <rect
@@ -425,14 +463,14 @@ const archNodes = [
                 y="136"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-ref-bar)"
               ></rect>
               <text
                 x="508"
                 y="153"
                 fill="var(--chart-ref-text)"
-                font-family="JetBrains Mono, monospace"
+                font-family="var(--mono)"
                 font-size="11.5"
                 font-weight="600"
                 text-anchor="end"
@@ -443,13 +481,19 @@ const archNodes = [
           </svg>
         </div>
 
-        <!-- Panel 2: Peak Memory (MB RSS) -->
-        <div class="chart-panel" data-metric-panel="memory" hidden>
+        <div
+          id="metric-panel-memory"
+          role="tabpanel"
+          aria-labelledby="metric-tab-memory"
+          class="chart-panel"
+          data-metric-panel="memory"
+          hidden
+        >
           <svg
             class="chart-svg"
             viewBox="0 0 560 220"
             role="img"
-            aria-label="Peak launch memory comparison: Veasel Native V 14.3 MB RSS, OpenTUI 34.3 MB RSS, Typical Chromium-shell IDE 400+ MB RSS reference baseline"
+            aria-label={`Peak launch memory comparison: Veasel Native V ${veaselCliRssMb.toFixed(1)} MB p50 (${veaselCliRssMaxMb.toFixed(1)} MB max) RSS, OpenTUI ${tuiRssMiB.toFixed(1)} MiB RSS, Chromium-shell IDE 400+ MB RSS reference`}
           >
             <g stroke="var(--chart-grid)" stroke-dasharray="3 4">
               <line x1="176" y1="18" x2="176" y2="180"></line>
@@ -460,7 +504,7 @@ const archNodes = [
             </g>
             <g
               fill="var(--chart-axis)"
-              font-family="JetBrains Mono, monospace"
+              font-family="var(--mono)"
               font-size="10"
               text-anchor="middle"
             >
@@ -481,13 +525,12 @@ const archNodes = [
               </text>
             </g>
 
-            <!-- Veasel Native V: 14.3 MB -->
             <g>
               <text
                 x="164"
                 y="50"
                 fill="var(--chart-label)"
-                font-family="Inter, sans-serif"
+                font-family="var(--body)"
                 font-size="12"
                 font-weight="600"
                 text-anchor="end"
@@ -499,36 +542,36 @@ const archNodes = [
                 y="32"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
                 y="32"
-                width="14"
+                width={veaselMemWidth}
                 height="26"
-                rx="6"
-                fill="var(--accent-emerald)"
+                rx="4"
+                fill="var(--green-dark)"
               ></rect>
               <text
-                x="200"
+                x={176 + veaselMemWidth + 10}
                 y="49"
-                fill="var(--accent-emerald)"
-                font-family="JetBrains Mono, monospace"
+                fill="var(--green-ink)"
+                font-family="var(--mono)"
                 font-size="11.5"
                 font-weight="600"
               >
-                14.3 MB RSS (14.2 MiB) · measured
+                {veaselCliRssMb.toFixed(1)} MB p50 ·{" "}
+                {veaselCliRssMaxMb.toFixed(1)} MB max
               </text>
             </g>
 
-            <!-- OpenTUI: 34.3 MB -->
             <g>
               <text
                 x="164"
                 y="102"
                 fill="var(--chart-label)"
-                font-family="Inter, sans-serif"
+                font-family="var(--body)"
                 font-size="12"
                 font-weight="600"
                 text-anchor="end"
@@ -540,36 +583,36 @@ const archNodes = [
                 y="84"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-track)"
               ></rect>
               <rect
                 x="176"
                 y="84"
-                width="30"
+                width={tuiMemWidth}
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--accent-cyan)"
               ></rect>
               <text
-                x="216"
+                x={176 + tuiMemWidth + 10}
                 y="101"
                 fill="var(--accent-cyan)"
-                font-family="JetBrains Mono, monospace"
+                font-family="var(--mono)"
                 font-size="11.5"
                 font-weight="600"
               >
-                34.3 MB RSS · standalone
+                {tuiRssMiB.toFixed(1)} MiB RSS ({tuiRssMb.toFixed(1)} MB) ·
+                measured
               </text>
             </g>
 
-            <!-- Chromium-shell IDE: ~400+ MB -->
             <g>
               <text
                 x="164"
                 y="154"
                 fill="var(--chart-label-muted)"
-                font-family="Inter, sans-serif"
+                font-family="var(--body)"
                 font-size="12"
                 font-weight="500"
                 text-anchor="end"
@@ -581,7 +624,7 @@ const archNodes = [
                 y="136"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-track)"
               ></rect>
               <rect
@@ -589,14 +632,14 @@ const archNodes = [
                 y="136"
                 width="342"
                 height="26"
-                rx="6"
+                rx="4"
                 fill="var(--chart-ref-bar)"
               ></rect>
               <text
                 x="508"
                 y="153"
                 fill="var(--chart-ref-text)"
-                font-family="JetBrains Mono, monospace"
+                font-family="var(--mono)"
                 font-size="11.5"
                 font-weight="600"
                 text-anchor="end"
@@ -607,8 +650,14 @@ const archNodes = [
           </svg>
         </div>
 
-        <!-- Panel 3: Measured CLI Head-to-Head from JSON -->
-        <div class="chart-panel" data-metric-panel="cli" hidden>
+        <div
+          id="metric-panel-cli"
+          role="tabpanel"
+          aria-labelledby="metric-tab-cli"
+          class="chart-panel"
+          data-metric-panel="cli"
+          hidden
+        >
           <svg
             class="chart-svg"
             viewBox="0 0 560 220"
@@ -628,10 +677,10 @@ const archNodes = [
                     y={y + 16}
                     fill={
                       row.isVeasel
-                        ? "var(--accent-emerald)"
+                        ? "var(--green-ink)"
                         : "var(--chart-label-muted)"
                     }
-                    font-family="JetBrains Mono, monospace"
+                    font-family="var(--mono)"
                     font-size="11.5"
                     font-weight={row.isVeasel ? "700" : "500"}
                     text-anchor="end"
@@ -643,7 +692,7 @@ const archNodes = [
                     y={y + 2}
                     width="340"
                     height="20"
-                    rx="5"
+                    rx="4"
                     fill="var(--chart-track)"
                   />
                   <rect
@@ -651,10 +700,10 @@ const archNodes = [
                     y={y + 2}
                     width={width}
                     height="20"
-                    rx="5"
+                    rx="4"
                     fill={
                       row.isVeasel
-                        ? "var(--accent-emerald)"
+                        ? "var(--green-dark)"
                         : "var(--chart-ref-bar)"
                     }
                   />
@@ -663,12 +712,12 @@ const archNodes = [
                     y={y + 16}
                     fill={
                       row.isVeasel
-                        ? "var(--accent-emerald)"
+                        ? "var(--green-ink)"
                         : width > 250
                           ? "var(--chart-ref-text)"
                           : "var(--chart-label-muted)"
                     }
-                    font-family="JetBrains Mono, monospace"
+                    font-family="var(--mono)"
                     font-size="11"
                     font-weight="600"
                     text-anchor={width > 250 ? "end" : "start"}
@@ -682,21 +731,21 @@ const archNodes = [
         </div>
 
         <figcaption class="chart-caption">
-          Log scale for startup latency; linear for memory. Chromium-shell IDE
-          numbers are labeled reference baselines. Full reproducible JSON
-          reports and the{" "}
+          Log scale for startup latency; linear for memory. OpenTUI metrics read
+          directly from <code>tui-startup-linux-x64-2026-10-19.json</code>. See
+          the{" "}
           <a href={`${basePath}/benchmarks/#trace-explorer`}>
             OTLP / ATIF Trace Explorer
           </a>{" "}
-          live on <a href={`${basePath}/benchmarks/`}>Benchmarks →</a>.
+          on <a href={`${basePath}/benchmarks/`}>Benchmarks →</a>.
         </figcaption>
       </figure>
     </div>
 
-    <!-- Chart 3: Interactive Architecture Diagram -->
     <figure
-      class="arch-card"
+      class="arch-panel-box"
       data-arch-diagram
+      data-selected-node="core"
       aria-label="Interactive architecture diagram showing one V core runtime powering Vulpi Desktop, Obsidian TUI, Headless CLI, and Remote API clients"
     >
       <div class="chart-card-head">
@@ -704,8 +753,8 @@ const archNodes = [
           <span class="chart-eyebrow">CHART 03 · ONE CORE, EVERY SURFACE</span>
           <h3>Single Local V Core Architecture</h3>
         </div>
-        <span class="chart-pill chart-pill-cyan">
-          INTERACTIVE · CLICK NODES
+        <span class="chart-tag chart-tag-cyan">
+          INTERACTIVE BUS · CLICK NODES
         </span>
       </div>
 
@@ -733,7 +782,7 @@ const archNodes = [
               <stop offset="100%" stop-color="var(--arch-core-end)"></stop>
             </linearGradient>
             <linearGradient id="wireEmerald" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stop-color="var(--accent-emerald)"></stop>
+              <stop offset="0%" stop-color="var(--green-dark)"></stop>
               <stop offset="100%" stop-color="var(--accent-cyan)"></stop>
             </linearGradient>
             <linearGradient id="wireAmber" x1="0" y1="0" x2="1" y2="0">
@@ -742,43 +791,68 @@ const archNodes = [
             </linearGradient>
           </defs>
 
-          <!-- Connection buses from Core to 4 Surfaces -->
-          <g fill="none" stroke-width="2" stroke-linecap="round">
+          <g fill="none" stroke-linecap="round">
             <path
+              class="arch-wire is-active"
+              data-arch-wire="vulpi"
               d="M460 110 C535 110, 535 58, 610 58"
               stroke="url(#wireAmber)"
-              opacity="0.85"
             ></path>
             <path
+              class="arch-wire-signal is-active"
+              data-arch-signal="vulpi"
+              d="M460 110 C535 110, 535 58, 610 58"
+              stroke="var(--accent-amber)"
+            ></path>
+
+            <path
+              class="arch-wire is-active"
+              data-arch-wire="tui"
               d="M460 150 C535 150, 535 132, 610 132"
               stroke="url(#wireEmerald)"
-              opacity="0.85"
             ></path>
             <path
+              class="arch-wire-signal is-active"
+              data-arch-signal="tui"
+              d="M460 150 C535 150, 535 132, 610 132"
+              stroke="var(--green)"
+            ></path>
+
+            <path
+              class="arch-wire is-active"
+              data-arch-wire="cli"
               d="M460 190 C535 190, 535 208, 610 208"
               stroke="var(--accent-cyan)"
-              opacity="0.75"
             ></path>
             <path
+              class="arch-wire-signal is-active"
+              data-arch-signal="cli"
+              d="M460 190 C535 190, 535 208, 610 208"
+              stroke="var(--accent-cyan)"
+            ></path>
+
+            <path
+              class="arch-wire is-active"
+              data-arch-wire="remote"
               d="M460 230 C535 230, 535 282, 610 282"
               stroke="var(--chart-axis)"
               stroke-dasharray="5 5"
-              opacity="0.85"
+            ></path>
+            <path
+              class="arch-wire-signal is-active"
+              data-arch-signal="remote"
+              d="M460 230 C535 230, 535 282, 610 282"
+              stroke="var(--ink-subtle)"
             ></path>
           </g>
 
-          <!-- Protocol callout pills on wires -->
-          <g
-            font-family="JetBrains Mono, monospace"
-            font-size="9.5"
-            text-anchor="middle"
-          >
+          <g font-family="var(--mono)" font-size="9.5" text-anchor="middle">
             <rect
               x="484"
               y="62"
               width="104"
               height="20"
-              rx="10"
+              rx="4"
               fill="var(--arch-pill-bg)"
               stroke="var(--accent-amber-border)"
             ></rect>
@@ -791,7 +865,7 @@ const archNodes = [
               y="156"
               width="104"
               height="20"
-              rx="10"
+              rx="4"
               fill="var(--arch-pill-bg)"
               stroke="var(--accent-cyan-border)"
             ></rect>
@@ -800,7 +874,6 @@ const archNodes = [
             </text>
           </g>
 
-          <!-- Left: Single V Core Runtime Box -->
           <g
             class="arch-node is-selected"
             data-arch-node="core"
@@ -814,16 +887,16 @@ const archNodes = [
               y="26"
               width="436"
               height="288"
-              rx="16"
+              rx="8"
               fill="url(#coreGrad)"
-              stroke="var(--accent-emerald)"
+              stroke="var(--green-dark)"
               stroke-width="2"
             ></rect>
             <text
               x="46"
               y="56"
-              fill="var(--accent-emerald)"
-              font-family="JetBrains Mono, monospace"
+              fill="var(--green-ink)"
+              font-family="var(--mono)"
               font-size="11"
               font-weight="600"
               letter-spacing="1.2"
@@ -834,30 +907,24 @@ const archNodes = [
               x="46"
               y="82"
               fill="var(--chart-label)"
-              font-family="Plus Jakarta Sans, Inter, sans-serif"
+              font-family="var(--display)"
               font-size="20"
-              font-weight="800"
+              font-weight="700"
             >
               veasel runtime
             </text>
 
-            <!-- 6 internal subsystem pills -->
-            <g font-family="JetBrains Mono, monospace" font-size="11">
+            <g font-family="var(--mono)" font-size="11">
               <rect
                 x="46"
                 y="102"
                 width="190"
                 height="52"
-                rx="10"
+                rx="6"
                 fill="var(--accent-emerald-soft)"
                 stroke="var(--accent-emerald-border)"
               ></rect>
-              <text
-                x="60"
-                y="124"
-                fill="var(--accent-emerald)"
-                font-weight="600"
-              >
+              <text x="60" y="124" fill="var(--green-ink)" font-weight="600">
                 Auth &amp; OS Keychain
               </text>
               <text
@@ -874,7 +941,7 @@ const archNodes = [
                 y="102"
                 width="190"
                 height="52"
-                rx="10"
+                rx="6"
                 fill="var(--accent-cyan-soft)"
                 stroke="var(--accent-cyan-border)"
               ></rect>
@@ -895,7 +962,7 @@ const archNodes = [
                 y="166"
                 width="190"
                 height="52"
-                rx="10"
+                rx="6"
                 fill="var(--accent-amber-soft)"
                 stroke="var(--accent-amber-border)"
               ></rect>
@@ -916,7 +983,7 @@ const archNodes = [
                 y="166"
                 width="190"
                 height="52"
-                rx="10"
+                rx="6"
                 fill="var(--arch-sub-bg)"
                 stroke="var(--arch-sub-border)"
               ></rect>
@@ -937,7 +1004,7 @@ const archNodes = [
                 y="230"
                 width="190"
                 height="52"
-                rx="10"
+                rx="6"
                 fill="var(--arch-sub-bg)"
                 stroke="var(--arch-sub-border)"
               ></rect>
@@ -958,16 +1025,11 @@ const archNodes = [
                 y="230"
                 width="190"
                 height="52"
-                rx="10"
+                rx="6"
                 fill="var(--accent-emerald-soft)"
                 stroke="var(--accent-emerald-border)"
               ></rect>
-              <text
-                x="262"
-                y="252"
-                fill="var(--accent-emerald)"
-                font-weight="600"
-              >
+              <text x="262" y="252" fill="var(--green-ink)" font-weight="600">
                 MCP + ATIF-v1.8
               </text>
               <text
@@ -981,7 +1043,6 @@ const archNodes = [
             </g>
           </g>
 
-          <!-- Right: 4 Surface Nodes -->
           <g
             class="arch-node"
             data-arch-node="vulpi"
@@ -995,27 +1056,34 @@ const archNodes = [
               y="26"
               width="346"
               height="62"
-              rx="12"
+              rx="6"
               fill="var(--arch-node-bg)"
               stroke="var(--accent-amber-border)"
               stroke-width="1.5"
             ></rect>
-            <circle cx="634" cy="57" r="6" fill="var(--accent-amber)"></circle>
+            <rect
+              x="628"
+              y="51"
+              width="10"
+              height="10"
+              rx="2"
+              fill="var(--accent-amber)"
+            ></rect>
             <text
-              x="652"
+              x="650"
               y="52"
               fill="var(--chart-label)"
-              font-family="Inter, sans-serif"
+              font-family="var(--body)"
               font-size="14"
               font-weight="700"
             >
               Vulpi Desktop
             </text>
             <text
-              x="652"
+              x="650"
               y="72"
               fill="var(--chart-label-muted)"
-              font-family="JetBrains Mono, monospace"
+              font-family="var(--mono)"
               font-size="10.5"
             >
               Focus · Mission Control · World · 4.4 MB
@@ -1035,35 +1103,38 @@ const archNodes = [
               y="102"
               width="346"
               height="62"
-              rx="12"
+              rx="6"
               fill="var(--arch-node-bg)"
               stroke="var(--accent-emerald-border)"
               stroke-width="1.5"
             ></rect>
-            <circle
-              cx="634"
-              cy="133"
-              r="6"
-              fill="var(--accent-emerald)"
-            ></circle>
+            <rect
+              x="628"
+              y="127"
+              width="10"
+              height="10"
+              rx="2"
+              fill="var(--green-dark)"
+            ></rect>
             <text
-              x="652"
+              x="650"
               y="128"
               fill="var(--chart-label)"
-              font-family="Inter, sans-serif"
+              font-family="var(--body)"
               font-size="14"
               font-weight="700"
             >
               Obsidian TUI
             </text>
             <text
-              x="652"
+              x="650"
               y="148"
               fill="var(--chart-label-muted)"
-              font-family="JetBrains Mono, monospace"
+              font-family="var(--mono)"
               font-size="10.5"
             >
-              SolidJS + OpenTUI · Ctrl+P · DiffRenderable
+              SolidJS + OpenTUI · {tuiVersionMs.toFixed(1)} ms ·{" "}
+              {tuiRssMiB.toFixed(1)} MiB
             </text>
           </g>
 
@@ -1080,30 +1151,37 @@ const archNodes = [
               y="178"
               width="346"
               height="62"
-              rx="12"
+              rx="6"
               fill="var(--arch-node-bg)"
               stroke="var(--accent-cyan-border)"
               stroke-width="1.5"
             ></rect>
-            <circle cx="634" cy="209" r="6" fill="var(--accent-cyan)"></circle>
+            <rect
+              x="628"
+              y="203"
+              width="10"
+              height="10"
+              rx="2"
+              fill="var(--accent-cyan)"
+            ></rect>
             <text
-              x="652"
+              x="650"
               y="204"
               fill="var(--chart-label)"
-              font-family="Inter, sans-serif"
+              font-family="var(--body)"
               font-size="14"
               font-weight="700"
             >
               Headless CLI &amp; Evals
             </text>
             <text
-              x="652"
+              x="650"
               y="224"
               fill="var(--chart-label-muted)"
-              font-family="JetBrains Mono, monospace"
+              font-family="var(--mono)"
               font-size="10.5"
             >
-              veasel run · veasel eval · 2.94 ms p50
+              veasel run · veasel eval · {veaselCliMs.toFixed(2)} ms p50
             </text>
           </g>
 
@@ -1120,27 +1198,34 @@ const archNodes = [
               y="254"
               width="346"
               height="62"
-              rx="12"
+              rx="6"
               fill="var(--arch-node-bg)"
-              stroke="var(--card-border-strong)"
+              stroke="var(--line-strong)"
               stroke-width="1.5"
             ></rect>
-            <circle cx="634" cy="285" r="6" fill="var(--chart-axis)"></circle>
+            <rect
+              x="628"
+              y="279"
+              width="10"
+              height="10"
+              rx="2"
+              fill="var(--chart-axis)"
+            ></rect>
             <text
-              x="652"
+              x="650"
               y="280"
               fill="var(--chart-label)"
-              font-family="Inter, sans-serif"
+              font-family="var(--body)"
               font-size="14"
               font-weight="700"
             >
               Headless / Remote Clients
             </text>
             <text
-              x="652"
+              x="650"
               y="300"
               fill="var(--chart-label-muted)"
-              font-family="JetBrains Mono, monospace"
+              font-family="var(--mono)"
               font-size="10.5"
             >
               veasel serve · Bearer Auth · Async Jobs
@@ -1150,9 +1235,14 @@ const archNodes = [
       </div>
 
       <div class="arch-inspector" aria-live="polite">
-        <span class="arch-inspector-tag" data-arch-tag>
-          {archNodes[0].tag}
-        </span>
+        <div class="arch-inspector-tags">
+          <span class="arch-inspector-tag" data-arch-tag>
+            {archNodes[0].tag}
+          </span>
+          <span class="arch-inspector-bus" data-arch-bus>
+            {archNodes[0].bus}
+          </span>
+        </div>
         <strong class="arch-inspector-title" data-arch-title>
           {archNodes[0].title}
         </strong>
@@ -1162,16 +1252,15 @@ const archNodes = [
       </div>
 
       <figcaption class="chart-caption">
-        Every surface connects to the same local V daemon and shares one
-        approval boundary. Start a session in Terminal and continue in Vulpi
-        Desktop without losing state.
+        Every surface attaches to the same local V daemon and approval queue.
+        Start a turn in Terminal and review it in Vulpi Desktop without losing
+        cursor state.
       </figcaption>
     </figure>
   </div>
 </section>
 
 <script define:vars={{ archNodes }}>
-  // Metric switcher for Chart 2
   const profileChart = document.querySelector("[data-profile-chart]");
   if (profileChart) {
     const buttons = Array.from(
@@ -1181,10 +1270,12 @@ const archNodes = [
       profileChart.querySelectorAll("[data-metric-panel]"),
     );
 
-    const selectMetric = (id) => {
+    const selectMetric = (id, { focus = false } = {}) => {
       for (const btn of buttons) {
         const active = btn.getAttribute("data-metric-tab") === id;
         btn.setAttribute("aria-selected", active ? "true" : "false");
+        btn.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focus) btn.focus();
       }
       for (const panel of panels) {
         panel.hidden = panel.getAttribute("data-metric-panel") !== id;
@@ -1196,26 +1287,60 @@ const archNodes = [
         const id = btn.getAttribute("data-metric-tab");
         if (id) selectMetric(id);
       });
+      btn.addEventListener("keydown", (event) => {
+        const current = buttons.indexOf(btn);
+        if (current < 0) return;
+        let next = -1;
+        if (event.key === "ArrowRight") next = (current + 1) % buttons.length;
+        else if (event.key === "ArrowLeft")
+          next = (current - 1 + buttons.length) % buttons.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = buttons.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          const nextId = buttons[next].getAttribute("data-metric-tab");
+          if (nextId) selectMetric(nextId, { focus: true });
+        }
+      });
     }
   }
 
-  // Interactive SVG node inspector for Chart 3
   const archRoot = document.querySelector("[data-arch-diagram]");
   if (archRoot) {
     const nodes = Array.from(archRoot.querySelectorAll("[data-arch-node]"));
+    const wires = Array.from(archRoot.querySelectorAll("[data-arch-wire]"));
+    const signals = Array.from(archRoot.querySelectorAll("[data-arch-signal]"));
     const tagEl = archRoot.querySelector("[data-arch-tag]");
+    const busEl = archRoot.querySelector("[data-arch-bus]");
     const titleEl = archRoot.querySelector("[data-arch-title]");
     const descEl = archRoot.querySelector("[data-arch-desc]");
 
     const selectNode = (id) => {
       const item = archNodes.find((n) => n.id === id);
       if (!item) return;
+      archRoot.setAttribute("data-selected-node", id);
+
       for (const node of nodes) {
         const active = node.getAttribute("data-arch-node") === id;
         node.classList.toggle("is-selected", active);
         node.setAttribute("aria-pressed", active ? "true" : "false");
       }
+
+      for (const wire of wires) {
+        const wireId = wire.getAttribute("data-arch-wire");
+        const active = id === "core" || wireId === id;
+        wire.classList.toggle("is-active", active);
+        wire.classList.toggle("is-dimmed", !active);
+      }
+
+      for (const sig of signals) {
+        const sigId = sig.getAttribute("data-arch-signal");
+        const active = id === "core" || sigId === id;
+        sig.classList.toggle("is-active", active);
+      }
+
       if (tagEl) tagEl.textContent = item.tag;
+      if (busEl) busEl.textContent = item.bus;
       if (titleEl) titleEl.textContent = item.title;
       if (descEl) descEl.textContent = item.desc;
     };
@@ -1241,90 +1366,63 @@ const archNodes = [
     width: 100%;
     background: var(--band-alt);
     color: var(--ink);
-    padding: 84px 0 88px;
-    border-bottom: 1px solid var(--card-border);
+    padding: clamp(3.5rem, 6vw, 5.25rem) 0;
+    border-bottom: 1px solid var(--line);
   }
 
   .charts-section-inner {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 24px;
   }
 
   .charts-head {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 28px;
+    gap: 24px;
     flex-wrap: wrap;
-    margin-bottom: 6px;
-  }
-
-  .charts-kicker {
-    margin: 0 0 12px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--accent-cyan);
-    font: 600 0.7rem var(--mono);
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-
-  .charts-kicker-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent-amber);
   }
 
   .charts-head h2 {
-    margin: 0;
+    margin: 12px 0 0;
     font-family: var(--display);
-    font-size: clamp(2rem, 3.8vw, 3.1rem);
-    font-weight: 800;
+    font-size: clamp(1.85rem, 3.4vw, 2.85rem);
+    font-weight: 700;
     line-height: 1.04;
-    letter-spacing: -0.035em;
+    letter-spacing: -0.03em;
     color: var(--ink);
   }
 
   .charts-head h2 span {
-    background: linear-gradient(
-      95deg,
-      var(--accent-emerald) 0%,
-      var(--accent-cyan) 55%,
-      var(--accent-amber) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--green-ink);
   }
 
   .charts-lede {
     margin: 0;
-    max-width: 480px;
+    max-width: 52ch;
     color: var(--muted);
-    font-size: 0.96rem;
+    font-size: 0.94rem;
     line-height: 1.65;
   }
 
   .charts-duo {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 18px;
   }
 
-  .chart-card,
-  .arch-card {
+  .chart-panel-box,
+  .arch-panel-box {
     margin: 0;
-    padding: 24px;
-    border-radius: 18px;
-    border: 1px solid var(--card-border);
-    background: var(--card-bg);
+    padding: 22px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
     display: flex;
     flex-direction: column;
-    gap: 18px;
-    box-shadow: var(--shadow-card);
+    gap: 16px;
+    box-shadow: var(--shadow-sm);
   }
 
   .chart-card-head {
@@ -1337,37 +1435,37 @@ const archNodes = [
 
   .chart-eyebrow {
     display: block;
-    margin-bottom: 5px;
-    color: var(--muted);
-    font: 600 0.64rem var(--mono);
+    margin-bottom: 4px;
+    color: var(--ink-subtle);
+    font: 600 0.62rem var(--mono);
     letter-spacing: 0.12em;
   }
 
-  .chart-card h3,
-  .arch-card h3 {
+  .chart-panel-box h3,
+  .arch-panel-box h3 {
     margin: 0;
     color: var(--ink);
     font-family: var(--display);
-    font-size: 1.18rem;
+    font-size: 1.14rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
 
-  .chart-pill {
-    padding: 4px 10px;
-    border-radius: 999px;
-    font: 600 0.62rem var(--mono);
+  .chart-tag {
+    padding: 3px 8px;
+    border-radius: 3px;
+    font: 600 0.6rem var(--mono);
     letter-spacing: 0.08em;
     white-space: nowrap;
   }
 
-  .chart-pill-amber {
+  .chart-tag-amber {
     background: var(--accent-amber-soft);
     border: 1px solid var(--accent-amber-border);
     color: var(--accent-amber);
   }
 
-  .chart-pill-cyan {
+  .chart-tag-cyan {
     background: var(--accent-cyan-soft);
     border: 1px solid var(--accent-cyan-border);
     color: var(--accent-cyan);
@@ -1375,24 +1473,24 @@ const archNodes = [
 
   .chart-toggle-group {
     display: inline-flex;
-    padding: 3px;
-    border-radius: 10px;
-    border: 1px solid var(--card-border);
+    padding: 2px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
     background: var(--band-alt);
     gap: 2px;
   }
 
   .chart-toggle-btn {
     border: 0;
-    border-radius: 7px;
+    border-radius: 4px;
     padding: 5px 10px;
     background: transparent;
     color: var(--muted);
     cursor: pointer;
-    font: 600 0.68rem var(--mono);
+    font: 600 0.66rem var(--mono);
     transition:
-      background-color 0.15s ease,
-      color 0.15s ease;
+      background-color 0.14s var(--ease-studio),
+      color 0.14s var(--ease-studio);
   }
 
   .chart-toggle-btn:hover {
@@ -1400,12 +1498,13 @@ const archNodes = [
   }
 
   .chart-toggle-btn[aria-selected="true"] {
-    background: var(--accent-cyan-soft);
+    background: var(--surface);
     color: var(--accent-cyan);
+    box-shadow: var(--shadow-sm);
   }
 
   .chart-toggle-btn:focus-visible {
-    outline: 2px solid var(--accent-cyan);
+    outline: 2px solid var(--green);
     outline-offset: 2px;
   }
 
@@ -1423,7 +1522,7 @@ const archNodes = [
   .chart-caption {
     margin: 0;
     padding-top: 12px;
-    border-top: 1px solid var(--card-border);
+    border-top: 1px solid var(--line);
     color: var(--muted);
     font-size: 0.8rem;
     line-height: 1.55;
@@ -1434,7 +1533,7 @@ const archNodes = [
   }
 
   .chart-caption a {
-    color: var(--accent-cyan);
+    color: var(--green-ink);
     font-weight: 600;
     text-underline-offset: 3px;
   }
@@ -1442,9 +1541,9 @@ const archNodes = [
   .arch-svg-wrap {
     width: 100%;
     overflow-x: auto;
-    border-radius: 14px;
+    border-radius: var(--radius-sm);
     background: var(--arch-canvas);
-    border: 1px solid var(--card-border);
+    border: 1px solid var(--line);
     padding: 12px;
   }
 
@@ -1455,9 +1554,49 @@ const archNodes = [
     display: block;
   }
 
+  .arch-wire {
+    stroke-width: 2;
+    opacity: 0.85;
+    transition:
+      opacity 0.18s var(--ease-studio),
+      stroke-width 0.18s var(--ease-studio);
+  }
+
+  .arch-wire.is-dimmed {
+    opacity: 0.22;
+  }
+
+  .arch-wire.is-active {
+    opacity: 0.95;
+    stroke-width: 2.4;
+  }
+
+  .arch-wire-signal {
+    stroke-width: 2.4;
+    stroke-dasharray: 6 18;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .arch-wire-signal.is-active {
+      opacity: 0.9;
+      animation: archBusPulse 1.8s linear infinite;
+    }
+  }
+
+  @keyframes archBusPulse {
+    from {
+      stroke-dashoffset: 48;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
   .arch-node {
     cursor: pointer;
-    transition: opacity 0.15s ease;
+    transition: opacity 0.14s var(--ease-studio);
   }
 
   .arch-node:hover rect {
@@ -1465,7 +1604,7 @@ const archNodes = [
   }
 
   :global(:root[data-theme="dark"]) .arch-node:hover rect {
-    filter: brightness(1.18);
+    filter: brightness(1.14);
   }
 
   .arch-node:focus-visible {
@@ -1473,7 +1612,7 @@ const archNodes = [
   }
 
   .arch-node:focus-visible rect {
-    stroke: var(--accent-cyan);
+    stroke: var(--green);
     stroke-width: 2.5;
   }
 
@@ -1486,20 +1625,38 @@ const archNodes = [
     align-items: center;
     flex-wrap: wrap;
     gap: 10px 16px;
-    padding: 14px 18px;
-    border-radius: 12px;
+    padding: 14px 16px;
+    border-radius: var(--radius-sm);
     background: var(--band-alt);
-    border: 1px solid var(--accent-cyan-border);
+    border: 1px solid var(--line-strong);
+  }
+
+  .arch-inspector-tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
   }
 
   .arch-inspector-tag {
-    padding: 3px 9px;
-    border-radius: 999px;
+    padding: 3px 8px;
+    border-radius: 3px;
     background: var(--accent-emerald-soft);
     border: 1px solid var(--accent-emerald-border);
-    color: var(--accent-emerald);
-    font: 600 0.62rem var(--mono);
+    color: var(--green-ink);
+    font: 600 0.6rem var(--mono);
     letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  .arch-inspector-bus {
+    padding: 3px 8px;
+    border-radius: 3px;
+    background: var(--accent-amber-soft);
+    border: 1px solid var(--accent-amber-border);
+    color: var(--accent-amber);
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.06em;
     white-space: nowrap;
   }
 
@@ -1525,19 +1682,21 @@ const archNodes = [
   }
 
   @media (max-width: 640px) {
-    .charts-section-shell {
-      padding: 60px 0 64px;
-    }
-    .chart-card,
-    .arch-card {
-      padding: 18px;
+    .chart-panel-box,
+    .arch-panel-box {
+      padding: 16px;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .chart-toggle-btn,
-    .arch-node {
+    .arch-node,
+    .arch-wire {
       transition: none;
+    }
+    .arch-wire-signal {
+      animation: none;
+      opacity: 0;
     }
   }
 </style>

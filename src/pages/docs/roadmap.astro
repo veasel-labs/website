@@ -16,18 +16,18 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>earn its place.</em>
     </h1>
     <p class="lede">
-      The roadmap grows from a working vertical slice. Each capability is
-      described as available only after its runtime, user experience, and tests
-      are in place.
+      Capabilities move onto this ledger only after runtime code, tests, and UX
+      land on <code>main</code>.
     </p>
+
     <div class="roadmap-list">
       <article class="roadmap-item roadmap-done">
         <span class="roadmap-status">WORKING FOUNDATION</span>
         <div>
           <h2>Local sessions</h2>
           <p>
-            V HTTP API, SQLite chat history, replayable SSE events, and a
-            SolidJS + OpenTUI session client (mint chrome, Compose, Ctrl+P
+            V HTTP/SSE API, SQLite WAL chat history, cursor-resumable events,
+            and SolidJS + OpenTUI terminal client (mint chrome, Compose, Ctrl+P
             palette, reviews).
           </p>
         </div>
@@ -35,212 +35,152 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
           ✓
         </span>
       </article>
+
       <article class="roadmap-item roadmap-done">
         <span class="roadmap-status">WORKING FOUNDATION</span>
         <div>
           <h2>Multiple provider families</h2>
           <p>
             Streaming chat across OpenAI-compatible APIs, OpenAI and Meta
-            Responses, Anthropic, and Gemini, with persisted assistant events.
+            Responses, Anthropic, and Gemini with persisted events.
           </p>
         </div>
         <span class="roadmap-symbol" aria-hidden="true">
           ✓
         </span>
       </article>
+
       <article class="roadmap-item roadmap-done">
         <span class="roadmap-status">WORKING FOUNDATION</span>
         <div>
-          <h2>Read-only workspace tools</h2>
+          <h2>Read-only workspace tools &amp; local workspace API</h2>
           <p>
-            Provider-native tool calls for bounded listing, UTF-8 reads, and
-            literal search within the session’s canonical workspace root.
-            Requested excerpts are sent to the configured provider.
+            Bounded directory listing, UTF-8 file reads, literal search, and
+            symlink-safe traversal locked to the session root.
           </p>
         </div>
         <span class="roadmap-symbol" aria-hidden="true">
           ✓
         </span>
       </article>
+
       <article class="roadmap-item roadmap-done">
         <span class="roadmap-status">WORKING FOUNDATION</span>
         <div>
-          <h2>Local workspace API</h2>
+          <h2>Review-gated edits &amp; sandboxed shell commands</h2>
           <p>
-            Direct session-scoped file listing, reads, and literal search with
-            path containment and symlink-safe traversal.
+            Snapshot-checked single-file diffs and inspect-before-run shell
+            proposals defaulting to fail-closed Bubblewrap, Seatbelt, or Windows
+            AppContainer+Job containment (explicit <code>auto|off</code>{" "}
+            overrides).
           </p>
         </div>
         <span class="roadmap-symbol" aria-hidden="true">
           ✓
         </span>
       </article>
-      <article class="roadmap-item roadmap-done">
-        <span class="roadmap-status">WORKING FOUNDATION</span>
-        <div>
-          <h2>Review-gated file edits</h2>
-          <p>
-            Propose bounded single-file replacements, inspect persisted diffs,
-            and explicitly approve or reject changes in the TUI. Stale files are
-            rejected; interrupted writes are not replayed.
-          </p>
-        </div>
-        <span class="roadmap-symbol" aria-hidden="true">
-          ✓
-        </span>
-      </article>
-      <article class="roadmap-item roadmap-done">
-        <span class="roadmap-status">WORKING FOUNDATION</span>
-        <div>
-          <h2>Approved shell commands</h2>
-          <p>
-            Store each proposed command for review. The TUI exposes its exact
-            text, working directory, timeout, and whether a platform sandbox
-            will wrap the process before explicit approval; execution is bounded
-            and never replayed after interruption. Approved shell and trusted
-            MCP stdio default to fail-closed Bubblewrap, Seatbelt, or Windows
-            AppContainer+Job containment (honest capability flags; not a VM);
-            explicit <code>auto|off</code> modes permit fallback or no wrap.
-          </p>
-        </div>
-        <span class="roadmap-symbol" aria-hidden="true">
-          ✓
-        </span>
-      </article>
+
       <article class="roadmap-item roadmap-done">
         <span class="roadmap-status">WORKING FOUNDATION</span>
         <div>
           <h2>Configured MCP and OAuth PKCE</h2>
           <p>
-            User/project servers, portable <code>.mcp.json</code> import, named
-            HTTP credentials, and authorization-code + PKCE authorize/complete
-            with optional loopback <code>--listen</code> (prints the URL; no
-            automatic browser launch). Per-session trust and per-call approval
-            still gate every tool effect.
+            User/project servers, read-only <code>.mcp.json</code> import, named
+            HTTP credentials, and PKCE S256 authorize/complete/refresh with
+            loopback <code>--listen</code> (no automatic browser launch).
           </p>
         </div>
         <span class="roadmap-symbol" aria-hidden="true">
           ✓
         </span>
       </article>
-      <article class="roadmap-item roadmap-active">
-        <span class="roadmap-status">IN DEVELOPMENT</span>
-        <div>
-          <h2>Reliable cancellation</h2>
-          <p>
-            Escape and API cancellation stop queued work and signal active
-            provider requests. A request cancelled before its first response
-            chunk still waits for the bounded transport cleanup timeout. MCP
-            transports emit best-effort <code>notifications/cancelled</code> for
-            in-flight requests.
-          </p>
-        </div>
-        <span class="roadmap-symbol" aria-hidden="true">
-          ◌
-        </span>
-      </article>
+
       <article class="roadmap-item roadmap-done">
         <span class="roadmap-status">READY</span>
         <div>
           <h2>Agent Plugins (local)</h2>
           <p>
-            Local packages, durable directory links with replace/restore and
-            install summaries, component toggles, Skills, and trusted stdio or
-            Streamable HTTP MCP ship with a CI-gated fixture corpus. Every MCP
-            tool call still pauses for argument review and one-time approval. A
-            remote marketplace, automatic OAuth browser launch, and
-            upstream-published cross-implementation fixtures remain open.
+            Local packages, durable directory links, component toggles, Skills,
+            and sandboxed stdio or Streamable HTTP MCP with CI fixtures. Remote
+            marketplaces and automatic OAuth browser launch remain open.
           </p>
         </div>
         <span class="roadmap-symbol" aria-hidden="true">
           ✓
         </span>
       </article>
+
+      <article class="roadmap-item roadmap-done">
+        <span class="roadmap-status">WORKING FOUNDATION</span>
+        <div>
+          <h2>Native Vulpi Desktop shell</h2>
+          <p>
+            Native Vulpi desktop installers for Linux, macOS, and Windows over
+            the single local V core runtime, bringing Focus, Code IDE, Mission
+            Control, Library, and the optional 4-room HD-2D World (Engineering
+            Village, Guild Studio, Refinery Forge, Creative Studio).
+          </p>
+        </div>
+        <span class="roadmap-symbol" aria-hidden="true">
+          ✓
+        </span>
+      </article>
+
+      <article class="roadmap-item roadmap-done">
+        <span class="roadmap-status">READY</span>
+        <div>
+          <h2>Code IDE, Universal Projects &amp; Attention Inbox</h2>
+          <p>
+            Native V CoW rope buffers, multi-tab Code editor with LSP
+            diagnostics, Git + non-git Goals, and unified Mission Control
+            Attention inbox (<code>/v1/attention</code>).
+          </p>
+        </div>
+        <span class="roadmap-symbol" aria-hidden="true">
+          ✓
+        </span>
+      </article>
+
+      <article class="roadmap-item roadmap-done">
+        <span class="roadmap-status">READY</span>
+        <div>
+          <h2>Opt-in Studios, Durable People &amp; World Creative Room</h2>
+          <p>
+            No-restart Studio profiles, 11-stage Creative Production,
+            draft-first YouTube &amp; X Social queues with brand lint and pause
+            switch, Persistent People bindings, and the Creative Studio World
+            room.
+          </p>
+        </div>
+        <span class="roadmap-symbol" aria-hidden="true">
+          ✓
+        </span>
+      </article>
+
       <article class="roadmap-item roadmap-active">
         <span class="roadmap-status">IN DEVELOPMENT</span>
         <div>
-          <h2>Durable work</h2>
+          <h2>Reliable cancellation &amp; durable work</h2>
           <p>
-            Async session turns persist status before acceptance, resume queued{" "}
-            <code>Prefer: respond-async</code> work after restart (bounded per
-            session; autonomous resume requires{" "}
-            <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code>), and can be
-            queried after reconnect. Mid-flight work interrupted by a restart is
-            classified as <code>uncertain</code> and never replayed. Operation
-            history management and retention policy remain ahead.
+            Escape and API cancellation stop queued work and emit best-effort
+            MCP <code>notifications/cancelled</code>;{" "}
+            <code>Prefer: respond-async</code> turns resume when valid or mark
+            interrupted claimed work <code>uncertain</code>. Operation retention
+            policies remain ahead.
           </p>
         </div>
         <span class="roadmap-symbol" aria-hidden="true">
           ◌
         </span>
       </article>
-      <article class="roadmap-item roadmap-done">
-        <span class="roadmap-status">WORKING FOUNDATION</span>
-        <div>
-          <h2>Native Vulpi Desktop shell</h2>
-          <p>
-            Lightweight native Vulpi desktop installers for Linux, macOS, and
-            Windows over the single local V core runtime, bringing Focus, Code
-            IDE, Mission Control, Library, and the optional Cozy Valley /
-            Cyberpunk City World.
-          </p>
-        </div>
-        <span class="roadmap-symbol" aria-hidden="true">
-          ✓
-        </span>
-      </article>
-      <article class="roadmap-item roadmap-done">
-        <span class="roadmap-status">READY</span>
-        <div>
-          <h2>Code surface · IDE &amp; LSP workspace integration</h2>
-          <p>
-            Native V CoW rope text buffers, multi-tab Obsidian editor, git diff
-            inspection, and Language Server Protocol (LSP) diagnostics over the
-            shared V core runtime.
-          </p>
-        </div>
-        <span class="roadmap-symbol" aria-hidden="true">
-          ✓
-        </span>
-      </article>
-      <article class="roadmap-item roadmap-done">
-        <span class="roadmap-status">READY</span>
-        <div>
-          <h2>Universal Projects, Attention Inbox &amp; Non-Git Goals</h2>
-          <p>
-            Project-centered workbench uniting Git repositories, non-git
-            creative workspaces, websites, and social channels alongside a
-            unified Mission Control Attention inbox (<code>/v1/attention</code>)
-            and feedback-to-engineering triage.
-          </p>
-        </div>
-        <span class="roadmap-symbol" aria-hidden="true">
-          ✓
-        </span>
-      </article>
-      <article class="roadmap-item roadmap-done">
-        <span class="roadmap-status">READY</span>
-        <div>
-          <h2>Opt-in Studios, Durable People &amp; World Creative Room</h2>
-          <p>
-            No-restart Studio profile activation, 11-stage non-destructive
-            Creative Production, draft-first YouTube &amp; X Social queues with
-            brand lint and a global pause kill-switch, Persistent People with
-            role priority bindings, and the 4th World Creative Studio room.
-          </p>
-        </div>
-        <span class="roadmap-symbol" aria-hidden="true">
-          ✓
-        </span>
-      </article>
+
       <article class="roadmap-item roadmap-next">
         <span class="roadmap-status">PLANNED</span>
         <div>
           <h2>Production distribution</h2>
           <p>
-            Linux, macOS, and Windows preview archives are published with
-            checksums. Code signing, native installers, broader accessibility,
-            measured performance baselines, and stable releases remain ahead.
+            Code signing/notarization, Windows ConPTY interactive smoke, broader
+            accessibility coverage, and stable non-prerelease tags.
           </p>
         </div>
         <span class="roadmap-symbol" aria-hidden="true">
@@ -248,20 +188,21 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         </span>
       </article>
     </div>
+
     <aside class="callout">
-      <strong>Product status can change.</strong> The repository’s
-      implementation plan and CI results are the source of truth for current
-      engineering progress.
+      <strong>Live source of truth.</strong> Track detailed status in the
+      repository implementation plan and CI logs.
     </aside>
+
     <p class="doc-next">
       <a
         class="text-link"
         href="https://github.com/veasel-labs/veasel/blob/main/docs/IMPLEMENTATION_PLAN.md"
       >
-        See the implementation plan <span aria-hidden="true">↗</span>
+        Implementation plan <span aria-hidden="true">↗</span>
       </a>
       <a class="text-link" href={`${basePath}/docs/`}>
-        Browse the full field guide <span aria-hidden="true">↑</span>
+        Browse the field guide <span aria-hidden="true">↑</span>
       </a>
     </p>
   </section>

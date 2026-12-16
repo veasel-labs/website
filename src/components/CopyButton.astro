@@ -41,25 +41,28 @@ const { text, label = "Copy command" } = Astro.props;
     flex: 0 0 auto;
     min-height: 28px;
     padding: 0 10px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.08);
-    color: #e9fff2;
+    border: 1px solid rgba(237, 241, 238, 0.2);
+    border-radius: 4px;
+    background: rgba(237, 241, 238, 0.06);
+    color: #edf1ee;
     cursor: pointer;
-    font: 600 0.62rem var(--mono);
-    letter-spacing: 0.04em;
+    font: 600 0.64rem var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
     transition:
-      background-color 0.15s ease,
-      border-color 0.15s ease;
+      background-color 0.15s var(--ease-studio),
+      border-color 0.15s var(--ease-studio),
+      color 0.15s var(--ease-studio);
   }
   .copy-btn:hover {
     border-color: #7ee8b7;
     background: rgba(62, 240, 168, 0.14);
+    color: #7ee8b7;
   }
   .copy-btn[data-copied="true"] {
     border-color: #3ef0a8;
     background: rgba(62, 240, 168, 0.2);
-    color: #ecfdf5;
+    color: #7ee8b7;
   }
   .copy-btn:focus-visible {
     outline: 2px solid #3ef0a8;
