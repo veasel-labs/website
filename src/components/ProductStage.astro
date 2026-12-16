@@ -9,40 +9,112 @@ const { basePath } = Astro.props;
 
 const tabs = [
   {
+    id: "projects",
+    label: "Projects",
+    badge: "UNIFIED HUB",
+    badgeTone: "emerald",
+    windowTitle: "veasel-desktop · Projects Hub · HorneroOS & Non-Git",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-projects", basePath),
+    alt: "Veasel Desktop Projects hub listing multidisciplinary git repositories like HorneroOS alongside non-git creative projects",
+    caption:
+      "Universal Projects hub uniting software repositories, non-git creative workspaces, websites, and social channels under one roof.",
+  },
+  {
+    id: "project-workbench",
+    label: "Workbench",
+    badge: "8 TABS",
+    badgeTone: "cyan",
+    windowTitle: "veasel-desktop · Project Workbench · HorneroOS",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-project-workbench", basePath),
+    alt: "Veasel Desktop HorneroOS project workbench showing Overview, Goals, Sessions, Code, Creative, Social, Feedback, and People tabs",
+    caption:
+      "Eight-tab Project Workbench linking goals, engineering sessions, code review, 11-stage creative production, social ops, feedback triage, and people.",
+  },
+  {
     id: "focus",
     label: "Focus",
     badge: "ASK POLICY",
     badgeTone: "emerald",
-    windowTitle: "veasel-desktop · Focus · src/main.v",
+    windowTitle: "veasel-desktop · Focus · HorneroOS Composer",
     pill: "REAL CAPTURE",
     ...resolveScreenshot("desktop-focus-session", basePath),
-    alt: "Veasel Desktop Focus workspace in Obsidian theme showing a coding session proposing a focused edit to src/main.v under the ask execution policy",
+    alt: "Veasel Desktop Focus workspace in Obsidian theme showing HorneroOS session composer, Ask before changes policy, detected CLIs, and Teamwork launch",
     caption:
-      "Active Focus thread proposing an edit to src/main.v. File edits wait for explicit approval under the ask execution policy.",
+      "Compose single sessions or adaptive /teamwork runs against a verified permission policy and inspect live local CLI readiness before turn one.",
   },
   {
     id: "code-ide",
     label: "Code IDE",
     badge: "OBSIDIAN IDE",
     badgeTone: "cyan",
-    windowTitle: "veasel-desktop · Code IDE · sandbox_policy.v",
+    windowTitle: "veasel-desktop · Code IDE · hornero-demo",
     pill: "REAL CAPTURE",
     ...resolveScreenshot("desktop-code", basePath),
-    alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, V syntax highlighting in sandbox_policy.v, LSP status, and terminal/diagnostics drawer",
+    alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, Go to File shortcut, git branch indicator, and terminal/diagnostics drawer",
     caption:
       "Native V CoW rope editor & LSP workspace surface with multi-tab syntax highlighting, git diff inspection, and integrated diagnostics.",
   },
   {
     id: "mission-control",
     label: "Mission Control",
-    badge: "MULTI-AGENT",
+    badge: "ATTENTION",
     badgeTone: "cyan",
-    windowTitle: "veasel-desktop · Mission Control",
+    windowTitle: "veasel-desktop · Mission Control · Attention & SSE",
     pill: "REAL CAPTURE",
     ...resolveScreenshot("desktop-mission-control", basePath),
-    alt: "Veasel Desktop Mission Control telemetry dashboard showing live agent sessions, pending approvals, git worktrees, and provider health",
+    alt: "Veasel Desktop Mission Control telemetry dashboard showing Attention queue, live SSE sessions, Goals, Worktrees, and Loops",
     caption:
-      "Triage parallel sessions, pending edit/shell/MCP approvals, git worktrees, and provider health from one local command center.",
+      "Unified Attention inbox and fleet telemetry for approvals, feedback escalations, parallel sessions, git worktrees, and bounded loops.",
+  },
+  {
+    id: "creative",
+    label: "Creative Studio",
+    badge: "11-STAGE",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · Creative Studio · HorneroOS",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-project-creative", basePath),
+    alt: "Veasel Desktop Creative Studio 11-stage non-destructive production pipeline at QA with preview proxy and Handoff to Social",
+    caption:
+      "Eleven-stage non-destructive media workflow from intake and script to Kdenlive/Blender/GIMP/PXL tools, QA verification, and handoff to Social.",
+  },
+  {
+    id: "social",
+    label: "Social Studio",
+    badge: "DRAFT + REVIEW",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · Social Studio · Brand Lint",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-project-social", basePath),
+    alt: "Veasel Desktop Social Studio showing review-gated HorneroOS release drafts, YouTube/X channel queue, brand linter, and Pause All Social switch",
+    caption:
+      "Draft-first Social distribution for YouTube and X with allowlist enforcement, automated brand lint, approval gates, and global pause kill-switch.",
+  },
+  {
+    id: "studios",
+    label: "Studios",
+    badge: "DOCTOR",
+    badgeTone: "emerald",
+    windowTitle: "veasel-desktop · Studios · Profiles & Hornero Doctor",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-studios", basePath),
+    alt: "Veasel Desktop Studios screen displaying workspace Studio profiles, live enable/disable controls, and HorneroOS Studio Doctor output",
+    caption:
+      "Enable or disable workspace Studio profiles live without restarts and inspect native tool readiness with integrated HorneroOS Studio Doctor.",
+  },
+  {
+    id: "people",
+    label: "People",
+    badge: "BINDINGS",
+    badgeTone: "cyan",
+    windowTitle: "veasel-desktop · People · Collaborators & Roles",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-people", basePath),
+    alt: "Veasel Desktop People screen showing durable collaborator roster, role bindings, and Ephemeral Specialist promotion",
+    caption:
+      "Durable named collaborators with role priority bindings, per-person provider/skill budgets, and one-click promotion from Ephemeral specialists.",
   },
   {
     id: "world-village",
@@ -90,6 +162,18 @@ const tabs = [
       "Refinery Forge merge queue. Serialized rebase, two-stage spec-to-quality review, and hermetic sandbox checks before landing to main.",
   },
   {
+    id: "world-creative",
+    label: "World · Creative",
+    badge: "STUDIO ROOM",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · World · Creative Studio",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-world-creative", basePath),
+    alt: "Veasel World Creative Studio room showing Director's Desk, Edit Suite, Motion & Sound Booth, Social Dispatch Desk, and seated collaborators",
+    caption:
+      "Live World Creative Studio room linking Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk to active PersonSessions.",
+  },
+  {
     id: "providers",
     label: "Providers",
     badge: "5 CLIs",
@@ -111,7 +195,7 @@ const tabs = [
     ...resolveScreenshot("tui-obsidian", basePath),
     alt: "Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts",
     caption:
-      "Keyboard-first Obsidian terminal client built with SolidJS + OpenTUI. Same local V runtime and approval queue.",
+      "Keyboard-first Obsidian terminal client built with SolidJS + OpenTUI. Same local V runtime, /projects, /attention, /studios, and approval queue.",
   },
 ];
 ---

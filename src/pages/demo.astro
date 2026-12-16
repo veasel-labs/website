@@ -22,12 +22,28 @@ const castHref = `${basePath}/demo/${recordingMeta.cast_file}`;
 const castMetaHref = `${basePath}/demo/recording.meta.json`;
 const desktopTourShots = [
   {
-    title: "Focus · Active Session",
+    title: "Projects · Universal Hub",
+    tag: "GIT + NON-GIT",
+    ...resolveScreenshot("desktop-projects", basePath),
+    alt: "Veasel Desktop Projects hub listing multidisciplinary software and creative workspaces",
+    caption:
+      "Universal Projects hub uniting software repositories, non-git creative folders, websites, and social channels.",
+  },
+  {
+    title: "Project Workbench · 8 Tabs",
+    tag: "HORNERO OS",
+    ...resolveScreenshot("desktop-project-workbench", basePath),
+    alt: "Veasel Desktop Project Workbench showing Overview, Goals, Sessions, Code, Creative, Social, Feedback, and People tabs",
+    caption:
+      "Manage Goals, sessions, 11-stage creative production, social queues, and incoming community feedback from one project view.",
+  },
+  {
+    title: "Focus · Session Composer",
     tag: "ASK POLICY",
     ...resolveScreenshot("desktop-focus-session", basePath),
-    alt: "Veasel Desktop Focus thread fixing a subtraction bug in calc.v under the ask execution policy",
+    alt: "Veasel Desktop Focus composer selecting HorneroOS, Ask before changes policy, local CLI runner, and Start Teamwork",
     caption:
-      "Active Focus thread proposing a fix to calc.v while holding edits for approval under the ask policy.",
+      "Start a single session or adaptive /teamwork run with explicit permission gating and live CLI verification.",
   },
   {
     title: "Focus · Session Setup",
@@ -36,6 +52,38 @@ const desktopTourShots = [
     alt: "Veasel Desktop session composer with repository, Ask before changes policy, and local CLI agent picker",
     caption:
       "Session setup choosing a repository, explicit permission policy, and detected agent runner.",
+  },
+  {
+    title: "Creative Studio · 11-Stage Pipeline",
+    tag: "NON-DESTRUCTIVE",
+    ...resolveScreenshot("desktop-project-creative", basePath),
+    alt: "Veasel Desktop Creative Studio 11-stage pipeline at QA with preview proxy and Handoff to Social",
+    caption:
+      "Eleven-stage creative pipeline tracking sources, Kdenlive/Blender/GIMP/PXL tools, QA verification, and handoff to Social.",
+  },
+  {
+    title: "Social Studio · Brand Lint & Queue",
+    tag: "DRAFT-FIRST",
+    ...resolveScreenshot("desktop-project-social", basePath),
+    alt: "Veasel Desktop Social Studio showing YouTube and X draft queues, brand linter, and Pause All Social kill-switch",
+    caption:
+      "Draft-first Social distribution for YouTube and X with allowlist enforcement, brand lint, and Pause All Social.",
+  },
+  {
+    title: "Studios & Hornero Doctor",
+    tag: "NO-RESTART",
+    ...resolveScreenshot("desktop-studios", basePath),
+    alt: "Veasel Desktop Studios screen displaying workspace Studio profiles and HorneroOS Studio Doctor output",
+    caption:
+      "Toggle workspace Studio profiles live without restarts and verify dependencies with HorneroOS Studio Doctor.",
+  },
+  {
+    title: "People · Durable Collaborators",
+    tag: "ROLE BINDINGS",
+    ...resolveScreenshot("desktop-people", basePath),
+    alt: "Veasel Desktop People screen showing durable collaborator roster, role bindings, and Ephemeral promotion",
+    caption:
+      "Configure named collaborators, role priority bindings, and one-click promotion from Ephemeral specialists.",
   },
   {
     title: "World · Engineering Village",
@@ -68,6 +116,14 @@ const desktopTourShots = [
       "Serialized merge queue, two-stage spec-to-quality review, and hermetic sandbox verification before landing to main.",
   },
   {
+    title: "World · Creative Studio",
+    tag: "STUDIO ROOM",
+    ...resolveScreenshot("desktop-world-creative", basePath),
+    alt: "Veasel World Creative Studio room showing Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk",
+    caption:
+      "Creative & Social Studio room seating active PersonSessions across Director's Desk, Edit Suite, and Social Dispatch Desk.",
+  },
+  {
     title: "Code · Obsidian IDE",
     tag: "COW ROPE · LSP",
     ...resolveScreenshot("desktop-code", basePath),
@@ -76,12 +132,12 @@ const desktopTourShots = [
       "Native V CoW rope editor, file explorer, git diff inspection, and integrated LSP diagnostics.",
   },
   {
-    title: "Mission Control · Telemetry",
+    title: "Mission Control · Attention & Telemetry",
     tag: "MULTI-AGENT",
     ...resolveScreenshot("desktop-mission-control", basePath),
-    alt: "Veasel Desktop Mission Control showing live sessions, pending approvals, git worktrees, and provider health",
+    alt: "Veasel Desktop Mission Control showing Attention queue, live sessions, pending approvals, git worktrees, and provider health",
     caption:
-      "Live fleet telemetry for parallel sessions, pending approvals, git worktrees, and provider health.",
+      "Unified Attention inbox and live telemetry for approvals, feedback escalations, parallel sessions, git worktrees, and loops.",
   },
   {
     title: "Providers · Live CLI Status",
