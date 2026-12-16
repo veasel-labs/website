@@ -146,7 +146,7 @@ const activePage = navGroups
           <span class="docs-nav-toggle-current">Current: {activePage}</span>
         )}
       </button>
-      <div id="docs-nav-groups">
+      <nav id="docs-nav-groups" aria-label="Documentation sections">
         {navGroups.map((group) => (
           <div class="docs-nav-group" data-docs-nav-group>
             <p class="docs-nav-label">{group.label}</p>
@@ -167,7 +167,7 @@ const activePage = navGroups
             </ul>
           </div>
         ))}
-      </div>
+      </nav>
       <p class="docs-sidebar-foot">
         Deep contracts live in the{" "}
         <a href="https://github.com/veasel-labs/veasel/tree/main/docs">

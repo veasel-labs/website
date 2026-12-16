@@ -13,40 +13,41 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <h1>
       Get a verified
       <br />
-      <em>preview build.</em>
+      <em>release build.</em>
     </h1>
     <p class="lede">
-      Prefer an official archive with SHA-256 sums. Package managers track the
-      same verified prereleases. No V compiler is required for the release
-      binary.
+      Install from official SHA-256 verified archives or tracked package
+      managers. Release binaries bundle everything needed—no V compiler
+      required.
     </p>
 
     <div class="doc-panel">
       <h2>Official archives</h2>
       <p>
-        Download Linux, macOS, or Windows builds from the{" "}
+        Download Linux, macOS, or Windows archives from the{" "}
         <a href={`${basePath}/downloads/`}>downloads page</a> or{" "}
         <a href="https://github.com/veasel-labs/veasel/releases">
           GitHub Releases
         </a>
-        . Each release publishes <code>SHA256SUMS</code>. Verify before you run.
+        . Every release ships <code>SHA256SUMS</code>. Verify the digest before
+        running.
       </p>
-      <pre><code># After extracting the archive onto your PATH:
+      <pre><code># After extracting onto your PATH:
 veasel --version
 veasel</code></pre>
       <p>
-        Archives include the V backend and a standalone <code>veasel-tui</code>.
-        Bun is only needed when developing the terminal client from source.
+        Archives include the V backend and standalone <code>veasel-tui</code>.
+        Bun is only needed when building the TUI from source.
       </p>
     </div>
 
     <div class="doc-panel">
       <h2>Graphical Desktop app</h2>
       <p>
-        Desktop has separate Linux, macOS, and Windows installers. Homebrew and
-        the AUR commands below install the Terminal client only. See the
-        <a href={basePath + "/docs/desktop/"}>Desktop installation guide</a> for
-        the exact verified installers and first-run steps.
+        Vulpi Desktop ships as separate Linux, macOS, and Windows installers.
+        Homebrew and AUR install Veasel Terminal only. See the{" "}
+        <a href={`${basePath}/docs/desktop/`}>Desktop guide</a> for verified
+        installers and checksum commands.
       </p>
     </div>
 
@@ -78,8 +79,9 @@ brew install --cask veasel-code</code></pre>
     <div class="doc-panel">
       <h2>From source (contributors)</h2>
       <p>
-        Use the V revision pinned in <code>.v-version</code>, SQLite headers for{" "}
-        <code>db.sqlite</code>, and Bun 1.4.2+ for TUI development.
+        Requires the V revision pinned in <code>.v-version</code>, SQLite
+        development headers for <code>db.sqlite</code>, and Bun 1.4.2+ for TUI
+        work.
       </p>
       <pre><code>v run .
 # or build, then:
@@ -99,9 +101,9 @@ veasel         # reuses or starts the server, then opens the TUI</code></pre>
     </div>
 
     <aside class="callout">
-      <strong>Prereleases only.</strong> Verified pushes to <code>main</code>{" "}
-      publish versioned previews. Checksums are part of the trust path — do not
-      skip them for production-like environments.
+      <strong>Prereleases only.</strong> Tagged builds come from verified pushes
+      to <code>main</code>. Always check <code>SHA256SUMS</code> before
+      extracting.
     </aside>
 
     <p class="doc-next">

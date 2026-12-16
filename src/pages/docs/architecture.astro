@@ -2,6 +2,29 @@
 import DocsLayout from "../../layouts/DocsLayout.astro";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+const nodeSpecs: Record<string, { label: string; spec: string }> = {
+  clients: {
+    label: "Clients · Vulpi Desktop, SolidJS + OpenTUI, veasel run",
+    spec: "Zero business logic in clients. Every surface consumes the same versioned loopback HTTP + SSE contract over 127.0.0.1.",
+  },
+  boundary: {
+    label: "Loopback Boundary · Bearer Auth + Host/Origin Checks",
+    spec: "Every API route except the unauthenticated health probe enforces bearer authentication, Host/Origin validation, and monotonic SSE event cursors.",
+  },
+  runtime: {
+    label: "V Core Runtime · Agent Loop, Repo Map, Compaction & Gate",
+    spec: "Single compiled V binary using strings.Builder hot paths and json2 serialization. Proposals freeze before workspace writes or shell execution.",
+  },
+  storage: {
+    label: "SQLite WAL · Durable Sessions & Monotonic Event Log",
+    spec: "State transitions and event rows commit inside one database transaction so reconnecting clients resume cleanly from Last-Event-ID.",
+  },
+  workspace: {
+    label: "Workspace · Snapshot-Checked Edits & OS Sandboxes",
+    spec: "Edits verify file state before atomic replacement; approved shell and MCP stdio processes run inside Bubblewrap, Seatbelt, or AppContainer+Job.",
+  },
+};
 ---
 
 <DocsLayout
@@ -16,40 +39,56 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>Versioned clients.</em>
     </h1>
     <p class="lede">
-      Veasel is server-first. A single V core runtime owns session state, SQLite
-      storage, event history, bounded workspace tools, and the provider loop.
-      Clients — the native <strong>Vulpi</strong> Desktop shell, the SolidJS +
-      OpenTUI terminal UI, and headless <code>veasel run</code> — stay behind
-      that loopback HTTP/SSE boundary.
+      Veasel is server-first. One compiled V runtime owns session state, SQLite
+      WAL storage, event cursors, bounded workspace tools, and the provider
+      loop. Native <strong>Vulpi</strong> Desktop, the{" "}
+      <strong>SolidJS + OpenTUI</strong> terminal client, and headless{" "}
+      <code>veasel run</code> all talk across that loopback HTTP/SSE boundary.
     </p>
 
     <div class="compatibility-banner">
       <span class="compatibility-mark" aria-hidden="true">
-        ◆
+        //
       </span>
       <div>
-        <strong>
-          Builder · SSE · json2 — performance without fake numbers
-        </strong>
+        <strong>Builder · SSE · json2 — measured facts only</strong>
         <p>
           Hot paths use <code>strings.Builder</code>, resumable events ride SSE
-          with monotonic IDs, and contracts decode through <code>json2</code>.
-          We publish process-startup microbenchmarks when measured — never
-          invented agent-quality scores or Harbor Index claims.
+          with monotonic IDs, and JSON contracts decode via <code>json2</code>.
+          Startup telemetry comes from real Linux measurements—never fabricated
+          leaderboard or Harbor Index claims.
         </p>
       </div>
     </div>
 
     <div
-      class="architecture-map"
-      role="img"
-      aria-label="Diagram: the native Vulpi Desktop shell, the Solid terminal client, and the headless CLI talk over loopback HTTP and SSE to the single V core runtime, which owns the agent loop, bounded tools and provider calls; sessions and events persist in SQLite, and workspace files change only through reviewed approvals"
+      class="architecture-map arch-interactive"
+      data-arch-diagram
+      data-active-node="runtime"
     >
+      <div
+        class="arch-toolbar"
+        role="group"
+        aria-label="Inspect architecture layer"
+      >
+        {Object.keys(nodeSpecs).map((id, idx) => (
+          <button
+            type="button"
+            class="arch-tab"
+            data-arch-btn={id}
+            aria-pressed={id === "runtime" ? "true" : "false"}
+          >
+            <span class="arch-tab-idx">0{idx + 1}</span>
+            <span>{id}</span>
+          </button>
+        ))}
+      </div>
+
       <svg
-        viewBox="0 0 760 340"
+        viewBox="0 0 772 332"
         width="100%"
-        role="presentation"
-        aria-hidden="true"
+        role="img"
+        aria-label="Interactive architecture diagram: Vulpi Desktop, SolidJS + OpenTUI, and headless veasel run connect over loopback HTTP and SSE to the V core runtime, which persists state in SQLite WAL and applies reviewed effects to workspace files"
       >
         <defs>
           <marker
@@ -60,226 +99,453 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
             refY="4"
             orient="auto"
           >
-            <path d="M0,0 L8,4 L0,8 z" fill="#ffe180"></path>
+            <path d="M0,1 L7,4 L0,7 z" class="arch-arrow-head"></path>
+          </marker>
+          <marker
+            id="arch-arrow-active"
+            markerWidth="8"
+            markerHeight="8"
+            refX="7"
+            refY="4"
+            orient="auto"
+          >
+            <path d="M0,1 L7,4 L0,7 z" class="arch-arrow-head-active"></path>
           </marker>
         </defs>
-        <!-- clients -->
-        <rect
-          x="10"
-          y="60"
-          width="150"
-          height="72"
-          rx="9"
-          fill="none"
-          stroke="#777990"
-        ></rect>
-        <text x="26" y="86" fill="#afe9c1" font-size="10" letter-spacing="1">
-          CLIENT
-        </text>
-        <text x="26" y="106" fill="#ffffff" font-size="14" font-weight="bold">
-          Solid + OpenTUI
-        </text>
-        <text x="26" y="122" fill="#c1c2d3" font-size="10">
-          terminal UI · Vulpi desktop
-        </text>
-        <rect
-          x="10"
-          y="208"
-          width="150"
-          height="72"
-          rx="9"
-          fill="none"
-          stroke="#777990"
-        ></rect>
-        <text x="26" y="234" fill="#afe9c1" font-size="10" letter-spacing="1">
-          CLIENT
-        </text>
-        <text x="26" y="254" fill="#ffffff" font-size="14" font-weight="bold">
-          veasel run
-        </text>
-        <text x="26" y="270" fill="#c1c2d3" font-size="10">
-          headless CLI
-        </text>
-        <!-- boundary -->
-        <rect
-          x="215"
-          y="120"
-          width="150"
-          height="100"
-          rx="9"
-          fill="none"
-          stroke="#ffe180"
-        ></rect>
-        <text x="231" y="146" fill="#afe9c1" font-size="10" letter-spacing="1">
-          BOUNDARY
-        </text>
-        <text x="231" y="166" fill="#ffffff" font-size="14" font-weight="bold">
-          HTTP · SSE
-        </text>
-        <text x="231" y="182" fill="#c1c2d3" font-size="10">
-          127.0.0.1 · versioned
-        </text>
-        <text x="231" y="198" fill="#c1c2d3" font-size="10">
-          events with cursors
-        </text>
-        <!-- runtime -->
-        <rect
-          x="420"
-          y="105"
-          width="160"
-          height="130"
-          rx="9"
-          fill="none"
-          stroke="#777990"
-        ></rect>
-        <text x="436" y="131" fill="#afe9c1" font-size="10" letter-spacing="1">
-          RUNTIME · V
-        </text>
-        <text x="436" y="151" fill="#ffffff" font-size="14" font-weight="bold">
-          Agent loop
-        </text>
-        <text x="436" y="169" fill="#c1c2d3" font-size="10">
-          bounded tools
-        </text>
-        <text x="436" y="185" fill="#c1c2d3" font-size="10">
-          provider calls
-        </text>
-        <text x="436" y="201" fill="#c1c2d3" font-size="10">
-          compaction · repo map
-        </text>
-        <text x="436" y="217" fill="#ffe180" font-size="10">
-          approval gate ◆
-        </text>
-        <!-- storage -->
-        <rect
-          x="620"
-          y="60"
-          width="130"
-          height="72"
-          rx="9"
-          fill="none"
-          stroke="#777990"
-        ></rect>
-        <text x="634" y="86" fill="#afe9c1" font-size="10" letter-spacing="1">
-          STATE
-        </text>
-        <text x="634" y="106" fill="#ffffff" font-size="13" font-weight="bold">
-          SQLite
-        </text>
-        <text x="634" y="122" fill="#c1c2d3" font-size="10">
-          sessions · events
-        </text>
-        <rect
-          x="620"
-          y="208"
-          width="130"
-          height="72"
-          rx="9"
-          fill="none"
-          stroke="#777990"
-        ></rect>
-        <text x="634" y="234" fill="#afe9c1" font-size="10" letter-spacing="1">
-          WORKSPACE
-        </text>
-        <text x="634" y="254" fill="#ffffff" font-size="13" font-weight="bold">
-          Your files
-        </text>
-        <text x="634" y="270" fill="#c1c2d3" font-size="10">
-          reviewed edits only
-        </text>
-        <!-- arrows -->
-        <line
-          x1="160"
-          y1="96"
-          x2="215"
-          y2="150"
-          stroke="#ffe180"
+
+        <!-- Signal wires -->
+        <path
+          d="M 164 94 L 204 148"
+          class="arch-wire"
+          data-wire-nodes="clients boundary"
           marker-end="url(#arch-arrow)"
-        ></line>
-        <line
-          x1="160"
-          y1="244"
-          x2="215"
-          y2="190"
-          stroke="#ffe180"
+        ></path>
+        <path
+          d="M 164 238 L 204 184"
+          class="arch-wire"
+          data-wire-nodes="clients boundary"
           marker-end="url(#arch-arrow)"
-        ></line>
-        <line
-          x1="365"
-          y1="170"
-          x2="420"
-          y2="170"
-          stroke="#ffe180"
+        ></path>
+        <path
+          d="M 378 166 L 418 166"
+          class="arch-wire"
+          data-wire-nodes="boundary runtime"
           marker-end="url(#arch-arrow)"
-        ></line>
-        <line
-          x1="580"
-          y1="130"
-          x2="620"
-          y2="100"
-          stroke="#ffe180"
+        ></path>
+        <path
+          d="M 580 126 L 614 98"
+          class="arch-wire"
+          data-wire-nodes="runtime storage"
           marker-end="url(#arch-arrow)"
-        ></line>
-        <line
-          x1="580"
-          y1="210"
-          x2="620"
-          y2="240"
-          stroke="#ffe180"
+        ></path>
+        <path
+          d="M 580 206 L 614 236"
+          class="arch-wire"
+          data-wire-nodes="runtime workspace"
           marker-end="url(#arch-arrow)"
-        ></line>
-        <text x="255" y="112" fill="#c1c2d3" font-size="10">
-          same API, no drift
-        </text>
-        <text x="596" y="160" fill="#ffe180" font-size="10">
-          ◆
-        </text>
+        ></path>
+
+        <!-- Nodes -->
+        <g class="arch-node-group" data-arch-node="clients">
+          <rect
+            x="12"
+            y="56"
+            width="152"
+            height="76"
+            rx="6"
+            class="arch-node"
+          ></rect>
+          <text x="26" y="80" class="arch-eyebrow">
+            CLIENT
+          </text>
+          <text x="26" y="101" class="arch-title">
+            Solid + OpenTUI
+          </text>
+          <text x="26" y="118" class="arch-sub">
+            TUI · Vulpi Desktop
+          </text>
+
+          <rect
+            x="12"
+            y="200"
+            width="152"
+            height="76"
+            rx="6"
+            class="arch-node"
+          ></rect>
+          <text x="26" y="224" class="arch-eyebrow">
+            CLIENT
+          </text>
+          <text x="26" y="245" class="arch-title">
+            veasel run
+          </text>
+          <text x="26" y="262" class="arch-sub">
+            headless CLI
+          </text>
+        </g>
+
+        <g class="arch-node-group" data-arch-node="boundary">
+          <rect
+            x="206"
+            y="112"
+            width="172"
+            height="108"
+            rx="6"
+            class="arch-node arch-node-boundary"
+          ></rect>
+          <text x="220" y="136" class="arch-eyebrow arch-eyebrow-amber">
+            BOUNDARY
+          </text>
+          <text x="220" y="158" class="arch-title">
+            HTTP · SSE
+          </text>
+          <text x="220" y="177" class="arch-sub">
+            127.0.0.1 · bearer auth
+          </text>
+          <text x="220" y="194" class="arch-sub">
+            cursor-resumable events
+          </text>
+          <text x="220" y="210" class="arch-sub">
+            same API, zero drift
+          </text>
+        </g>
+
+        <g class="arch-node-group" data-arch-node="runtime">
+          <rect
+            x="420"
+            y="96"
+            width="160"
+            height="140"
+            rx="6"
+            class="arch-node arch-node-core"
+          ></rect>
+          <text x="434" y="120" class="arch-eyebrow">
+            RUNTIME · V
+          </text>
+          <text x="434" y="142" class="arch-title">
+            Agent loop
+          </text>
+          <text x="434" y="162" class="arch-sub">
+            bounded tools
+          </text>
+          <text x="434" y="179" class="arch-sub">
+            provider adapters
+          </text>
+          <text x="434" y="196" class="arch-sub">
+            compaction · repo map
+          </text>
+          <text x="434" y="218" class="arch-eyebrow arch-eyebrow-amber">
+            approval gate
+          </text>
+        </g>
+
+        <g class="arch-node-group" data-arch-node="storage">
+          <rect
+            x="616"
+            y="56"
+            width="144"
+            height="76"
+            rx="6"
+            class="arch-node"
+          ></rect>
+          <text x="630" y="80" class="arch-eyebrow">
+            STATE
+          </text>
+          <text x="630" y="101" class="arch-title">
+            SQLite WAL
+          </text>
+          <text x="630" y="118" class="arch-sub">
+            sessions · events
+          </text>
+        </g>
+
+        <g class="arch-node-group" data-arch-node="workspace">
+          <rect
+            x="616"
+            y="200"
+            width="144"
+            height="76"
+            rx="6"
+            class="arch-node"
+          ></rect>
+          <text x="630" y="224" class="arch-eyebrow">
+            WORKSPACE
+          </text>
+          <text x="630" y="245" class="arch-title">
+            Your files
+          </text>
+          <text x="630" y="262" class="arch-sub">
+            reviewed effects only
+          </text>
+        </g>
       </svg>
+
+      <div class="arch-readout" aria-live="polite">
+        <strong data-arch-readout-title>{nodeSpecs.runtime.label}</strong>
+        <p data-arch-readout-body>{nodeSpecs.runtime.spec}</p>
+      </div>
     </div>
+
     <div class="doc-panel">
       <h2>State change first, event alongside it</h2>
       <p>
-        Session state and its creation event are written in one database
-        transaction. The event stream carries monotonically increasing IDs so a
-        client can reconnect from a cursor and recover what it missed.
+        Session mutations and their event records commit inside one SQLite
+        transaction. Monotonically increasing event IDs let any reconnecting
+        client catch up cleanly from its last cursor.
       </p>
     </div>
+
     <div class="doc-panel">
       <h2>Permission before effect</h2>
       <p>
-        The model can propose a bounded replacement for one text file. Veasel
-        saves its diff without touching the workspace. In the normal TUI flow,
-        the user opens that diff before a one-time approval can apply it;
-        application verifies the reviewed file snapshot and uses an atomic
-        replacement. Shell commands require a separate review of the exact
-        command, workspace directory, and timeout before a one-time approval.
-        Approved shell defaults to fail-closed Bubblewrap (Linux), Seatbelt
-        (macOS), or AppContainer+Job (Windows), with a missing backend refusing
-        execution. <code>VEASEL_SHELL_SANDBOX</code> defaults to{" "}
-        <code>require</code>; on macOS and Windows, unsandboxed execution
-        additionally requires explicit{" "}
-        <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>. The loopback API requires a
-        bearer token on every API route except the unauthenticated health
-        capability probe, with Host and Origin checks in force (same-user
-        processes remain within the local trust boundary). Interrupted file
-        writes and shell commands are not replayed automatically.
+        Proposed file edits save as bounded diffs without touching disk;
+        approved writes verify the reviewed file snapshot before atomic
+        replacement. Shell commands require separate inspection of the exact
+        command, working directory, and timeout, and default to fail-closed
+        Bubblewrap (Linux), Seatbelt (macOS), or AppContainer+Job (Windows)
+        containment (<code>VEASEL_SHELL_SANDBOX=require</code>; macOS/Windows
+        unsandboxed fallback also requires{" "}
+        <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>).
+      </p>
+      <p>
+        The loopback API requires a bearer token on every route except the
+        unauthenticated health probe, with <code>Host</code> and{" "}
+        <code>Origin</code> checks enforced. Interrupted writes or shell
+        executions are never replayed automatically.
       </p>
     </div>
+
     <div class="doc-panel">
       <h2>What stays out of marketing math</h2>
       <p>
-        Feature presence is not a task-resolution score. Cross-agent latency,
+        Shipping a feature is not a task-resolution score. Cross-agent latency,
         cost-per-solved-task, and Harbor Index / Terminal-Bench / SWE-bench
-        leaderboards are not claimed here. See{" "}
-        <a href={`${basePath}/benchmarks/`}>Benchmarks</a> for measured
-        process-startup artifacts only.
+        placements are never inferred. See{" "}
+        <a href={`${basePath}/benchmarks/`}>Benchmarks</a> for measured startup
+        and RSS artifacts.
       </p>
     </div>
-    <a
-      class="text-link"
-      href="https://github.com/veasel-labs/veasel/blob/main/docs/IMPLEMENTATION_PLAN.md"
-    >
-      Open the implementation plan <span aria-hidden="true">↗</span>
-    </a>
+
+    <p class="doc-next">
+      <a
+        class="text-link"
+        href="https://github.com/veasel-labs/veasel/blob/main/docs/IMPLEMENTATION_PLAN.md"
+      >
+        Open the implementation plan <span aria-hidden="true">↗</span>
+      </a>
+    </p>
   </section>
 </DocsLayout>
+
+<script define:vars={{ nodeSpecs }}>
+  const root = document.querySelector("[data-arch-diagram]");
+  if (root instanceof HTMLElement) {
+    const buttons = Array.from(root.querySelectorAll("[data-arch-btn]"));
+    const nodeGroups = Array.from(root.querySelectorAll("[data-arch-node]"));
+    const wires = Array.from(root.querySelectorAll("[data-wire-nodes]"));
+    const titleEl = root.querySelector("[data-arch-readout-title]");
+    const bodyEl = root.querySelector("[data-arch-readout-body]");
+
+    const selectNode = (id) => {
+      const spec = nodeSpecs[id];
+      if (!spec) return;
+      root.dataset.activeNode = id;
+      for (const btn of buttons) {
+        const active = btn.getAttribute("data-arch-btn") === id;
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+      for (const group of nodeGroups) {
+        group.classList.toggle(
+          "is-active",
+          group.getAttribute("data-arch-node") === id,
+        );
+      }
+      for (const wire of wires) {
+        const targets = (wire.getAttribute("data-wire-nodes") || "").split(" ");
+        const active = targets.includes(id);
+        wire.classList.toggle("is-active", active);
+        wire.setAttribute(
+          "marker-end",
+          active ? "url(#arch-arrow-active)" : "url(#arch-arrow)",
+        );
+      }
+      if (titleEl) titleEl.textContent = spec.label;
+      if (bodyEl) bodyEl.textContent = spec.spec;
+    };
+
+    for (const btn of buttons) {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-arch-btn");
+        if (id) selectNode(id);
+      });
+    }
+    for (const group of nodeGroups) {
+      group.addEventListener("click", () => {
+        const id = group.getAttribute("data-arch-node");
+        if (id) selectNode(id);
+      });
+    }
+
+    selectNode("runtime");
+  }
+</script>
+
+<style>
+  .arch-interactive {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .arch-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .arch-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 0 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    font: 600 0.68rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    transition:
+      border-color 0.14s var(--ease-studio),
+      color 0.14s var(--ease-studio),
+      background-color 0.14s var(--ease-studio);
+  }
+
+  .arch-tab:hover {
+    color: var(--ink);
+    border-color: var(--green-dark);
+  }
+
+  .arch-tab[aria-pressed="true"] {
+    border-color: var(--green-ink, #046243);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink, #046243);
+  }
+
+  :global(:root[data-theme="dark"]) .arch-tab[aria-pressed="true"] {
+    border-color: var(--green-dark);
+    color: var(--green-dark);
+  }
+
+  .arch-tab-idx {
+    color: var(--accent-amber);
+  }
+
+  .arch-node-group {
+    cursor: pointer;
+  }
+
+  .arch-node {
+    fill: var(--arch-node-bg);
+    stroke: var(--line-strong);
+    stroke-width: 1.2;
+    transition:
+      stroke 0.18s var(--ease-studio),
+      stroke-width 0.18s var(--ease-studio);
+  }
+
+  .arch-node-boundary {
+    stroke: var(--accent-amber-border);
+  }
+
+  .arch-node-core {
+    stroke: var(--accent-emerald-border);
+  }
+
+  .arch-node-group.is-active .arch-node {
+    stroke: var(--green-dark);
+    stroke-width: 2;
+  }
+
+  .arch-eyebrow {
+    fill: var(--green-dark);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .arch-eyebrow-amber {
+    fill: var(--accent-amber);
+  }
+
+  .arch-title {
+    fill: var(--ink);
+    font-family: var(--display);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .arch-sub {
+    fill: var(--muted);
+    font-family: var(--mono);
+    font-size: 9.5px;
+  }
+
+  .arch-wire {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 1.4;
+    transition: stroke 0.18s var(--ease-studio);
+  }
+
+  .arch-wire.is-active {
+    stroke: var(--accent-amber);
+    stroke-width: 2;
+    stroke-dasharray: 6 5;
+    animation: arch-pulse 1.4s linear infinite;
+  }
+
+  .arch-arrow-head {
+    fill: var(--line-strong);
+  }
+
+  .arch-arrow-head-active {
+    fill: var(--accent-amber);
+  }
+
+  .arch-readout {
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .arch-readout strong {
+    display: block;
+    color: var(--ink);
+    font: 600 0.82rem var(--mono);
+  }
+
+  .arch-readout p {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  @keyframes arch-pulse {
+    to {
+      stroke-dashoffset: -22;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .arch-wire.is-active {
+      animation: none;
+      stroke-dasharray: none;
+    }
+  }
+</style>

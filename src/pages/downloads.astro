@@ -6,6 +6,7 @@ import verifiedRelease from "../data/verified-release.json";
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const release = verifiedRelease.tag;
 const releaseUrl = verifiedRelease.release_url;
+const sourceCommit = verifiedRelease.source_commit;
 const desktopMetadata = verifiedRelease as typeof verifiedRelease & {
   immutable?: boolean;
   assets: Record<string, string>;
@@ -21,16 +22,19 @@ const hasVerifiedImmutableRelease = desktopMetadata.immutable === true;
 const fallbackAssets: Record<string, string> = desktopMetadata.assets;
 const assetUrl = (name: string) => fallbackAssets[name] ?? "#";
 const desktopPlatforms = desktopMetadata.desktop ?? {};
-const desktopLabels: Record<string, { name: string; arch: string }> = {
-  linux: { name: "Linux", arch: "x86_64" },
-  macos: { name: "macOS", arch: "Apple silicon" },
-  windows: { name: "Windows", arch: "x86_64" },
+const desktopLabels: Record<
+  string,
+  { code: string; name: string; arch: string }
+> = {
+  linux: { code: "LNX", name: "Linux", arch: "x86_64" },
+  macos: { code: "MAC", name: "macOS", arch: "Apple silicon" },
+  windows: { code: "WIN", name: "Windows", arch: "x86_64" },
 };
 const desktopAssetLabel = (name: string) => {
-  if (name.endsWith(".deb")) return "Debian / Ubuntu package";
+  if (name.endsWith(".deb")) return "Debian / Ubuntu (.deb)";
   if (name.endsWith(".AppImage")) return "AppImage";
-  if (name.endsWith(".dmg")) return "Disk image";
-  if (name.endsWith(".exe")) return "Windows installer";
+  if (name.endsWith(".dmg")) return "Disk image (.dmg)";
+  if (name.endsWith(".exe")) return "Windows installer (.exe)";
   return "Desktop installer";
 };
 
@@ -48,150 +52,178 @@ const windowsVerifyCommand =
 
 <SiteLayout
   title="Downloads"
-  description="Download the Veasel Code preview for Linux, macOS, or Windows, and verify the archive before running it."
+  description="Download Veasel Code for Linux, macOS, or Windows, and verify the archive against SHA256SUMS before running it."
 >
-  <section class="downloads-shell">
-    <div class="download-hero">
+  <section class="band-canvas section-pad">
+    <div class="wrap-wide download-hero">
       <div class="hero-copy">
-        <p class="download-kicker">
-          <span aria-hidden="true">●</span>
+        <p class="kicker">
           {hasVerifiedImmutableRelease
-            ? "VERIFIED IMMUTABLE PRERELEASE"
+            ? "VERIFIED IMMUTABLE RELEASE"
             : "DOWNLOADS PAUSED / NO IMMUTABLE RELEASE"}
         </p>
         <h1>
           Install the standard.
           <br />
-          <em>Verify the archive.</em>
+          <em>Verify every binary.</em>
         </h1>
-        <p class="download-lede">
-          Choose Veasel Desktop for Focus and the optional World, or Veasel
-          Terminal for keyboard-first coding. Both are interfaces to Veasel
-          Code's local coding runtime. This page links only installers and
-          archives recorded by the verified next release; each platform's
-          signing status is shown beside its download.
+        <p class="lede">
+          Choose <strong>Veasel Desktop</strong> for Focus, Code IDE, Mission
+          Control, and the 4-room World, or <strong>Veasel Terminal</strong> for
+          the SolidJS + OpenTUI client and headless CLI. Every link below comes
+          from the immutable release manifest; signing status sits beside each
+          installer.
         </p>
-        <div class="release-meta">
-          <span class="release-pill">
-            <span aria-hidden="true">✳</span>
-            {hasVerifiedImmutableRelease ? (
-              <span data-release-tag>{release}</span>
-            ) : (
-              <span>Waiting for an immutable release</span>
-            )}
-          </span>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#desktop-installers">
+            Veasel Desktop <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button button-secondary" href="#terminal-downloads">
+            Veasel Terminal <span aria-hidden="true">↓</span>
+          </a>
           {hasVerifiedImmutableRelease && (
-            <a href={releaseUrl}>
-              Release notes <span aria-hidden="true">↗</span>
+            <a class="text-link" href={releaseUrl}>
+              Release {release} <span aria-hidden="true">↗</span>
             </a>
           )}
-          <span>
-            {hasVerifiedImmutableRelease
-              ? "Desktop + Terminal · Linux · macOS · Windows"
-              : "Download links stay hidden until the release passes immutability and digest checks."}
-          </span>
         </div>
       </div>
-      <div
-        class="release-art"
-        role="img"
-        aria-label="Veasel Code next channel release badge"
+
+      <aside
+        class="studio-frame ledger-panel"
+        aria-label="Release verification ledger"
       >
-        <div class="art-orbit orbit-one"></div>
-        <div class="art-orbit orbit-two"></div>
-        <div class="art-sticker">
-          <span class="sticker-top">VEASEL CODE</span>
-          <strong>NEXT</strong>
-          <span class="sticker-bottom">
-            {hasVerifiedImmutableRelease
-              ? "VERIFIED · " + release
-              : "AWAITING VERIFIED RELEASE"}
+        <div class="studio-frame-bar">
+          <span>RELEASE VERIFICATION LEDGER</span>
+          <span
+            class="ledger-state"
+            data-verified={hasVerifiedImmutableRelease ? "true" : "false"}
+          >
+            {hasVerifiedImmutableRelease ? "IMMUTABLE · PASS" : "HELD"}
           </span>
         </div>
-        <span class="art-spark spark-a" aria-hidden="true">
-          ✳
-        </span>
-        <span class="art-spark spark-b" aria-hidden="true">
-          ✦
-        </span>
-        <span class="art-chip chip-a">V / NATIVE</span>
-        <span class="art-chip chip-b">LOCAL FIRST</span>
+        <div class="ledger-body">
+          <div class="studio-ledger">
+            <div class="studio-ledger-row ledger-kv">
+              <span class="ledger-key">TAG</span>
+              <strong class="ledger-val" data-release-tag>
+                {hasVerifiedImmutableRelease
+                  ? release
+                  : "Awaiting immutable release"}
+              </strong>
+              <span class="ledger-note">next channel</span>
+            </div>
+            <div class="studio-ledger-row ledger-kv">
+              <span class="ledger-key">SOURCE_COMMIT</span>
+              <code class="ledger-val ledger-sha">
+                {sourceCommit.slice(0, 12)}
+              </code>
+              <span class="ledger-note">40-char git SHA</span>
+            </div>
+            <div class="studio-ledger-row ledger-kv">
+              <span class="ledger-key">IMMUTABLE</span>
+              <strong class="ledger-val">
+                {hasVerifiedImmutableRelease ? "true" : "false"}
+              </strong>
+              <span class="ledger-note">GitHub digest lock</span>
+            </div>
+            <div class="studio-ledger-row ledger-kv">
+              <span class="ledger-key">TARGETS</span>
+              <span class="ledger-val">Linux x64 · macOS arm64 · Win x64</span>
+              <span class="ledger-note">Desktop + CLI</span>
+            </div>
+          </div>
+          {hasVerifiedImmutableRelease && (
+            <div class="ledger-links">
+              <a
+                class="text-link"
+                href={assetUrl("SHA256SUMS")}
+                data-release-asset="SHA256SUMS"
+              >
+                SHA256SUMS <span aria-hidden="true">↗</span>
+              </a>
+              <a
+                class="text-link"
+                href={assetUrl("release.json")}
+                data-release-asset="release.json"
+              >
+                release.json <span aria-hidden="true">↗</span>
+              </a>
+              <a class="text-link" href={releaseUrl}>
+                GitHub tag <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          )}
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="surface-title">
+    <div class="wrap-wide">
+      <div class="surface-head">
+        <p class="kicker">01 / TWO SURFACES · ONE LOCAL RUNTIME</p>
+        <h2 id="surface-title">Pick your primary interface.</h2>
+      </div>
+      <div class="studio-matrix surface-matrix">
+        <article class="surface-cell">
+          <span class="surface-code">SURFACE 01 · GUI</span>
+          <h3>Veasel Desktop</h3>
+          <p>
+            Native <strong>Vulpi</strong> shell over the V core daemon. Includes
+            Projects, Focus, Code IDE, Mission Control, Studios, People, and the
+            optional 4-room HD-2D World.
+          </p>
+          <a href="#desktop-installers" class="text-link">
+            Jump to Desktop installers <span aria-hidden="true">↓</span>
+          </a>
+        </article>
+        <article class="surface-cell">
+          <span class="surface-code">SURFACE 02 · CLI / TUI</span>
+          <h3>Veasel Terminal</h3>
+          <p>
+            Run <code>veasel</code> for the SolidJS + OpenTUI client,{" "}
+            <code>veasel run</code> for headless automation, or{" "}
+            <code>veasel serve</code> for the loopback API alone.
+          </p>
+          <a href="#terminal-downloads" class="text-link">
+            Jump to Terminal downloads <span aria-hidden="true">↓</span>
+          </a>
+        </article>
       </div>
     </div>
+  </section>
 
-    <section class="surface-chooser" aria-labelledby="surface-title">
-      <div class="surface-intro">
-        <p class="section-index">ONE PRODUCT / TWO WAYS TO WORK</p>
-        <h2 id="surface-title">Start where you like.</h2>
-        <p>
-          Focus and World live in Veasel Desktop. Veasel Terminal brings the
-          product to your shell. Both connect to Veasel's local runtime and
-          approval model.
-        </p>
-      </div>
-      <div class="surface-grid">
-        <article class="surface-card desktop-surface">
-          <div class="surface-glyph" aria-hidden="true">
-            ▱
-          </div>
-          <p class="surface-label">VEASEL DESKTOP</p>
-          <h3>Focus, with the World nearby.</h3>
-          <p>
-            Start and review coding sessions in Focus. Open World when you want
-            a visual map of real projects and running sessions.
-          </p>
-          <a href="#desktop-installers" class="surface-link">
-            Desktop installers <span aria-hidden="true">↓</span>
-          </a>
-        </article>
-        <article class="surface-card terminal-surface">
-          <div class="surface-glyph" aria-hidden="true">
-            ›_
-          </div>
-          <p class="surface-label">VEASEL TERMINAL</p>
-          <h3>Keep your hands on the keys.</h3>
-          <p>
-            Launch <code>veasel</code> for the terminal client or{" "}
-            <code>veasel serve</code> to run the local API without opening the
-            interface.
-          </p>
-          <a href="#terminal-downloads" class="surface-link">
-            Terminal downloads <span aria-hidden="true">↓</span>
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <section
-      id="desktop-installers"
-      class="desktop-installer-section"
-      aria-labelledby="desktop-title"
-    >
-      <div class="download-section-heading">
+  <section
+    id="desktop-installers"
+    class="band-canvas section-pad anchor-section"
+    aria-labelledby="desktop-title"
+  >
+    <div class="wrap-wide">
+      <div class="section-header-split">
         <div>
-          <p class="section-index">DESKTOP / FOCUS + OPTIONAL WORLD</p>
+          <p class="kicker">02 / DESKTOP INSTALLERS</p>
           <h2 id="desktop-title">Install Veasel Desktop.</h2>
         </div>
-        <p>
-          These installers are separate from the terminal archives and package
-          manager builds.
+        <p class="section-lede">
+          Separate from Terminal archives and package-manager builds. Every
+          installer connects to the same local V daemon and review gates.
         </p>
       </div>
+
       {hasVerifiedImmutableRelease &&
       Object.entries(desktopPlatforms).length > 0 ? (
-        <div class="desktop-platform-grid">
+        <div class="studio-matrix desktop-matrix">
           {Object.entries(desktopPlatforms).map(([platform, metadata]) => {
             const label = desktopLabels[platform];
             if (!label) return null;
             return (
-              <article
-                class={"desktop-platform-card " + platform + "-desktop-card"}
-              >
-                <p class="platform-label">
-                  {platform.toUpperCase()} / {label.arch.toUpperCase()}
-                </p>
+              <article class="platform-cell">
+                <div class="platform-meta">
+                  <span class="platform-code">{label.code}</span>
+                  <span class="platform-arch">{label.arch}</span>
+                </div>
                 <h3>{label.name}</h3>
-                <p class="platform-detail">Veasel Desktop · {label.arch}</p>
                 <div class="desktop-asset-list">
                   {metadata.assets.map((name) => (
                     <a class="desktop-download" href={assetUrl(name)}>
@@ -216,54 +248,50 @@ const windowsVerifyCommand =
           })}
         </div>
       ) : (
-        <p class="no-desktop-assets">
+        <p class="paused-note">
           {hasVerifiedImmutableRelease
-            ? "Desktop installers are not listed in this verified release. No missing platform is filled in with a guessed link."
-            : "The pinned release is not immutable, so its installer links are withheld. The next verified release will appear here after its manifest and checksums pass."}
+            ? "Desktop installers are not listed in this verified release. Missing platforms are never guessed."
+            : "The pinned release is not immutable, so installer links are withheld until the next manifest and checksums pass."}
         </p>
       )}
-    </section>
+    </div>
+  </section>
 
-    <section
-      id="terminal-downloads"
-      class="package-panel"
-      aria-labelledby="package-title"
-    >
+  <section
+    id="terminal-downloads"
+    class="band-alt section-pad anchor-section"
+    aria-labelledby="package-title"
+  >
+    <div class="wrap-wide package-split">
       <div>
-        <p class="section-index">TERMINAL / PACKAGE MANAGERS</p>
+        <p class="kicker">03 / TERMINAL PACKAGE MANAGERS</p>
         <h2 id="package-title">Install in one line.</h2>
-        <p>
+        <p class="section-lede">
           Homebrew and the AUR package install Veasel Terminal (CLI/TUI), not
-          the graphical Desktop app. You can also launch the terminal client via
-          the cross-platform <code>npm</code> CLI wrapper (
-          <code>veasel-code</code>).
+          the graphical Desktop app. Cross-platform users can also invoke the{" "}
+          <code>npm</code> CLI wrapper (<code>veasel-code</code>).
         </p>
-        <aside class="callout" style="margin-top: 16px">
+        <aside class="callout">
           {hasVerifiedImmutableRelease ? (
             <>
-              <strong>Terminal builds for {release}.</strong> The Homebrew cask
-              and AUR <code>veasel-code-bin</code> provide the command-line
-              client, not Desktop. This page does not construct links for assets
-              absent from verified release metadata.
+              <strong>Terminal builds for {release}.</strong> Homebrew and AUR{" "}
+              <code>veasel-code-bin</code> ship the command-line client only.
+              Links are generated strictly from verified release metadata.
             </>
           ) : (
             <>
               <strong>Package links are paused.</strong> The pinned release is
-              mutable and no longer qualifies for the immutable download
-              channel. The package repositories will be refreshed from the next
-              verified release.
+              mutable and does not qualify for the immutable channel.
             </>
           )}
         </aside>
       </div>
+
       {hasVerifiedImmutableRelease ? (
         <div class="package-commands">
-          <div class="terminal-card">
-            <div class="terminal-title">
-              <span>
-                <span aria-hidden="true">›</span> TERMINAL / HOMEBREW / MACOS
-                APPLE SILICON
-              </span>
+          <div class="studio-frame terminal-frame">
+            <div class="studio-frame-bar">
+              <span>TERMINAL · HOMEBREW · MACOS APPLE SILICON</span>
               <CopyButton
                 text={brewCommand}
                 label="Copy Homebrew install command"
@@ -271,22 +299,16 @@ const windowsVerifyCommand =
             </div>
             <pre><code>{brewCommand}</code></pre>
           </div>
-          <div class="terminal-card">
-            <div class="terminal-title">
-              <span>
-                <span aria-hidden="true">›</span> TERMINAL / AUR / ARCH LINUX
-                X86_64
-              </span>
+          <div class="studio-frame terminal-frame">
+            <div class="studio-frame-bar">
+              <span>TERMINAL · AUR · ARCH LINUX X86_64</span>
               <CopyButton text={aurCommand} label="Copy AUR install command" />
             </div>
             <pre><code>{aurCommand}</code></pre>
           </div>
-          <div class="terminal-card">
-            <div class="terminal-title">
-              <span>
-                <span aria-hidden="true">›</span> TERMINAL / NPM CLI WRAPPER /
-                CROSS-PLATFORM
-              </span>
+          <div class="studio-frame terminal-frame">
+            <div class="studio-frame-bar">
+              <span>TERMINAL · NPM CLI WRAPPER · CROSS-PLATFORM</span>
               <CopyButton
                 text={npmCommand}
                 label="Copy npm CLI wrapper command"
@@ -296,145 +318,148 @@ const windowsVerifyCommand =
           </div>
         </div>
       ) : (
-        <p class="no-desktop-assets">
-          Homebrew and AUR commands will return when their exact package
-          versions point to the verified immutable release.
+        <p class="paused-note">
+          Homebrew and AUR commands return once their package revisions match an
+          immutable verified release.
         </p>
       )}
-    </section>
+    </div>
+  </section>
 
-    <div
-      id="terminal-archives"
-      class="download-section-heading terminal-archive-heading"
-    >
-      <div>
-        <p class="section-index">TERMINAL / ARCHIVES</p>
-        <h2>Get the CLI and TUI.</h2>
+  <section
+    id="terminal-archives"
+    class="band-canvas section-pad anchor-section"
+    aria-labelledby="archive-title"
+  >
+    <div class="wrap-wide">
+      <div class="section-header-split">
+        <div>
+          <p class="kicker">04 / TERMINAL ARCHIVES</p>
+          <h2 id="archive-title">Standalone CLI + TUI archives.</h2>
+        </div>
+        <p class="section-lede">
+          Each archive bundles the V backend and standalone{" "}
+          <code>veasel-tui</code> client—no V compiler or Bun runtime required.
+        </p>
       </div>
-      <p>Each archive includes the Veasel backend and terminal client.</p>
-    </div>
 
-    <div class="platform-grid">
-      <article class="platform-card linux-card">
-        <div class="platform-icon" aria-hidden="true">
-          ⌘
-        </div>
-        <p class="platform-label">LINUX / X86_64</p>
-        <h3>Linux</h3>
-        <p class="platform-detail">64-bit · GNU/Linux · tar.gz</p>
-        {hasVerifiedImmutableRelease ? (
-          <a
-            class="platform-download"
-            href={assetUrl("veasel-Linux.tar.gz")}
-            aria-label="Download the Linux x86_64 terminal build"
-          >
-            Download terminal archive <span aria-hidden="true">↓</span>
-          </a>
-        ) : (
-          <span class="platform-download unavailable-download">
-            Waiting for immutable release
-          </span>
-        )}
-        <p class="platform-footnote">
-          SQLite development library required to build from source; bundled
-          binary is ready to run.
-        </p>
-      </article>
-      <article class="platform-card mac-card">
-        <div class="platform-icon" aria-hidden="true">
-          ◉
-        </div>
-        <p class="platform-label">MACOS / APPLE SILICON</p>
-        <h3>macOS</h3>
-        <p class="platform-detail">ARM64 · macOS · tar.gz</p>
-        {hasVerifiedImmutableRelease ? (
-          <a
-            class="platform-download"
-            href={assetUrl("veasel-macOS.tar.gz")}
-            aria-label="Download the macOS Apple Silicon terminal build"
-          >
-            Download terminal archive <span aria-hidden="true">↓</span>
-          </a>
-        ) : (
-          <span class="platform-download unavailable-download">
-            Waiting for immutable release
-          </span>
-        )}
-        <p class="platform-footnote">
-          Apple Silicon build. This preview is not signed or notarized.
-        </p>
-      </article>
-      <article class="platform-card windows-card">
-        <div class="platform-icon" aria-hidden="true">
-          ▦
-        </div>
-        <p class="platform-label">WINDOWS / X86_64</p>
-        <h3>Windows</h3>
-        <p class="platform-detail">64-bit · Windows · zip</p>
-        {hasVerifiedImmutableRelease ? (
-          <a
-            class="platform-download"
-            href={assetUrl("veasel-Windows.zip")}
-            aria-label="Download the Windows x86_64 terminal build"
-          >
-            Download terminal archive <span aria-hidden="true">↓</span>
-          </a>
-        ) : (
-          <span class="platform-download unavailable-download">
-            Waiting for immutable release
-          </span>
-        )}
-        <p class="platform-footnote">
-          Extract the ZIP, then run <code>veasel.exe --help</code> in
-          PowerShell.
-        </p>
-      </article>
-    </div>
-
-    {hasVerifiedImmutableRelease && (
-      <section class="verify-panel" aria-labelledby="verify-title">
-        <div class="verify-copy">
-          <p class="section-index">02 / CHECK YOUR DOWNLOAD</p>
-          <h2 id="verify-title">A tiny checksum check.</h2>
-          <p>
-            Download the checksum file beside your archive. Match its filename
-            to the one you chose, then compare the SHA-256 digest before
-            extracting.
-          </p>
-          <a
-            class="manifest-link"
-            href={assetUrl("SHA256SUMS")}
-            data-release-asset="SHA256SUMS"
-          >
-            Get SHA256SUMS <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            class="manifest-link"
-            href={assetUrl("release.json")}
-            data-release-asset="release.json"
-          >
-            View release manifest <span aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <div class="terminal-card">
-          <div class="terminal-title">
-            <span>
-              <span aria-hidden="true">● ● ●</span> VERIFY / UNIX
+      <div class="studio-matrix archive-matrix">
+        <article class="platform-cell">
+          <div class="platform-meta">
+            <span class="platform-code">LNX</span>
+            <span class="platform-arch">x86_64 · tar.gz</span>
+          </div>
+          <h3>Linux</h3>
+          {hasVerifiedImmutableRelease ? (
+            <a
+              class="button button-primary archive-btn"
+              href={assetUrl("veasel-Linux.tar.gz")}
+              aria-label="Download the Linux x86_64 terminal build"
+            >
+              Download Linux archive <span aria-hidden="true">↓</span>
+            </a>
+          ) : (
+            <span class="archive-unavailable">
+              Waiting for immutable release
             </span>
+          )}
+          <p class="platform-footnote">
+            Ready to run. SQLite dev headers are needed only if building from
+            source.
+          </p>
+        </article>
+
+        <article class="platform-cell">
+          <div class="platform-meta">
+            <span class="platform-code">MAC</span>
+            <span class="platform-arch">arm64 · tar.gz</span>
+          </div>
+          <h3>macOS</h3>
+          {hasVerifiedImmutableRelease ? (
+            <a
+              class="button button-primary archive-btn"
+              href={assetUrl("veasel-macOS.tar.gz")}
+              aria-label="Download the macOS Apple Silicon terminal build"
+            >
+              Download macOS archive <span aria-hidden="true">↓</span>
+            </a>
+          ) : (
+            <span class="archive-unavailable">
+              Waiting for immutable release
+            </span>
+          )}
+          <p class="platform-footnote">
+            Apple Silicon build. Preview binaries are not signed or notarized.
+          </p>
+        </article>
+
+        <article class="platform-cell">
+          <div class="platform-meta">
+            <span class="platform-code">WIN</span>
+            <span class="platform-arch">x86_64 · zip</span>
+          </div>
+          <h3>Windows</h3>
+          {hasVerifiedImmutableRelease ? (
+            <a
+              class="button button-primary archive-btn"
+              href={assetUrl("veasel-Windows.zip")}
+              aria-label="Download the Windows x86_64 terminal build"
+            >
+              Download Windows archive <span aria-hidden="true">↓</span>
+            </a>
+          ) : (
+            <span class="archive-unavailable">
+              Waiting for immutable release
+            </span>
+          )}
+          <p class="platform-footnote">
+            Extract the archive, then run <code>veasel.exe --help</code> in
+            PowerShell.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  {hasVerifiedImmutableRelease && (
+    <section class="band-tint section-pad" aria-labelledby="verify-title">
+      <div class="wrap-wide verify-split">
+        <div>
+          <p class="kicker">05 / SHA-256 VERIFICATION</p>
+          <h2 id="verify-title">Verify before extracting.</h2>
+          <p class="section-lede">
+            Download <code>SHA256SUMS</code> into the same directory as your
+            archive or installer and verify the digest locally.
+          </p>
+          <div class="verify-links">
+            <a
+              class="text-link"
+              href={assetUrl("SHA256SUMS")}
+              data-release-asset="SHA256SUMS"
+            >
+              Get SHA256SUMS <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              class="text-link"
+              href={assetUrl("release.json")}
+              data-release-asset="release.json"
+            >
+              View release.json <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="studio-frame terminal-frame">
+          <div class="studio-frame-bar">
+            <span>VERIFY · UNIX (LINUX / MACOS)</span>
             <CopyButton
               text={unixVerifyCommand}
               label="Copy Unix SHA-256 verification commands"
             />
           </div>
-          <pre><code># run from the folder with both files
-grep '  veasel-Linux.tar.gz$' SHA256SUMS | sha256sum --check
-
-# macOS uses shasum
-grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
-          <div class="terminal-title windows-title">
-            <span>
-              <span aria-hidden="true">›</span> VERIFY / WINDOWS POWERSHELL
-            </span>
+          <pre><code>{unixVerifyCommand}</code></pre>
+          <div class="studio-frame-bar frame-bar-mid">
+            <span>VERIFY · WINDOWS POWERSHELL</span>
             <CopyButton
               text={windowsVerifyCommand}
               label="Copy Windows PowerShell SHA-256 verification command"
@@ -442,867 +467,460 @@ grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check</code></pre>
           </div>
           <pre><code>{windowsVerifyCommand}</code></pre>
         </div>
-      </section>
-    )}
-
-    <section class="first-run">
-      <div class="first-run-mark" aria-hidden="true">
-        ↗
-      </div>
-      <div>
-        <p class="section-index">03 / TAKE YOUR FIRST STEP</p>
-        <h2>Unpack. Then say hello.</h2>
-        <p>
-          Extract the archive, add its folder to your <code>PATH</code>, and run
-          Veasel from any project directory. The archive includes a standalone
-          terminal client, so neither Bun nor a V compiler is needed.
-        </p>
-      </div>
-      <div class="command-card">
-        <code>veasel</code>
-        <span>server + terminal client</span>
-        <code>veasel serve</code>
-        <span>API server only</span>
       </div>
     </section>
+  )}
 
-    <section class="honest-note">
-      <div class="note-mark" aria-hidden="true">
-        i
-      </div>
+  <section class="band-canvas section-pad" aria-labelledby="boundary-title">
+    <div class="wrap-wide boundary-split">
       <div>
-        <p class="section-index">A PREVIEW, WITH THE EDGES SHOWN</p>
-        <h2>What works today.</h2>
+        <p class="kicker">06 / FIRST RUN &amp; PREVIEW BOUNDARIES</p>
+        <h2 id="boundary-title">Unpack, verify, and stay inside the rules.</h2>
+        <div class="first-run-cmds">
+          <div class="studio-ledger">
+            <div class="studio-ledger-row cmd-row">
+              <code>veasel</code>
+              <span>Starts or reuses the V daemon and opens the TUI</span>
+            </div>
+            <div class="studio-ledger-row cmd-row">
+              <code>veasel serve</code>
+              <span>Runs the loopback HTTP/SSE daemon alone</span>
+            </div>
+            <div class="studio-ledger-row cmd-row">
+              <code>veasel run --prompt "…" --workspace .</code>
+              <span>Executes a single headless turn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="boundary-prose">
+        <h3>What works today</h3>
         <p>
-          This preview stores sessions locally and streams responses through
-          supported provider adapters. It can inspect the selected workspace and
-          propose bounded, single-file edits; open each saved diff and
-          explicitly approve it before Veasel writes. Proposed shell commands
-          also need exact review of the command, working directory, and timeout.
-          Approved commands default to fail-closed platform sandboxes
-          (Bubblewrap, Seatbelt, or Windows AppContainer+Job); missing backends
-          refuse execution, and unsandboxed execution on macOS/Windows requires
-          explicit <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>. The loopback
-          backend requires a bearer token on every API route except the
-          unauthenticated health probe, with Host and Origin checks in force
-          (same-user processes remain within the local trust boundary). Prompts,
-          requested excerpts, and tool results go to your provider. Agent
-          Plugins support is experimental and does not claim full v1.0.0
-          compatibility.
+          Sessions persist locally in SQLite and stream through supported
+          provider adapters. Edits are bounded, single-file diffs that require
+          explicit inspection and approval before Veasel writes. Proposed shell
+          commands require review of the exact command, working directory, and
+          timeout, and default to fail-closed platform sandboxes (Bubblewrap,
+          Seatbelt, or Windows AppContainer+Job); missing backends refuse
+          execution, and unsandboxed execution on macOS/Windows requires{" "}
+          <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>.
         </p>
-        <div class="note-links">
-          <a href={`${basePath}/docs/quickstart/`}>
+        <p>
+          The loopback backend requires a bearer token on every route except the
+          unauthenticated health probe, with <code>Host</code> and{" "}
+          <code>Origin</code> checks enforced. Prompts, requested excerpts, and
+          tool outputs go to your configured provider. Local Agent Plugins are
+          ready; a remote marketplace is not claimed.
+        </p>
+        <div class="boundary-links">
+          <a class="text-link" href={`${basePath}/docs/quickstart/`}>
             Quickstart <span aria-hidden="true">→</span>
           </a>
-          <a href={`${basePath}/docs/providers/`}>
-            Provider setup <span aria-hidden="true">→</span>
+          <a class="text-link" href={`${basePath}/docs/providers/`}>
+            Providers <span aria-hidden="true">→</span>
           </a>
-          <a href={`${basePath}/docs/plugins/`}>
-            Agent Plugins roadmap <span aria-hidden="true">→</span>
+          <a class="text-link" href={`${basePath}/docs/plugins/`}>
+            Plugins ledger <span aria-hidden="true">→</span>
           </a>
-          <a href={`${basePath}/docs/security/`}>
-            Security notes <span aria-hidden="true">→</span>
+          <a class="text-link" href={`${basePath}/docs/security/`}>
+            Security model <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
-    </section>
-    <p class="release-footer">
-      {hasVerifiedImmutableRelease
-        ? "Checksums help detect damaged downloads. Installers show their signing status above."
-        : "The previous release pin is mutable, so download links remain paused until the next immutable release is verified."}
-      {hasVerifiedImmutableRelease && (
-        <>
-          {" "}
-          <a href={releaseUrl}>
-            See every asset and the source commit{" "}
-            <span aria-hidden="true">↗</span>
-          </a>
-          .
-        </>
-      )}
-    </p>
+    </div>
   </section>
 </SiteLayout>
+
 <style>
-  .downloads-shell {
-    width: min(1360px, 100%);
-    margin: auto;
-    padding: 64px clamp(1.25rem, 3vw, 3rem) 90px;
-  }
   .download-hero {
-    min-height: 425px;
     display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    align-items: center;
-    gap: 4%;
-    padding-bottom: 62px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
   }
-  .download-kicker,
-  .section-index {
-    margin: 0;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 5px 12px;
-    border-radius: 999px;
-    border: 1px solid var(--hearth-hairline);
-    background: var(--accent-amber-soft);
-    color: var(--accent-amber);
-    font: 600 0.66rem var(--mono);
-    letter-spacing: 0.11em;
-  }
-  .platform-label {
-    margin: 0;
-    color: var(--accent-amber);
-    font: 600 0.64rem var(--mono);
-    letter-spacing: 0.11em;
-  }
-  .download-kicker span {
-    color: var(--accent-emerald);
-    font-size: 0.72rem;
-    margin-right: 2px;
-  }
+
   .hero-copy h1 {
-    margin: 25px 0 21px;
-    font: 600 clamp(3.6rem, 7.4vw, 6.45rem) / 0.96 var(--display);
-    letter-spacing: -0.06em;
+    margin: 14px 0 18px;
+    font: 700 clamp(2.5rem, 4.8vw, 4.25rem) / 1 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--ink);
   }
+
   .hero-copy h1 em {
     color: var(--green-dark);
     font-style: normal;
   }
-  .download-lede {
-    max-width: 590px;
-    color: var(--muted);
-    font-size: 1.03rem;
-    line-height: 1.8;
-  }
-  .release-meta {
-    margin-top: 28px;
+
+  .hero-actions {
+    margin-top: 26px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 17px;
-    color: var(--muted);
-    font: 0.68rem var(--mono);
+    gap: 12px 16px;
   }
-  .release-meta a {
-    color: var(--ink);
-    text-underline-offset: 3px;
+
+  .hero-actions .button + .button,
+  .hero-actions .button + .text-link {
+    margin-inline-start: 0;
   }
-  .release-pill {
-    padding: 8px 12px;
-    border-radius: 99px;
-    background: var(--mint);
-    color: var(--green-dark);
-    font-weight: 500;
-  }
-  .release-pill span {
-    margin-right: 5px;
-  }
-  .release-art {
-    min-height: 360px;
-    position: relative;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-  }
-  .art-orbit {
-    position: absolute;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    transform: rotate(-19deg);
-  }
-  .orbit-one {
-    width: 330px;
-    height: 240px;
-  }
-  .orbit-two {
-    width: 260px;
-    height: 350px;
-    transform: rotate(36deg);
-  }
-  .art-sticker {
-    z-index: 1;
-    width: 240px;
-    height: 240px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    background: var(--yellow);
-    border: 2px solid var(--ink);
-    border-radius: 49% 51% 46% 54% / 51% 43% 57% 49%;
-    color: #202238;
-    box-shadow: 8px 9px 0 var(--ink);
-    transform: rotate(-7deg);
-  }
-  .sticker-top,
-  .sticker-bottom {
-    font: 500 0.58rem var(--mono);
-    letter-spacing: 0.13em;
-  }
-  .art-sticker strong {
-    font: 700 4.3rem / 0.95 var(--display);
-    letter-spacing: -0.07em;
-  }
-  .art-spark {
-    position: absolute;
-    z-index: 2;
-    color: var(--green);
-    font-size: 2.1rem;
-  }
-  .spark-a {
-    top: 46px;
-    right: 16%;
-  }
-  .spark-b {
-    bottom: 49px;
-    left: 11%;
-    color: var(--coral);
-  }
-  .art-chip {
-    position: absolute;
-    padding: 8px 11px;
-    border: 1px solid var(--line);
-    border-radius: 5px;
+
+  .ledger-panel {
     background: var(--surface);
-    font: 0.55rem var(--mono);
+  }
+
+  .ledger-state {
+    color: var(--green-dark);
+  }
+
+  .ledger-state[data-verified="false"] {
+    color: var(--accent-amber);
+  }
+
+  .ledger-body {
+    padding: 16px 18px;
+  }
+
+  .ledger-kv {
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    padding: 11px 2px;
+    font-size: 0.78rem;
+  }
+
+  .ledger-key {
+    color: var(--ink-subtle);
+    font: 600 0.66rem var(--mono);
     letter-spacing: 0.08em;
   }
-  .chip-a {
-    top: 60px;
-    left: 10%;
-    transform: rotate(-8deg);
+
+  .ledger-val {
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    overflow-wrap: anywhere;
   }
-  .chip-b {
-    bottom: 59px;
-    right: 8%;
-    transform: rotate(6deg);
+
+  .ledger-sha {
+    color: var(--green-dark);
   }
-  .download-section-heading {
+
+  .ledger-note {
+    color: var(--muted);
+    font: 500 0.68rem var(--mono);
+    white-space: nowrap;
+  }
+
+  .ledger-links {
+    margin-top: 14px;
     display: flex;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+  }
+
+  .ledger-links .text-link {
+    margin-inline-start: 0;
+    font-size: 0.76rem;
+  }
+
+  .surface-head {
+    margin-bottom: 24px;
+  }
+
+  .surface-head h2,
+  .section-header-split h2,
+  .package-split h2,
+  .verify-split h2,
+  .boundary-split h2 {
+    margin: 12px 0 0;
+    font: 700 clamp(1.75rem, 3vw, 2.5rem) / 1.08 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .surface-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .surface-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .surface-code {
+    color: var(--accent-amber);
+    font: 600 0.66rem var(--mono);
+    letter-spacing: 0.1em;
+  }
+
+  .surface-cell h3 {
+    margin: 0;
+    font: 700 1.3rem/1.2 var(--display);
+    color: var(--ink);
+  }
+
+  .surface-cell p {
+    margin: 0 0 8px;
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  .surface-cell .text-link {
+    margin-top: auto;
+    margin-inline-start: 0;
+  }
+
+  .anchor-section {
+    scroll-margin-top: 84px;
+  }
+
+  .section-header-split {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: end;
-    gap: 24px;
-    margin: 22px 0 24px;
+    gap: 16px 32px;
+    margin-bottom: 28px;
   }
-  .surface-chooser {
-    margin: 8px 0 62px;
-    padding: 30px;
-    display: grid;
-    grid-template-columns: 0.72fr 1.28fr;
-    gap: 30px;
-    align-items: center;
-    border: 1px solid var(--hearth-hairline);
-    border-radius: 18px;
-    background: var(--band-alt);
-    box-shadow: var(--shadow-card);
-  }
-  .surface-intro h2 {
-    margin: 12px 0 10px;
-    font: 600 clamp(2rem, 3.4vw, 2.8rem) / 1.05 var(--display);
-    letter-spacing: -0.045em;
-  }
-  .surface-intro > p:last-child,
-  .surface-card > p:not(.surface-label) {
-    color: var(--muted);
-    font-size: 0.84rem;
-    line-height: 1.7;
-  }
-  .surface-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
-  }
-  .surface-card {
-    min-height: 250px;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    transition:
-      border-color 0.18s ease,
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
-  }
-  .surface-card:hover {
-    border-color: var(--hearth-hairline-strong);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
-  }
-  .desktop-surface {
-    box-shadow:
-      inset 0 3px var(--accent-amber),
-      var(--shadow-sm);
-  }
-  .terminal-surface {
-    box-shadow:
-      inset 0 3px var(--accent-emerald),
-      var(--shadow-sm);
-  }
-  .surface-glyph {
-    width: 37px;
-    height: 37px;
-    margin-bottom: 14px;
-    display: grid;
-    place-items: center;
-    border-radius: 9px;
-    background: var(--surface-soft);
-    color: var(--green-dark);
-    font: 1.25rem var(--mono);
-  }
-  .surface-label {
-    margin: 0;
-    color: var(--green-dark);
-    font: 500 0.58rem var(--mono);
-    letter-spacing: 0.11em;
-  }
-  .surface-card h3 {
-    margin: 7px 0 0;
-    font: 600 1.3rem / 1.15 var(--display);
-    letter-spacing: -0.025em;
-  }
-  .surface-card > p:not(.surface-label) {
-    margin: 9px 0 14px;
-  }
-  .surface-link {
-    margin-top: auto;
-    color: var(--green-dark);
-    font-size: 0.73rem;
-    font-weight: 700;
-    text-underline-offset: 3px;
-  }
-  .surface-link:focus-visible,
-  .desktop-download:focus-visible {
-    outline: 3px solid var(--green);
-    outline-offset: 3px;
-  }
-  .desktop-installer-section {
-    margin: 0 0 45px;
-    scroll-margin-top: 26px;
-  }
-  .desktop-platform-grid {
-    display: grid;
+
+  .desktop-matrix,
+  .archive-matrix {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 15px;
   }
-  .desktop-platform-card {
-    min-height: 270px;
-    padding: 24px;
+
+  .platform-cell {
     display: flex;
     flex-direction: column;
-    align-items: start;
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    transition:
-      border-color 0.18s ease,
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
+    align-items: stretch;
+    gap: 12px;
   }
-  .desktop-platform-card:hover {
-    border-color: var(--hearth-hairline-strong);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
+
+  .platform-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font: 600 0.66rem var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
-  .linux-desktop-card {
-    box-shadow:
-      inset 0 3px var(--accent-emerald),
-      var(--shadow-sm);
+
+  .platform-code {
+    color: var(--accent-amber);
   }
-  .macos-desktop-card {
-    box-shadow:
-      inset 0 3px var(--accent-amber),
-      var(--shadow-sm);
+
+  .platform-arch {
+    color: var(--ink-subtle);
   }
-  .windows-desktop-card {
-    box-shadow:
-      inset 0 3px var(--accent-cyan),
-      var(--shadow-sm);
+
+  .platform-cell h3 {
+    margin: 0;
+    font: 700 1.45rem/1.15 var(--display);
+    color: var(--ink);
   }
-  .desktop-platform-card h3 {
-    margin: 5px 0 0;
-    font: 600 1.65rem var(--display);
-  }
+
   .desktop-asset-list {
-    width: 100%;
-    margin-top: auto;
+    margin-top: 6px;
     display: grid;
-    gap: 7px;
+    gap: 8px;
   }
+
   .desktop-download {
     min-height: 42px;
-    padding: 0 12px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    color: var(--ink);
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-decoration: none;
-  }
-  .desktop-download:hover {
-    border-color: var(--green);
-    text-decoration: underline;
-    text-underline-offset: 3px;
-  }
-  .desktop-download span:last-child {
-    color: var(--green-dark);
-    font: 1.1rem var(--mono);
-  }
-  .no-desktop-assets {
-    padding: 18px 20px;
-    border: 1px dashed var(--line);
-    border-radius: 10px;
-    color: var(--muted);
-    font-size: 0.8rem;
-    line-height: 1.6;
-  }
-  .download-section-heading h2,
-  .package-panel h2,
-  .verify-copy h2,
-  .first-run h2,
-  .honest-note h2 {
-    margin: 9px 0 0;
-    font: 600 clamp(2rem, 4vw, 3rem) / 1.06 var(--display);
-    letter-spacing: -0.045em;
-  }
-  .download-section-heading > p {
-    max-width: 330px;
-    color: var(--muted);
-    font-size: 0.84rem;
-  }
-  .platform-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-  }
-  .platform-card {
-    min-height: 315px;
-    padding: 25px;
-    display: flex;
-    flex-direction: column;
-    align-items: start;
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    transition:
-      border-color 0.18s ease,
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
-  }
-  .platform-card:hover {
-    border-color: var(--hearth-hairline-strong);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
-  }
-  .linux-card {
-    box-shadow:
-      inset 0 3px var(--accent-emerald),
-      var(--shadow-sm);
-  }
-  .mac-card {
-    box-shadow:
-      inset 0 3px var(--accent-amber),
-      var(--shadow-sm);
-  }
-  .windows-card {
-    box-shadow:
-      inset 0 3px var(--accent-cyan),
-      var(--shadow-sm);
-  }
-  .platform-icon {
-    width: 44px;
-    height: 44px;
-    display: grid;
-    place-items: center;
-    margin: 5px 0 20px;
-    border-radius: 13px;
-    background: var(--surface-soft);
-    font: 1.6rem var(--mono);
-  }
-  .platform-label {
-    font-size: 0.58rem;
-  }
-  .platform-card h3 {
-    margin: 5px 0 0;
-    font: 600 1.8rem var(--display);
-  }
-  .platform-detail {
-    margin: 4px 0 17px;
-    color: var(--muted);
-    font: 0.66rem var(--mono);
-  }
-  .platform-download {
-    width: 100%;
-    min-height: 44px;
-    margin-top: auto;
     padding: 0 14px;
     display: flex;
+    align-items: center;
     justify-content: space-between;
-    align-items: center;
-    border-radius: 7px;
-    background: var(--button-bg);
-    color: var(--button-fg);
+    gap: 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    font: 600 0.8rem var(--body);
     text-decoration: none;
-    font-size: 0.77rem;
-    font-weight: 700;
+    transition:
+      border-color 0.15s var(--ease-studio),
+      background-color 0.15s var(--ease-studio);
   }
-  .platform-download span {
-    color: var(--yellow);
-    font-size: 1.1rem;
+
+  .desktop-download:hover {
+    border-color: var(--green-dark);
+    background: var(--accent-emerald-soft);
   }
-  .unavailable-download {
-    justify-content: center;
-    background: var(--surface-soft);
-    color: var(--muted);
-    cursor: not-allowed;
-    font-size: 0.65rem;
-    text-align: center;
+
+  .desktop-download span:last-child {
+    color: var(--green-dark);
+    font-family: var(--mono);
   }
-  .platform-download:hover,
-  .manifest-link:hover,
-  .note-links a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+
+  .archive-btn {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 6px;
   }
-  .platform-footnote {
-    margin: 13px 0 0;
-    color: var(--muted);
-    font-size: 0.67rem;
-    line-height: 1.5;
-  }
-  .platform-footnote code {
-    font: 0.95em var(--mono);
-  }
-  .package-panel {
-    margin-top: 8px;
-    padding: 30px 0 52px;
+
+  .archive-unavailable {
     display: grid;
-    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
-    gap: 35px;
-    align-items: center;
-    border-bottom: 1px solid var(--line);
-  }
-  .package-panel > *,
-  .verify-panel > * {
-    min-width: 0;
-  }
-  .package-panel h2 {
-    font-size: 2.4rem;
-  }
-  .package-panel > div > p:not(.section-index) {
+    place-items: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
     color: var(--muted);
-    font-size: 0.83rem;
-    line-height: 1.7;
+    font: 500 0.74rem var(--mono);
   }
+
+  .platform-footnote {
+    margin: auto 0 0;
+    padding-top: 6px;
+    color: var(--muted);
+    font-size: 0.78rem;
+    line-height: 1.55;
+  }
+
+  .paused-note {
+    padding: 18px 20px;
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .package-split,
+  .verify-split,
+  .boundary-split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+
+  .package-split .section-lede,
+  .verify-split .section-lede {
+    margin-top: 14px;
+  }
+
   .package-commands {
     display: grid;
     gap: 14px;
     min-width: 0;
   }
-  .verify-panel {
-    margin-top: 68px;
-    padding: 34px;
-    display: grid;
-    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
-    gap: 35px;
-    align-items: center;
-    border: 1px solid color-mix(in srgb, var(--green-dark) 20%, var(--line));
-    border-radius: 16px;
-    background: var(--mint);
-  }
-  .verify-copy h2 {
-    font-size: 2.4rem;
-  }
-  .verify-copy > p:not(.section-index) {
-    color: var(--muted);
-    font-size: 0.83rem;
-    line-height: 1.7;
-  }
-  .manifest-link {
-    display: inline-block;
-    margin: 8px 13px 0 0;
-    color: var(--green-dark);
-    font-size: 0.74rem;
-    font-weight: 700;
-  }
-  .terminal-card {
-    width: 100%;
-    max-width: 100%;
+
+  .terminal-frame {
+    background: #0c1014;
+    border-color: var(--line-strong);
     min-width: 0;
-    overflow: hidden;
-    transform: none;
-    border: 1px solid rgba(226, 238, 248, 0.14);
-    border-radius: 14px;
-    background: #0f141b;
-    color: #eef4f8;
-    box-shadow: var(--shadow-card);
   }
-  .terminal-title {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 16px;
-    border-bottom: 1px solid rgba(226, 238, 248, 0.09);
-    background: #151c25;
-    color: #cbd5e1;
-    font: 0.6rem var(--mono);
-    letter-spacing: 0.07em;
+
+  .terminal-frame .studio-frame-bar {
+    background: #141a22;
+    color: #98a49e;
+    border-bottom-color: rgba(237, 241, 238, 0.1);
   }
-  .windows-title {
-    border-top: 1px solid rgba(226, 238, 248, 0.09);
+
+  .frame-bar-mid {
+    border-top: 1px solid rgba(237, 241, 238, 0.1);
   }
-  .terminal-title > span span {
-    margin-right: 9px;
-    color: #3ef0a8;
-    letter-spacing: 0.15em;
-  }
-  .terminal-card pre {
-    overflow-x: auto;
-    max-width: 100%;
+
+  .terminal-frame pre {
     margin: 0;
-    padding: 18px 17px 20px;
-    background: #090c10;
-    color: #e6f7ee;
-    font: 0.68rem / 1.8 var(--mono);
+    padding: 15px 16px;
+    overflow-x: auto;
+    background: #0c1014;
+    color: #edf1ee;
+    font: 500 0.76rem/1.7 var(--mono);
     white-space: pre-wrap;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
-  .first-run {
-    margin-top: 58px;
-    padding: 30px 0;
-    display: grid;
-    grid-template-columns: 56px 1fr 1fr;
-    gap: 22px;
-    align-items: center;
-    border-bottom: 1px solid var(--line);
+
+  .terminal-frame pre code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
   }
-  .first-run-mark {
-    width: 48px;
-    height: 48px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--hearth-hairline-strong);
-    border-radius: 14px;
-    background: var(--accent-amber-soft);
-    color: var(--accent-amber);
-    font: 1.5rem var(--mono);
-  }
-  .first-run h2 {
-    font-size: 2rem;
-  }
-  .first-run > div:nth-child(2) > p:not(.section-index) {
-    max-width: 470px;
-    color: var(--muted);
-    font-size: 0.79rem;
-    line-height: 1.7;
-  }
-  .command-card {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 5px;
-    padding: 15px 17px;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    background: var(--surface);
-  }
-  .command-card code {
-    padding-top: 6px;
-    font: 0.78rem var(--mono);
-  }
-  .command-card span {
-    padding-bottom: 7px;
-    color: var(--muted);
-    font: 0.61rem var(--mono);
-  }
-  .honest-note {
-    margin-top: 46px;
-    padding: 28px;
-    display: grid;
-    grid-template-columns: 48px 1fr;
-    gap: 20px;
-    border: 1px solid var(--hearth-hairline);
-    border-radius: 16px;
-    background: var(--band-alt);
-    box-shadow: var(--shadow-sm);
-  }
-  .note-mark {
-    width: 38px;
-    height: 38px;
-    display: grid;
-    place-items: center;
-    border: 1px solid var(--ink);
-    border-radius: 50%;
-    font: 600 1.1rem var(--display);
-  }
-  .honest-note h2 {
-    font-size: 2rem;
-  }
-  .honest-note > div:nth-child(2) > p:not(.section-index) {
-    max-width: 900px;
-    color: var(--muted);
-    font-size: 0.82rem;
-    line-height: 1.8;
-  }
-  .note-links {
+
+  .verify-links {
+    margin-top: 18px;
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 21px;
-    margin-top: 18px;
+    gap: 10px 20px;
   }
-  .note-links a {
+
+  .verify-links .text-link {
+    margin-inline-start: 0;
+  }
+
+  .first-run-cmds {
+    margin-top: 22px;
+  }
+
+  .cmd-row {
+    grid-template-columns: minmax(160px, 0.9fr) minmax(0, 1.1fr);
+    align-items: baseline;
+    font-size: 0.82rem;
+  }
+
+  .cmd-row code {
     color: var(--green-dark);
-    font-size: 0.73rem;
-    font-weight: 700;
+    font: 600 0.78rem var(--mono);
+    overflow-wrap: anywhere;
   }
-  .release-footer {
-    margin-top: 23px;
+
+  .cmd-row span {
     color: var(--muted);
-    font-size: 0.68rem;
-    text-align: center;
   }
-  .release-footer a {
+
+  .boundary-prose h3 {
+    margin: 0 0 12px;
+    font: 700 1.2rem var(--display);
     color: var(--ink);
   }
-  :global(:root[data-theme="dark"]) .terminal-card {
-    background: #0f141b;
-    border-color: rgba(226, 238, 248, 0.12);
+
+  .boundary-prose p {
+    margin: 0 0 14px;
+    max-width: 62ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
   }
-  :global(:root[data-theme="dark"]) .platform-download span {
-    color: #06140e;
+
+  .boundary-links {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
   }
-  :global(:root[data-theme="dark"]) .verify-copy > p:not(.section-index) {
-    color: #cbd5e1;
+
+  .boundary-links .text-link {
+    margin-inline-start: 0;
   }
-  :global(:root[data-theme="dark"]) .art-sticker {
-    background: #f0b860;
-    border-color: #edf2f7;
-    color: #090c10;
-    box-shadow: 8px 9px 0 rgba(62, 240, 168, 0.28);
-  }
-  @media (max-width: 800px) {
-    .downloads-shell {
-      padding-top: 48px;
-    }
-    .download-hero {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
-    .release-art {
-      min-height: 310px;
-    }
-    .verify-panel,
-    .package-panel,
-    .surface-chooser {
+
+  @media (max-width: 960px) {
+    .download-hero,
+    .package-split,
+    .verify-split,
+    .boundary-split {
       grid-template-columns: 1fr;
     }
-    .surface-chooser {
-      gap: 16px;
-    }
-    .first-run {
-      grid-template-columns: 48px 1fr;
-    }
-    .command-card {
-      grid-column: 2;
+
+    .desktop-matrix,
+    .archive-matrix {
+      grid-template-columns: 1fr;
     }
   }
+
   @media (max-width: 640px) {
-    .downloads-shell {
-      width: min(100% - 34px, 520px);
-      padding: 38px 0 60px;
-    }
-    .download-hero {
-      padding-bottom: 30px;
-    }
-    .hero-copy h1 {
-      font-size: clamp(3.35rem, 15vw, 5rem);
-    }
-    .release-art {
-      min-height: 270px;
-    }
-    .art-sticker {
-      width: 195px;
-      height: 195px;
-    }
-    .art-sticker strong {
-      font-size: 3.5rem;
-    }
-    .orbit-one {
-      width: 270px;
-      height: 190px;
-    }
-    .orbit-two {
-      width: 220px;
-      height: 285px;
-    }
-    .download-section-heading {
-      display: block;
-    }
-    .download-section-heading > p {
-      margin-bottom: 0;
-    }
-    .platform-grid {
+    .surface-matrix {
       grid-template-columns: 1fr;
     }
-    .desktop-platform-grid {
+
+    .ledger-kv,
+    .cmd-row {
       grid-template-columns: 1fr;
-    }
-    .surface-grid {
-      grid-template-columns: 1fr;
-    }
-    .surface-chooser {
-      padding: 22px 17px;
-      margin-bottom: 45px;
-    }
-    .platform-card {
-      min-height: 280px;
-    }
-    .verify-panel {
-      margin-top: 45px;
-      padding: 23px 17px;
-      gap: 21px;
-    }
-    .verify-copy h2,
-    .package-panel h2 {
-      font-size: 2rem;
-    }
-    .terminal-card pre {
-      font-size: 0.57rem;
-    }
-    .first-run {
-      grid-template-columns: 1fr;
-      gap: 10px;
-    }
-    .first-run-mark {
-      margin-bottom: 8px;
-    }
-    .command-card {
-      grid-column: auto;
-    }
-    .honest-note {
-      padding: 20px 16px;
-      grid-template-columns: 1fr;
-      gap: 9px;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-      scroll-behavior: auto !important;
-      transition-duration: 0.01ms !important;
+      gap: 4px;
     }
   }
 </style>

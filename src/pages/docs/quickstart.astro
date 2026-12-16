@@ -16,16 +16,16 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>first review.</em>
     </h1>
     <p class="lede">
-      Four steps: install, connect, open a workspace, review before anything
-      writes or runs.
+      Four steps: install, connect a model, open a workspace session, and review
+      every proposed change before it executes.
     </p>
 
     <div class="doc-panel">
       <h2>1. Install</h2>
       <p>
-        Get a verified preview from the{" "}
+        Grab a verified build from the{" "}
         <a href={`${basePath}/docs/install/`}>install guide</a> or{" "}
-        <a href={`${basePath}/downloads/`}>downloads</a>. Confirm with{" "}
+        <a href={`${basePath}/downloads/`}>downloads</a>, then confirm with{" "}
         <code>veasel --version</code>.
       </p>
     </div>
@@ -33,78 +33,63 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div class="doc-panel">
       <h2>2. Connect a model</h2>
       <pre><code>veasel
-# then in the TUI:
+# in the TUI:
 /connect</code></pre>
       <p>
-        From home, press <kbd>s</kbd> for model settings.
-      </p>
-      <p>
-        <code>/connect</code> is the happy path: paste an API key when needed,
-        save it on this machine, and pick a model. For endpoint and
-        output-budget controls, press <kbd>s</kbd> or use <code>/models</code>{" "}
-        (Ctrl+U / Ctrl+O). Local presets such as Ollama do not need a key.
-        Choosing a model saves the provider profile. Zero output budget keeps
-        Veasel’s 4,096-token default, except Meta, which omits the field so Meta
-        applies its own limit.
+        Press <kbd>s</kbd> from home for full model settings or run{" "}
+        <code>/models</code> in a session (<kbd>Ctrl+U</kbd> endpoint,{" "}
+        <kbd>Ctrl+O</kbd> output budget). Local presets such as Ollama need no
+        key. Setting the output budget to 0 keeps Veasel’s 4,096-token default,
+        except Meta, which leaves it unset.
       </p>
     </div>
 
     <div class="doc-panel">
       <h2>3. Open a workspace session</h2>
       <p>
-        Press <kbd>n</kbd> to create a session before chatting.
-      </p>
-      <p>
-        Create or select a session bound to an existing project directory.
-        Messages and events store in local SQLite. On the home screen,{" "}
-        <kbd>j</kbd>/<kbd>k</kbd> (or arrows) move, type to filter, <kbd>1</kbd>
-        –<kbd>9</kbd> jump labeled slots, and Enter opens. Ask a question about
-        the repo — Veasel may request bounded list/read/search tools inside that
-        root. Full shortcuts live in the{" "}
-        <a href={`${basePath}/docs/tui/`}>TUI guide</a> and <code>/help</code>.
+        Press <kbd>n</kbd> to bind a new session to an existing project folder;
+        sessions and events persist in local SQLite. On home, navigate with{" "}
+        <kbd>j</kbd>/<kbd>k</kbd>, type to filter, jump slots <kbd>1</kbd>–
+        <kbd>9</kbd>, and press Enter to open. Ask a question about the
+        repo—Veasel can request bounded read-only tools inside that root. See
+        the <a href={`${basePath}/docs/tui/`}>TUI guide</a> or{" "}
+        <code>/help</code>.
       </p>
     </div>
 
     <div class="doc-panel">
       <h2>4. Review before effect</h2>
       <p>
-        Default policy is <code>ask</code>: proposals do not change the
-        workspace until you inspect and approve. Opt-in <code>auto-edit</code> /{" "}
-        <code>sandbox-auto</code> (server env gates) can auto-apply edits or
-        sandboxed shell — see{" "}
-        <a href={`${basePath}/docs/security/`}>security</a>. Interactive review:
+        Default policy is <code>ask</code>: nothing modifies files or runs
+        commands until you open and approve it. Server-gated{" "}
+        <code>auto-edit</code> and <code>sandbox-auto</code> modes live in{" "}
+        <a href={`${basePath}/docs/security/`}>security</a>.
       </p>
       <pre><code>/patches
-Ctrl+R   # select a patch to inspect and approve/reject
+Ctrl+R   # inspect diff and approve or reject
 
 /commands
-Ctrl+R   # inspect and approve/reject a command
+Ctrl+R   # inspect command, cwd, timeout, and sandbox before approval
 
 veasel mcp add [user|project] stdio &lt;name&gt; &lt;command&gt; [args…]
 /mcp trust configured/&lt;name&gt;
-/mcp calls or Ctrl+R   # select an MCP call to inspect and approve/reject</code></pre>
+/mcp calls or Ctrl+R   # inspect MCP call arguments before approval</code></pre>
       <p>
-        Diff reviews lead with add/remove line counts. Shell reviews show the
-        exact command, working directory, timeout, and whether a platform
-        sandbox will wrap the process. MCP needs per-session trust plus per-call
-        argument review (configure via <code>veasel mcp</code> or portable{" "}
-        <code>.mcp.json</code>). For Streamable HTTP auth, use named credentials
-        or headless <code>veasel mcp oauth … --listen</code> (prints the
-        authorize URL; no automatic browser launch — see the{" "}
-        <a href={`${basePath}/docs/mcp/`}>MCP guide</a>). Interrupted or
-        rejected work is not replayed automatically.
+        Diff reviews lead with added/removed counts. Shell reviews show the
+        exact command, directory, timeout, and sandbox status. MCP requires
+        per-session trust plus per-call review; headless OAuth uses{" "}
+        <code>veasel mcp oauth … --listen</code> without launching a browser
+        automatically. Interrupted or rejected actions are never replayed.
       </p>
     </div>
 
     <aside class="callout">
-      <strong>Know the boundary.</strong> Session history stays local; prompts
-      and tool excerpts go to your configured provider. Approved shell and
+      <strong>Know the boundary.</strong> History stays local; prompts and
+      approved tool excerpts go to your configured provider. Approved shell and
       trusted MCP stdio default to fail-closed Bubblewrap / Seatbelt / Windows
-      AppContainer+Job containment — best effort, not a VM. Missing backends
-      refuse to start unless <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> (or
-      the shell equivalent) is explicitly selected. Read the{" "}
-      <a href={`${basePath}/docs/security/`}>security notes</a> before sensitive
-      work.
+      AppContainer+Job containment—missing backends fail closed unless explicit{" "}
+      <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> (or shell equivalent) is
+      set. See <a href={`${basePath}/docs/security/`}>security</a>.
     </aside>
 
     <p class="doc-next">

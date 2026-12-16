@@ -39,8 +39,8 @@ const tabs = [
     pausedText:
       "Archive downloads are paused until an immutable release is verified.",
     footnote: immutableRelease
-      ? `Includes the V backend and OpenTUI client for ${release}. Verify SHA256SUMS on`
-      : "Release manifest checks are enforced before linking archives on",
+      ? `V backend + OpenTUI client (${release}). Verify SHA256SUMS on`
+      : "Release manifest checks run before linking archives on",
     linkLabel: "Downloads",
     linkHref: `${basePath}/downloads/#terminal-archives`,
   },
@@ -51,8 +51,7 @@ const tabs = [
     command: immutableRelease ? brewCmd : "",
     pausedText:
       "Homebrew cask command returns once an immutable release is verified.",
-    footnote:
-      "Installs Veasel Terminal (CLI + OpenTUI). For the .dmg Desktop app see",
+    footnote: "Installs Veasel Terminal (CLI + OpenTUI). For the .dmg app see",
     linkLabel: "Desktop installers",
     linkHref: `${basePath}/downloads/#desktop-installers`,
   },
@@ -63,8 +62,7 @@ const tabs = [
     command: immutableRelease ? aurCmd : "",
     pausedText:
       "AUR package command returns once an immutable release is verified.",
-    footnote:
-      "Tracks verified prereleases via veasel-code-bin. Desktop installers live on",
+    footnote: "Tracks verified prereleases via veasel-code-bin. Installers on",
     linkLabel: "Downloads",
     linkHref: `${basePath}/downloads/#desktop-installers`,
   },
@@ -76,7 +74,7 @@ const tabs = [
     pausedText:
       "Windows archive downloads are paused until an immutable release is verified.",
     footnote:
-      "Downloads the verified Windows terminal archive. For the graphical .exe installer see",
+      "Downloads the verified Windows terminal archive. For the .exe installer see",
     linkLabel: "Desktop installers",
     linkHref: `${basePath}/downloads/#desktop-installers`,
   },
@@ -201,21 +199,21 @@ const tabs = [
 <style>
   .install-tabs-shell {
     width: 100%;
-    margin: 20px 0 0;
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    background: var(--card-bg);
+    margin: 18px 0 0;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
     color: var(--ink);
     text-align: left;
     overflow: hidden;
-    box-shadow: var(--shadow-card);
+    box-shadow: var(--shadow-sm);
   }
   .install-tab-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
-    padding: 7px 9px;
-    border-bottom: 1px solid var(--card-border);
+    gap: 2px;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--line);
     background: var(--band-alt);
   }
   .install-tab-btn {
@@ -225,39 +223,41 @@ const tabs = [
     min-height: 30px;
     padding: 0 10px;
     border: 1px solid transparent;
-    border-radius: 7px;
+    border-radius: var(--radius-sm);
     background: transparent;
     color: var(--muted);
     cursor: pointer;
     font: 600 0.7rem var(--body);
     transition:
-      background-color 0.15s ease,
-      color 0.15s ease,
-      border-color 0.15s ease;
+      background-color 0.14s var(--ease-studio),
+      color 0.14s var(--ease-studio),
+      border-color 0.14s var(--ease-studio);
   }
   .install-tab-btn:hover {
     color: var(--ink);
-    background: color-mix(in srgb, var(--ink) 5%, transparent);
+    background: var(--surface-soft);
   }
   .install-tab-btn[aria-selected="true"] {
-    background: var(--card-bg);
+    background: var(--surface);
     border-color: var(--accent-amber-border);
     color: var(--ink);
-    box-shadow: var(--shadow-sm);
+    box-shadow: inset 0 -2px 0 var(--accent-amber);
   }
   .install-tab-btn:focus-visible {
-    outline: 2px solid var(--accent-cyan);
+    outline: 2px solid var(--green);
     outline-offset: 2px;
   }
   .install-tab-btn small {
-    padding: 1px 6px;
-    border-radius: 999px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
     background: var(--band-tint);
-    color: var(--muted);
+    color: var(--ink-subtle);
     font: 600 0.52rem var(--mono);
     letter-spacing: 0.06em;
   }
   .install-tab-btn[aria-selected="true"] small {
+    border-color: var(--accent-amber-border);
     background: var(--accent-amber-soft);
     color: var(--accent-amber);
   }
@@ -272,10 +272,10 @@ const tabs = [
     align-items: center;
     gap: 10px;
     padding: 9px 12px;
-    border: 1px solid rgba(15, 23, 42, 0.14);
-    border-radius: 9px;
-    background: #0f172a;
-    color: #f8fafc;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: #121614;
+    color: #edf1ee;
   }
   .install-prompt {
     flex: 0 0 auto;
@@ -290,44 +290,45 @@ const tabs = [
     overflow-x: auto;
     background: transparent;
     padding: 0;
-    color: #e9fff2;
+    color: #edf1ee;
     font: 500 0.72rem / 1.45 var(--mono);
     white-space: nowrap;
   }
   .install-paused {
     margin: 0;
     padding: 9px 12px;
-    border-radius: 9px;
-    background: var(--band-tint);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-amber-border);
+    background: var(--accent-amber-soft);
     color: var(--accent-amber);
     font: 500 0.76rem / 1.5 var(--body);
   }
   .install-tab-foot {
     margin: 9px 2px 0;
     color: var(--muted);
-    font: 500 0.69rem / 1.45 var(--body);
+    font: 500 0.7rem / 1.45 var(--body);
   }
   .install-tab-foot a {
-    color: var(--accent-emerald);
+    color: var(--green-ink);
     font-weight: 600;
     text-underline-offset: 3px;
   }
   .install-tab-foot a:focus-visible {
-    outline: 2px solid var(--accent-emerald);
+    outline: 2px solid var(--green);
     outline-offset: 2px;
   }
   :global(:root[data-theme="dark"]) .install-cmd-row {
     background: #090c10;
-    border-color: rgba(226, 238, 248, 0.09);
+    border-color: var(--line-strong);
   }
   :global(:root[data-theme="dark"]) .install-tab-btn[aria-selected="true"] {
-    background: rgba(245, 158, 11, 0.14);
-    color: #fef3c7;
+    background: var(--surface-elevated);
+    color: var(--ink);
   }
   @media (max-width: 640px) {
     .install-tab-list {
-      gap: 4px;
-      padding: 7px 8px;
+      gap: 3px;
+      padding: 6px;
     }
     .install-tab-btn {
       font-size: 0.67rem;

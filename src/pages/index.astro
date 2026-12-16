@@ -9,44 +9,107 @@ import verifiedRelease from "../data/verified-release.json";
 import { resolveScreenshot } from "../scripts/screenshots.js";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-const focusSetupShot = resolveScreenshot("desktop-focus-setup", basePath);
-const providersShot = resolveScreenshot("desktop-providers", basePath);
+const focusDaylightShot = resolveScreenshot("desktop-focus-daylight", basePath);
+const tuiShot = resolveScreenshot("tui-obsidian", basePath);
 const release = verifiedRelease.tag;
 const immutableRelease = verifiedRelease.immutable === true;
 const assets = verifiedRelease.assets as Record<string, string>;
 const linuxArchiveUrl = assets["veasel-Linux.tar.gz"];
 const windowsArchiveUrl = assets["veasel-Windows.zip"];
+
+const capabilities = [
+  {
+    index: "01",
+    label: "SKILLS · CATALOG · TRUST",
+    title: "Universal SKILL.md discovery and one-shot invoke",
+    body: "Load standalone skills from Claude, Codex, Cursor, OpenCode, and Gemini roots. Enable per session or run one-shot POST …/skills/invoke without auto-running scripts. Presets across four protocols stay separate from vendor SDKs.",
+    href: `${basePath}/docs/skills/`,
+    linkText: "Skills & plugins",
+  },
+  {
+    index: "02",
+    label: "EXECUTION BOUNDARY",
+    title: "Graduated policies and three-OS fail-closed containment",
+    body: "Run ask, auto-edit, or sandbox-auto over a bearer-authenticated loopback daemon. Shell and trusted MCP stdio default to Bubblewrap, Seatbelt, and AppContainer+Job via VEASEL_MCP_STDIO_SANDBOX=require.",
+    href: `${basePath}/docs/security/`,
+    linkText: "Security model",
+  },
+  {
+    index: "03",
+    label: "MULTI-HARNESS · WORKTREES",
+    title: "Parallel /teamwork in copy-on-write worktrees",
+    body: "Auto-detect five local CLIs alongside direct APIs without faking sign-in state. Isolate branches in CoW Git worktrees with shadow checkpoints, adaptive compaction, /map, and pinned USD cost schedule honesty.",
+    href: `${basePath}/docs/sessions/`,
+    linkText: "Sessions & worktrees",
+  },
+  {
+    index: "04",
+    label: "TERMINAL UI",
+    title: "SolidJS + OpenTUI with Ctrl+P and DiffRenderable",
+    body: "Keyboard-first terminal shell with mint identity, pixel splash, Compose drafts, Ctrl+P palette, / @ $skill autocomplete, MarkdownRenderable replies, DiffRenderable washes, JSON themes, and VEASEL_TUI_REDUCED_MOTION.",
+    href: `${basePath}/docs/tui/`,
+    linkText: "Terminal guide",
+  },
+  {
+    index: "05",
+    label: "V-NATIVE RUNTIME",
+    title: "Builder · SSE · json2 without invented numbers",
+    body: "One compiled V 0.5.3 core drives the 4.4 MB Vulpi Desktop, 2.94 ms CLI, and OpenTUI client over SQLite WAL and resumable SSE. We publish measured startup logs. No Harbor Index or synthetic scores.",
+    href: `${basePath}/docs/architecture/`,
+    linkText: "Runtime architecture",
+  },
+  {
+    index: "06",
+    label: "NATIVE EVALS",
+    title: "veasel eval with ATIF-v1.8, pass@k, and pass^k",
+    body: "Record turns via veasel run --trace-file and inspect, grade, or score sanitized ATIF-v1.8 trajectories directly inside the V binary with credential redaction and OTLP trace export.",
+    href: `${basePath}/evals/`,
+    linkText: "ATIF trace explorer",
+  },
+  {
+    index: "07",
+    label: "PROJECTS · STUDIOS · PEOPLE",
+    title: "Unified project workbench, Studios, and Durable People",
+    body: "Organize Git repos, non-git workspaces, 11-stage Creative pipelines, and draft-first YouTube/X Social queues with brand lint, a Pause All Social switch, and named People seated in HD-2D World.",
+    href: `${basePath}/docs/desktop/`,
+    linkText: "Vulpi Desktop",
+  },
+];
 ---
 
 <SiteLayout
   title="Veasel — The unified agentic work environment"
   description="One local-first V core runtime. Native Vulpi desktop (4.4 MB), SolidJS + OpenTUI terminal, Universal Projects, Creative & Social Studios, Durable People, and ATIF-v1.8 evals."
 >
-  <div class="hero-flagship">
-    <div class="hero-grid-bg" aria-hidden="true"></div>
+  <!-- Chapter 1: Hero Split + Interactive 3D Workbench Stage -->
+  <div class="hero-flagship" data-hero-stage>
+    <canvas
+      class="studio-hero-canvas"
+      data-studio-hero-canvas
+      aria-hidden="true"
+    ></canvas>
+    <div class="hero-grid-fallback" aria-hidden="true"></div>
+
     <section class="hero-split wrap-wide" aria-labelledby="hero-title">
       <div class="hero-left">
-        <p class="hero-badge-pill">
-          <span class="hero-live-dot" aria-hidden="true"></span>
-          <span>
-            {release} · NATIVE VULPI + V 0.5.3 · UNIFIED AGENT WORKBENCH
-          </span>
-        </p>
+        <p class="kicker">{release} · V 0.5.3 · LOCAL AGENT WORKBENCH</p>
+
         <h1 id="hero-title" class="hero-headline">
           <span class="hero-eyebrow-line">The new standard</span>
-          The agentic work environment
+          Local control.
           <br />
-          <span class="hero-gradient-accent">built for local control.</span>
+          <span class="hero-accent">Native speed.</span>
         </h1>
+
         <p class="hero-lead">
-          One local-first V core runtime—<strong>2.94 ms</strong> CLI startup,{" "}
-          <strong>4.4 MB</strong> native <strong>Vulpi</strong> Desktop, and a{" "}
-          <strong>SolidJS + OpenTUI</strong> terminal client uniting{" "}
-          <strong>Universal Projects</strong>, <strong>Code</strong>,{" "}
+          One compiled V core uniting a <strong>4.4 MB</strong> native{" "}
+          <strong>Vulpi</strong> Desktop, <strong>2.94 ms</strong> CLI, and{" "}
+          <strong>SolidJS + OpenTUI</strong> terminal client across{" "}
+          <strong>Universal Projects</strong>,{" "}
           <strong>Creative &amp; Social Studios</strong>,{" "}
-          <strong>Durable People</strong>, fail-closed OS sandboxes, and native{" "}
-          <code>veasel eval</code> (<code>ATIF-v1.8</code>). Edits, shell
-          commands, MCP calls, and social publishing wait for human review.
+          <strong>Durable People</strong>, fail-closed OS sandboxes, and{" "}
+          <code>veasel eval</code> (<code>ATIF-v1.8</code>). Every edit, shell
+          command, MCP call, and social draft waits for human review.
         </p>
 
         <div class="hero-actions">
@@ -65,7 +128,7 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
             Get Veasel Terminal <span aria-hidden="true">↓</span>
           </a>
           <a
-            class="hero-eval-link-inline"
+            class="hero-github-link"
             href="https://github.com/veasel-labs/veasel"
           >
             GitHub <span aria-hidden="true">↗</span>
@@ -81,165 +144,186 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
         />
 
         <div
-          class="hero-proof-strip"
+          class="hero-proof-strip tabular-nums"
           aria-label="Verified runtime and eval facts"
         >
-          <a href={`${basePath}/benchmarks/`} class="proof-pill">
+          <a href={`${basePath}/benchmarks/`} class="proof-cell">
             <strong>2.9 ms</strong>
             <span>CLI --version p50</span>
           </a>
-          <a href={`${basePath}/benchmarks/`} class="proof-pill">
+          <a href={`${basePath}/benchmarks/`} class="proof-cell">
             <strong>14.2 MiB</strong>
             <span>Peak launch RSS</span>
           </a>
-          <a href={`${basePath}/docs/providers/`} class="proof-pill">
+          <a href={`${basePath}/docs/providers/`} class="proof-cell">
             <strong>5 CLIs</strong>
             <span>Live status check</span>
           </a>
-          <a href={`${basePath}/evals/`} class="proof-pill">
+          <a href={`${basePath}/evals/`} class="proof-cell">
             <strong>ATIF-v1.8</strong>
             <span>Native veasel eval</span>
           </a>
         </div>
 
-        <div class="hero-meta">
-          <span class="pulse"></span>
+        <p class="hero-meta">
+          <span class="hero-meta-dot" aria-hidden="true"></span>
           {immutableRelease
             ? `Verified immutable prerelease · ${release}`
             : "Release downloads paused pending an immutable build"}{" "}
           · MIT Open Source · Built in V
-        </div>
+        </p>
       </div>
 
       <div class="hero-right">
         <div
-          class="vulpi-frame-bezel"
-          aria-label="Native Vulpi desktop workbench preview showing split V code diff and approval-gated agent stream"
+          class="vulpi-workbench-3d"
+          data-workbench-stage
+          aria-label="Interactive Vulpi desktop workbench preview showing split V diff, Focus Composer, and Obsidian TUI"
         >
+          <div class="vulpi-glare" aria-hidden="true"></div>
           <div class="vulpi-window">
-            <div class="vulpi-topbar">
-              <div class="vulpi-dots" aria-hidden="true">
-                <span></span>
-                <span></span>
-                <span></span>
-              </div>
-              <div class="vulpi-cmd-pill">
-                <b>veasel-desktop</b>
-                <span>·</span>
-                <span>veasel-core</span>
+            <div class="studio-frame-bar vulpi-topbar">
+              <div class="vulpi-topbar-left">
+                <span class="vulpi-led" aria-hidden="true"></span>
+                <span class="vulpi-cmd-title">
+                  veasel-desktop · veasel-core
+                </span>
                 <kbd>Ctrl+P</kbd>
               </div>
-              <div class="vulpi-topbar-badges">
-                <span class="vulpi-pill-amber">ASK POLICY</span>
-                <span class="vulpi-pill-emerald">vls · 0 errors</span>
+              <div class="vulpi-topbar-tags">
+                <span class="vulpi-tag-amber">ASK POLICY</span>
+                <span class="vulpi-tag-emerald">vls · 0 errors</span>
               </div>
             </div>
 
-            <div class="vulpi-body">
-              <div class="vulpi-rail" aria-hidden="true">
-                <span class="vulpi-rail-btn is-active" title="Focus">
-                  ◈
+            <div class="vulpi-roster-strip" aria-label="Live hero agent roster">
+              <div class="vulpi-roster-chip">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-architect.webp`}
+                    alt="Architect agent portrait"
+                    width="24"
+                    height="24"
+                    decoding="async"
+                  />
+                  <span class="vulpi-roster-dot" aria-hidden="true"></span>
                 </span>
-                <span class="vulpi-rail-btn" title="Code IDE">
-                  ⌘
-                </span>
-                <span class="vulpi-rail-btn" title="Mission Control">
-                  ☷
-                </span>
-                <span class="vulpi-rail-btn" title="World">
-                  ⌂
-                </span>
-                <span class="vulpi-rail-btn" title="Providers">
-                  ✳
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Architect</span>
+                  <span class="vulpi-roster-state">spec ok</span>
                 </span>
               </div>
+              <div class="vulpi-roster-chip is-active">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-implementer.webp`}
+                    alt="Implementer agent portrait"
+                    width="24"
+                    height="24"
+                    decoding="async"
+                  />
+                  <span
+                    class="vulpi-roster-dot is-waiting"
+                    aria-hidden="true"
+                  ></span>
+                </span>
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Implementer</span>
+                  <span class="vulpi-roster-state">diff +4 -1</span>
+                </span>
+              </div>
+              <div class="vulpi-roster-chip">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-reviewer.webp`}
+                    alt="Reviewer agent portrait"
+                    width="24"
+                    height="24"
+                    decoding="async"
+                  />
+                  <span
+                    class="vulpi-roster-dot is-waiting"
+                    aria-hidden="true"
+                  ></span>
+                </span>
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Reviewer</span>
+                  <span class="vulpi-roster-state">ask gate</span>
+                </span>
+              </div>
+              <div class="vulpi-roster-chip">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-security.webp`}
+                    alt="Security agent portrait"
+                    width="24"
+                    height="24"
+                    decoding="async"
+                  />
+                  <span class="vulpi-roster-dot" aria-hidden="true"></span>
+                </span>
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Security</span>
+                  <span class="vulpi-roster-state">sandbox</span>
+                </span>
+              </div>
+            </div>
 
-              <div class="vulpi-workspace">
-                <div
-                  class="vulpi-roster-strip"
-                  aria-label="Live hero agent roster"
-                >
-                  <div class="vulpi-roster-chip">
-                    <span class="vulpi-roster-avatar">
-                      <img
-                        src={`${basePath}/world-art/portrait-architect.webp`}
-                        alt="Architect agent portrait"
-                        width="24"
-                        height="24"
-                        decoding="async"
-                      />
-                      <span class="vulpi-roster-dot" aria-hidden="true"></span>
-                    </span>
-                    <span class="vulpi-roster-meta">
-                      <span class="vulpi-roster-name">Architect</span>
-                      <span class="vulpi-roster-state">spec ok</span>
-                    </span>
-                  </div>
-                  <div class="vulpi-roster-chip is-active">
-                    <span class="vulpi-roster-avatar">
-                      <img
-                        src={`${basePath}/world-art/portrait-implementer.webp`}
-                        alt="Implementer agent portrait"
-                        width="24"
-                        height="24"
-                        decoding="async"
-                      />
-                      <span
-                        class="vulpi-roster-dot is-waiting"
-                        aria-hidden="true"
-                      ></span>
-                    </span>
-                    <span class="vulpi-roster-meta">
-                      <span class="vulpi-roster-name">Implementer</span>
-                      <span class="vulpi-roster-state">diff +4 -1</span>
-                    </span>
-                  </div>
-                  <div class="vulpi-roster-chip">
-                    <span class="vulpi-roster-avatar">
-                      <img
-                        src={`${basePath}/world-art/portrait-reviewer.webp`}
-                        alt="Reviewer agent portrait"
-                        width="24"
-                        height="24"
-                        decoding="async"
-                      />
-                      <span
-                        class="vulpi-roster-dot is-waiting"
-                        aria-hidden="true"
-                      ></span>
-                    </span>
-                    <span class="vulpi-roster-meta">
-                      <span class="vulpi-roster-name">Reviewer</span>
-                      <span class="vulpi-roster-state">ask gate</span>
-                    </span>
-                  </div>
-                  <div class="vulpi-roster-chip">
-                    <span class="vulpi-roster-avatar">
-                      <img
-                        src={`${basePath}/world-art/portrait-security.webp`}
-                        alt="Security agent portrait"
-                        width="24"
-                        height="24"
-                        decoding="async"
-                      />
-                      <span class="vulpi-roster-dot" aria-hidden="true"></span>
-                    </span>
-                    <span class="vulpi-roster-meta">
-                      <span class="vulpi-roster-name">Security</span>
-                      <span class="vulpi-roster-state">sandbox</span>
-                    </span>
-                  </div>
-                </div>
+            <div
+              class="vulpi-mode-tabs"
+              role="tablist"
+              aria-label="Hero workbench inspection views"
+            >
+              <button
+                type="button"
+                role="tab"
+                id="hero-wb-tab-diff"
+                class="vulpi-mode-tab"
+                aria-selected="true"
+                aria-controls="hero-wb-panel-diff"
+                tabindex={0}
+                data-wb-tab="diff"
+              >
+                Diff Gate
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="hero-wb-tab-focus"
+                class="vulpi-mode-tab"
+                aria-selected="false"
+                aria-controls="hero-wb-panel-focus"
+                tabindex={-1}
+                data-wb-tab="focus"
+              >
+                Focus Composer
+              </button>
+              <button
+                type="button"
+                role="tab"
+                id="hero-wb-tab-tui"
+                class="vulpi-mode-tab"
+                aria-selected="false"
+                aria-controls="hero-wb-panel-tui"
+                tabindex={-1}
+                data-wb-tab="tui"
+              >
+                Terminal TUI
+              </button>
+              <span class="vulpi-mode-hint">sandbox_policy.v · +4 -1</span>
+            </div>
 
-                <div class="vulpi-file-tabs">
-                  <span class="vulpi-tab is-active">sandbox_policy.v</span>
-                  <span class="vulpi-tab vulpi-tab-diff">Diff · +4 -1</span>
-                  <span class="vulpi-tab">wt-sandbox-audit</span>
-                </div>
-
-                <div class="vulpi-split-panes">
-                  <div class="vulpi-code-pane">
-                    <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
+            <!-- Panel 1: Live Diff & Interactive Approval Gate Preview -->
+            <div
+              id="hero-wb-panel-diff"
+              role="tabpanel"
+              aria-labelledby="hero-wb-tab-diff"
+              class="vulpi-mode-panel"
+              data-wb-panel="diff"
+            >
+              <div class="vulpi-split-panes">
+                <div class="vulpi-code-pane">
+                  <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
 <span class="ln">42</span>   <span class="cm">// Fail-closed default on 3 OSes</span>
 <span class="ln">43</span> <span class="d-del">- if mode == '' &#123; return .auto &#125;</span>
 <span class="ln">44</span> <span class="d-add">+ if mode == '' &#123; return .require &#125;</span>
@@ -250,44 +334,134 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
 <span class="ln">49</span>     <span class="kw">else</span>      &#123; <span class="kw">error</span>(<span class="str">'invalid mode'</span>) &#125;
 <span class="ln">50</span>   &#125;
 <span class="ln">51</span> &#125;</code></pre>
-                  </div>
-
-                  <div class="vulpi-agent-pane">
-                    <div class="vulpi-agent-head">
-                      <span>AGENT STREAM</span>
-                      <b>Claude Code</b>
-                    </div>
-                    <div class="vulpi-stream-card">
-                      <strong>Fail-closed MCP stdio containment</strong>
-                      Parallel repo map &amp; policy audit finished. Patch
-                      queued for your review.
-                    </div>
-                    <div class="vulpi-tool-chip">
-                      <span>⌕ read · search · /map</span>
-                      <b>done</b>
-                    </div>
-                    <div class="vulpi-gate-box">
-                      <small>APPROVAL GATE · WAITING</small>
-                      <p>
-                        Apply 1 patch to <code>sandbox_policy.v</code> in
-                        isolated CoW worktree?
-                      </p>
-                      <div class="vulpi-gate-btns" aria-hidden="true">
-                        <span class="vulpi-btn-ok">Approve [a]</span>
-                        <span class="vulpi-btn-no">Reject [x]</span>
-                      </div>
-                    </div>
-                  </div>
                 </div>
 
-                <div class="vulpi-statusbar">
-                  <span>
-                    <b>●</b> loopback · 95.9 µs IPC
-                  </span>
-                  <span>4.4 MB Vulpi</span>
-                  <span>2.94 ms CLI</span>
+                <div class="vulpi-agent-pane">
+                  <div class="vulpi-agent-head">
+                    <span>AGENT STREAM</span>
+                    <b>Claude Code</b>
+                  </div>
+                  <div class="vulpi-stream-card">
+                    <strong>Fail-closed MCP stdio containment</strong>
+                    Parallel repo map and policy check finished. Patch queued
+                    for review.
+                  </div>
+                  <div class="vulpi-tool-chip">
+                    <span>read · search · /map</span>
+                    <b>done</b>
+                  </div>
+                  <div
+                    class="vulpi-gate-box"
+                    data-gate-box
+                    data-gate-state="waiting"
+                    aria-live="polite"
+                  >
+                    <small data-gate-status>PREVIEW · ASK GATE WAITING</small>
+                    <p data-gate-prompt>
+                      Apply 1 patch to <code>sandbox_policy.v</code> in isolated
+                      CoW worktree?
+                    </p>
+                    <div class="vulpi-gate-btns">
+                      <button
+                        type="button"
+                        class="vulpi-btn-ok"
+                        data-gate-action="approve"
+                      >
+                        Approve [a]
+                      </button>
+                      <button
+                        type="button"
+                        class="vulpi-btn-no"
+                        data-gate-action="reject"
+                      >
+                        Reject [x]
+                      </button>
+                      <button
+                        type="button"
+                        class="vulpi-btn-reset"
+                        data-gate-action="reset"
+                        hidden
+                      >
+                        Reset
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
+            </div>
+
+            <!-- Panel 2: Focus Composer (Daylight authentic capture) -->
+            <div
+              id="hero-wb-panel-focus"
+              role="tabpanel"
+              aria-labelledby="hero-wb-tab-focus"
+              class="vulpi-mode-panel"
+              data-wb-panel="focus"
+              hidden
+            >
+              <button
+                type="button"
+                class="vulpi-shot-trigger"
+                data-lightbox-src={focusDaylightShot.src}
+                data-lightbox-alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
+                data-lightbox-title="Focus · Daylight Composer"
+                data-lightbox-caption="Authentic Vulpi Desktop Focus view in Drafting Vellum light theme."
+                data-lightbox-group="hero-workbench"
+                aria-label="Expand Focus Composer screenshot"
+              >
+                <img
+                  src={focusDaylightShot.src}
+                  alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
+                  width={focusDaylightShot.width}
+                  height={focusDaylightShot.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="vulpi-shot-caption">
+                  Focus Composer · Daylight theme · Expand ↗
+                </span>
+              </button>
+            </div>
+
+            <!-- Panel 3: Obsidian Terminal TUI -->
+            <div
+              id="hero-wb-panel-tui"
+              role="tabpanel"
+              aria-labelledby="hero-wb-tab-tui"
+              class="vulpi-mode-panel"
+              data-wb-panel="tui"
+              hidden
+            >
+              <button
+                type="button"
+                class="vulpi-shot-trigger"
+                data-lightbox-src={tuiShot.src}
+                data-lightbox-alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
+                data-lightbox-title="Obsidian TUI · SolidJS + OpenTUI"
+                data-lightbox-caption="Keyboard-first SolidJS + OpenTUI terminal client sharing the same local V daemon."
+                data-lightbox-group="hero-workbench"
+                aria-label="Expand Terminal TUI screenshot"
+              >
+                <img
+                  src={tuiShot.src}
+                  alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
+                  width={tuiShot.width}
+                  height={tuiShot.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span class="vulpi-shot-caption">
+                  Obsidian TUI · SolidJS + OpenTUI · Expand ↗
+                </span>
+              </button>
+            </div>
+
+            <div class="vulpi-statusbar tabular-nums">
+              <span>
+                <b aria-hidden="true">■</b> loopback · 95.9 µs IPC
+              </span>
+              <span>4.4 MB Vulpi</span>
+              <span>2.94 ms CLI</span>
             </div>
           </div>
         </div>
@@ -295,15 +469,18 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
     </section>
   </div>
 
+  <!-- Chapter 2: Measured Impact Ledger -->
   <BigNumbersStrip basePath={basePath} />
 
+  <!-- Chapter 3: Flagship HD-2D World Diorama Stage -->
   <WorldGallery basePath={basePath} />
 
+  <!-- Chapter 4: Interactive Workbench Surface Switcher -->
   <section class="band-canvas" aria-labelledby="workbench-stage-title">
     <div class="wrap-wide section-pad">
-      <div class="bento-head">
+      <div class="chapter-head">
         <div>
-          <p class="kicker">INTERACTIVE WORKBENCH</p>
+          <p class="kicker">03 / INTERACTIVE WORKBENCH</p>
           <h2 id="workbench-stage-title">
             One local V runtime.
             <br />
@@ -311,14 +488,13 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
           </h2>
         </div>
         <p class="section-lede">
-          Switch between <strong>Projects</strong>, <strong>Focus</strong>,{" "}
-          <strong>Code IDE</strong>, <strong>Mission Control</strong> (unified
-          Attention inbox), <strong>Creative &amp; Social Studios</strong>,{" "}
-          <strong>People</strong>, <strong>World</strong> (Engineering Village,
-          Guild Studio, Refinery Forge &amp; Creative Studio),{" "}
-          <strong>Providers</strong>, and the <strong>Obsidian TUI</strong>{" "}
-          (SolidJS + OpenTUI)—all backed by one compiled V daemon and one
-          approval queue.
+          Switch across <strong>Projects</strong>, <strong>Focus</strong>{" "}
+          (Obsidian and Daylight), <strong>Code IDE</strong>,{" "}
+          <strong>Mission Control</strong>,{" "}
+          <strong>Creative &amp; Social Studios</strong>,{" "}
+          <strong>People</strong>, <strong>World</strong>,{" "}
+          <strong>Providers</strong>, and <strong>Obsidian TUI</strong>—all
+          backed by one daemon and one approval queue.
         </p>
       </div>
 
@@ -326,717 +502,291 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
     </div>
   </section>
 
+  <!-- Chapter 5: Architecture & Telemetry -->
   <BenchmarkCharts basePath={basePath} />
 
-  <section class="band-canvas" aria-labelledby="bento-title">
+  <!-- Chapter 6: Shipped Capabilities Matrix, Readiness Ledger & Get Started -->
+  <section class="band-canvas" aria-labelledby="capabilities-title">
     <div class="wrap-wide section-pad">
-      <div class="bento-head">
+      <div class="chapter-head">
         <div>
-          <p class="kicker">WHY DEVELOPERS SWITCH TO VEASEL</p>
-          <h2 id="bento-title">
-            Designed for local control.
+          <p class="kicker">05 / SHIPPED CAPABILITIES</p>
+          <h2 id="capabilities-title">
+            Built for local control.
             <br />
-            <span>Built in V from day one.</span>
+            <span>Verified in the codebase.</span>
           </h2>
         </div>
         <p class="section-lede">
-          Every layer—from fail-closed OS containment and multi-harness routing
-          to CoW worktrees, MCP skills, and ATIF trace grading—lives in one
-          verifiable local runtime.
+          Every layer below maps directly to source and release metadata for{" "}
+          <code>{release}</code>, with honest footnotes wherever platforms
+          differ.
         </p>
       </div>
 
-      <div class="bento-grid">
-        <article class="bento-card bento-span-7 bento-card-amber">
-          <div class="bento-top">
-            <p class="card-label">FAIL-CLOSED OS SANDBOXING</p>
-            <span class="bento-badge">3-OS CONTAINMENT</span>
-          </div>
-          <h3>
-            Bubblewrap, Seatbelt, and Windows AppContainer+Job by default.
-          </h3>
-          <p>
-            Loopback-only HTTP daemon with OS keychain secret storage and
-            graduated <code>ask</code> → <code>auto-edit</code> →{" "}
-            <code>sandbox-auto</code> policies. Shell and trusted MCP stdio
-            sandboxes default to fail-closed <code>require</code>; explicit{" "}
-            <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> controls fallback.
-          </p>
-          <a href={`${basePath}/docs/security/`} class="bento-inline-link">
-            Read the security model <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="bento-card bento-span-5 bento-card-accent">
-          <div class="bento-top">
-            <p class="card-label">MULTI-HARNESS FREEDOM</p>
-            <span class="bento-badge">5 CLIs + 200+ PRESETS</span>
-          </div>
-          <h3>Bring Claude Code, Codex, OpenCode, Muse &amp; direct APIs.</h3>
-          <p>
-            Auto-detects installed CLI harnesses alongside direct OpenAI,
-            Anthropic, and Gemini endpoints—keeping billing routes, adapter
-            protocols, and verified sign-in state strictly distinct.
-          </p>
-          <div class="bento-chip-row">
-            <span class="bento-chip">Claude Code</span>
-            <span class="bento-chip">OpenAI Codex</span>
-            <span class="bento-chip">OpenCode</span>
-            <span class="bento-chip">Muse Code</span>
-          </div>
-        </article>
-
-        <article class="bento-card bento-span-4">
-          <div class="bento-top">
-            <p class="card-label">COW WORKTREES &amp; CHECKPOINTS</p>
-            <span class="bento-badge">/TEAMWORK</span>
-          </div>
-          <h3>
-            Parallel <code>/teamwork</code> with instant safety nets.
-          </h3>
-          <p>
-            Isolate multi-provider branches in copy-on-write Git worktrees with
-            shadow checkpoints, parallel read-only tools, extractive{" "}
-            <code>/map</code>, and honest USD cost tracking from the pinned
-            schedule.
-          </p>
-          <div class="bento-chip-row">
-            <span class="bento-chip">CoW worktrees</span>
-            <span class="bento-chip">Shadow checkpoints</span>
-            <span class="bento-chip">SSE resume</span>
-          </div>
-        </article>
-
-        <article class="bento-card bento-span-4 bento-card-accent">
-          <div class="bento-top">
-            <p class="card-label">NATIVE V PERFORMANCE</p>
-            <span class="bento-badge">VULPI + OPENTUI</span>
-          </div>
-          <h3>2.94 ms CLI, 4.4 MB Vulpi Desktop, 95.9 µs IPC.</h3>
-          <p>
-            <code>veasel</code> (SolidJS + OpenTUI) and{" "}
-            <code>veasel-desktop</code> (native Vulpi desktop shell) share one
-            compiled V backend with <code>Builder · SSE · json2</code> and
-            SQLite WAL persistence.
-          </p>
-          <a href={`${basePath}/docs/architecture/`} class="bento-inline-link">
-            Inspect runtime architecture <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="bento-card bento-span-4 bento-card-amber">
-          <div class="bento-top">
-            <p class="card-label">MCP · SKILLS · NATIVE EVALS</p>
-            <span class="bento-badge">ATIF-V1.8 · OTEL</span>
-          </div>
-          <h3>
-            Universal <code>SKILL.md</code> &amp; native{" "}
-            <code>veasel eval</code>.
-          </h3>
-          <p>
-            Discover skills from Claude, Codex, Cursor, OpenCode, and Gemini
-            with one-shot invoke and MCP OAuth PKCE refresh. Grade sanitized{" "}
-            <code>ATIF-v1.8</code> trajectories with <code>pass@k</code>,{" "}
-            <code>pass^k</code>, and OpenTelemetry—without inventing leaderboard
-            scores.
-          </p>
-          <a href={`${basePath}/evals/`} class="bento-inline-link">
-            Explore ATIF trace inspector <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="bento-card bento-span-6">
-          <div class="bento-top">
-            <p class="card-label">PROJECTS · GOALS · FEEDBACK</p>
-            <span class="bento-badge">GIT + NON-GIT</span>
-          </div>
-          <h3>One project hub for software, media, and community work.</h3>
-          <p>
-            Link Git repositories, non-git creative folders, websites, and
-            social channels inside one eight-tab Project Workbench. Triage
-            external feedback into verified engineering tasks and track every
-            approval in Mission Control Attention.
-          </p>
-          <div class="bento-chip-row">
-            <span class="bento-chip">Projects Hub</span>
-            <span class="bento-chip">Non-git Goals</span>
-            <span class="bento-chip">Attention Inbox</span>
-          </div>
-        </article>
-
-        <article class="bento-card bento-span-6 bento-card-accent">
-          <div class="bento-top">
-            <p class="card-label">CREATIVE · SOCIAL · PEOPLE</p>
-            <span class="bento-badge">OPT-IN STUDIOS</span>
-          </div>
-          <h3>
-            11-stage creative pipeline, draft-first YouTube &amp; X, durable
-            People.
-          </h3>
-          <p>
-            Enable Studio profiles live without restarts. Produce media with
-            Kdenlive, Blender, GIMP, and PXL, lint drafts against your brand
-            rules, gate every YouTube or X publish, and seat Persistent People
-            in World with a global kill-switch.
-          </p>
-          <div class="bento-chip-row">
-            <span class="bento-chip">Creative Studio</span>
-            <span class="bento-chip">YouTube &amp; X</span>
-            <span class="bento-chip">Pause All Social</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band-canvas" aria-labelledby="reality-title">
-    <div class="reality-showcase wrap-wide section-pad">
-      <div class="reality-showcase-head">
-        <div>
-          <p class="kicker">FOCUS &amp; MULTI-PROVIDER REALITY</p>
-          <h2 id="reality-title">
-            Honest agent state.
-            <br />
-            <span>Before turn one.</span>
-          </h2>
-        </div>
-        <p class="section-lede">
-          Start a session against a real folder with an explicit permission
-          mode, then inspect every detected local CLI without faking sign-in
-          checks or hidden quotas.
-        </p>
-      </div>
-
-      <div class="showcase-grid">
-        <article class="showcase-card">
-          <button
-            type="button"
-            class="showcase-shot"
-            data-lightbox-src={focusSetupShot.src}
-            data-lightbox-alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
-            data-lightbox-title="Focus · Session Setup & Permissions"
-            data-lightbox-caption="Choose a repository, pick an execution policy like Ask before changes, and select any verified agent runner."
-            data-lightbox-group="focus-reality"
-            aria-label="Zoom Focus session setup screenshot"
-          >
-            <img
-              src={focusSetupShot.src}
-              alt="Veasel Desktop new-session composer showing Project selection, Permissions set to Ask before changes, and detected local agents"
-              width={focusSetupShot.width}
-              height={focusSetupShot.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="showcase-zoom" aria-hidden="true">
-              Zoom ↗
-            </span>
-          </button>
-          <div class="showcase-body">
-            <p class="card-label">FOCUS COMPOSER</p>
-            <h3>Project, permissions, and runner in one frame.</h3>
-            <p>
-              Select a workspace folder, lock the execution policy to{" "}
-              <code>ask</code> before changes, and see which local CLIs can
-              launch before writing a prompt.
-            </p>
-          </div>
-        </article>
-
-        <article class="showcase-card">
-          <button
-            type="button"
-            class="showcase-shot"
-            data-lightbox-src={providersShot.src}
-            data-lightbox-alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
-            data-lightbox-title="Providers · Live CLI Inspection"
-            data-lightbox-caption="Veasel inspects installed CLIs and distinguishes verified native sign-in from probe-only or unlaunchable states."
-            data-lightbox-group="focus-reality"
-            aria-label="Zoom Providers screen screenshot"
-          >
-            <img
-              src={providersShot.src}
-              alt="Veasel Desktop Providers screen inspecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
-              width={providersShot.width}
-              height={providersShot.height}
-              loading="lazy"
-              decoding="async"
-            />
-            <span class="showcase-zoom" aria-hidden="true">
-              Zoom ↗
-            </span>
-          </button>
-          <div class="showcase-body">
-            <p class="card-label">PROVIDER STATUS</p>
-            <h3>Verified checks, never guessed capabilities.</h3>
-            <p>
-              See installed versions, adapter protocols, permission modes, and
-              exact sign-in verification status across Claude Code, Codex,
-              OpenCode, Muse Code, and Cursor Agent.
-            </p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band-alt" aria-labelledby="welcome-title">
-    <div class="welcome wrap-wide section-pad">
-      <div class="section-intro">
-        <p class="kicker">WHAT SHIPS</p>
-        <h2 id="welcome-title">
-          Declarative claims.
-          <br />
-          <span>Real capabilities.</span>
-        </h2>
-      </div>
-      <p class="section-lede">
-        These capabilities map to the Veasel source and release metadata for{" "}
-        <code>{release}</code>. Footnotes stay honest where platforms differ or
-        conformance is still partial.
-      </p>
-      <div class="value-grid value-grid-quad">
-        <article class="value-card card-mint">
-          <span class="doodle" aria-hidden="true">
-            ✳
-          </span>
-          <p class="card-label">SKILLS · CATALOG · TRUST</p>
-          <h3>
-            Universal skills.
-            <br />
-            One-shot invoke.
-          </h3>
-          <p>
-            Discover <code>SKILL.md</code> roots from Claude, Codex, Cursor,
-            OpenCode, Gemini, and more. Model catalog + <code>/connect</code>,
-            curated Plugin Library, session trust, and{" "}
-            <code>POST …/skills/invoke</code> for a single turn. Scripts never
-            auto-run.
-          </p>
-        </article>
-        <article class="value-card card-yellow">
-          <span class="doodle" aria-hidden="true">
-            ⌂
-          </span>
-          <p class="card-label">SANDBOX · MCP · POLICY</p>
-          <h3>
-            Graduated policy.
-            <br />
-            Three-OS containment.
-          </h3>
-          <p>
-            <code>ask</code> → <code>auto-edit</code> →{" "}
-            <code>sandbox-auto</code>. Shell and trusted MCP stdio sandboxes
-            default to fail-closed <code>require</code> on all three OSes;
-            explicit <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> permits
-            fallback or no wrap.
-          </p>
-        </article>
-        <article class="value-card card-lilac">
-          <span class="doodle" aria-hidden="true">
-            ☷
-          </span>
-          <p class="card-label">CONTEXT · JOBS · COST</p>
-          <h3>
-            Compaction. Repo map.
-            <br />
-            Honest dollars.
-          </h3>
-          <p>
-            Adaptive compaction, extractive repository map, prompt-cache
-            accounting, parallel read-only tools, durable async jobs. USD cost
-            only from the pinned schedule, never invented savings.
-          </p>
-        </article>
-        <article class="value-card card-sage">
-          <span class="doodle" aria-hidden="true">
-            ◈
-          </span>
-          <p class="card-label">EVALS · ATIF-V1.8 · PROVENANCE</p>
-          <h3>
-            Native veasel eval.
-            <br />
-            pass@k and pass^k.
-          </h3>
-          <p>
-            Inspect, grade, and score <code>ATIF-v1.8</code> trajectories
-            directly in the V binary via{" "}
-            <code>veasel eval inspect|grade|score</code>—with credential
-            redaction and zero Python runner dependencies.{" "}
-            <a href={`${basePath}/evals/`} class="card-inline-link">
-              Explore traces ↗
+      <div class="studio-matrix capabilities-matrix">
+        {capabilities.map((item) => (
+          <article class="cap-cell">
+            <div class="cap-top">
+              <span class="cap-index tabular-nums">{item.index}</span>
+              <span class="cap-label">{item.label}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <a href={item.href} class="text-link">
+              {item.linkText} <span aria-hidden="true">→</span>
             </a>
-          </p>
-        </article>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
-  <section class="band-canvas" aria-labelledby="claims-title">
-    <div class="how wrap-wide section-pad">
-      <div class="how-heading">
-        <p class="kicker">SCAN THE STANDARD</p>
-        <h2 id="claims-title">
-          Feature claims
-          <br />
-          <span>you can verify.</span>
-        </h2>
-        <p>
-          Product language first. Technical footnotes where honesty matters.
-        </p>
-      </div>
-      <div class="flow-list">
-        <article>
-          <span class="flow-icon icon-lime">01</span>
-          <div>
-            <small>SKILLS &amp; MODELS</small>
-            <h3>Universal discovery · catalog · trust · one-shot invoke</h3>
-            <p>
-              Standalone skills from the roots you already keep;{" "}
-              <code>/skills</code> / <code>veasel skills list</code>; session
-              enable or one-shot <code>…/skills/invoke</code>. Two-hundred-plus
-              endpoint presets across four protocols. Presets are not
-              vendor-native SDKs.
-            </p>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </article>
-        <article>
-          <span class="flow-icon icon-lavender">02</span>
-          <div>
-            <small>EXECUTION BOUNDARY</small>
-            <h3>Graduated sandbox policy · MCP stdio on Linux/macOS/Windows</h3>
-            <p>
-              Default <code>ask</code> pauses edits, shell, and MCP. Opt into
-              auto-edit or sandbox-auto with explicit env gates. Shell and
-              trusted MCP stdio wrap in Bubblewrap / Seatbelt / AppContainer+Job
-              by default. Missing backends refuse to start unless explicit{" "}
-              <code>auto|off</code> permits fallback or no wrap.
-            </p>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </article>
-        <article>
-          <span class="flow-icon icon-peach">03</span>
-          <div>
-            <small>LONG WORK</small>
-            <h3>
-              Compaction · repo map · prompt cache · parallel reads · jobs
-            </h3>
-            <p>
-              Measured compaction events, extractive <code>/map</code>,
-              provider-reported cache counters (Anthropic/OpenAI markers by
-              default), concurrent list/read/search, durable{" "}
-              <code>Prefer: respond-async</code> recovery after restart.
-            </p>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </article>
-        <article>
-          <span class="flow-icon icon-lime">04</span>
-          <div>
-            <small>OPERATOR SURFACE</small>
-            <h3>Cost honesty · OAuth refresh · plugins</h3>
-            <p>
-              Pinned USD schedule when every reported turn matches; otherwise
-              unavailable, never guessed. MCP OAuth PKCE with refresh + one-shot
-              401 auto-refresh. Local Agent Plugins READY (durable links,
-              component toggles, CI fixtures); no remote marketplace claim.
-            </p>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </article>
-        <article>
-          <span class="flow-icon icon-lavender">05</span>
-          <div>
-            <small>TERMINAL UI</small>
-            <h3>
-              SolidJS + OpenTUI · mint · Ctrl+P · reviews · / @ $ autocomplete
-            </h3>
-            <p>
-              Veasel-branded Solid shell on OpenTUI: mint identity, pixel
-              splash, Compose drafts (Shift+Enter), <kbd>Ctrl+P</kbd> command
-              palette, review overlays, slash / <code>@</code> path /{" "}
-              <code>$</code> skill autocomplete, MarkdownRenderable replies,
-              DiffRenderable washes, context footers, builtin + custom JSON
-              themes, and <code>VEASEL_TUI_REDUCED_MOTION</code>.
-            </p>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </article>
-        <article>
-          <span class="flow-icon icon-peach">06</span>
-          <div>
-            <small>V-NATIVE RUNTIME</small>
-            <h3>Builder · SSE · json2. Performance without fake numbers</h3>
-            <p>
-              The agent core is V: string builders for hot paths, SSE for
-              resumable events, <code>json2</code> for contracts. We publish
-              process-startup microbenchmarks when measured, never invented
-              agent-quality scores or Harbor Index claims.
-            </p>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">
-            ↓
-          </span>
-        </article>
-        <article>
-          <span class="flow-icon icon-lime">07</span>
-          <div>
-            <small>NATIVE EVALS</small>
-            <h3>veasel eval · ATIF-v1.8 · pass@k and pass^k</h3>
-            <p>
-              Record trajectories with <code>veasel run --trace-file</code>,
-              then run <code>veasel eval inspect|grade|score</code> against{" "}
-              <code>agent-toolkit/eval-suite@1</code> suites. Inspect sanitized
-              traces on <a href={`${basePath}/evals/`}>Evals</a>.
-            </p>
-          </div>
-          <span class="flow-arrow" aria-hidden="true">
-            ✦
-          </span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="reality-band">
-    <div class="wrap-wide reality-inner">
-      <div>
-        <p class="kicker">READY NOW</p>
-        <h2>
+  <section class="band-alt" aria-labelledby="readiness-title">
+    <div class="wrap-wide section-pad readiness-split">
+      <div class="readiness-intro">
+        <p class="kicker">06 / READINESS LEDGER</p>
+        <h2 id="readiness-title">
           The board
           <br />
           <span>is green where it counts.</span>
         </h2>
-        <p>
+        <p class="lede">
           {immutableRelease
             ? `Verified immutable prerelease ${release}. Packages and docs track this tag.`
             : `Release ${release} has matching checksums but is not immutable. Downloads stay paused until a new immutable release is published.`}
         </p>
-      </div>
-      <div class="status-board">
-        <div class="status-head">
-          <b>SHIPPED CAPABILITIES</b>
-          <span>TIED TO THE REPO</span>
+        <div class="readiness-links">
+          <a href={`${basePath}/docs/`} class="text-link">
+            Open the field guide <span aria-hidden="true">↗</span>
+          </a>
+          <a href={`${basePath}/docs/roadmap/`} class="text-link">
+            View roadmap <span aria-hidden="true">→</span>
+          </a>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+      </div>
+
+      <div class="studio-ledger readiness-ledger">
+        <div class="readiness-head">
+          <span>SHIPPED CAPABILITY</span>
+          <span>RELEASE {release}</span>
+        </div>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Universal skills + one-shot invoke</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Model catalog + /connect trust</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Graduated execution policy</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Reviewed shell + MCP calls</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Shell + MCP stdio sandboxes (3 OS)</b>
           <small>DEFAULT · FAIL-CLOSED</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Compaction · repo map · prompt cache</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Parallel reads · durable jobs</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Cost schedule honesty · OAuth refresh</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>SolidJS + OpenTUI session client</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Agent Plugins (local)</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Veasel Desktop (native Vulpi shell · Focus + World + Library)</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Native veasel eval (ATIF-v1.8 + pass@k / pass^k)</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Code surface · native CoW rope editor &amp; LSP diagnostics</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>
             Universal Projects hub · Git + non-git Goals &amp; Feedback triage
           </b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Unified Mission Control Attention inbox &amp; SSE telemetry</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>Studios · 11-stage Creative pipeline + HorneroOS Studio Doctor</b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>
             Social Studio · draft-first YouTube/X, brand lint &amp; kill-switch
           </b>
           <small>READY</small>
         </div>
-        <div class="status-row">
-          <span class="status-symbol done">✓</span>
+        <div class="studio-ledger-row readiness-row">
+          <span class="readiness-mark" aria-hidden="true">
+            ✓
+          </span>
           <b>
             Durable People collaborators, role bindings &amp; World Creative
             room
           </b>
           <small>READY</small>
         </div>
-        <a href={`${basePath}/docs/`}>
-          Open the field guide <span aria-hidden="true">↗</span>
-        </a>
       </div>
     </div>
   </section>
 
-  <section class="band-canvas" id="get-started">
-    <div class="start wrap-wide section-pad">
-      <div class="start-copy">
-        <p class="kicker">GET STARTED</p>
-        <h2>
-          Install the standard.
+  <section class="band-canvas" id="get-started" aria-labelledby="finale-title">
+    <div class="wrap-wide section-pad finale-grid">
+      <div class="finale-copy">
+        <p class="kicker">OPEN SOURCE · MIT</p>
+        <h2 id="finale-title">
+          Install Veasel.
           <br />
           <span>Connect a model.</span>
         </h2>
-        <p>
+        <p class="lede">
           {immutableRelease
-            ? "Download the verified prerelease, run /connect, and work inside your repository with approvals you can see."
-            : "Explore the product and security guides. Download links will return after an immutable release is verified."}
+            ? "Download the verified prerelease, run /connect, and inspect every edit, command, and MCP call before it touches disk."
+            : "Explore the product and security guides. Download links return after an immutable release is verified."}
         </p>
-        <div class="start-actions">
+        <div class="finale-actions">
           <a
-            class="button button-dark"
+            class="button button-primary"
             href={basePath + "/downloads/#desktop-installers"}
           >
             Get Veasel Desktop <span aria-hidden="true">→</span>
           </a>
           <a
-            class="text-link"
+            class="button button-secondary"
             href={basePath + "/downloads/#terminal-downloads"}
           >
-            Get Veasel Terminal <span aria-hidden="true">↗</span>
+            Get Veasel Terminal <span aria-hidden="true">↓</span>
           </a>
           <a class="text-link" href={`${basePath}/demo/`}>
-            Interactive walkthrough <span aria-hidden="true">↗</span>
+            Interactive demo <span aria-hidden="true">↗</span>
           </a>
           <a class="text-link" href={`${basePath}/docs/quickstart/`}>
-            Read the quickstart <span aria-hidden="true">↗</span>
-          </a>
-          <a class="text-link" href={`${basePath}/docs/security/`}>
-            Security model <span aria-hidden="true">↗</span>
+            Quickstart <span aria-hidden="true">↗</span>
           </a>
         </div>
+        <p class="finale-note">
+          Prereleases only. Verify SHA-256 checksums. No Harbor Index or
+          invented benchmark claims on this site.
+        </p>
       </div>
-      <div class="install-card">
-        <div class="install-top">
-          <span class="live-dot"></span>
-          {immutableRelease
-            ? `VERIFIED PREVIEW · ${release}`
-            : `METADATA · ${release} · DOWNLOADS PAUSED`}
+
+      <div class="studio-frame quickstart-card">
+        <div class="studio-frame-bar">
+          <span>
+            {immutableRelease
+              ? `VERIFIED PREVIEW · ${release}`
+              : `METADATA · ${release} · DOWNLOADS PAUSED`}
+          </span>
+          <span>MIT</span>
         </div>
         {immutableRelease ? (
-          <>
-            <div class="install-code">
-              <small>01&nbsp; DOWNLOAD FOR YOUR PLATFORM</small>
+          <div class="quickstart-steps">
+            <div class="quickstart-step">
+              <small>01 · INSTALL BINARY</small>
               <code>veasel</code>
-              <small>02&nbsp; CONNECT A PROVIDER</small>
+            </div>
+            <div class="quickstart-step">
+              <small>02 · CONNECT PROVIDER</small>
               <code>/connect · paste key · pick model</code>
-              <small>03&nbsp; WORK WITH APPROVALS</small>
+            </div>
+            <div class="quickstart-step">
+              <small>03 · WORK WITH APPROVALS</small>
               <code>/patches · /commands · /mcp · /skills</code>
             </div>
-            <div class="install-foot">
-              V runtime · SolidJS + OpenTUI · local SQLite{" "}
-              <span aria-hidden="true">♥</span>
+            <div class="quickstart-foot">
+              V 0.5.3 runtime · SolidJS + OpenTUI · SQLite WAL
             </div>
-          </>
+          </div>
         ) : (
-          <p class="install-code">
-            The release tag can be inspected, but this site will not distribute
-            mutable assets.
+          <p class="quickstart-paused">
+            Release metadata can be inspected, while mutable asset downloads
+            stay paused.
           </p>
         )}
       </div>
     </div>
   </section>
 
-  <section class="finale-flagship">
-    <div class="wrap-wide finale-inner">
-      <div class="finale-star" aria-hidden="true">
-        ✳
-      </div>
-      <p class="kicker">OPEN SOURCE · MIT</p>
-      <h2>
-        Adopt the standard.
-        <br />
-        <span>Shape what ships next.</span>
-      </h2>
-      <div class="finale-actions">
-        <a
-          href={basePath + "/downloads/#desktop-installers"}
-          class="button button-primary"
-        >
-          Download {release} <span aria-hidden="true">↓</span>
-        </a>
-        <a
-          href="https://github.com/veasel-labs/veasel"
-          class="button button-secondary"
-        >
-          Star on GitHub <span aria-hidden="true">↗</span>
-        </a>
-      </div>
-      <p class="finale-note">
-        Prereleases only. Verify checksums. No Harbor Index or invented
-        benchmark claims on this site.
-      </p>
-    </div>
-  </section>
-
   <script>
-    // Progressive OS-aware primary CTA label enhancement
+    // Progressive OS-aware primary CTA label
     const ctaLabel = document.querySelector("[data-os-cta-label]");
     if (ctaLabel) {
       const ua = navigator.userAgent.toLowerCase();
@@ -1048,5 +798,1129 @@ const windowsArchiveUrl = assets["veasel-Windows.zip"];
         ctaLabel.textContent = "Download for Linux (.AppImage / .deb)";
       }
     }
+
+    // Hero Workbench Tabs + Interactive Approval Gate Preview
+    const workbench = document.querySelector("[data-workbench-stage]");
+    if (workbench) {
+      const wbTabs = Array.from(workbench.querySelectorAll("[data-wb-tab]"));
+      const wbPanels = Array.from(
+        workbench.querySelectorAll("[data-wb-panel]"),
+      );
+
+      const selectWbTab = (id: string, { focus = false } = {}) => {
+        for (const btn of wbTabs) {
+          const active = btn.getAttribute("data-wb-tab") === id;
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          btn.setAttribute("tabindex", active ? "0" : "-1");
+          if (active && focus && btn instanceof HTMLElement) btn.focus();
+        }
+        for (const panel of wbPanels) {
+          if (panel instanceof HTMLElement) {
+            panel.hidden = panel.getAttribute("data-wb-panel") !== id;
+          }
+        }
+      };
+
+      for (const btn of wbTabs) {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-wb-tab");
+          if (id) selectWbTab(id);
+        });
+        btn.addEventListener("keydown", (event) => {
+          if (!(event instanceof KeyboardEvent)) return;
+          const current = wbTabs.indexOf(btn);
+          if (current < 0) return;
+          let next = -1;
+          if (event.key === "ArrowRight") next = (current + 1) % wbTabs.length;
+          else if (event.key === "ArrowLeft")
+            next = (current - 1 + wbTabs.length) % wbTabs.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = wbTabs.length - 1;
+          if (next >= 0) {
+            event.preventDefault();
+            const nextId = wbTabs[next].getAttribute("data-wb-tab");
+            if (nextId) selectWbTab(nextId, { focus: true });
+          }
+        });
+      }
+
+      // Interactive Ask Gate preview buttons
+      const gateBox = workbench.querySelector("[data-gate-box]");
+      const gateStatus = workbench.querySelector("[data-gate-status]");
+      const gatePrompt = workbench.querySelector("[data-gate-prompt]");
+      const approveBtn = workbench.querySelector(
+        '[data-gate-action="approve"]',
+      );
+      const rejectBtn = workbench.querySelector('[data-gate-action="reject"]');
+      const resetBtn = workbench.querySelector('[data-gate-action="reset"]');
+
+      const setGateState = (
+        state: "waiting" | "approved" | "rejected",
+        { moveFocus = false } = {},
+      ) => {
+        if (!gateBox || !gateStatus || !gatePrompt) return;
+        const activeInsideGate =
+          document.activeElement instanceof HTMLElement &&
+          gateBox.contains(document.activeElement);
+        gateBox.setAttribute("data-gate-state", state);
+        if (state === "approved") {
+          gateStatus.textContent = "PREVIEW · APPROVED IN WORKTREE";
+          gatePrompt.textContent =
+            "Patch applied inside wt-sandbox-audit. Main branch untouched.";
+        } else if (state === "rejected") {
+          gateStatus.textContent = "PREVIEW · REJECTED BY HUMAN";
+          gatePrompt.textContent =
+            "Diff discarded cleanly. Zero changes written to sandbox_policy.v.";
+        } else {
+          gateStatus.textContent = "PREVIEW · ASK GATE WAITING";
+          gatePrompt.innerHTML =
+            "Apply 1 patch to <code>sandbox_policy.v</code> in isolated CoW worktree?";
+        }
+        if (approveBtn instanceof HTMLElement)
+          approveBtn.hidden = state !== "waiting";
+        if (rejectBtn instanceof HTMLElement)
+          rejectBtn.hidden = state !== "waiting";
+        if (resetBtn instanceof HTMLElement)
+          resetBtn.hidden = state === "waiting";
+
+        if (moveFocus || activeInsideGate) {
+          if (state === "waiting" && approveBtn instanceof HTMLElement) {
+            approveBtn.focus();
+          } else if (state !== "waiting" && resetBtn instanceof HTMLElement) {
+            resetBtn.focus();
+          }
+        }
+      };
+
+      approveBtn?.addEventListener("click", () =>
+        setGateState("approved", { moveFocus: true }),
+      );
+      rejectBtn?.addEventListener("click", () =>
+        setGateState("rejected", { moveFocus: true }),
+      );
+      resetBtn?.addEventListener("click", () =>
+        setGateState("waiting", { moveFocus: true }),
+      );
+
+      workbench.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        if (event.ctrlKey || event.metaKey || event.altKey) return;
+        if (
+          event.target instanceof HTMLInputElement ||
+          event.target instanceof HTMLTextAreaElement ||
+          event.target instanceof HTMLSelectElement ||
+          (event.target instanceof HTMLElement &&
+            event.target.isContentEditable)
+        ) {
+          return;
+        }
+        const key = event.key.toLowerCase();
+        if (key === "a") setGateState("approved");
+        else if (key === "x") setGateState("rejected");
+        else if (
+          key === "r" &&
+          gateBox?.getAttribute("data-gate-state") !== "waiting"
+        ) {
+          setGateState("waiting");
+        }
+      });
+    }
+
+    // Lazy boot for Hero 3D / WebGL2 Isometric Stage
+    const heroStage = document.querySelector("[data-hero-stage]");
+    if (heroStage instanceof HTMLElement) {
+      let stageLoaded = false;
+      const bootStage = () => {
+        if (stageLoaded) return;
+        stageLoaded = true;
+        const schedule =
+          typeof window.requestIdleCallback === "function"
+            ? (cb: () => void) =>
+                window.requestIdleCallback(cb, { timeout: 600 })
+            : (cb: () => void) => window.setTimeout(cb, 60);
+        schedule(() => {
+          import("../scripts/studio-stage.js").then(({ initStudioStage }) => {
+            initStudioStage(heroStage);
+          });
+        });
+      };
+
+      if ("IntersectionObserver" in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            if (entries.some((entry) => entry.isIntersecting)) {
+              io.disconnect();
+              bootStage();
+            }
+          },
+          { rootMargin: "120px" },
+        );
+        io.observe(heroStage);
+      } else {
+        bootStage();
+      }
+    }
   </script>
 </SiteLayout>
+
+<style>
+  /* ── Chapter 1: Hero & Interactive 3D Workbench Stage ─────────────── */
+
+  .hero-flagship {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .studio-hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .hero-grid-fallback {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(
+      ellipse 78% 72% at 68% 42%,
+      #000 30%,
+      transparent 100%
+    );
+  }
+
+  .hero-split {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    gap: clamp(2rem, 4vw, 3.75rem);
+    align-items: center;
+    padding-top: clamp(2.25rem, 4.5vw, 3.75rem);
+    padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
+  }
+
+  .hero-left {
+    min-width: 0;
+  }
+
+  .hero-headline {
+    margin: 14px 0 0;
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 4.6vw, 4.2rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .hero-eyebrow-line {
+    display: block;
+    margin-bottom: 10px;
+    color: var(--muted);
+    font: 600 clamp(0.84rem, 1.15vw, 1rem) var(--mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .hero-accent {
+    color: var(--green-ink);
+  }
+
+  .hero-lead {
+    margin: 16px 0 0;
+    max-width: 58ch;
+    color: var(--muted);
+    font-size: clamp(0.95rem, 1.1vw, 1.04rem);
+    line-height: 1.65;
+  }
+
+  .hero-lead strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-actions {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+  }
+
+  .hero-actions .button + .button {
+    margin-inline-start: 0;
+  }
+
+  .hero-github-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 0 8px;
+    min-height: 44px;
+    color: var(--muted);
+    font: 600 0.82rem var(--body);
+    text-decoration: none;
+    text-underline-offset: 4px;
+    transition: color 0.14s var(--ease-studio);
+  }
+
+  .hero-github-link:hover {
+    color: var(--green-ink);
+    text-decoration: underline;
+  }
+
+  .hero-proof-strip {
+    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .proof-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 10px 12px;
+    border-right: 1px solid var(--line);
+    text-decoration: none;
+    transition: background-color 0.14s var(--ease-studio);
+  }
+
+  .proof-cell:last-child {
+    border-right: 0;
+  }
+
+  .proof-cell:hover {
+    background: var(--card-elevated);
+  }
+
+  .proof-cell strong {
+    color: var(--green-ink);
+    font: 700 0.88rem var(--mono);
+    letter-spacing: -0.02em;
+  }
+
+  .proof-cell span {
+    color: var(--muted);
+    font: 500 0.66rem var(--body);
+  }
+
+  .hero-meta {
+    margin: 14px 0 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-subtle);
+    font: 500 0.72rem var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .hero-meta-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--green);
+    flex: 0 0 auto;
+  }
+
+  /* ── Interactive 3D Vulpi Workbench Stage ────────────────────────── */
+
+  .hero-right {
+    min-width: 0;
+    perspective: 1400px;
+  }
+
+  .vulpi-workbench-3d {
+    --tilt-x: 0deg;
+    --tilt-y: 0deg;
+    --glare-x: 50%;
+    --glare-y: 25%;
+    position: relative;
+    border-radius: var(--radius-md);
+    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+    transform-style: preserve-3d;
+    transition: transform 0.14s ease-out;
+    will-change: transform;
+  }
+
+  .vulpi-glare {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-md);
+    pointer-events: none;
+    z-index: 3;
+    background: radial-gradient(
+      circle 280px at var(--glare-x) var(--glare-y),
+      rgba(237, 241, 238, 0.09),
+      transparent 72%
+    );
+    mix-blend-mode: screen;
+  }
+
+  .vulpi-window {
+    position: relative;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: #0c1014;
+    color: #edf1ee;
+    overflow: hidden;
+    box-shadow: var(--shadow-stage);
+  }
+
+  :global(:root[data-theme="dark"]) .vulpi-window {
+    border-color: var(--hearth-hairline-strong);
+  }
+
+  .vulpi-topbar {
+    background: #11161c;
+    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
+    color: #98a49e;
+    text-transform: none;
+    letter-spacing: 0;
+  }
+
+  .vulpi-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .vulpi-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background: #3ef0a8;
+    flex: 0 0 auto;
+  }
+
+  .vulpi-cmd-title {
+    color: #edf1ee;
+    font: 600 0.68rem var(--mono);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vulpi-topbar-left kbd {
+    background: #171d25;
+    border-color: rgba(237, 241, 238, 0.18);
+    color: #98a49e;
+    font-size: 0.6rem;
+  }
+
+  .vulpi-topbar-tags {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .vulpi-tag-amber,
+  .vulpi-tag-emerald {
+    padding: 2px 6px;
+    border-radius: 3px;
+    font: 600 0.56rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .vulpi-tag-amber {
+    background: rgba(229, 154, 60, 0.14);
+    border: 1px solid rgba(229, 154, 60, 0.36);
+    color: #f0b454;
+  }
+
+  .vulpi-tag-emerald {
+    background: rgba(62, 240, 168, 0.12);
+    border: 1px solid rgba(62, 240, 168, 0.32);
+    color: #7ee8b7;
+  }
+
+  .vulpi-roster-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-bottom: 1px solid rgba(237, 241, 238, 0.08);
+    background: #10151b;
+  }
+
+  .vulpi-roster-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    border-right: 1px solid rgba(237, 241, 238, 0.07);
+    min-width: 0;
+  }
+
+  .vulpi-roster-chip:last-child {
+    border-right: 0;
+  }
+
+  .vulpi-roster-chip.is-active {
+    background: rgba(62, 240, 168, 0.06);
+    box-shadow: inset 0 -2px 0 #3ef0a8;
+  }
+
+  .vulpi-roster-avatar {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    flex: 0 0 auto;
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(237, 241, 238, 0.2);
+    background: #171d25;
+  }
+
+  .vulpi-roster-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .vulpi-roster-dot {
+    position: absolute;
+    right: 1px;
+    bottom: 1px;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: #3ef0a8;
+    border: 1px solid #0c1014;
+  }
+
+  .vulpi-roster-dot.is-waiting {
+    background: #e59a3c;
+  }
+
+  .vulpi-roster-meta {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .vulpi-roster-name {
+    color: #edf1ee;
+    font: 600 0.66rem var(--body);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .vulpi-roster-state {
+    color: #98a49e;
+    font: 500 0.58rem var(--mono);
+    white-space: nowrap;
+  }
+
+  .vulpi-mode-tabs {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 6px 10px;
+    border-bottom: 1px solid rgba(237, 241, 238, 0.08);
+    background: #0e1318;
+    overflow-x: auto;
+  }
+
+  .vulpi-mode-tab {
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    color: #98a49e;
+    cursor: pointer;
+    font: 600 0.66rem var(--mono);
+    white-space: nowrap;
+    transition:
+      color 0.14s var(--ease-studio),
+      background-color 0.14s var(--ease-studio),
+      border-color 0.14s var(--ease-studio);
+  }
+
+  .vulpi-mode-tab:hover {
+    color: #edf1ee;
+    background: rgba(237, 241, 238, 0.06);
+  }
+
+  .vulpi-mode-tab[aria-selected="true"] {
+    background: #171d25;
+    border-color: rgba(229, 154, 60, 0.42);
+    color: #f0b454;
+  }
+
+  .vulpi-mode-tab:focus-visible {
+    outline: 2px solid #3ef0a8;
+    outline-offset: 2px;
+  }
+
+  .vulpi-mode-hint {
+    margin-left: auto;
+    color: #8d9993;
+    font: 500 0.6rem var(--mono);
+    white-space: nowrap;
+  }
+
+  .vulpi-mode-panel[hidden] {
+    display: none;
+  }
+
+  .vulpi-split-panes {
+    display: grid;
+    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
+    min-height: 290px;
+  }
+
+  .vulpi-code-pane {
+    padding: 12px;
+    border-right: 1px solid rgba(237, 241, 238, 0.08);
+    background: #090c10;
+    overflow-x: auto;
+  }
+
+  .vulpi-code-pane pre {
+    margin: 0;
+    font: 500 0.665rem / 1.65 var(--mono);
+    color: #cbd5d0;
+  }
+
+  .vulpi-code-pane .ln {
+    display: inline-block;
+    width: 18px;
+    color: #8d9993;
+    user-select: none;
+  }
+
+  .vulpi-code-pane .kw {
+    color: #6cb8cf;
+  }
+
+  .vulpi-code-pane .fn {
+    color: #f0b454;
+  }
+
+  .vulpi-code-pane .ty {
+    color: #7ee8b7;
+  }
+
+  .vulpi-code-pane .cm {
+    color: #7f8c85;
+  }
+
+  .vulpi-code-pane .str {
+    color: #f0d399;
+  }
+
+  .vulpi-code-pane .d-del {
+    display: inline-block;
+    background: rgba(242, 116, 116, 0.14);
+    color: #f7a6a6;
+  }
+
+  .vulpi-code-pane .d-add {
+    display: inline-block;
+    background: rgba(62, 240, 168, 0.14);
+    color: #7ee8b7;
+  }
+
+  .vulpi-agent-pane {
+    padding: 14px;
+    background: #0e1318;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .vulpi-agent-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 600 0.6rem var(--mono);
+    color: #8d9993;
+    letter-spacing: 0.08em;
+  }
+
+  .vulpi-agent-head b {
+    color: #7ee8b7;
+  }
+
+  .vulpi-stream-card {
+    padding: 10px;
+    border: 1px solid rgba(237, 241, 238, 0.09);
+    border-radius: 4px;
+    background: #141a22;
+    font-size: 0.72rem;
+    line-height: 1.5;
+    color: #b7c2bc;
+  }
+
+  .vulpi-stream-card strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #edf1ee;
+    font-size: 0.75rem;
+  }
+
+  .vulpi-tool-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(108, 184, 207, 0.28);
+    background: rgba(108, 184, 207, 0.09);
+    color: #9dd4e4;
+    font: 500 0.64rem var(--mono);
+  }
+
+  .vulpi-tool-chip b {
+    color: #7ee8b7;
+  }
+
+  .vulpi-gate-box {
+    margin-top: auto;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(229, 154, 60, 0.36);
+    background: rgba(229, 154, 60, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .vulpi-gate-box[data-gate-state="approved"] {
+    border-color: rgba(62, 240, 168, 0.42);
+    background: rgba(62, 240, 168, 0.11);
+  }
+
+  .vulpi-gate-box[data-gate-state="rejected"] {
+    border-color: rgba(242, 116, 116, 0.4);
+    background: rgba(242, 116, 116, 0.1);
+  }
+
+  .vulpi-gate-box small {
+    color: #f0b454;
+    font: 700 0.56rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .vulpi-gate-box[data-gate-state="approved"] small {
+    color: #7ee8b7;
+  }
+
+  .vulpi-gate-box[data-gate-state="rejected"] small {
+    color: #f7a6a6;
+  }
+
+  .vulpi-gate-box p {
+    margin: 0;
+    color: #edf1ee;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .vulpi-gate-box code {
+    background: rgba(237, 241, 238, 0.08);
+    border-color: rgba(237, 241, 238, 0.16);
+    color: #7ee8b7;
+  }
+
+  .vulpi-gate-btns {
+    display: flex;
+    gap: 6px;
+    margin-top: 2px;
+  }
+
+  .vulpi-btn-ok,
+  .vulpi-btn-no,
+  .vulpi-btn-reset {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font: 700 0.64rem var(--mono);
+    cursor: pointer;
+    border: 1px solid transparent;
+  }
+
+  .vulpi-btn-ok {
+    background: #3ef0a8;
+    color: #071610;
+  }
+
+  .vulpi-btn-no {
+    background: transparent;
+    border-color: rgba(237, 241, 238, 0.24);
+    color: #edf1ee;
+  }
+
+  .vulpi-btn-reset {
+    background: rgba(237, 241, 238, 0.08);
+    border-color: rgba(237, 241, 238, 0.22);
+    color: #edf1ee;
+  }
+
+  .vulpi-shot-trigger {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: #090c10;
+    cursor: zoom-in;
+    text-align: left;
+  }
+
+  .vulpi-shot-trigger img {
+    display: block;
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .vulpi-shot-caption {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 5px 10px;
+    border: 1px solid rgba(237, 241, 238, 0.24);
+    border-radius: 4px;
+    background: rgba(12, 16, 20, 0.88);
+    color: #edf1ee;
+    font: 600 0.62rem var(--mono);
+  }
+
+  .vulpi-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 8px 14px;
+    border-top: 1px solid rgba(237, 241, 238, 0.08);
+    background: #11161c;
+    color: #98a49e;
+    font: 500 0.62rem var(--mono);
+  }
+
+  .vulpi-statusbar b {
+    color: #3ef0a8;
+    margin-right: 4px;
+  }
+
+  /* ── Shared Chapter Headers ─────────────────────────────────────── */
+
+  .chapter-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .chapter-head h2 {
+    margin: 12px 0 0;
+    font: 700 clamp(1.8rem, 3.2vw, 2.75rem) / 1.05 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .chapter-head h2 span {
+    color: var(--green-ink);
+  }
+
+  /* ── Chapter 6A: Hairline Capabilities Matrix ───────────────────── */
+
+  .capabilities-matrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .cap-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .cap-cell:last-child {
+    grid-column: span 3;
+  }
+
+  .cap-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .cap-index {
+    color: var(--accent-amber);
+    font: 700 0.68rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .cap-label {
+    color: var(--ink-subtle);
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cap-cell h3 {
+    margin: 0;
+    font: 700 1.08rem/1.25 var(--display);
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .cap-cell p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.62;
+  }
+
+  .cap-cell .text-link {
+    margin-top: auto;
+    padding-top: 6px;
+    font-size: 0.78rem;
+  }
+
+  /* ── Chapter 6B: Readiness Ledger ───────────────────────────────── */
+
+  .readiness-split {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .readiness-intro h2 {
+    margin: 12px 0 14px;
+    font: 700 clamp(1.75rem, 3vw, 2.5rem) / 1.06 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .readiness-intro h2 span {
+    color: var(--green-ink);
+  }
+
+  .readiness-links {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  .readiness-links .text-link {
+    margin-inline-start: 0;
+  }
+
+  .readiness-ledger {
+    background: var(--canvas);
+  }
+
+  .readiness-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--band-tint);
+    color: var(--ink-subtle);
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.1em;
+  }
+
+  .readiness-row {
+    grid-template-columns: 20px 1fr auto;
+    padding: 11px 14px;
+    gap: 10px 14px;
+  }
+
+  .readiness-mark {
+    color: var(--green-ink);
+    font: 700 0.78rem var(--mono);
+  }
+
+  .readiness-row b {
+    color: var(--ink);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .readiness-row small {
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
+    font: 600 0.58rem var(--mono);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  /* ── Chapter 6C: Finale & Quickstart Card ───────────────────────── */
+
+  .finale-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+
+  .finale-copy h2 {
+    margin: 12px 0 14px;
+    font: 700 clamp(1.9rem, 3.4vw, 2.9rem) / 1.04 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .finale-copy h2 span {
+    color: var(--green-ink);
+  }
+
+  .finale-actions {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
+  }
+
+  .finale-actions .button + .button,
+  .finale-actions .button + .text-link,
+  .finale-actions .text-link + .text-link {
+    margin-inline-start: 0;
+  }
+
+  .finale-note {
+    margin: 16px 0 0;
+    color: var(--ink-subtle);
+    font: 500 0.74rem var(--mono);
+  }
+
+  .quickstart-steps {
+    padding: 18px;
+    background: #0c1014;
+    color: #edf1ee;
+    display: grid;
+    gap: 14px;
+  }
+
+  .quickstart-step {
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
+  }
+
+  .quickstart-step small {
+    display: block;
+    margin-bottom: 4px;
+    color: #f0b454;
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+
+  .quickstart-step code {
+    color: #7ee8b7;
+    font: 500 0.82rem var(--mono);
+  }
+
+  .quickstart-foot {
+    color: #98a49e;
+    font: 500 0.7rem var(--mono);
+  }
+
+  .quickstart-paused {
+    margin: 0;
+    padding: 18px;
+    color: var(--muted);
+    font-size: 0.86rem;
+  }
+
+  /* ── Responsive Breakpoints ─────────────────────────────────────── */
+
+  @media (max-width: 1120px) {
+    .hero-split {
+      grid-template-columns: 1fr;
+    }
+    .capabilities-matrix {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .cap-cell:last-child {
+      grid-column: span 2;
+    }
+    .readiness-split,
+    .finale-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .hero-proof-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .proof-cell:nth-child(2n) {
+      border-right: 0;
+    }
+    .proof-cell:nth-child(-n + 2) {
+      border-bottom: 1px solid var(--line);
+    }
+    .vulpi-roster-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .vulpi-roster-chip:nth-child(2n) {
+      border-right: 0;
+    }
+    .vulpi-roster-chip:nth-child(-n + 2) {
+      border-bottom: 1px solid rgba(237, 241, 238, 0.07);
+    }
+    .vulpi-split-panes {
+      grid-template-columns: 1fr;
+    }
+    .vulpi-code-pane {
+      border-right: 0;
+      border-bottom: 1px solid rgba(237, 241, 238, 0.08);
+    }
+    .vulpi-mode-hint {
+      display: none;
+    }
+    .capabilities-matrix {
+      grid-template-columns: 1fr;
+    }
+    .cap-cell:last-child {
+      grid-column: auto;
+    }
+    .readiness-row {
+      grid-template-columns: 18px 1fr;
+    }
+    .readiness-row small {
+      grid-column: 2;
+      justify-self: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .vulpi-workbench-3d {
+      transform: none !important;
+      transition: none;
+    }
+    .vulpi-glare {
+      display: none;
+    }
+  }
+</style>

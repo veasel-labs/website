@@ -16,57 +16,55 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>Sandboxes are the depth.</em>
     </h1>
     <p class="lede">
-      Veasel runs on loopback and stores history in SQLite. Model prompts go to
-      the provider you configure — local storage is not local inference. The
-      standard path is inspect-then-approve; graduated policies and fail-closed
-      three-OS sandboxes deepen containment. Explicit compatibility modes remain
-      your choice.
+      Veasel runs on loopback and stores history in SQLite. Prompts go to the
+      provider you configure—local storage is not local inference. Every edit,
+      shell command, and MCP call pauses for review by default, backed by
+      fail-closed three-OS sandboxes.
     </p>
 
     <div class="compatibility-banner">
       <span class="compatibility-mark" aria-hidden="true">
-        ⌂
+        //
       </span>
       <div>
         <strong>Graduated policy · three-OS containment</strong>
         <p>
           Default <code>ask</code> gates edits, shell, and MCP.{" "}
           <code>auto-edit</code> and <code>sandbox-auto</code> require explicit
-          env gates. Approved shell and trusted MCP stdio run{" "}
+          server env gates. Approved shell and trusted MCP stdio run with{" "}
           <code>require</code> (default): Linux Bubblewrap, macOS Seatbelt, or
-          Windows AppContainer + Job wrap the command or fail closed —
-          capabilities advertise only when wrap will run, never a silent claim.
+          Windows AppContainer + Job wrap child processes or fail closed.
         </p>
       </div>
     </div>
 
     <div class="data-flow" aria-label="Current message data flow">
       <div>
-        <small>YOU</small>
-        <strong>Terminal client</strong>
-        <span>loopback HTTP</span>
+        <small>01 · CLIENT</small>
+        <strong>Desktop / TUI / CLI</strong>
+        <span>loopback HTTP + bearer token</span>
       </div>
       <b aria-hidden="true">→</b>
       <div>
-        <small>LOCAL MACHINE</small>
-        <strong>V server + SQLite</strong>
-        <span>session history</span>
+        <small>02 · LOCAL MACHINE</small>
+        <strong>V daemon + SQLite</strong>
+        <span>session WAL + review gates</span>
       </div>
       <b aria-hidden="true">→</b>
       <div>
-        <small>YOUR CONFIGURED PROVIDER</small>
+        <small>03 · CONFIGURED PROVIDER</small>
         <strong>Model API</strong>
-        <span>prompt and recent context</span>
+        <span>prompt + approved context</span>
       </div>
     </div>
 
     <div
-      class="architecture-map"
+      class="architecture-map security-map"
       role="img"
-      aria-label="Diagram: a model proposal — file edit, shell command, or MCP call — goes to review with a unified diff or exact command; approval applies the effect and records the decision durably, rejection records it with no effect and no automatic replay"
+      aria-label="Diagram: a model proposal — file edit, shell command, or MCP call — pauses for user inspection; approval executes the effect and records it durably in SQLite, while rejection records the decision with no effect and no automatic replay"
     >
       <svg
-        viewBox="0 0 760 300"
+        viewBox="0 0 760 290"
         width="100%"
         role="presentation"
         aria-hidden="true"
@@ -80,217 +78,204 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
             refY="4"
             orient="auto"
           >
-            <path d="M0,0 L8,4 L0,8 z" fill="#ffe180"></path>
+            <path d="M0,1 L7,4 L0,7 z" class="sec-arrow-head"></path>
+          </marker>
+          <marker
+            id="sec-arrow-reject"
+            markerWidth="8"
+            markerHeight="8"
+            refX="7"
+            refY="4"
+            orient="auto"
+          >
+            <path d="M0,1 L7,4 L0,7 z" class="sec-arrow-reject-head"></path>
           </marker>
         </defs>
+
         <rect
-          x="10"
-          y="105"
-          width="150"
+          x="12"
+          y="100"
+          width="152"
           height="90"
-          rx="9"
-          fill="none"
-          stroke="#777990"
+          rx="6"
+          class="sec-node"
         ></rect>
-        <text x="26" y="131" fill="#afe9c1" font-size="10" letter-spacing="1">
-          PROPOSAL
+        <text x="26" y="124" class="sec-eyebrow">
+          01 · PROPOSAL
         </text>
-        <text x="26" y="151" fill="#ffffff" font-size="13" font-weight="bold">
+        <text x="26" y="146" class="sec-title">
           Model proposes
         </text>
-        <text x="26" y="167" fill="#c1c2d3" font-size="10">
+        <text x="26" y="165" class="sec-sub">
           edit · shell · MCP call
         </text>
-        <text x="26" y="183" fill="#c1c2d3" font-size="10">
+        <text x="26" y="180" class="sec-sub">
           nothing applied yet
         </text>
+
         <rect
-          x="215"
-          y="105"
-          width="150"
+          x="214"
+          y="100"
+          width="154"
           height="90"
-          rx="9"
-          fill="none"
-          stroke="#ffe180"
+          rx="6"
+          class="sec-node sec-node-gate"
         ></rect>
-        <text x="231" y="131" fill="#afe9c1" font-size="10" letter-spacing="1">
-          REVIEW ◆
+        <text x="228" y="124" class="sec-eyebrow sec-eyebrow-amber">
+          02 · REVIEW GATE
         </text>
-        <text x="231" y="151" fill="#ffffff" font-size="13" font-weight="bold">
+        <text x="228" y="146" class="sec-title">
           You inspect
         </text>
-        <text x="231" y="167" fill="#c1c2d3" font-size="10">
-          unified diff / left-right
+        <text x="228" y="165" class="sec-sub">
+          diff or exact command
         </text>
-        <text x="231" y="183" fill="#c1c2d3" font-size="10">
-          exact command + sandbox
+        <text x="228" y="180" class="sec-sub">
+          cwd · timeout · sandbox
         </text>
+
         <rect
           x="420"
-          y="45"
-          width="150"
-          height="72"
-          rx="9"
-          fill="none"
-          stroke="#777990"
+          y="38"
+          width="152"
+          height="76"
+          rx="6"
+          class="sec-node sec-node-approve"
         ></rect>
-        <text x="436" y="71" fill="#afe9c1" font-size="10" letter-spacing="1">
-          APPROVE
+        <text x="434" y="62" class="sec-eyebrow">
+          03A · APPROVE
         </text>
-        <text x="436" y="91" fill="#ffffff" font-size="13" font-weight="bold">
+        <text x="434" y="83" class="sec-title">
           Effect applied
         </text>
-        <text x="436" y="107" fill="#c1c2d3" font-size="10">
-          decision recorded
+        <text x="434" y="101" class="sec-sub">
+          snapshot + sandbox checked
         </text>
+
         <rect
           x="420"
-          y="183"
-          width="150"
-          height="72"
-          rx="9"
-          fill="none"
-          stroke="#777990"
+          y="176"
+          width="152"
+          height="76"
+          rx="6"
+          class="sec-node sec-node-reject"
         ></rect>
-        <text x="436" y="209" fill="#ff897a" font-size="10" letter-spacing="1">
-          REJECT
+        <text x="434" y="200" class="sec-eyebrow sec-eyebrow-reject">
+          03B · REJECT
         </text>
-        <text x="436" y="229" fill="#ffffff" font-size="13" font-weight="bold">
+        <text x="434" y="221" class="sec-title">
           No effect
         </text>
-        <text x="436" y="245" fill="#c1c2d3" font-size="10">
+        <text x="434" y="239" class="sec-sub">
           never replayed
         </text>
+
         <rect
-          x="615"
-          y="105"
-          width="135"
+          x="614"
+          y="100"
+          width="134"
           height="90"
-          rx="9"
-          fill="none"
-          stroke="#777990"
+          rx="6"
+          class="sec-node"
         ></rect>
-        <text x="629" y="131" fill="#afe9c1" font-size="10" letter-spacing="1">
-          RECORD
+        <text x="628" y="124" class="sec-eyebrow">
+          04 · RECORD
         </text>
-        <text x="629" y="151" fill="#ffffff" font-size="13" font-weight="bold">
+        <text x="628" y="146" class="sec-title">
           Durable log
         </text>
-        <text x="629" y="167" fill="#c1c2d3" font-size="10">
-          SQLite events
+        <text x="628" y="165" class="sec-sub">
+          SQLite WAL events
         </text>
-        <text x="629" y="183" fill="#c1c2d3" font-size="10">
+        <text x="628" y="180" class="sec-sub">
           survives restart
         </text>
+
         <line
-          x1="160"
-          y1="150"
-          x2="215"
-          y2="150"
-          stroke="#ffe180"
+          x1="164"
+          y1="145"
+          x2="211"
+          y2="145"
+          class="sec-wire"
           marker-end="url(#sec-arrow)"
         ></line>
         <line
-          x1="365"
+          x1="368"
           y1="125"
-          x2="420"
-          y2="90"
-          stroke="#ffe180"
+          x2="417"
+          y2="82"
+          class="sec-wire"
           marker-end="url(#sec-arrow)"
         ></line>
         <line
-          x1="365"
-          y1="175"
-          x2="420"
-          y2="215"
-          stroke="#ffe180"
+          x1="368"
+          y1="165"
+          x2="417"
+          y2="208"
+          class="sec-wire sec-wire-reject"
+          marker-end="url(#sec-arrow-reject)"
+        ></line>
+        <line
+          x1="572"
+          y1="82"
+          x2="612"
+          y2="122"
+          class="sec-wire"
           marker-end="url(#sec-arrow)"
         ></line>
         <line
-          x1="570"
-          y1="90"
-          x2="640"
-          y2="105"
-          stroke="#ffe180"
-          marker-end="url(#sec-arrow)"
-        ></line>
-        <line
-          x1="570"
-          y1="225"
-          x2="640"
-          y2="195"
-          stroke="#ffe180"
-          marker-end="url(#sec-arrow)"
+          x1="572"
+          y1="208"
+          x2="612"
+          y2="168"
+          class="sec-wire sec-wire-reject"
+          marker-end="url(#sec-arrow-reject)"
         ></line>
       </svg>
     </div>
 
     <div class="doc-panel">
-      <h2>Current protections</h2>
+      <h2>Execution policy &amp; loopback protections</h2>
       <ul class="guide-list">
         <li>
-          Backend binds to loopback; remote server binding is not implemented.
-          Non-loopback <code>Host</code> / browser <code>Origin</code> values
-          are rejected.
+          <strong>Loopback authentication:</strong> the daemon binds to loopback
+          only, rejects non-loopback <code>Host</code> and browser{" "}
+          <code>Origin</code> headers, and requires a bearer token on every
+          route except the unauthenticated health probe (token stored with
+          owner-only permissions; same-user processes remain within the local
+          trust boundary).
         </li>
         <li>
-          Provider credentials never leave the API responses. TUI-entered keys
-          live in <code>model-settings.json</code> with owner-only POSIX
-          permissions (plaintext at rest). Prefer env/keychain policy if
-          required.
+          <strong>Provider transport &amp; keys:</strong> remote model endpoints
+          require HTTPS (loopback HTTP allowed locally), redirects are refused,
+          and API responses never echo saved credentials. Keys saved via TUI
+          live in owner-only <code>model-settings.json</code> (plaintext at
+          rest; use env vars if OS keychain policy requires).
         </li>
         <li>
-          Remote model endpoints require HTTPS; local development may use
-          loopback HTTP. Provider redirects are rejected; sizes and message
-          counts are bounded.
+          <strong>Workspace root containment:</strong> list, read, and search
+          stay inside the session root and skip symlinks during traversal.
         </li>
         <li>
-          Workspace list/read/search stay inside the session root, skip symlinks
-          during traversal, and enforce limits.
+          <strong>Graduated execution policy:</strong> default <code>ask</code>{" "}
+          requires inspect-then-approve for edits, shell, and MCP (edits verify
+          file snapshots before atomic replacement). Server-gated{" "}
+          <code>auto-edit</code> (<code>VEASEL_ALLOW_AUTO_EDIT=1</code>)
+          auto-applies in-root edits while gating shell/MCP;{" "}
+          <code>sandbox-auto</code> (
+          <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code>) auto-applies edits
+          and sandboxed shell only when an OS sandbox wraps, while keeping MCP
+          denied.
         </li>
         <li>
-          Default <code>execution_policy</code> is <code>ask</code>: file edits,
-          shell, and MCP require inspect-then-approve. Application verifies the
-          reviewed file snapshot before atomic write.
-        </li>
-        <li>
-          Graduated policies (server-gated): <code>auto-edit</code> applies
-          in-root edits immediately when <code>VEASEL_ALLOW_AUTO_EDIT=1</code>{" "}
-          (shell/MCP still ask, or deny when non-interactive);{" "}
-          <code>sandbox-auto</code> (alias <code>autonomous: true</code>)
-          auto-applies edits and sandboxed shell only when{" "}
-          <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code> and a platform
-          sandbox can wrap — MCP stays denied. Capabilities:{" "}
-          <code>agent.execution_policy</code>, <code>.auto_edit</code>,{" "}
-          <code>.sandbox_auto</code>.
-        </li>
-        <li>
-          Approved shell can wrap with platform sandboxes (see below). Under{" "}
-          <code>ask</code>, approval remains the authorization gate; sandboxes
-          are defense-in-depth. Under <code>sandbox-auto</code>, the OS sandbox
-          is the fail-closed containment for auto shell.
-        </li>
-        <li>
-          MCP requires per-session trust plus per-call approval. Configured
-          servers persist via <code>veasel mcp add</code> /{" "}
-          <code>/v1/mcp-servers</code> (user or project scope; portable{" "}
-          <code>.mcp.json</code> import is read-only — see the{" "}
-          <a href={`${basePath}/docs/mcp/`}>MCP guide</a>). Named credentials
-          and OAuth tokens live under <code>$VEASEL_DATA_DIR</code>; API/CLI
-          responses never return secret values. Streamable HTTP refuses
-          redirects and validates TLS.
-        </li>
-        <li>
-          <strong>MCP stdio containment.</strong> The default is{" "}
-          <code>VEASEL_MCP_STDIO_SANDBOX=require</code>: trusted stdio must wrap
-          in Linux Bubblewrap (<code>mcp.stdio.sandbox.bubblewrap</code>), macOS
-          Seatbelt (<code>mcp.stdio.sandbox.seatbelt</code>), or Windows
-          AppContainer + Job (<code>mcp.stdio.sandbox.windows</code>); a missing
-          backend refuses to start. Explicit <code>auto</code> permits
-          unsandboxed fallback and <code>off</code> disables wrapping with a
-          warning. Network is shared inside those wraps; PLUGIN_ROOT/PLUGIN_DATA
-          stay writable. Do not treat a shell-sandbox review as covering MCP.
-          OAuth PKCE is for Streamable HTTP only — it does not contain stdio.
+          <strong>MCP stdio containment:</strong> defaults to{" "}
+          <code>VEASEL_MCP_STDIO_SANDBOX=require</code> (Linux Bubblewrap{" "}
+          <code>mcp.stdio.sandbox.bubblewrap</code>, macOS Seatbelt{" "}
+          <code>mcp.stdio.sandbox.seatbelt</code>, or Windows AppContainer + Job{" "}
+          <code>mcp.stdio.sandbox.windows</code>); missing backends refuse to
+          start. Explicit <code>auto</code> permits fallback and{" "}
+          <code>off</code> disables wrapping. Network stays shared inside stdio
+          wraps; Streamable HTTP validates TLS and refuses redirects.
         </li>
       </ul>
     </div>
@@ -298,36 +283,35 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div class="doc-panel">
       <h2>Shell sandboxes by platform</h2>
       <p>
-        Configure with <code>VEASEL_SHELL_SANDBOX</code> (<code>require</code>{" "}
-        default, <code>auto</code>, <code>off</code>) and optional{" "}
+        Configure shell containment via <code>VEASEL_SHELL_SANDBOX</code> (
+        <code>require</code> default, <code>auto</code>, <code>off</code>) and{" "}
         <code>VEASEL_SHELL_SANDBOX_NETWORK=allow</code>. On macOS and Windows,
-        unsandboxed execution additionally requires explicit{" "}
+        unsandboxed execution also requires explicit{" "}
         <code>VEASEL_SHELL_ALLOW_UNSANDBOXED</code>.
       </p>
       <ul class="guide-list">
         <li>
-          <strong>Linux</strong> — Bubblewrap when <code>bwrap</code> is on{" "}
-          <code>PATH</code> (<code>shell.sandbox.bubblewrap</code>). Read-only
-          host bind, writable workspace, tempfs over sensitive homes, network
-          denied by default.
+          <strong>Linux — Bubblewrap:</strong> active when <code>bwrap</code> is
+          on <code>PATH</code> (<code>shell.sandbox.bubblewrap</code>).
+          Read-only host bind, writable workspace, tempfs over sensitive homes,
+          network denied by default.
         </li>
         <li>
-          <strong>macOS</strong> — Seatbelt via{" "}
+          <strong>macOS — Seatbelt:</strong> uses{" "}
           <code>/usr/bin/sandbox-exec</code> (
-          <code>shell.sandbox.seatbelt</code>). Best-effort; may be constrained
-          by future macOS releases.
+          <code>shell.sandbox.seatbelt</code>).
         </li>
         <li>
-          <strong>Windows</strong> — AppContainer + Job Object (
-          <code>shell.sandbox.windows</code>). Workspace ACL for the
-          AppContainer SID; job memory/process caps; network denied by default.
-          Not Codex-level WFP/LPAC.
+          <strong>Windows — AppContainer + Job:</strong> workspace ACL for the
+          AppContainer SID, job memory/process limits, and network denied by
+          default (<code>shell.sandbox.windows</code>; not Codex-level
+          WFP/LPAC).
         </li>
       </ul>
       <p>
         Under <code>require</code> (default), missing backends fail closed.
-        Explicit <code>auto</code> or <code>off</code> do not universally permit
-        an unsandboxed fallback; see{" "}
+        Sandboxes are defense-in-depth, not VMs—inherited environment variables
+        may still carry secrets. See{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/SHELL_COMMANDS.md">
           docs/SHELL_COMMANDS.md
         </a>
@@ -335,34 +319,12 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       </p>
     </div>
 
-    <div class="doc-panel">
-      <h2>What to keep in mind</h2>
-      <ul class="guide-list">
-        <li>
-          Your provider receives prompts, conversation context, enabled skill
-          instructions, and approved tool/shell output needed to answer.
-        </li>
-        <li>
-          The loopback backend requires a bearer token on every API route except
-          the unauthenticated health capability probe, with Host and Origin
-          checks in force. The token is stored with restrictive permissions in
-          Veasel's data directory; same-user processes remain within the local
-          trust boundary.
-        </li>
-        <li>
-          Sandboxes are not VMs. Inherited environment may still carry
-          credentials. Inspect effects before approval.
-        </li>
-      </ul>
-    </div>
-
     <aside class="callout">
-      <strong>Threat model.</strong>{" "}
+      <strong>Threat model.</strong> Read{" "}
       <a href="https://github.com/veasel-labs/veasel/blob/main/docs/security/threat-model.md">
         docs/security/threat-model.md
       </a>{" "}
-      is the source of truth for attack surfaces. Report vulnerabilities
-      privately via repository{" "}
+      for attack surfaces and report vulnerabilities privately via{" "}
       <a href="https://github.com/veasel-labs/veasel/blob/main/SECURITY.md">
         SECURITY.md
       </a>
@@ -379,3 +341,77 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     </p>
   </section>
 </DocsLayout>
+
+<style>
+  .security-map {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .sec-node {
+    fill: var(--arch-node-bg);
+    stroke: var(--line-strong);
+    stroke-width: 1.2;
+  }
+
+  .sec-node-gate {
+    stroke: var(--accent-amber);
+    stroke-width: 1.6;
+  }
+
+  .sec-node-approve {
+    stroke: var(--green-dark);
+  }
+
+  .sec-node-reject {
+    stroke: var(--coral);
+  }
+
+  .sec-eyebrow {
+    fill: var(--green-dark);
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .sec-eyebrow-amber {
+    fill: var(--accent-amber);
+  }
+
+  .sec-eyebrow-reject {
+    fill: var(--coral);
+  }
+
+  .sec-title {
+    fill: var(--ink);
+    font-family: var(--display);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .sec-sub {
+    fill: var(--muted);
+    font-family: var(--mono);
+    font-size: 9.5px;
+  }
+
+  .sec-wire {
+    stroke: var(--green-dark);
+    stroke-width: 1.5;
+    fill: none;
+  }
+
+  .sec-wire-reject {
+    stroke: var(--coral);
+    stroke-dasharray: 4 3;
+  }
+
+  .sec-arrow-head {
+    fill: var(--green-dark);
+  }
+
+  .sec-arrow-reject-head {
+    fill: var(--coral);
+  }
+</style>

@@ -10,15 +10,15 @@ const { basePath } = Astro.props;
 const tabs = [
   {
     id: "projects",
-    label: "Projects",
-    badge: "UNIFIED HUB",
+    label: "Projects Hub",
+    badge: "UNIFIED",
     badgeTone: "emerald",
     windowTitle: "veasel-desktop · Projects Hub · HorneroOS & Non-Git",
     pill: "REAL CAPTURE",
     ...resolveScreenshot("desktop-projects", basePath),
     alt: "Veasel Desktop Projects hub listing multidisciplinary git repositories like HorneroOS alongside non-git creative projects",
     caption:
-      "Universal Projects hub uniting software repositories, non-git creative workspaces, websites, and social channels under one roof.",
+      "Universal Projects hub uniting software repositories, non-git creative workspaces, websites, and social channels.",
   },
   {
     id: "project-workbench",
@@ -34,10 +34,10 @@ const tabs = [
   },
   {
     id: "focus",
-    label: "Focus",
+    label: "Focus · Obsidian",
     badge: "ASK POLICY",
     badgeTone: "emerald",
-    windowTitle: "veasel-desktop · Focus · HorneroOS Composer",
+    windowTitle: "veasel-desktop · Focus (Obsidian) · HorneroOS Composer",
     pill: "REAL CAPTURE",
     ...resolveScreenshot("desktop-focus-session", basePath),
     alt: "Veasel Desktop Focus workspace in Obsidian theme showing HorneroOS session composer, Ask before changes policy, detected CLIs, and Teamwork launch",
@@ -45,16 +45,28 @@ const tabs = [
       "Compose single sessions or adaptive /teamwork runs against a verified permission policy and inspect live local CLI readiness before turn one.",
   },
   {
+    id: "focus-daylight",
+    label: "Focus · Light",
+    badge: "DAYLIGHT",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · Focus (Daylight) · Composer & Threads",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-focus-daylight", basePath),
+    alt: "Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list",
+    caption:
+      "Daylight Focus theme matching Drafting Vellum contrast while sharing the same local daemon, permission queue, and runner inspection.",
+  },
+  {
     id: "code-ide",
     label: "Code IDE",
-    badge: "OBSIDIAN IDE",
+    badge: "COW ROPE",
     badgeTone: "cyan",
     windowTitle: "veasel-desktop · Code IDE · hornero-demo",
     pill: "REAL CAPTURE",
     ...resolveScreenshot("desktop-code", basePath),
     alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, Go to File shortcut, git branch indicator, and terminal/diagnostics drawer",
     caption:
-      "Native V CoW rope editor & LSP workspace surface with multi-tab syntax highlighting, git diff inspection, and integrated diagnostics.",
+      "Native V CoW rope editor and LSP workspace surface with multi-tab syntax highlighting, git diff inspection, and integrated diagnostics.",
   },
   {
     id: "mission-control",
@@ -78,12 +90,12 @@ const tabs = [
     ...resolveScreenshot("desktop-project-creative", basePath),
     alt: "Veasel Desktop Creative Studio 11-stage non-destructive production pipeline at QA with preview proxy and Handoff to Social",
     caption:
-      "Eleven-stage non-destructive media workflow from intake and script to Kdenlive/Blender/GIMP/PXL tools, QA verification, and handoff to Social.",
+      "Eleven-stage non-destructive media workflow from intake and script to Kdenlive, Blender, GIMP, and PXL tools, QA verification, and handoff to Social.",
   },
   {
     id: "social",
     label: "Social Studio",
-    badge: "DRAFT + REVIEW",
+    badge: "REVIEW GATE",
     badgeTone: "amber",
     windowTitle: "veasel-desktop · Social Studio · Brand Lint",
     pill: "REAL CAPTURE",
@@ -102,7 +114,7 @@ const tabs = [
     ...resolveScreenshot("desktop-studios", basePath),
     alt: "Veasel Desktop Studios screen displaying workspace Studio profiles, live enable/disable controls, and HorneroOS Studio Doctor output",
     caption:
-      "Enable or disable workspace Studio profiles live without restarts and inspect native tool readiness with integrated HorneroOS Studio Doctor.",
+      "Toggle workspace Studio profiles live without restarts and inspect native tool readiness with integrated HorneroOS Studio Doctor.",
   },
   {
     id: "people",
@@ -114,7 +126,7 @@ const tabs = [
     ...resolveScreenshot("desktop-people", basePath),
     alt: "Veasel Desktop People screen showing durable collaborator roster, role bindings, and Ephemeral Specialist promotion",
     caption:
-      "Durable named collaborators with role priority bindings, per-person provider/skill budgets, and one-click promotion from Ephemeral specialists.",
+      "Durable named collaborators with role priority bindings, per-person provider and skill budgets, and one-click promotion from Ephemeral specialists.",
   },
   {
     id: "world-village",
@@ -202,7 +214,7 @@ const tabs = [
 
 <div class="product-stage" data-product-stage>
   <div class="stage-rail-wrap">
-    <p class="stage-rail-title">WORKBENCH SURFACES</p>
+    <p class="stage-rail-title">WORKBENCH SURFACES · {tabs.length}</p>
     <div
       class="stage-tabs"
       role="tablist"
@@ -230,15 +242,11 @@ const tabs = [
 
   <div class="stage-window">
     <div class="stage-chrome">
-      <div class="stage-dots" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+      <span class="stage-chrome-led" aria-hidden="true"></span>
       <span class="stage-window-title" data-stage-title>
         {tabs[0].windowTitle}
       </span>
-      <span class="stage-dpi-pill" data-stage-pill>
+      <span class="stage-dpi-tag" data-stage-pill>
         {tabs[0].pill}
       </span>
     </div>
@@ -348,184 +356,204 @@ const tabs = [
     position: relative;
     width: 100%;
     display: grid;
-    grid-template-columns: 260px minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: 268px minmax(0, 1fr);
+    gap: 20px;
     align-items: start;
   }
+
   .stage-rail-wrap {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding: 14px;
-    border-radius: 16px;
-    border: 1px solid var(--card-border);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
     background: var(--band-alt);
-    box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
+
   .stage-rail-title {
-    margin: 2px 6px 4px;
-    color: var(--muted);
+    margin: 0;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-subtle);
     font: 600 0.62rem var(--mono);
     letter-spacing: 0.12em;
     text-transform: uppercase;
   }
+
   .stage-tabs {
     position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 5px;
   }
+
   .stage-tab {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
     width: 100%;
-    min-height: 44px;
-    padding: 0 12px;
-    border: 1px solid transparent;
-    border-radius: 10px;
+    min-height: 38px;
+    padding: 6px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
     background: transparent;
     color: var(--muted);
     cursor: pointer;
     text-align: left;
-    font: 600 0.8rem var(--body);
+    font: 600 0.78rem var(--body);
     transition:
-      border-color 0.16s ease,
-      background-color 0.16s ease,
-      color 0.16s ease,
-      box-shadow 0.16s ease;
+      background-color 0.14s var(--ease-studio),
+      color 0.14s var(--ease-studio);
   }
+
+  .stage-tab:last-child {
+    border-bottom: 0;
+  }
+
   .stage-tab:hover {
-    background: var(--card-bg);
-    border-color: var(--card-border);
+    background: var(--surface-soft);
     color: var(--ink);
   }
+
   .stage-tab[aria-selected="true"] {
-    border-color: var(--accent-amber-border);
-    background: var(--card-bg);
+    background: var(--surface);
     color: var(--ink);
-    box-shadow:
-      inset 3px 0 0 var(--accent-amber),
-      var(--shadow-sm);
+    box-shadow: inset 3px 0 0 var(--accent-amber);
   }
+
   :global(:root[data-theme="dark"]) .stage-tab[aria-selected="true"] {
-    background: rgba(245, 158, 11, 0.12);
-    color: #f8fafc;
+    background: var(--surface-elevated);
   }
+
   .stage-tab:focus-visible {
-    outline: 2px solid var(--accent-cyan);
-    outline-offset: 2px;
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
   }
+
   .stage-tab-badge {
-    padding: 2px 7px;
-    border-radius: 999px;
-    font: 600 0.56rem var(--mono);
+    padding: 2px 6px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    font: 600 0.54rem var(--mono);
     letter-spacing: 0.06em;
     white-space: nowrap;
   }
+
+  .stage-tab-badge.badge-emerald,
   .badge-emerald {
     background: var(--accent-emerald-soft);
-    color: var(--accent-emerald);
+    border-color: var(--accent-emerald-border);
+    color: var(--green-ink, #046243);
   }
+
+  :global(:root[data-theme="dark"]) .stage-tab-badge.badge-emerald,
+  :global(:root[data-theme="dark"]) .badge-emerald {
+    color: var(--green-ink, var(--green-dark));
+  }
+
   .badge-amber {
     background: var(--accent-amber-soft);
+    border-color: var(--accent-amber-border);
     color: var(--accent-amber);
   }
+
   .badge-cyan {
     background: var(--accent-cyan-soft);
+    border-color: var(--accent-cyan-border);
     color: var(--accent-cyan);
   }
+
   .stage-window {
     position: relative;
     z-index: 1;
     overflow: hidden;
-    border: 1px solid var(--card-border-strong);
-    border-radius: 18px;
-    background: #0b0d11;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: #0c1014;
     box-shadow: var(--shadow-stage);
   }
+
   :global(:root[data-theme="dark"]) .stage-window {
-    border-color: var(--hearth-hairline, rgba(245, 158, 11, 0.2));
+    border-color: var(--hearth-hairline-strong);
   }
+
   .stage-chrome {
     display: flex;
     align-items: center;
-    gap: 12px;
-    min-height: 44px;
-    padding: 0 16px;
-    border-bottom: 1px solid rgba(226, 238, 248, 0.09);
-    background: #11151c;
+    gap: 10px;
+    min-height: 40px;
+    padding: 0 14px;
+    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
+    background: #11161c;
   }
-  .stage-dots {
-    display: flex;
-    gap: 6px;
+
+  .stage-chrome-led {
+    width: 7px;
+    height: 7px;
+    border-radius: 1px;
+    background: #3ef0a8;
+    flex: 0 0 auto;
   }
-  .stage-dots span {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: #ff6b6b;
-  }
-  .stage-dots span:nth-child(2) {
-    background: #f59e0b;
-  }
-  .stage-dots span:nth-child(3) {
-    background: #10b981;
-  }
+
   .stage-window-title {
-    color: #cbd5e1;
+    color: #edf1ee;
     font: 500 0.72rem var(--mono);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
-  .stage-dpi-pill {
+
+  .stage-dpi-tag {
     margin-left: auto;
-    padding: 3px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(16, 185, 129, 0.34);
-    background: rgba(16, 185, 129, 0.12);
-    color: #3ef0a8;
-    font: 600 0.58rem var(--mono);
-    letter-spacing: 0.07em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid rgba(62, 240, 168, 0.32);
+    background: rgba(62, 240, 168, 0.12);
+    color: #7ee8b7;
+    font: 600 0.56rem var(--mono);
+    letter-spacing: 0.08em;
     white-space: nowrap;
   }
-  .stage-dpi-pill.is-amber {
-    border-color: rgba(245, 158, 11, 0.45);
-    background: rgba(245, 158, 11, 0.14);
-    color: #fbbf24;
+
+  .stage-dpi-tag.is-amber {
+    border-color: rgba(229, 154, 60, 0.38);
+    background: rgba(229, 154, 60, 0.14);
+    color: #f0b454;
   }
+
   .stage-panels {
-    background: #0b0d11;
+    background: #090c10;
   }
+
   .stage-panel[hidden] {
     display: none;
   }
+
   .stage-panel:not([hidden]) {
-    animation: stageFade 0.2s ease-out;
+    animation: stageFade 0.18s var(--ease-studio);
   }
+
   @keyframes stageFade {
     from {
-      opacity: 0.45;
-      transform: translateY(3px);
+      opacity: 0.5;
     }
     to {
       opacity: 1;
-      transform: translateY(0);
     }
   }
+
   .stage-shot-button {
     position: relative;
     display: block;
     width: 100%;
     padding: 0;
     border: 0;
-    background: #0b0d11;
+    background: #090c10;
     cursor: zoom-in;
     text-align: left;
   }
+
   .stage-shot-button img {
     display: block;
     width: 100%;
@@ -533,359 +561,57 @@ const tabs = [
     aspect-ratio: 16 / 10;
     object-fit: cover;
   }
+
   .stage-shot-button:focus-visible {
-    outline: 3px solid #38bdf8;
+    outline: 2px solid #3ef0a8;
     outline-offset: -3px;
   }
+
   .shot-zoom-badge {
     position: absolute;
-    right: 16px;
-    bottom: 16px;
-    padding: 7px 14px;
-    border: 1px solid rgba(56, 189, 248, 0.4);
-    border-radius: 999px;
-    background: rgba(11, 13, 17, 0.88);
-    color: #f8fafc;
-    font: 600 0.68rem var(--mono);
-    backdrop-filter: blur(8px);
-    transition:
-      transform 0.16s ease,
-      border-color 0.16s ease;
-  }
-  .stage-shot-button:hover .shot-zoom-badge {
-    transform: translateY(-2px);
-    border-color: #fbbf24;
-  }
-
-  /* Obsidian Workbench Previews (Code IDE IN PROGRESS & Mission Control) */
-  .workbench-mock {
-    min-height: 440px;
-    padding: 18px;
-    background: #0b0d11;
-    color: #e2e8f0;
-    text-align: left;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .mock-banner {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 14px;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 0.8rem;
-  }
-  .mock-banner-amber {
-    background: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(245, 158, 11, 0.34);
-    color: #fde68a;
-  }
-  .mock-banner-amber a {
-    color: #fbbf24;
-    font-weight: 600;
-  }
-  .mock-badge-amber {
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: #f59e0b;
-    color: #0b0d11;
-    font: 700 0.62rem var(--mono);
-    letter-spacing: 0.06em;
-  }
-  .ide-layout {
-    flex: 1;
-    display: grid;
-    grid-template-columns: 190px minmax(0, 1fr) 240px;
-    gap: 12px;
-  }
-  .ide-tree,
-  .ide-editor,
-  .ide-inspector {
-    border-radius: 12px;
-    border: 1px solid rgba(226, 238, 248, 0.09);
-    background: #11151c;
-    overflow: hidden;
-  }
-  .ide-pane-title {
-    padding: 10px 12px;
-    border-bottom: 1px solid rgba(226, 238, 248, 0.08);
-    color: #94a3b8;
-    font: 600 0.62rem var(--mono);
-    letter-spacing: 0.1em;
-  }
-  .ide-tree-item {
-    padding: 7px 12px;
-    color: #94a3b8;
-    font: 500 0.74rem var(--mono);
-  }
-  .ide-tree-item.is-active {
-    background: rgba(56, 189, 248, 0.12);
-    color: #38bdf8;
-    font-weight: 600;
-  }
-  .ide-tabs {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 7px 10px;
-    border-bottom: 1px solid rgba(226, 238, 248, 0.08);
-    background: #0e1218;
-  }
-  .ide-tab {
-    padding: 4px 10px;
-    border-radius: 6px;
-    color: #94a3b8;
-    font: 500 0.7rem var(--mono);
-  }
-  .ide-tab.is-active {
-    background: #171c26;
-    color: #f8fafc;
-  }
-  .ide-lsp-pill {
-    margin-left: auto;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.14);
-    color: #3ef0a8;
-    font: 600 0.62rem var(--mono);
-  }
-  .ide-code {
-    margin: 0;
-    padding: 14px 16px;
-    overflow-x: auto;
-    font: 500 0.76rem / 1.7 var(--mono);
-    color: #cbd5e1;
-  }
-  .ide-code .ln {
-    display: inline-block;
-    width: 24px;
-    color: #475569;
-    user-select: none;
-  }
-  .ide-code .kw {
-    color: #38bdf8;
-  }
-  .ide-code .fn {
-    color: #fbbf24;
-  }
-  .ide-code .ty {
-    color: #3ef0a8;
-  }
-  .ide-code .cm {
-    color: #64748b;
-  }
-  .ide-code .str {
-    color: #fde68a;
-  }
-  .ide-code .diff-del {
-    color: #fca5a5;
-    background: rgba(239, 68, 68, 0.14);
-  }
-  .ide-code .diff-add {
-    color: #6ee7b7;
-    background: rgba(16, 185, 129, 0.14);
-  }
-  .ide-gate-card {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .gate-status {
-    align-self: flex-start;
-    padding: 2px 8px;
-    border-radius: 999px;
-    background: rgba(245, 158, 11, 0.16);
-    color: #fbbf24;
-    font: 600 0.6rem var(--mono);
-  }
-  .ide-gate-card strong {
-    font-size: 0.85rem;
-    color: #f8fafc;
-  }
-  .ide-gate-card p {
-    margin: 0;
-    font-size: 0.76rem;
-    line-height: 1.5;
-    color: #94a3b8;
-  }
-  .ide-gate-card code {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(226, 238, 248, 0.14);
-    color: #e2e8f0;
-  }
-  .gate-actions {
-    display: flex;
-    gap: 8px;
-    margin-top: 6px;
-  }
-  .gate-btn-approve {
-    padding: 5px 10px;
-    border-radius: 7px;
-    background: #10b981;
-    color: #0b0d11;
-    font: 700 0.68rem var(--mono);
-  }
-  .gate-btn-reject {
-    padding: 5px 10px;
-    border-radius: 7px;
-    border: 1px solid rgba(226, 238, 248, 0.16);
-    color: #cbd5e1;
-    font: 600 0.68rem var(--mono);
-  }
-
-  /* Mission Control Preview */
-  .mission-topbar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-    padding: 12px 16px;
-    border-radius: 12px;
-    background: #11151c;
-    border: 1px solid rgba(226, 238, 248, 0.09);
-  }
-  .mission-kicker {
-    display: block;
-    color: #38bdf8;
-    font: 600 0.62rem var(--mono);
-    letter-spacing: 0.12em;
-    margin-bottom: 3px;
-  }
-  .mission-topbar strong {
-    color: #f8fafc;
-    font-size: 0.94rem;
-  }
-  .mission-cost {
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(16, 185, 129, 0.14);
-    border: 1px solid rgba(16, 185, 129, 0.34);
-    color: #3ef0a8;
-    font: 600 0.68rem var(--mono);
-    font-variant-numeric: tabular-nums;
-  }
-  .mission-grid {
-    flex: 1;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-  }
-  .mission-lane {
-    padding: 16px;
-    border-radius: 12px;
-    background: #11151c;
-    border: 1px solid rgba(226, 238, 248, 0.09);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-  .mission-lane-head {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-  .lane-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-  }
-  .lane-emerald {
-    background: #10b981;
-  }
-  .lane-cyan {
-    background: #38bdf8;
-  }
-  .lane-amber {
-    background: #f59e0b;
-  }
-  .mission-lane-head strong {
-    color: #f8fafc;
-    font: 600 0.8rem var(--mono);
-  }
-  .mission-lane-head small {
-    width: 100%;
-    color: #94a3b8;
-    font: 500 0.66rem var(--mono);
-  }
-  .mission-lane p {
-    margin: 0;
-    color: #cbd5e1;
-    font-size: 0.82rem;
-    line-height: 1.55;
-  }
-  .mission-lane code {
-    background: rgba(255, 255, 255, 0.06);
-    border-color: rgba(226, 238, 248, 0.14);
-    color: #e2e8f0;
-  }
-  .mission-meta {
-    margin-top: auto;
-    padding-top: 10px;
-    border-top: 1px solid rgba(226, 238, 248, 0.08);
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    flex-wrap: wrap;
+    right: 14px;
+    bottom: 14px;
+    padding: 6px 12px;
+    border: 1px solid rgba(237, 241, 238, 0.24);
+    border-radius: 4px;
+    background: rgba(12, 16, 20, 0.88);
+    color: #edf1ee;
     font: 600 0.66rem var(--mono);
-    color: #94a3b8;
-  }
-  .meta-amber {
-    color: #fbbf24;
-  }
-  .meta-cyan {
-    color: #38bdf8;
-  }
-  .meta-emerald {
-    color: #3ef0a8;
+    letter-spacing: 0.04em;
+    transition:
+      transform 0.14s var(--ease-studio),
+      border-color 0.14s var(--ease-studio);
   }
 
-  .stage-tui-wrap {
-    padding: 0;
-    background: #0b0d11;
+  .stage-shot-button:hover .shot-zoom-badge {
+    transform: translateY(-1px);
+    border-color: #e59a3c;
   }
-  .stage-tui-wrap :global(.tui-preview) {
-    width: 100%;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-    transform: none;
-  }
-  .stage-tui-wrap :global(.tui-window-dots) {
-    display: none;
-  }
-  .stage-tui-wrap :global(.tui-titlebar) {
-    background: #11151c;
-    min-height: 38px;
-  }
-  .stage-tui-wrap :global(.tui-screen) {
-    min-height: 430px;
-  }
+
   .stage-caption-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 13px 18px;
-    border-top: 1px solid rgba(226, 238, 248, 0.09);
-    background: #11151c;
+    padding: 12px 16px;
+    border-top: 1px solid rgba(237, 241, 238, 0.1);
+    background: #11161c;
   }
+
   .stage-caption {
     margin: 0;
-    color: #cbd5e1;
-    font-size: 0.84rem;
+    color: #edf1ee;
+    font-size: 0.82rem;
     line-height: 1.5;
   }
+
   .stage-key-hint {
     flex: 0 0 auto;
-    color: #94a3b8;
+    color: #98a49e;
     font: 500 0.64rem var(--mono);
     white-space: nowrap;
   }
+
   @media (max-width: 1023px) {
     .product-stage {
       grid-template-columns: 1fr;
@@ -897,58 +623,41 @@ const tabs = [
     .stage-tabs {
       flex-direction: row;
       flex-wrap: wrap;
-      gap: 6px;
     }
     .stage-tab {
       width: auto;
+      flex: 1 1 150px;
       min-height: 36px;
-      padding: 0 12px;
-      border-radius: 999px;
+      padding: 6px 12px;
+      border-right: 1px solid var(--line);
     }
     .stage-tab[aria-selected="true"] {
-      box-shadow: var(--shadow-sm);
+      box-shadow: inset 0 -2px 0 var(--accent-amber);
     }
   }
-  @media (max-width: 900px) {
-    .ide-layout,
-    .mission-grid {
-      grid-template-columns: 1fr;
-    }
-    .ide-tree {
-      display: none;
-    }
-  }
+
   @media (max-width: 720px) {
-    .stage-tabs {
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
     .stage-tab {
-      flex: 0 1 auto;
-      min-height: 32px;
-      padding: 0 10px;
-      gap: 5px;
-      font-size: 0.69rem;
+      flex: 1 1 120px;
+      min-height: 34px;
+      padding: 6px 10px;
+      font-size: 0.72rem;
     }
     .stage-tab-badge {
       display: none;
     }
-    .stage-dpi-pill,
+    .stage-dpi-tag,
     .stage-key-hint {
       display: none;
     }
-    .stage-tui-wrap :global(.tui-screen) {
-      min-height: 300px;
-    }
     .stage-caption-bar {
-      padding: 11px 14px;
+      padding: 10px 14px;
     }
     .stage-caption {
       font-size: 0.78rem;
     }
   }
+
   @media (prefers-reduced-motion: reduce) {
     .stage-tab,
     .shot-zoom-badge {

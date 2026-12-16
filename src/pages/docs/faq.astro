@@ -13,188 +13,158 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <h1>
       Clear answers.
       <br />
-      <em>Room to grow.</em>
+      <em>Verified scope.</em>
     </h1>
     <p class="lede">
-      Veasel Code is being built in public. Here is what the current source
-      build does, what it does not do yet, and where to follow changes.
+      Direct technical answers on file approvals, local data boundaries,
+      providers, OAuth, Harbor evals, and artwork licensing.
     </p>
+
     <div class="doc-panel faq-panel">
       <h2>Can Veasel Code change files in my repository?</h2>
       <p>
-        It can propose a bounded edit to one text file at a time. In the TUI,
-        open reviews with Ctrl+R or <code>/patches</code>, select the saved
-        diff, then explicitly approve or reject it. The diff review starts with
-        how many lines were added and removed, and a long diff keeps that
-        summary on the first screen. A shell review shows whether a platform
-        sandbox will wrap the command. The loopback API has no application
-        token, so same-user processes can call its review and approval routes.
-        Veasel can also propose shell commands; each one must be opened and
-        approved with its exact command, working directory, and timeout.
-        Approved commands default to Bubblewrap, Seatbelt, or Windows
-        AppContainer+Job; missing backends refuse execution unless explicit
-        <code>VEASEL_SHELL_SANDBOX=auto|off</code> permits fallback or no wrap.
+        Yes—through bounded single-file proposals. Open pending reviews with{" "}
+        <kbd>Ctrl+R</kbd> or <code>/patches</code>, inspect the diff summary and
+        hunks, and explicitly approve or reject. Proposed shell commands
+        similarly display their exact command, directory, timeout, and sandbox
+        status before approval. Approved shell commands default to Bubblewrap,
+        Seatbelt, or Windows AppContainer+Job containment (missing backends fail
+        closed unless explicit <code>VEASEL_SHELL_SANDBOX=auto|off</code> is
+        set). The loopback API requires a bearer token on every route except the
+        unauthenticated health probe, with <code>Host</code> and{" "}
+        <code>Origin</code> checks in force (same-user processes remain within
+        the local trust boundary).
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>Does my code stay on my machine?</h2>
       <p>
-        Session history is stored in a local SQLite database managed by the
-        Veasel Code backend. Prompts and recent conversation context are sent to
-        the model provider you configure. If the model requests workspace tools,
-        the matching file excerpts and tool results are sent to that provider
-        too.
+        Sessions, messages, and event history stay in a local SQLite database.
+        Prompts, recent context, and approved tool/file excerpts are sent to the
+        model provider you configure.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>How do I find a session when the home list is long?</h2>
       <p>
-        The home sidebar keeps the selected session on screen. Press{" "}
-        <kbd>j</kbd> / <kbd>k</kbd> or arrows to move, <kbd>g</kbd> /{" "}
-        <kbd>G</kbd> for first/last, <kbd>1</kbd>–<kbd>9</kbd> to jump to a
-        labeled slot, or type to filter by title or directory (<kbd>Ctrl+L</kbd>{" "}
-        clears). Enter opens the selection. When the list is taller than the
-        terminal, Veasel shows a position such as <code>8/20</code> and omits
-        sessions outside that window. Long titles are clipped from the front and
-        long directories from the end, so the workspace name stays visible.
-        Press <kbd>n</kbd> to start a session when the list is empty. See the{" "}
+        Use <kbd>j</kbd>/<kbd>k</kbd> or arrow keys, <kbd>g</kbd>/<kbd>G</kbd>{" "}
+        for first/last, <kbd>1</kbd>–<kbd>9</kbd> for labeled slots, or type to
+        filter by title or directory (<kbd>Ctrl+L</kbd> clears). Press{" "}
+        <kbd>n</kbd> to start a new session. See the{" "}
         <a href={`${basePath}/docs/tui/`}>TUI guide</a>.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>What happens if an async turn is interrupted?</h2>
       <p>
-        Async session turns have a durable operation ID and status you can query
-        after reconnecting. Queued <code>Prefer: respond-async</code> turns
-        resume after restart (at most 32 queued per session) when the request
-        still validates. Autonomous queued rows need{" "}
-        <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code> or they cancel without
-        starting. If the server stops after a worker claimed the turn but before
-        storing a result, Veasel marks it <code>uncertain</code> and never
-        retries a provider call or possible tool effect automatically. Inspect
-        your workspace and operation status before deciding whether to try
-        again.
+        Queued <code>Prefer: respond-async</code> turns (max 32 per session)
+        resume after restart if the request still validates (
+        <code>autonomous:true</code> rows require{" "}
+        <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code>). Turns already claimed
+        before an unexpected stop transition to <code>uncertain</code> and never
+        auto-replay.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>Which AI providers can I use?</h2>
       <p>
-        The V backend supports OpenAI Chat Completions and Responses, Meta Model
-        API Responses, Anthropic Messages, Gemini, and many OpenAI-compatible
-        endpoints. These are four protocol families, not independent native
-        adapters for every preset. See{" "}
-        <a href={`${basePath}/docs/providers/`}>provider setup</a> and data
-        disclosure details.
+        OpenAI Chat Completions, OpenAI Responses, Meta Model API Responses,
+        Anthropic Messages, Gemini, and OpenAI-compatible endpoints (four wire
+        protocol families behind one catalog). See{" "}
+        <a href={`${basePath}/docs/providers/`}>provider setup</a>.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>How much text can one message contain?</h2>
       <p>
-        A submitted conversation is limited to 1 MiB (1,048,576 bytes) of text.
-        That limit is not a model's token window. Veasel does not yet use Muse's
-        advertised 1,048,576-token context window. The output-token budget is
-        filled in when you choose a model; press <kbd>Ctrl+O</kbd> to change it.
-        Zero keeps Veasel's 4,096-token default, except Meta, which leaves the
-        field unset so Meta applies its own limit.
+        One submitted message caps at 1 MiB (1,048,576 bytes). Veasel does not
+        yet expose Muse’s full advertised 1,048,576-token window. Adjust output
+        budgets with <kbd>Ctrl+O</kbd> (0 selects the 4,096-token default,
+        except Meta, which leaves it unset).
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>Can I use Agent Plugins already?</h2>
       <p>
-        Yes for local packages. Veasel discovers directories (including durable
-        operator-managed links via <code>/plugin add [--replace]</code> with
-        install summaries), lets you enable validated Skill instructions per
-        session, toggle package components, and expose trusted stdio or
-        Streamable HTTP MCP servers as model tools. For a standalone server
-        without a plugin package, use <code>veasel mcp add [user|project]</code>{" "}
-        (user: <code>$VEASEL_DATA_DIR/mcp-servers.json</code>; project:{" "}
-        <code>.veasel/mcp-servers.json</code>) or drop a portable{" "}
-        <code>.mcp.json</code>, then <code>/mcp trust configured/name</code>.
-        Named credentials and OAuth PKCE use <code>veasel mcp credentials</code>{" "}
-        / <code>veasel mcp oauth</code> (see the{" "}
-        <a href={`${basePath}/docs/mcp/`}>MCP guide</a>). Plugin servers still
-        use <code>/mcp trust plugin/server</code>. Trust permits a server to
-        connect; each model-requested tool call pauses the turn until you
-        inspect its exact arguments with <code>/mcp calls</code> or Ctrl+R, then
-        approve or reject it. In the current source, that review says the call
-        has not reached its server before the arguments, and a long argument
-        list keeps the decision on the first screen. Rejected calls are not
-        retried. Trusted stdio processes default to the server user's
-        permissions; set <code>VEASEL_MCP_STDIO_SANDBOX=auto|require</code> for
-        Linux/macOS/Windows wraps when available. Veasel does not fetch remote
-        plugin packages or claim a marketplace.
+        Yes for local packages. Discover directories or link them via{" "}
+        <code>/plugin add [--replace]</code>, enable Skills per session, toggle
+        components, and configure standalone servers via{" "}
+        <code>veasel mcp add [user|project]</code> or read-only{" "}
+        <code>.mcp.json</code> (see the{" "}
+        <a href={`${basePath}/docs/mcp/`}>MCP guide</a>). Per-session trust
+        permits connection; every model-requested tool call pauses for argument
+        inspection (<kbd>Ctrl+R</kbd> or <code>/mcp calls</code>) and one-time
+        approval. Trusted stdio processes default to{" "}
+        <code>VEASEL_MCP_STDIO_SANDBOX=require</code> (Linux Bubblewrap, macOS
+        Seatbelt, or Windows AppContainer + Job; missing backends fail closed);
+        explicit <code>auto|off</code> permits fallback or no wrap. Veasel does
+        not fetch remote plugins or claim an external marketplace.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>Does MCP OAuth open my browser automatically?</h2>
       <p>
-        No. <code>veasel mcp oauth authorize … --listen</code> starts a loopback
-        callback listener and prints the authorize URL to stderr. You open that
-        URL yourself; Veasel does not launch a browser. After the redirect,
-        complete the flow with the printed instructions (or{" "}
-        <code>veasel mcp oauth complete</code> when you already have a code).
+        No. <code>veasel mcp oauth authorize … --listen</code> binds a loopback
+        callback listener and prints the authorize URL to stderr for you to open
+        manually, or you can finish manually via{" "}
+        <code>veasel mcp oauth complete</code>.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>What is Harbor support?</h2>
       <p>
-        Veasel ships a <strong>local</strong> Harbor installed-agent adapter
-        pinned to Harbor <code>0.24.0</code>. Inside the task environment it
-        installs Bubblewrap plus the verified Linux x86_64 release (SHA-256
-        checked), then runs <code>veasel run</code> with an isolated data
-        directory, loopback API, and the autonomous opt-in. Supported Harbor
-        providers map to Veasel as <code>openai</code>,{" "}
-        <code>openai-responses</code>, <code>anthropic</code>,{" "}
-        <code>google</code>/<code>gemini</code>, <code>openai-compatible</code>,
-        and Meta Model API as <code>meta</code>. When{" "}
-        <code>veasel run --json</code> reports <code>usage_reported</code>,
-        those counters are copied into Harbor agent metadata; cost stays
-        unavailable without a price schedule. Veasel is not in Harbor’s built-in
-        registry and this site does not claim Index or leaderboard placement.
-        Details:{" "}
+        Veasel ships a local Harbor installed-agent adapter pinned to Harbor{" "}
+        <code>0.24.0</code>. Inside task containers it verifies the Linux x86_64
+        release against SHA-256 sums, configures Bubblewrap, and runs{" "}
+        <code>veasel run</code> in isolation across supported providers. Veasel
+        is not listed in Harbor’s built-in registry and claims no Harbor Index
+        placement or Windows ConPTY interactive smoke. See{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/compatibility/harbor.md">
-          docs/compatibility/harbor.md
-        </a>
-        . Startup microbenchmark honesty lives on the{" "}
-        <a href={`${basePath}/benchmarks/`}>benchmarks</a> page — including
-        Linux <code>veasel-tui</code> version/help/PTY medians. This site does
-        not claim Harbor Index placement or Windows ConPTY interactive smoke.
+          harbor.md
+        </a>{" "}
+        and <a href={`${basePath}/benchmarks/`}>Benchmarks</a>.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>Why is the terminal client SolidJS + OpenTUI?</h2>
       <p>
-        The product TUI is a SolidJS application on OpenTUI (
-        <code>@opentui/solid</code> + <code>@opentui/core</code>) with Veasel
-        mint chrome, pixel splash, Compose, <kbd>Ctrl+P</kbd> command palette,
-        review overlays, and <code>/</code> · <code>@</code> · <code>$</code>{" "}
-        autocomplete. It talks to a versioned loopback API. The server, agent
-        runtime, and persistence stay in V; the client remains a separate API
-        consumer. Surfaces also include MarkdownRenderable for the latest live
-        and completed turn, Diff content washes, context footers, system/tool
-        theme tokens, custom JSON themes, and reduced-motion mode — see the{" "}
+        The TUI is built on <strong>SolidJS + OpenTUI</strong> (
+        <code>@opentui/solid</code> + <code>@opentui/core</code>) for
+        fine-grained terminal updates, MarkdownRenderable turns, Diff content
+        washes, custom JSON themes, and reduced-motion support—while keeping the
+        daemon, SQLite store, and tool sandboxes in native V. See the{" "}
         <a href={`${basePath}/docs/tui/`}>TUI guide</a>.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>Can I use the Veasel Code pixel companion?</h2>
       <p>
-        The pixel companion is an independently generated Veasel design and is
-        included under this site's MIT license. It does not use or adapt the V
-        language project's official mascot artwork.
+        Yes. The pixel companion is original artwork distributed under this
+        site’s MIT license and does not reuse or adapt the official V mascot.
       </p>
     </div>
+
     <div class="doc-panel faq-panel">
       <h2>How do I follow the project or contribute?</h2>
       <p>
-        Read the <a href={`${basePath}/docs/roadmap/`}>verified roadmap</a>,
-        open the repository, and use its issue or pull request templates to
-        propose focused work.
+        Review the <a href={`${basePath}/docs/roadmap/`}>verified roadmap</a>{" "}
+        and open focused issues or pull requests on GitHub.
       </p>
     </div>
+
     <p class="doc-next">
       <a class="text-link" href="https://github.com/veasel-labs/veasel">
-        Open Veasel Code on GitHub <span aria-hidden="true">↗</span>
+        Veasel Code on GitHub <span aria-hidden="true">↗</span>
       </a>
       <a class="text-link" href={`${basePath}/docs/`}>
         Back to the field guide <span aria-hidden="true">↑</span>

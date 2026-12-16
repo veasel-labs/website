@@ -18,29 +18,29 @@ const release = verifiedRelease.tag;
       <em>documented.</em>
     </h1>
     <p class="lede">
-      Install the verified prerelease <code>{release}</code>, connect a model,
-      and operate every surface that already ships — skills, sandboxes, MCP,
-      compaction, and a keyboard-first TUI — without invented benchmark claims.
+      Install release <code>{release}</code>, connect a provider, and run every
+      surface that ships—Desktop, SolidJS + OpenTUI, skills, MCP, sandboxes, and
+      the loopback API—without fabricated benchmarks.
     </p>
 
     <div class="compatibility-banner">
       <span class="compatibility-mark" aria-hidden="true">
-        ✳
+        //
       </span>
       <div>
-        <strong>Product claims, tied to code</strong>
+        <strong>Product claims tied directly to shipped code</strong>
         <p>
-          Universal Projects (Git &amp; non-git Goals) · unified Mission Control
+          Universal Projects (Git &amp; non-git Goals) · Mission Control
           Attention inbox · opt-in Creative &amp; Social Studios (11-stage
-          media, YouTube/X draft-first, brand lint, pause switch) · Durable
-          People &amp; 4-room World · universal skills discovery and one-shot
-          invoke · graduated execution policy · fail-closed shell + MCP stdio
-          sandboxes on Linux/macOS/Windows · compaction, repo map, prompt-cache
-          accounting, parallel reads, durable jobs · cost schedule honesty ·
-          OAuth refresh · SolidJS + OpenTUI TUI (<code>/projects</code>,{" "}
-          <code>/attention</code>, <code>/studios</code>, Ctrl+P, reviews,{" "}
-          <code>/</code> <code>@</code> <code>$</code>). Local Agent Plugins are
-          READY (no remote marketplace claim).
+          media, draft-first YouTube/X, brand lint, pause switch) · Durable
+          People &amp; 4-room World · universal <code>SKILL.md</code> discovery
+          and one-shot invoke · graduated execution policy · fail-closed shell
+          and MCP stdio sandboxes on Linux/macOS/Windows · compaction, repo map,
+          prompt-cache accounting, parallel reads, durable jobs · pinned cost
+          schedule · OAuth refresh · SolidJS + OpenTUI TUI (
+          <code>/projects</code>, <code>/attention</code>, <code>/studios</code>
+          , Ctrl+P, reviews, <code>/</code> <code>@</code> <code>$</code>).
+          Local Agent Plugins are READY; no remote marketplace is claimed.
         </p>
       </div>
     </div>
@@ -52,18 +52,15 @@ const release = verifiedRelease.tag;
       >
         <span class="guide-card-mark">01</span>
         <h2>Install</h2>
-        <p>Archives, Homebrew, AUR, or build from source.</p>
+        <p>Verified archives, Homebrew, AUR, or build from source.</p>
         <span class="guide-card-link">
           Install <span aria-hidden="true">→</span>
         </span>
       </a>
-      <a class="guide-card" href={basePath + "/docs/desktop/"}>
+      <a class="guide-card" href={`${basePath}/docs/desktop/`}>
         <span class="guide-card-mark">02</span>
         <h2>Desktop</h2>
-        <p>
-          Install Focus and open the optional World for real projects and
-          sessions.
-        </p>
+        <p>Vulpi Desktop shell with Focus, Code IDE, Studios, and World.</p>
         <span class="guide-card-link">
           Desktop guide <span aria-hidden="true">→</span>
         </span>
@@ -72,7 +69,7 @@ const release = verifiedRelease.tag;
         <span class="guide-card-mark">03</span>
         <h2>First session</h2>
         <p>
-          <code>/connect</code>, open a workspace, review a patch or command.
+          Run <code>/connect</code>, open a workspace, and review an action.
         </p>
         <span class="guide-card-link">
           Quickstart <span aria-hidden="true">→</span>
@@ -90,71 +87,66 @@ const release = verifiedRelease.tag;
         </span>
       </a>
       <a class="guide-card" href={`${basePath}/docs/providers/`}>
-        <span class="guide-card-mark">◌</span>
+        <span class="guide-card-mark">05</span>
         <h2>Providers</h2>
-        <p>OpenAI-compatible, Anthropic, Gemini, Meta, and locals.</p>
+        <p>OpenAI-compatible, Responses, Anthropic, Gemini, and Meta.</p>
         <span class="guide-card-link">
           Providers <span aria-hidden="true">→</span>
         </span>
       </a>
       <a class="guide-card" href={`${basePath}/docs/skills/`}>
-        <span class="guide-card-mark">✳</span>
-        <h2>Skills & plugins</h2>
+        <span class="guide-card-mark">06</span>
+        <h2>Skills &amp; plugins</h2>
         <p>
-          Universal <code>SKILL.md</code> discovery, trust, one-shot invoke,
-          component toggles.
+          Universal <code>SKILL.md</code> discovery, trust, and one-shot invoke.
         </p>
         <span class="guide-card-link">
           Skills <span aria-hidden="true">→</span>
         </span>
       </a>
       <a class="guide-card" href={`${basePath}/docs/mcp/`}>
-        <span class="guide-card-mark">⌘</span>
+        <span class="guide-card-mark">07</span>
         <h2>MCP servers</h2>
         <p>
-          Configured servers, credentials, OAuth PKCE + refresh, trust, and
-          per-call approval.
+          Configured servers, credentials, OAuth PKCE + refresh, per-call
+          review.
         </p>
         <span class="guide-card-link">
           MCP <span aria-hidden="true">→</span>
         </span>
       </a>
       <a class="guide-card" href={`${basePath}/docs/sessions/`}>
-        <span class="guide-card-mark">☷</span>
-        <h2>Sessions & context</h2>
-        <p>
-          Compaction, repo map, prompt cache, parallel reads, durable async
-          turns.
-        </p>
+        <span class="guide-card-mark">08</span>
+        <h2>Sessions &amp; context</h2>
+        <p>Compaction, repo map, prompt cache, parallel reads, async turns.</p>
         <span class="guide-card-link">
           Sessions <span aria-hidden="true">→</span>
         </span>
       </a>
       <a class="guide-card" href={`${basePath}/docs/api/`}>
-        <span class="guide-card-mark">⇄</span>
-        <h2>API & headless</h2>
+        <span class="guide-card-mark">09</span>
+        <h2>API &amp; headless</h2>
         <p>
-          Loopback HTTP, SSE, <code>veasel run</code>, and MCP/skills/worktrees
-          CLI.
+          Loopback HTTP, SSE, <code>veasel run</code>, and headless CLI tools.
         </p>
         <span class="guide-card-link">
           API <span aria-hidden="true">→</span>
         </span>
       </a>
       <a class="guide-card" href={`${basePath}/docs/security/`}>
-        <span class="guide-card-mark">⌂</span>
+        <span class="guide-card-mark">10</span>
         <h2>Security</h2>
-        <p>Graduated policy, three-OS sandboxes, and data flow.</p>
+        <p>Graduated policy, three-OS sandboxes, and data boundary.</p>
         <span class="guide-card-link">
           Security <span aria-hidden="true">→</span>
         </span>
       </a>
       <a class="guide-card" href={`${basePath}/docs/troubleshooting/`}>
-        <span class="guide-card-mark">?</span>
+        <span class="guide-card-mark">11</span>
         <h2>Troubleshooting</h2>
-        <p>Connect, sandbox, and uncertain-turn recovery.</p>
+        <p>Server health, /connect, sandbox backends, and uncertain turns.</p>
         <span class="guide-card-link">
-          Fix it <span aria-hidden="true">→</span>
+          Troubleshooting <span aria-hidden="true">→</span>
         </span>
       </a>
     </nav>
@@ -165,70 +157,68 @@ const release = verifiedRelease.tag;
 # In the TUI:
 /connect          # paste key → pick model
 # open a workspace session, then ask a question
-/patches          # when an edit is proposed
-/commands         # when a shell proposal appears
-/mcp · /skills    # when tools or skills enter the loop</code></pre>
+/patches          # inspect a proposed file edit
+/commands         # inspect a proposed shell command
+/mcp · /skills    # manage tools or skills</code></pre>
       <p>
-        Default API: <code>127.0.0.1:4097</code>. For API-only:{" "}
+        Default loopback API: <code>127.0.0.1:4097</code>. API-only:{" "}
         <code>veasel serve</code>. Headless:{" "}
         <code>veasel run --prompt "…" --workspace . --json</code>.
       </p>
     </div>
 
     <div class="doc-panel">
-      <h2>What the standard includes today</h2>
+      <h2>What ships in the runtime</h2>
       <ul class="guide-list">
         <li>
-          Loopback V server, SQLite sessions, SolidJS + OpenTUI client (mint
-          chrome, pixel splash, Compose, Ctrl+P palette, reviews) with multiline
-          drafts, MarkdownRenderable replies, <code>/</code> · <code>$</code>{" "}
-          skill and fuzzy <code>@</code> autocomplete, Diff content washes,
-          context footers, system/tool theme tokens, custom themes, and
-          reduced-motion support
+          Loopback V server, SQLite WAL store, and SolidJS + OpenTUI client
+          (mint chrome, Compose, Ctrl+P palette, multiline drafts,
+          MarkdownRenderable replies, Diff content washes, and reduced motion).
         </li>
         <li>
-          Multi-provider catalog, bounded workspace tools (parallel
-          list/read/search), review-gated edits / shell / MCP
+          Multi-provider catalog, parallel read-only workspace tools, and
+          review-gated edits, shell commands, and MCP calls.
         </li>
         <li>
-          Universal skills discovery + one-shot invoke, repository map, adaptive
-          compaction, prompt-cache accounting, durable async turns
+          Universal skills discovery and one-shot invoke, extractive repo map,
+          adaptive compaction, prompt-cache accounting, and durable async turns.
         </li>
         <li>
-          Graduated <code>execution_policy</code>; fail-closed platform shell
-          and MCP stdio sandboxes on Linux/macOS/Windows (
-          <code>VEASEL_MCP_STDIO_SANDBOX=require</code> by default; explicit
-          <code>auto|off</code> permits fallback or no wrap)
+          Graduated <code>execution_policy</code> with fail-closed platform
+          shell and MCP stdio sandboxes (
+          <code>VEASEL_MCP_STDIO_SANDBOX=require</code> by default; explicit{" "}
+          <code>auto|off</code> overrides).
         </li>
         <li>
-          Configured MCP (user/project + portable <code>.mcp.json</code>), named
-          credentials, OAuth PKCE authorize/complete/refresh, local Agent
-          Plugins READY — see the{" "}
+          Configured MCP (user/project + read-only <code>.mcp.json</code>),
+          named credentials, OAuth PKCE authorize/complete/refresh, and READY
+          local Agent Plugins—see the{" "}
           <a href={`${basePath}/docs/mcp/`}>MCP guide</a> and{" "}
           <a href="https://github.com/veasel-labs/veasel/blob/main/docs/compatibility/agent-plugins.md">
             compatibility ledger
           </a>
+          .
         </li>
         <li>
-          Cost only from the pinned USD schedule when every reported turn
-          matches — never invented savings or Harbor Index claims
+          USD cost computed strictly from the pinned schedule when every turn
+          matches—never invented savings or Harbor Index claims.
         </li>
       </ul>
     </div>
 
     <aside class="callout">
-      <strong>Deep contracts.</strong> OpenAPI, provider catalog, shell risk
-      model, and threat model live in the{" "}
+      <strong>Deep contracts.</strong> OpenAPI schemas, provider rules, shell
+      risk notes, and the threat model live in the{" "}
       <a href="https://github.com/veasel-labs/veasel/tree/main/docs">
         veasel repository docs
       </a>
-      . This site summarizes what you need to adopt; it does not invent APIs.
+      .
     </aside>
 
     <p class="callout">
-      <strong>Brand artwork.</strong> The pixel companion is an independently
-      generated Veasel design, included under this site's MIT license. It does
-      not use or adapt the official V mascot artwork.
+      <strong>Brand artwork.</strong> The pixel companion is original Veasel
+      artwork distributed under this site's MIT license. It does not reuse or
+      adapt the official V mascot.
     </p>
   </section>
 </DocsLayout>

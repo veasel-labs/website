@@ -44,7 +44,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-projects", basePath),
     alt: "Veasel Desktop Projects hub listing multidisciplinary software repositories and non-git creative workspaces",
     caption:
-      "Unify software repositories, non-git creative folders, websites, and social channels inside one searchable Projects hub.",
+      "Unify software repositories, non-git creative folders, websites, and social channels in one searchable hub.",
   },
   {
     title: "Project Workbench · 8 Tabs",
@@ -52,15 +52,23 @@ const galleryItems = [
     ...resolveScreenshot("desktop-project-workbench", basePath),
     alt: "Veasel Desktop Project Workbench showing Overview, Goals, Sessions, Code, Creative, Social, Feedback, and People tabs",
     caption:
-      "Navigate Overview, Goals, Sessions, Code, Creative, Social, Feedback triage, and People without leaving the active project.",
+      "Switch across Overview, Goals, Sessions, Code, Creative, Social, Feedback, and People inside the active project.",
   },
   {
-    title: "Focus · Session Composer",
+    title: "Focus · Session Composer (Obsidian)",
     tag: "ASK POLICY",
     ...resolveScreenshot("desktop-focus-session", basePath),
-    alt: "Veasel Desktop Focus composer selecting HorneroOS, Ask before changes policy, local CLI runner, and Start Teamwork",
+    alt: "Veasel Desktop Focus composer in Obsidian dark theme selecting HorneroOS, Ask before changes policy, and local CLI runner",
     caption:
       "Launch single sessions or adaptive /teamwork runs against verified permission modes and live CLI diagnostics.",
+  },
+  {
+    title: "Focus · Daylight Theme",
+    tag: "LIGHT MODE",
+    ...resolveScreenshot("desktop-focus-daylight", basePath),
+    alt: "Veasel Desktop Focus workbench rendered in Daylight light theme showing active session transcript and tool controls",
+    caption:
+      "Full Daylight light theme across Focus threads, diffs, and approval controls.",
   },
   {
     title: "Focus · Session Setup",
@@ -68,7 +76,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-focus-setup", basePath),
     alt: "Veasel Desktop session setup choosing a repository, Ask before changes policy, and local agent runner",
     caption:
-      "Select a project folder, set the permission mode, and choose an available agent runner.",
+      "Pick a project folder, set the execution policy, and choose an available local runner.",
   },
   {
     title: "Creative Studio · 11-Stage Pipeline",
@@ -76,7 +84,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-project-creative", basePath),
     alt: "Veasel Desktop Creative Studio 11-stage non-destructive production pipeline at QA with preview proxy and Handoff to Social",
     caption:
-      "Track non-destructive media stages from intake and script to Kdenlive/Blender/GIMP/PXL tools, QA verification, and Social handoff.",
+      "Track media stages from intake and script through Kdenlive, Blender, GIMP, PXL, QA, and Social handoff.",
   },
   {
     title: "Social Studio · Brand Lint & Queue",
@@ -84,7 +92,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-project-social", basePath),
     alt: "Veasel Desktop Social Studio showing review-gated HorneroOS release drafts, YouTube/X channel queue, brand lint, and Pause All Social switch",
     caption:
-      "Author review-gated YouTube and X drafts with allowlist isolation, automated brand linting, and a global pause kill-switch.",
+      "Stage review-gated YouTube and X drafts with allowlist isolation, brand lint, and a global pause switch.",
   },
   {
     title: "Studios · Profiles & Hornero Doctor",
@@ -92,7 +100,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-studios", basePath),
     alt: "Veasel Desktop Studios screen displaying workspace Studio profiles and HorneroOS Studio Doctor output",
     caption:
-      "Enable or disable Studio profiles live without env-var restarts and inspect native media tooling via HorneroOS Studio Doctor.",
+      "Toggle Studio profiles live without restarts and inspect media tooling via HorneroOS Studio Doctor.",
   },
   {
     title: "People · Collaborators & Bindings",
@@ -100,7 +108,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-people", basePath),
     alt: "Veasel Desktop People screen showing durable collaborator roster, role bindings, and Ephemeral Specialist promotion",
     caption:
-      "Manage persistent named collaborators, role priority bindings, and one-click promotion from Ephemeral specialists.",
+      "Configure persistent collaborators, role priority bindings, and promotion from Ephemeral specialists.",
   },
   {
     title: "World · Engineering Village",
@@ -110,7 +118,7 @@ const galleryItems = [
     height: 756,
     alt: "HD-2D isometric Engineering Village diorama with cottages, watchtower, and worktree forge mapped to real local workspaces",
     caption:
-      "Optional spatial overview where cottages, watchtowers, and forges map to real repositories and worktrees.",
+      "Spatial overview where cottages, watchtower, and forge map directly to live workspaces and worktrees.",
   },
   {
     title: "World · Guild Studio",
@@ -120,7 +128,7 @@ const galleryItems = [
     height: 756,
     alt: "HD-2D isometric Guild Studio interior diorama with strategy table, sandboxed test lab, workbench, and MCP provision stall",
     caption:
-      "Step inside an active repository to coordinate planning, parallel reads, sandboxed tests, and MCP tools.",
+      "Inspect planning, parallel reads, sandboxed tests, and MCP tools inside an active repository room.",
   },
   {
     title: "World · Refinery Forge",
@@ -130,7 +138,7 @@ const galleryItems = [
     height: 756,
     alt: "HD-2D isometric Refinery Forge diorama showing the furnace hearth, master anvil, quenching basin, and vault door",
     caption:
-      "Serialized merge queue, two-stage spec-to-quality review, and hermetic sandbox verification before landing.",
+      "Serialized merge queue, two-stage spec-to-quality review, and hermetic sandbox checks before landing.",
   },
   {
     title: "World · Creative Studio",
@@ -138,7 +146,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-world-creative", basePath),
     alt: "Veasel World Creative Studio room showing Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk",
     caption:
-      "Creative & Social Studio diorama mapping Director's Desk, Edit Suite, and Social Dispatch Desk to live PersonSessions.",
+      "Creative & Social room mapping Director's Desk, Edit Suite, and Social Dispatch Desk to live PersonSessions.",
   },
   {
     title: "Code · Obsidian IDE",
@@ -146,7 +154,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-code", basePath),
     alt: "Veasel Desktop Code IDE showing workspace file tree, V syntax highlighting, LSP status, and diagnostics drawer",
     caption:
-      "Inspect and edit files with native V CoW rope buffers, git diff inspection, and LSP diagnostics.",
+      "Edit files with native V CoW rope buffers, git diffs, and LSP diagnostics.",
   },
   {
     title: "Mission Control · Attention & Telemetry",
@@ -154,7 +162,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-mission-control", basePath),
     alt: "Veasel Desktop Mission Control showing Attention queue, live sessions, pending approvals, git worktrees, and provider health",
     caption:
-      "Triage the unified Attention inbox alongside parallel sessions, git worktrees, bounded loops, and provider health.",
+      "Triage the unified Attention inbox alongside parallel sessions, git worktrees, and provider health.",
   },
   {
     title: "Providers · CLI Detection",
@@ -162,7 +170,7 @@ const galleryItems = [
     ...resolveScreenshot("desktop-providers", basePath),
     alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, Codex, OpenCode, Muse, and Cursor Agent",
     caption:
-      "Inspect local CLI installations, verified sign-in status, and supported permission modes.",
+      "Verify installed local CLIs, sign-in status, and active permission modes.",
   },
 ];
 ---
@@ -179,36 +187,36 @@ const galleryItems = [
       <em>in Focus.</em>
     </h1>
     <p class="lede">
-      Veasel Desktop is the native <strong>Vulpi</strong> desktop shell over the
-      single local V core runtime. Work across Projects, Focus, Code IDE,
-      Mission Control (unified Attention inbox), Creative &amp; Social Studios,
-      People, the Library, and the 4-room World in one cohesive Obsidian
-      workspace.
+      Veasel Desktop is the native <strong>Vulpi</strong> shell over the local V
+      core runtime. Move across Projects, Focus, Code IDE, Mission Control,
+      Creative &amp; Social Studios, People, Library, and the 4-room HD-2D World
+      in one application.
     </p>
 
     <div class="compatibility-banner">
       <span class="compatibility-mark" aria-hidden="true">
-        ⌂
+        //
       </span>
       <div>
         <strong>Native Vulpi shell · One local V runtime</strong>
         <p>
           Desktop and Terminal share the same V backend, SQLite sessions, and
-          local-first permission model. The World reflects real workspaces; it
-          does not create sample projects or simulated progress.
+          permission model. World reflects real workspaces; it{" "}
+          <span>does not create sample projects or simulated progress</span>.
         </p>
       </div>
     </div>
 
     <div class="doc-panel">
-      <h2>Visual tour of Veasel Desktop</h2>
-      <p>
-        Click any capture below to inspect it at full resolution in the
-        lightbox.
-      </p>
+      <h2>Visual tour</h2>
+      <p>Select any frame to inspect it at full resolution in the lightbox.</p>
       <div class="desktop-gallery">
-        {galleryItems.map((item) => (
-          <figure class="desktop-gallery-card">
+        {galleryItems.map((item, index) => (
+          <figure class="studio-frame desktop-gallery-card">
+            <div class="studio-frame-bar">
+              <span>{item.title}</span>
+              <span class="gallery-tag">{item.tag}</span>
+            </div>
             <button
               type="button"
               class="desktop-gallery-shot"
@@ -224,20 +232,14 @@ const galleryItems = [
                 alt={item.alt}
                 width={item.width}
                 height={item.height}
-                loading="eager"
+                loading={index < 2 ? "eager" : "lazy"}
                 decoding="async"
               />
               <span class="desktop-gallery-zoom" aria-hidden="true">
                 Zoom ↗
               </span>
             </button>
-            <figcaption>
-              <div class="desktop-gallery-meta">
-                <strong>{item.title}</strong>
-                <span>{item.tag}</span>
-              </div>
-              <p>{item.caption}</p>
-            </figcaption>
+            <figcaption>{item.caption}</figcaption>
           </figure>
         ))}
       </div>
@@ -248,11 +250,11 @@ const galleryItems = [
       {release.immutable === true && Object.keys(platforms).length > 0 ? (
         <>
           <p>
-            These links come from the site's immutable release record for{" "}
-            <code>{release.tag}</code>. Choose the installer matching your
-            platform and architecture.
+            Links below come from the immutable release record for{" "}
+            <code>{release.tag}</code>. Verify each installer against{" "}
+            <code>SHA256SUMS</code> before running it.
           </p>
-          <div class="guide-list desktop-installer-list">
+          <div class="desktop-installer-list">
             {Object.entries(platforms).map(([platform, metadata]) => {
               const label = platformLabels[platform];
               if (!label) return null;
@@ -267,15 +269,13 @@ const galleryItems = [
                       return (
                         <li class="desktop-asset-verify-item">
                           <div class="desktop-asset-head">
-                            <div>
-                              <a href={release.assets[name]}>
-                                {assetLabels(name)}
-                              </a>{" "}
-                              — <code>{name}</code>
-                            </div>
+                            <a href={release.assets[name]}>
+                              {assetLabels(name)}
+                            </a>{" "}
+                            — <code>{name}</code>
                           </div>
-                          <div class="verify-cmd-box">
-                            <div class="verify-cmd-bar">
+                          <div class="studio-frame verify-cmd-box">
+                            <div class="studio-frame-bar verify-cmd-bar">
                               <span>
                                 {platform === "windows"
                                   ? "POWERSHELL · SHA-256"
@@ -292,7 +292,7 @@ const galleryItems = [
                       );
                     })}
                   </ul>
-                  <p>
+                  <p class="platform-sign-note">
                     {metadata.signed
                       ? "This installer is signed."
                       : "This is an unsigned preview installer."}
@@ -308,18 +308,17 @@ const galleryItems = [
             })}
           </div>
           <p>
-            Each command compares the downloaded installer with its exact entry
-            in <a href={release.assets["SHA256SUMS"]}>SHA256SUMS</a>. Review the{" "}
-            <a href={release.assets["release.json"]}>release manifest</a> and{" "}
+            Compare downloaded files against{" "}
+            <a href={release.assets["SHA256SUMS"]}>SHA256SUMS</a>. Inspect{" "}
+            <a href={release.assets["release.json"]}>release.json</a> and{" "}
             <a href={release.release_url}>{release.tag}</a> before installing.
           </p>
         </>
       ) : (
         <p>
           Desktop download links are paused until an immutable release with
-          verified installer metadata is available. Check the{" "}
-          <a href={`${basePath}/downloads/`}>downloads page</a> for the current
-          verified channel.
+          verified installer metadata is available. See the{" "}
+          <a href={`${basePath}/downloads/`}>downloads page</a>.
         </p>
       )}
     </div>
@@ -327,30 +326,27 @@ const galleryItems = [
     <div class="doc-panel">
       <h2>Start with a real project</h2>
       <ol class="guide-list">
-        <li>Open Veasel Desktop and choose a repository or project folder.</li>
+        <li>Open Veasel Desktop and pick a repository or project folder.</li>
+        <li>Choose an available agent or provider in Focus session setup.</li>
+        <li>Review the active permission policy before starting work.</li>
+        <li>Inspect and approve proposed diffs and commands in Focus.</li>
         <li>
-          Choose an available coding agent or provider in the session setup.
-        </li>
-        <li>Review the requested permissions before starting work.</li>
-        <li>Use Focus to follow the session and review proposed changes.</li>
-        <li>
-          Open World when you want a map of the real projects and sessions in
-          use.
+          Open World when you want a spatial map of active projects and
+          sessions.
         </li>
       </ol>
       <p>
-        For provider setup and the current supported authentication paths, see
-        the <a href={`${basePath}/docs/providers/`}>providers guide</a>. For the
-        Terminal interface, see the{" "}
-        <a href={`${basePath}/docs/tui/`}>TUI guide</a>.
+        See the <a href={`${basePath}/docs/providers/`}>providers guide</a> for
+        model setup and the <a href={`${basePath}/docs/tui/`}>TUI guide</a> for
+        terminal workflows.
       </p>
     </div>
 
     <aside class="callout">
-      <strong>Terminal packages are separate.</strong> Homebrew and the AUR
-      package currently install Veasel Terminal, not the graphical Desktop app.
-      Use the <a href={`${basePath}/downloads/`}>downloads page</a> for the
-      latest installer list.
+      <strong>Terminal packages are separate.</strong> Homebrew and AUR install
+      Veasel Terminal, not Vulpi Desktop. Use the{" "}
+      <a href={`${basePath}/downloads/`}>downloads page</a> for all current
+      installers.
     </aside>
 
     <p class="doc-next">
@@ -368,37 +364,32 @@ const galleryItems = [
   .desktop-gallery {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-top: 18px;
+    gap: 18px;
+    margin-top: 20px;
   }
+
   .desktop-gallery-card {
     margin: 0;
-    overflow: hidden;
-    border: 1px solid var(--card-border);
-    border-radius: 14px;
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    transition:
-      border-color 0.18s ease,
-      transform 0.18s ease,
-      box-shadow 0.18s ease;
+    background: var(--surface);
   }
-  .desktop-gallery-card:hover {
-    border-color: var(--hearth-hairline-strong);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
+
+  .gallery-tag {
+    color: var(--accent-amber);
+    flex: 0 0 auto;
   }
+
   .desktop-gallery-shot {
     position: relative;
     display: block;
     width: 100%;
     padding: 0;
     border: 0;
-    background: #0f111c;
+    background: var(--band-alt);
     cursor: zoom-in;
   }
+
   .desktop-gallery-shot img {
     display: block;
     width: 100%;
@@ -406,110 +397,110 @@ const galleryItems = [
     aspect-ratio: 16 / 10;
     object-fit: cover;
   }
+
   .desktop-gallery-shot:focus-visible {
-    outline: 3px solid var(--green);
-    outline-offset: -3px;
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
   }
+
   .desktop-gallery-zoom {
     position: absolute;
     right: 10px;
     bottom: 10px;
-    padding: 5px 10px;
-    border: 1px solid rgba(245, 158, 11, 0.42);
-    border-radius: 99px;
-    background: rgba(11, 13, 17, 0.88);
-    color: #fef3c7;
+    padding: 4px 9px;
+    border: 1px solid var(--accent-amber-border);
+    border-radius: 4px;
+    background: rgba(12, 16, 20, 0.9);
+    color: #edf1ee;
     font: 600 0.62rem var(--mono);
+    letter-spacing: 0.04em;
   }
+
   .desktop-gallery-card figcaption {
-    padding: 14px 16px;
-  }
-  .desktop-gallery-meta {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
-  }
-  .desktop-gallery-meta strong {
-    font: 600 0.94rem var(--display);
-    color: var(--ink);
-  }
-  .desktop-gallery-meta span {
-    padding: 2px 8px;
-    border-radius: 999px;
-    border: 1px solid var(--hearth-hairline);
-    background: var(--accent-amber-soft);
-    color: var(--accent-amber);
-    font: 600 0.56rem var(--mono);
-    letter-spacing: 0.08em;
-    white-space: nowrap;
-  }
-  .desktop-gallery-card figcaption p {
-    margin: 0;
+    padding: 12px 14px;
+    border-top: 1px solid var(--line);
     color: var(--muted);
-    font-size: 0.76rem;
+    font-size: 0.8rem;
     line-height: 1.55;
   }
+
   .desktop-installer-list {
-    padding-left: 0;
     display: grid;
-    gap: 20px;
+    gap: 24px;
+    margin: 18px 0;
     min-width: 0;
   }
+
   .desktop-platform-block {
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
     min-width: 0;
   }
+
   .desktop-platform-block h3 {
-    margin: 0 0 10px;
-    font: 600 1.05rem var(--display);
+    margin: 0 0 12px;
+    font: 700 1.05rem var(--display);
     color: var(--ink);
   }
+
   .desktop-asset-verify-list {
     margin: 0;
     padding-left: 1.15rem;
     min-width: 0;
   }
+
   .desktop-asset-verify-item {
     min-width: 0;
   }
+
   .desktop-asset-verify-item + .desktop-asset-verify-item {
     margin-top: 14px;
   }
+
+  .desktop-asset-head {
+    color: var(--ink);
+    font-size: 0.88rem;
+  }
+
+  .desktop-asset-head a {
+    color: var(--green-dark);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
   .verify-cmd-box {
     margin-top: 8px;
-    overflow: hidden;
-    border: 1px solid rgba(226, 238, 248, 0.14);
-    border-radius: 12px;
-    background: #090c10;
-    color: #e6f7ee;
+    background: #0c1014;
+    color: #edf1ee;
     max-width: 100%;
   }
+
   .verify-cmd-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 12px;
-    border-bottom: 1px solid rgba(226, 238, 248, 0.09);
-    background: #151c25;
-    color: #cbd5e1;
-    font: 500 0.58rem var(--mono);
-    letter-spacing: 0.07em;
+    background: #141a22;
+    color: #98a49e;
+    border-bottom-color: rgba(237, 241, 238, 0.1);
   }
+
   .verify-cmd-box pre {
     margin: 0;
     padding: 14px;
+    border: 0;
     overflow-x: auto;
     max-width: 100%;
     background: transparent;
-    border-radius: 0;
-    font-size: 0.64rem;
-    line-height: 1.7;
+    color: #edf1ee;
+    font-size: 0.72rem;
+    line-height: 1.65;
     white-space: pre-wrap;
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
   }
-  @media (max-width: 700px) {
+
+  .platform-sign-note {
+    margin-top: 12px;
+    font-size: 0.84rem;
+  }
+
+  @media (max-width: 720px) {
     .desktop-gallery {
       grid-template-columns: 1fr;
     }

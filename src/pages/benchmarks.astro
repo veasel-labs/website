@@ -81,22 +81,16 @@ const scoreboardMetrics = [
   <section class="band-canvas bench-hero-band">
     <div class="wrap-wide bench-hero-inner">
       <div class="bench-hero-copy">
-        <p class="kicker">
-          <span class="sparkle" aria-hidden="true">
-            ✳
-          </span>{" "}
-          MEASUREMENTS / OPEN NOTEBOOK
-        </p>
+        <p class="kicker">01 / MEASUREMENTS · OPEN NOTEBOOK</p>
         <h1>
           Show the work.
           <br />
           <em>Then show the data.</em>
         </h1>
         <p class="lede">
-          Every public number links to its raw report and method. This page
-          separates verified local runtime measurements from coding-task
-          evaluations and schema fixtures; a faster CLI launch does not mean an
-          agent solves more tasks.
+          Every number links to its raw report and method. Verified local
+          runtime measurements stay separate from task evaluations and schema
+          fixtures—a fast CLI launch does not measure coding accuracy.
         </p>
       </div>
 
@@ -114,7 +108,7 @@ const scoreboardMetrics = [
             Jump to OTLP / ATIF Trace Explorer ↓
           </a>
         </div>
-        <div class="bench-scoreboard-grid">
+        <div class="bench-scoreboard-grid tabular-nums">
           {scoreboardMetrics.map((metric) => (
             <a
               href={metric.href}
@@ -187,7 +181,7 @@ const scoreboardMetrics = [
         <div class="bench-callout">
           <span aria-hidden="true">↳</span>
           <p>
-            Veasel <code>{veaselStartup?.first_output_line}</code> median was{" "}
+            <code>{veaselStartup?.first_output_line}</code> median was{" "}
             {veaselStartup?.p50_ms} ms on this Linux x64 host. This measures
             command startup only: no model call, interactive session, repository
             task, or coding quality.
@@ -423,9 +417,9 @@ const scoreboardMetrics = [
             <div>
               <h3>CLI startup + peak RSS</h3>
               <p>
-                Re-measured 2026-10-15 against the verified Linux release binary
-                (and peer CLIs on PATH); wall time and Linux{" "}
-                <code>ru_maxrss</code> published above.
+                Re-measured 2026-10-18 (CLI) and 2026-10-19 (TUI) against the
+                verified Linux release binaries (and peer CLIs on PATH); wall
+                time and Linux <code>ru_maxrss</code> published above.
               </p>
             </div>
             <strong>Measured</strong>
@@ -581,29 +575,29 @@ const scoreboardMetrics = [
   }
 
   .bench-hero-copy h1 {
-    font: 800 clamp(2.4rem, 4.8vw, 3.85rem) / 1.04 var(--display);
+    font: 700 clamp(2.4rem, 4.6vw, 3.85rem) / 1.02 var(--display);
     letter-spacing: -0.035em;
     margin: 14px 0 16px;
     color: var(--ink);
   }
 
   .bench-hero-copy h1 em {
-    color: var(--accent-emerald);
+    color: var(--green-ink);
     font-style: normal;
   }
 
   .bench-hero-copy .lede {
-    max-width: 780px;
+    max-width: 62ch;
     margin: 0;
     color: var(--muted);
-    font-size: 1.02rem;
-    line-height: 1.7;
+    font-size: 1rem;
+    line-height: 1.65;
   }
 
   .bench-scoreboard {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
   }
 
   .bench-scoreboard-head {
@@ -618,17 +612,16 @@ const scoreboardMetrics = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--muted);
-    font: 600 0.66rem var(--mono);
-    letter-spacing: 0.13em;
+    color: var(--ink-subtle);
+    font: 600 0.64rem var(--mono);
+    letter-spacing: 0.12em;
   }
 
   .bench-scoreboard-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent-emerald);
-    box-shadow: 0 0 0 3px var(--accent-emerald-soft);
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--green);
   }
 
   .bench-scoreboard-jump {
@@ -645,12 +638,9 @@ const scoreboardMetrics = [
   .bench-scoreboard-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid var(--card-border);
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--card-border);
-    gap: 1px;
-    box-shadow: var(--shadow-sm);
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+    background: var(--surface);
   }
 
   .bench-score-card {
@@ -658,10 +648,12 @@ const scoreboardMetrics = [
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 22px 20px;
-    background: var(--card-bg);
+    padding: 20px 18px;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface);
     text-decoration: none;
-    transition: background-color 0.15s ease;
+    transition: background-color 0.15s var(--ease-studio);
   }
 
   .bench-score-card::before {
@@ -672,15 +664,15 @@ const scoreboardMetrics = [
   }
 
   .bench-accent-emerald::before {
-    background: linear-gradient(90deg, var(--accent-emerald), transparent 85%);
+    background: var(--green-dark);
   }
 
   .bench-accent-amber::before {
-    background: linear-gradient(90deg, var(--accent-amber), transparent 85%);
+    background: var(--accent-amber);
   }
 
   .bench-accent-cyan::before {
-    background: linear-gradient(90deg, var(--accent-cyan), transparent 85%);
+    background: var(--accent-cyan);
   }
 
   .bench-score-card:hover {
@@ -695,12 +687,12 @@ const scoreboardMetrics = [
   }
 
   .bench-score-num strong {
-    font: 800 clamp(2rem, 3.2vw, 2.75rem) / 1 var(--display);
+    font: 700 clamp(2rem, 3.2vw, 2.75rem) / 1 var(--display);
     letter-spacing: -0.04em;
   }
 
   .bench-accent-emerald .bench-score-num strong {
-    color: var(--accent-emerald);
+    color: var(--green-ink);
   }
 
   .bench-accent-amber .bench-score-num strong {
@@ -713,7 +705,7 @@ const scoreboardMetrics = [
 
   .bench-score-num span {
     color: var(--muted);
-    font: 600 0.96rem var(--mono);
+    font: 600 0.94rem var(--mono);
   }
 
   .bench-score-label {
@@ -735,7 +727,7 @@ const scoreboardMetrics = [
   .bench-evidence-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 24px;
     align-items: start;
   }
 
@@ -752,11 +744,11 @@ const scoreboardMetrics = [
   }
 
   .bench-evidence {
-    padding: clamp(22px, 3vw, 34px);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    background: var(--card-bg);
-    box-shadow: var(--shadow-card);
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
   }
 
   .bench-section-head {
@@ -768,8 +760,8 @@ const scoreboardMetrics = [
 
   .bench-label {
     margin: 0 0 8px;
-    color: var(--accent-emerald);
-    font: 600 0.66rem var(--mono);
+    color: var(--accent-amber);
+    font: 600 0.64rem var(--mono);
     letter-spacing: 0.1em;
   }
 
@@ -777,36 +769,36 @@ const scoreboardMetrics = [
   .bench-method h2 {
     margin: 0;
     color: var(--ink);
-    font: 700 clamp(1.4rem, 2.5vw, 2rem) / 1.14 var(--display);
+    font: 700 clamp(1.4rem, 2.5vw, 2rem) / 1.12 var(--display);
     letter-spacing: -0.03em;
   }
 
   .bench-tag {
     flex: 0 0 auto;
-    padding: 7px 12px;
-    border-radius: 999px;
+    padding: 4px 9px;
+    border-radius: 3px;
     border: 1px solid var(--accent-emerald-border);
     background: var(--accent-emerald-soft);
-    color: var(--accent-emerald);
+    color: var(--green-ink);
     font: 600 0.58rem var(--mono);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
 
   .bench-copy,
   .bench-method > p:not(.bench-label) {
-    max-width: 720px;
+    max-width: 66ch;
     color: var(--muted);
-    line-height: 1.72;
+    line-height: 1.65;
   }
 
   .bench-copy code,
   .bench-method code {
     padding: 2px 6px;
-    border-radius: 5px;
-    background: var(--surface-soft);
-    border: 1px solid var(--card-border);
-    color: var(--ink);
-    font: 0.86em var(--mono);
+    border-radius: 4px;
+    background: var(--accent-emerald-soft);
+    border: 1px solid var(--accent-emerald-border);
+    color: var(--green-ink);
+    font: 0.85em var(--mono);
   }
 
   .bench-chart {
@@ -823,7 +815,7 @@ const scoreboardMetrics = [
   }
 
   .bench-result-veasel {
-    --bar-color: var(--accent-emerald);
+    --bar-color: var(--green-dark);
   }
 
   .bench-result-head {
@@ -852,10 +844,10 @@ const scoreboardMetrics = [
   }
 
   .bench-track {
-    height: 9px;
+    height: 8px;
     overflow: hidden;
     margin-top: 7px;
-    border-radius: 999px;
+    border-radius: 2px;
     background: var(--chart-track);
   }
 
@@ -879,14 +871,15 @@ const scoreboardMetrics = [
     align-items: start;
     padding: 14px 16px;
     margin-top: 20px;
-    border-left: 3px solid var(--accent-emerald);
-    border-radius: 0 10px 10px 0;
-    background: var(--surface-soft);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--green-dark);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    background: var(--band-alt);
   }
 
   .bench-callout > span {
-    color: var(--accent-emerald);
-    font: 1.2rem var(--mono);
+    color: var(--green-ink);
+    font: 1.1rem var(--mono);
   }
 
   .bench-callout p {
@@ -902,7 +895,7 @@ const scoreboardMetrics = [
     gap: 14px 24px;
     padding-top: 18px;
     margin: 18px 0 0;
-    border-top: 1px solid var(--card-border);
+    border-top: 1px solid var(--line);
   }
 
   .bench-meta div {
@@ -910,7 +903,7 @@ const scoreboardMetrics = [
   }
 
   .bench-meta dt {
-    color: var(--muted);
+    color: var(--ink-subtle);
     font: 600 0.58rem var(--mono);
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -924,21 +917,21 @@ const scoreboardMetrics = [
   }
 
   .bench-meta a {
-    color: var(--accent-emerald);
+    color: var(--green-ink);
     text-underline-offset: 3px;
   }
 
   .bench-status {
-    padding: clamp(22px, 3vw, 34px);
-    border: 1px solid var(--card-border);
-    border-radius: 20px;
-    background: var(--card-bg);
-    box-shadow: var(--shadow-card);
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
   }
 
   .bench-status-list {
     margin-top: 16px;
-    border-top: 1px solid var(--card-border);
+    border-top: 1px solid var(--line-strong);
   }
 
   .bench-status-row {
@@ -946,60 +939,64 @@ const scoreboardMetrics = [
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 14px;
-    padding: 17px 3px;
-    border-bottom: 1px solid var(--card-border);
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bench-status-row:last-child {
+    border-bottom: 0;
   }
 
   .bench-status-dot {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
     border: 2px solid var(--muted);
     border-radius: 50%;
   }
 
   .status-measured {
-    border-color: var(--accent-emerald);
-    background: var(--accent-emerald);
-    box-shadow: 0 0 0 4px var(--accent-emerald-soft);
+    border-color: var(--green-dark);
+    background: var(--green);
+    box-shadow: 0 0 0 3px var(--accent-emerald-soft);
   }
 
   .bench-status-row h3 {
     margin: 0;
     color: var(--ink);
-    font: 600 1rem var(--display);
+    font: 700 1rem var(--display);
   }
 
   .bench-status-row p {
     margin: 4px 0 0;
     color: var(--muted);
-    font-size: 0.8rem;
+    font-size: 0.82rem;
     line-height: 1.6;
   }
 
   .bench-status-row > strong {
-    color: var(--muted);
-    font: 600 0.6rem var(--mono);
+    color: var(--ink-subtle);
+    font: 600 0.62rem var(--mono);
     text-align: right;
     text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
   .bench-method {
-    padding: clamp(22px, 3vw, 30px);
-    border: 1px solid var(--card-border);
-    border-radius: 18px;
-    background: var(--card-bg);
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
   }
 
   .bench-method-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 12px;
+    gap: 14px 20px;
+    margin-top: 14px;
   }
 
   .bench-method .text-link {
-    display: inline-flex;
-    margin-top: 6px;
+    margin-inline-start: 0;
   }
 
   @media (max-width: 1020px) {
