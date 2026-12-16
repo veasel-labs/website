@@ -166,13 +166,98 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       );
     }
 
-    // All 4 hero agents must be placed in all 3 scenes (3 placements per hero ID)
+    // All 4 hero agents must be placed in all 4 scenes (5 total id matches per hero)
     for (const heroId of ["architect", "implementer", "reviewer", "security"]) {
       const matches = worldGallery.match(new RegExp(`id:\\s*"${heroId}"`, "g"));
       assert.ok(
-        (matches?.length ?? 0) >= 4,
-        `Hero "${heroId}" must appear in archetypes and all 3 diorama scenes`,
+        (matches?.length ?? 0) >= 5,
+        `Hero "${heroId}" must appear in archetypes and all 4 diorama scenes`,
       );
     }
+  });
+
+  it("renders full-body animated HD-2D NPCs with idle/walk/working states, 4-col switcher, and agy copy", async () => {
+    const worldGallery = await readDoc("src/components/WorldGallery.astro");
+    const gitattributes = await readDoc(".gitattributes");
+
+    // 4-column desktop scene switcher and updated Guild Hall harness copy
+    assert.match(
+      worldGallery,
+      /\.world-switcher\s*\{[\s\S]*?grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
+    );
+    assert.match(worldGallery, /Antigravity CLI \(agy\)/);
+    assert.match(worldGallery, /Copilot/);
+    assert.match(worldGallery, /Cursor/);
+
+    // Full-body SVG NPC sprites inside .world-agent-avatar (no circular portrait img inside .world-agent-avatar)
+    assert.match(
+      worldGallery,
+      /class=\{`world-npc-sprite world-npc-\$\{hero\.id\}`\}/,
+    );
+    assert.match(worldGallery, /npc-legs/);
+    assert.match(worldGallery, /npc-torso/);
+    assert.match(worldGallery, /npc-head/);
+    assert.match(worldGallery, /npc-arm-front/);
+    assert.match(worldGallery, /npc-prop/);
+    assert.doesNotMatch(
+      worldGallery,
+      /<span class="world-agent-avatar">\s*<img/,
+      ".world-agent-avatar must render full-body NPC sprites instead of circular portrait images",
+    );
+
+    // State and facing attributes + reduced-motion support + autonomous waypoint loop
+    assert.match(worldGallery, /data-npc-state=/);
+    assert.match(worldGallery, /data-facing=/);
+    assert.match(worldGallery, /data-npc-state="walk"/);
+    assert.match(worldGallery, /data-npc-state="working"/);
+    assert.match(worldGallery, /data-facing="left"/);
+    assert.match(worldGallery, /prefers-reduced-motion:\s*reduce/);
+    assert.match(worldGallery, /clampCoord/);
+    assert.match(worldGallery, /stepNpcTracks/);
+
+    // Verify all 4 scenes define bounds and all 16 NPC placements stay strictly within their room bounds
+    const sceneIds = ["village", "studio", "forge", "creative"];
+    const wpCoords = [...worldGallery.matchAll(/waypoints:\s*\[([\s\S]*?)\]/g)];
+    assert.equal(
+      wpCoords.length,
+      16,
+      "All 16 NPC placements across the 4 scenes must define waypoints",
+    );
+
+    sceneIds.forEach((sceneId, sceneIdx) => {
+      const boundsRe = new RegExp(
+        `id:\\s*"${sceneId}"[\\s\\S]*?bounds:\\s*\\{\\s*minX:\\s*(\\d+),\\s*maxX:\\s*(\\d+),\\s*minY:\\s*(\\d+),\\s*maxY:\\s*(\\d+)\\s*\\}`,
+      );
+      const boundsMatch = worldGallery.match(boundsRe);
+      assert.ok(boundsMatch, `Scene "${sceneId}" must define walkable bounds`);
+      const minX = Number(boundsMatch[1]);
+      const maxX = Number(boundsMatch[2]);
+      const minY = Number(boundsMatch[3]);
+      const maxY = Number(boundsMatch[4]);
+      assert.ok(
+        minX < maxX && minY < maxY,
+        `Scene "${sceneId}" bounds must be non-empty`,
+      );
+
+      for (const block of wpCoords.slice(sceneIdx * 4, sceneIdx * 4 + 4)) {
+        const points = [...block[1].matchAll(/x:\s*(\d+),\s*y:\s*(\d+)/g)].map(
+          (m) => ({ x: Number(m[1]), y: Number(m[2]) }),
+        );
+        assert.ok(
+          points.length >= 3,
+          "Each NPC must have at least 3 waypoints",
+        );
+        for (const pt of points) {
+          assert.ok(
+            pt.x >= minX && pt.x <= maxX && pt.y >= minY && pt.y <= maxY,
+            `Scene "${sceneId}" waypoint (${pt.x}, ${pt.y}) must remain inside bounds [${minX}..${maxX}, ${minY}..${maxY}]`,
+          );
+        }
+      }
+    });
+
+    // Binary WebP/PNG gitattributes rules
+    assert.match(gitattributes, /public\/\*\*\/\*\.webp\s+-text/);
+    assert.match(gitattributes, /public\/\*\*\/\*\.png\s+-text/);
   });
 });
