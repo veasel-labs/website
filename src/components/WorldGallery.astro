@@ -333,6 +333,98 @@ const scenes = [
       },
     ],
   },
+  {
+    id: "creative",
+    name: "Creative & Social Studio",
+    tag: "PERSISTENT PEOPLE · 11-STAGE MEDIA · SOCIAL QUEUE",
+    windowTitle: "veasel-world · creative-studio",
+    summary:
+      "Home for Creative Production and Social Distribution. Named Persistent People and Ephemeral Specialists seat around the Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk—with zero fake presence once a session exits.",
+    src: `${basePath}/screenshots/desktop-world-creative.png`,
+    width: 2880,
+    height: 1800,
+    alt: "Veasel World Creative Studio room showing Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk with seated collaborator sessions",
+    stations: [
+      {
+        id: "directors-desk",
+        label: "Director's Desk",
+        system: "Creative Brief & Storyboard",
+        detail:
+          "Plans shot lists, voiceover scripts, and non-destructive Kdenlive, Blender, GIMP, and PXL asset graphs tied to real project folders.",
+        x: "35%",
+        y: "45%",
+      },
+      {
+        id: "edit-suite",
+        label: "Edit Suite",
+        system: "11-Stage Media & QA Gate",
+        detail:
+          "Renders proxies, normalizes audio loudness, runs ffmpeg QA checks, and stores source lineage alongside every exported asset.",
+        x: "56%",
+        y: "47%",
+      },
+      {
+        id: "motion-booth",
+        label: "Motion & Sound Booth",
+        system: "Hornero Capture & Transcription",
+        detail:
+          "Pairs HorneroOS Studio capture metadata and 16 kHz PCM transcription with deterministic local video and audio tooling.",
+        x: "36%",
+        y: "65%",
+      },
+      {
+        id: "social-dispatch",
+        label: "Social Dispatch Desk",
+        system: "YouTube & X Approval Queue",
+        detail:
+          "Enforces public-allowlist checks, zero-hype brand lint, YouTube Data API v3 upload gates, X xurl dispatch, and Pause All Social.",
+        x: "59%",
+        y: "67%",
+      },
+    ],
+    agents: [
+      {
+        id: "architect",
+        activity: "Planning HorneroOS showcase",
+        location: "Director's Desk",
+        workflow:
+          "Locking shot plan and non-destructive production brief at the Director's Desk.",
+        x: "36%",
+        y: "50%",
+        bobDelay: "0s",
+      },
+      {
+        id: "implementer",
+        activity: "Rendering preview proxy",
+        location: "Edit Suite",
+        workflow:
+          "Executing non-destructive ffmpeg preview transcoding and loudness checks in the Edit Suite.",
+        x: "57%",
+        y: "52%",
+        bobDelay: "-0.7s",
+      },
+      {
+        id: "reviewer",
+        activity: "Auditing YouTube & X drafts",
+        location: "Social Dispatch Desk",
+        workflow:
+          "Running brand-lint and allowlist checks before queueing drafts for human approval.",
+        x: "60%",
+        y: "72%",
+        bobDelay: "-1.4s",
+      },
+      {
+        id: "security",
+        activity: "Verifying public allowlist",
+        location: "Motion & Sound Booth",
+        workflow:
+          "Confirming private client directories remain excluded while studio assets pass QA.",
+        x: "37%",
+        y: "70%",
+        bobDelay: "-2.1s",
+      },
+    ],
+  },
 ];
 ---
 
