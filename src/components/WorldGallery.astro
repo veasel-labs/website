@@ -5,56 +5,177 @@ interface Props {
 
 const { basePath } = Astro.props;
 
-const archetypes = [
-  {
-    id: "architect",
-    name: "Architect",
-    role: "PLANNING",
-    accent: "amber",
-    capability: "ModelRoleRouter",
-    summary:
-      "Routes design specs, repo-map synthesis, and architecture trade-offs to high-reasoning models before code is touched.",
+const portraitBySlot = {
+  architect: {
     portrait: `${basePath}/world-art/portrait-architect.webp`,
-    alt: "HD-2D portrait of the Architect agent holding a luminous blueprint crystal",
+    accent: "amber",
+    alt: "HD-2D portrait of the planning and direction specialist holding a luminous blueprint crystal",
   },
-  {
-    id: "implementer",
-    name: "Implementer",
-    role: "BUILDING",
-    accent: "cyan",
-    capability: "batch_read_tools + CoW Rope",
-    summary:
-      "Runs parallel read-only sweeps and copy-on-write edits inside isolated Git worktrees with shadow checkpoints.",
+  implementer: {
     portrait: `${basePath}/world-art/portrait-implementer.webp`,
-    alt: "HD-2D portrait of the Implementer agent wearing brass goggles and holding a precision wrench",
+    accent: "cyan",
+    alt: "HD-2D portrait of the builder and production specialist wearing brass goggles",
   },
-  {
-    id: "reviewer",
-    name: "Reviewer",
-    role: "VERIFICATION",
-    accent: "emerald",
-    capability: "Two-Stage Spec → Quality Gate",
-    summary:
-      "Verifies spec compliance first, then audits diff hygiene, tests, and regressions before anything reaches main.",
+  reviewer: {
     portrait: `${basePath}/world-art/portrait-reviewer.webp`,
-    alt: "HD-2D portrait of the Reviewer agent holding an emerald inspection lantern",
+    accent: "emerald",
+    alt: "HD-2D portrait of the verification and editorial specialist holding an emerald inspection lantern",
   },
-  {
-    id: "security",
-    name: "Security",
-    role: "CONTAINMENT",
-    accent: "bronze",
-    capability: "Fail-Closed OS Sandbox",
-    summary:
-      "Enforces Bubblewrap, Seatbelt, and Windows AppContainer+Job on shell commands and trusted MCP stdio servers.",
+  security: {
     portrait: `${basePath}/world-art/portrait-security.webp`,
-    alt: "HD-2D portrait of the Security sentinel agent in bronze-plated armor",
+    accent: "bronze",
+    alt: "HD-2D portrait of the security and QA sentinel in bronze-plated armor",
   },
-];
+} as const;
 
-const archetypeById = Object.fromEntries(
-  archetypes.map((agent) => [agent.id, agent]),
-);
+type PortraitSlot = keyof typeof portraitBySlot;
+
+interface ScenePerson {
+  id: PortraitSlot;
+  name: string;
+  role: string;
+  capability: string;
+  summary: string;
+}
+
+const scenePeople: Record<string, ScenePerson[]> = {
+  village: [
+    {
+      id: "architect",
+      name: "Architect",
+      role: "PLANNING",
+      capability: "ModelRoleRouter",
+      summary:
+        "Routes design specs, repo-map synthesis, and architecture trade-offs to high-reasoning models before code is touched.",
+    },
+    {
+      id: "implementer",
+      name: "Implementer",
+      role: "BUILDING",
+      capability: "batch_read_tools + CoW Rope",
+      summary:
+        "Runs parallel read-only sweeps and copy-on-write edits inside isolated Git worktrees with shadow checkpoints.",
+    },
+    {
+      id: "reviewer",
+      name: "Reviewer",
+      role: "VERIFICATION",
+      capability: "Two-Stage Spec → Quality Gate",
+      summary:
+        "Verifies spec compliance first, then audits diff hygiene, tests, and regressions before anything reaches main.",
+    },
+    {
+      id: "security",
+      name: "Security",
+      role: "CONTAINMENT",
+      capability: "Fail-Closed OS Sandbox",
+      summary:
+        "Enforces Bubblewrap, Seatbelt, and Windows AppContainer+Job on shell commands and trusted MCP stdio servers.",
+    },
+  ],
+  studio: [
+    {
+      id: "architect",
+      name: "Tech Lead",
+      role: "SPEC & ADR",
+      capability: "ADR Synthesis + Task Graph",
+      summary:
+        "Locks architecture decisions, scopes multi-file task graphs, and assigns specialists around the Strategy Table.",
+    },
+    {
+      id: "implementer",
+      name: "Systems Engineer",
+      role: "PARALLEL READS",
+      capability: "batch_read_tools + Rope Edits",
+      summary:
+        "Reads up to 16 files in one turn and stages targeted code edits under explicit ask, auto-edit, or sandbox policies.",
+    },
+    {
+      id: "reviewer",
+      name: "Diff Auditor",
+      role: "CODE REVIEW",
+      capability: "Hunk-by-Hunk Verification",
+      summary:
+        "Inspects every hunk for contract drift, accessibility, and test coverage before handing off to the merge queue.",
+    },
+    {
+      id: "security",
+      name: "Sandbox Sentinel",
+      role: "EVAL & DIGESTS",
+      capability: "SHA-256 + Credential Redaction",
+      summary:
+        "Verifies artifact digests, redacts secrets, and keeps MCP stdio servers confined inside OS sandboxes.",
+    },
+  ],
+  forge: [
+    {
+      id: "architect",
+      name: "Release Coordinator",
+      role: "MERGE QUEUE",
+      capability: "Serialized FIFO Queue",
+      summary:
+        "Schedules candidate worktree branches one at a time so main stays green under high multi-agent throughput.",
+    },
+    {
+      id: "implementer",
+      name: "Build Forger",
+      role: "WORKTREE REBASE",
+      capability: "Clean Branch Assembly",
+      summary:
+        "Rebases verified commits cleanly on the Master Anvil and prepares reproducible build artifacts.",
+    },
+    {
+      id: "reviewer",
+      name: "CI Verifier",
+      role: "TEST HARNESS",
+      capability: "138 V Suites + Lint Gate",
+      summary:
+        "Runs backend, Desktop, TUI, and lint checks in hermetic verification gates before granting merge readiness.",
+    },
+    {
+      id: "security",
+      name: "Provenance Guard",
+      role: "SECURITY GATE",
+      capability: "O_CLOEXEC + Signed Provenance",
+      summary:
+        "Audits descriptor hygiene, sandbox ACLs, ATIF-v1.8 traces, and checksum-verified release outputs.",
+    },
+  ],
+  creative: [
+    {
+      id: "architect",
+      name: "Creative Director",
+      role: "DIRECTION",
+      capability: "Briefs, Scripts & Storyboards",
+      summary:
+        "Directs shot lists, voiceover scripts, and non-destructive Kdenlive, Blender, and visual asset plans tied to real projects.",
+    },
+    {
+      id: "implementer",
+      name: "Video & Motion Editor",
+      role: "PRODUCTION",
+      capability: "Kdenlive + Blender + FFmpeg",
+      summary:
+        "Assembles editable native timelines, renders 16:9 and 9:16 masters, and preserves SHA-256 source lineage.",
+    },
+    {
+      id: "reviewer",
+      name: "Community Manager",
+      role: "SOCIAL OPS",
+      capability: "Persistent Intent Stack · X & YouTube",
+      summary:
+        "Tracks repo releases, drafts evidence-backed posts and threads, and queues YouTube & X launches for human approval.",
+    },
+    {
+      id: "security",
+      name: "Media QA & Safety",
+      role: "VERIFICATION",
+      capability: "LUFS + Public Allowlist Gate",
+      summary:
+        "Audits loudness (-14 LUFS), visual frames, zero-hype brand rules, and fail-closed private-repo exclusion.",
+    },
+  ],
+};
 
 const scenes = [
   {
@@ -827,35 +948,49 @@ const scenes = [
       </div>
     </div>
 
-    <div class="roster-strip" aria-label="Veasel agent archetypes">
-      {archetypes.map((agent) => (
-        <button
-          type="button"
-          class:list={["roster-card", `roster-accent-${agent.accent}`]}
-          data-archetype-card={agent.id}
-          aria-pressed="false"
+    {scenes.map((scene, sceneIndex) => {
+      const roster = scenePeople[scene.id] ?? scenePeople.village;
+      return (
+        <div
+          class="roster-strip"
+          aria-label={`${scene.name} people`}
+          data-roster-scene={scene.id}
+          hidden={sceneIndex !== 0}
         >
-          <span class="roster-portrait-bezel">
-            <img
-              src={agent.portrait}
-              alt={agent.alt}
-              width="256"
-              height="256"
-              loading="lazy"
-              decoding="async"
-            />
-          </span>
-          <span class="roster-meta">
-            <span class="roster-head">
-              <strong class="roster-name">{agent.name}</strong>
-              <span class="roster-role">{agent.role}</span>
-            </span>
-            <span class="roster-capability">{agent.capability}</span>
-            <span class="roster-desc">{agent.summary}</span>
-          </span>
-        </button>
-      ))}
-    </div>
+          {roster.map((agent) => {
+            const visual = portraitBySlot[agent.id];
+            return (
+              <button
+                type="button"
+                class:list={["roster-card", `roster-accent-${visual.accent}`]}
+                data-archetype-card={agent.id}
+                data-archetype-scene={scene.id}
+                aria-pressed="false"
+              >
+                <span class="roster-portrait-bezel">
+                  <img
+                    src={visual.portrait}
+                    alt={`${agent.name} — ${visual.alt}`}
+                    width="256"
+                    height="256"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="roster-meta">
+                  <span class="roster-head">
+                    <strong class="roster-name">{agent.name}</strong>
+                    <span class="roster-role">{agent.role}</span>
+                  </span>
+                  <span class="roster-capability">{agent.capability}</span>
+                  <span class="roster-desc">{agent.summary}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      );
+    })}
 
     <div class="world-stage">
       {scenes.map((scene, index) => (
@@ -925,13 +1060,17 @@ const scenes = [
               aria-label={`${scene.name} active agents`}
             >
               {scene.agents.map((placement) => {
-                const hero = archetypeById[placement.id];
+                const roster = scenePeople[scene.id] ?? scenePeople.village;
+                const hero =
+                  roster.find((person) => person.id === placement.id) ??
+                  roster[0];
+                const visual = portraitBySlot[hero.id];
                 return (
                   <button
                     type="button"
                     class:list={[
                       "world-agent-token",
-                      `world-agent-${hero.accent}`,
+                      `world-agent-${visual.accent}`,
                     ]}
                     style={`left: ${placement.x}; top: ${placement.y}; --bob-delay: ${placement.bobDelay};`}
                     aria-pressed="false"
@@ -1861,6 +2000,9 @@ const scenes = [
     const panels = Array.from(
       gallery.querySelectorAll<HTMLElement>("[data-world-panel]"),
     );
+    const rosterStrips = Array.from(
+      gallery.querySelectorAll<HTMLElement>("[data-roster-scene]"),
+    );
     const archetypeCards = Array.from(
       gallery.querySelectorAll<HTMLButtonElement>("[data-archetype-card]"),
     );
@@ -1871,10 +2013,13 @@ const scenes = [
       panels.find((panel) => !panel.hidden);
 
     const setArchetypeCardState = (agentId: string | null) => {
+      const visibleSceneId =
+        getVisiblePanel()?.getAttribute("data-world-panel");
       for (const card of archetypeCards) {
         const isMatch =
           agentId !== null &&
-          card.getAttribute("data-archetype-card") === agentId;
+          card.getAttribute("data-archetype-card") === agentId &&
+          card.getAttribute("data-archetype-scene") === visibleSceneId;
         card.classList.toggle("is-active", isMatch);
         card.setAttribute("aria-pressed", isMatch ? "true" : "false");
       }
@@ -2019,6 +2164,9 @@ const scenes = [
       }
       for (const panel of panels) {
         panel.hidden = panel.getAttribute("data-world-panel") !== id;
+      }
+      for (const strip of rosterStrips) {
+        strip.hidden = strip.getAttribute("data-roster-scene") !== id;
       }
       if (activeAgentId) {
         const visiblePanel = getVisiblePanel();
@@ -2343,6 +2491,9 @@ const scenes = [
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
     margin-bottom: 24px;
+  }
+  .roster-strip[hidden] {
+    display: none;
   }
   .roster-card {
     display: grid;
