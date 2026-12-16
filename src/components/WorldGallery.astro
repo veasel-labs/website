@@ -68,6 +68,7 @@ const scenes = [
     width: 1344,
     height: 756,
     alt: "HD-2D isometric Engineering Village diorama under twilight skies with an observatory tower, forge workshop, guild hall, and archive cottage mapped to real repositories and worktrees",
+    bounds: { minX: 18, maxX: 82, minY: 36, maxY: 84 },
     stations: [
       {
         id: "observatory",
@@ -92,7 +93,7 @@ const scenes = [
         label: "Guild Hall",
         system: "Multi-Agent Coordinator",
         detail:
-          "Dispatches Claude Code, OpenAI Codex, OpenCode, Muse Code, and direct APIs through one local V daemon and unified approval queue.",
+          "Dispatches Claude Code, OpenAI Codex, OpenCode, Antigravity CLI (agy), Copilot, Cursor, Muse Code, and direct APIs through one local V daemon and unified approval queue.",
         x: "65%",
         y: "41%",
       },
@@ -115,7 +116,29 @@ const scenes = [
           "Routing design specs and repo-map context through ModelRoleRouter before opening a worktree.",
         x: "44%",
         y: "45%",
+        state: "working",
+        facing: "right",
         bobDelay: "0s",
+        waypoints: [
+          {
+            x: 44,
+            y: 45,
+            location: "Observatory Tower",
+            activity: "Routing spec · ModelRoleRouter",
+          },
+          {
+            x: 52,
+            y: 52,
+            location: "Village Crossroads",
+            activity: "Syncing repo-map spans",
+          },
+          {
+            x: 62,
+            y: 47,
+            location: "Guild Hall Steps",
+            activity: "Dispatching role turns",
+          },
+        ],
       },
       {
         id: "implementer",
@@ -125,7 +148,29 @@ const scenes = [
           "Applying copy-on-write Rope edits to editor_buffer.v inside an isolated Git worktree with shadow checkpoints.",
         x: "27%",
         y: "67%",
+        state: "working",
+        facing: "right",
         bobDelay: "-0.7s",
+        waypoints: [
+          {
+            x: 27,
+            y: 67,
+            location: "Worktree Forge",
+            activity: "Editing editor_buffer.v",
+          },
+          {
+            x: 36,
+            y: 62,
+            location: "Forge Courtyard",
+            activity: "Staging CoW checkpoint",
+          },
+          {
+            x: 45,
+            y: 72,
+            location: "Village Bridge",
+            activity: "Verifying worktree diff",
+          },
+        ],
       },
       {
         id: "reviewer",
@@ -135,7 +180,29 @@ const scenes = [
           "Running the two-stage Spec → Quality verification gate before approving changes into the merge queue.",
         x: "57%",
         y: "58%",
+        state: "working",
+        facing: "left",
         bobDelay: "-1.4s",
+        waypoints: [
+          {
+            x: 57,
+            y: 58,
+            location: "Guild Hall Courtyard",
+            activity: "Spec → Quality gate",
+          },
+          {
+            x: 49,
+            y: 51,
+            location: "Observatory Path",
+            activity: "Checking spec alignment",
+          },
+          {
+            x: 66,
+            y: 66,
+            location: "Archive Trail",
+            activity: "Inspecting diff hygiene",
+          },
+        ],
       },
       {
         id: "security",
@@ -145,7 +212,29 @@ const scenes = [
           "Confirming fail-closed Bubblewrap OS containment on shell commands and trusted MCP stdio servers.",
         x: "68%",
         y: "81%",
+        state: "idle",
+        facing: "left",
         bobDelay: "-2.1s",
+        waypoints: [
+          {
+            x: 68,
+            y: 81,
+            location: "Archive Cottage Bridge",
+            activity: "Bubblewrap sandbox · OK",
+          },
+          {
+            x: 54,
+            y: 78,
+            location: "Village South Gate",
+            activity: "Auditing MCP stdio ACLs",
+          },
+          {
+            x: 75,
+            y: 74,
+            location: "Archive Cottage Porch",
+            activity: "Guarding skill roots",
+          },
+        ],
       },
     ],
   },
@@ -160,6 +249,7 @@ const scenes = [
     width: 1344,
     height: 756,
     alt: "HD-2D isometric Guild Studio interior diorama featuring a strategy table by the hearth, alchemist test lab, tinkerer workbench, and MCP provision stall",
+    bounds: { minX: 22, maxX: 78, minY: 40, maxY: 82 },
     stations: [
       {
         id: "strategy-table",
@@ -207,7 +297,29 @@ const scenes = [
           "Synthesizing ADR-0002 architecture trade-offs and locking task boundaries at the Strategy Table.",
         x: "53%",
         y: "49%",
+        state: "working",
+        facing: "left",
         bobDelay: "0s",
+        waypoints: [
+          {
+            x: 53,
+            y: 49,
+            location: "Upper Planning Table",
+            activity: "Synthesizing ADR-0002",
+          },
+          {
+            x: 68,
+            y: 53,
+            location: "Provision Stall",
+            activity: "Reviewing MCP OAuth tools",
+          },
+          {
+            x: 46,
+            y: 56,
+            location: "Hearthside Briefing",
+            activity: "Locking task milestones",
+          },
+        ],
       },
       {
         id: "implementer",
@@ -217,7 +329,29 @@ const scenes = [
           "Executing parallel batch_read_tools across 12 files before staging targeted edits for review.",
         x: "66%",
         y: "69%",
+        state: "working",
+        facing: "left",
         bobDelay: "-0.8s",
+        waypoints: [
+          {
+            x: 66,
+            y: 69,
+            location: "Tinkerer's Bench",
+            activity: "batch_read_tools (12 files)",
+          },
+          {
+            x: 56,
+            y: 72,
+            location: "Workbench Aisle",
+            activity: "Staging targeted patch",
+          },
+          {
+            x: 70,
+            y: 58,
+            location: "Provision Counter",
+            activity: "Invoking workspace skill",
+          },
+        ],
       },
       {
         id: "reviewer",
@@ -227,7 +361,29 @@ const scenes = [
           "Auditing PR #940 hunk by hunk for spec compliance, test coverage, and zero regressions.",
         x: "41%",
         y: "78%",
+        state: "working",
+        facing: "right",
         bobDelay: "-1.5s",
+        waypoints: [
+          {
+            x: 41,
+            y: 78,
+            location: "Scribe Desk",
+            activity: "Auditing PR #940 diff",
+          },
+          {
+            x: 48,
+            y: 66,
+            location: "Studio Aisle",
+            activity: "Cross-checking test specs",
+          },
+          {
+            x: 52,
+            y: 54,
+            location: "Strategy Table Edge",
+            activity: "Signing off stage one",
+          },
+        ],
       },
       {
         id: "security",
@@ -237,7 +393,29 @@ const scenes = [
           "Verifying SHA-256 artifact digests and redacting credentials before sandboxed evaluation runs.",
         x: "26%",
         y: "65%",
+        state: "idle",
+        facing: "right",
         bobDelay: "-2.2s",
+        waypoints: [
+          {
+            x: 26,
+            y: 65,
+            location: "Alchemy Containment Bench",
+            activity: "Verifying SHA-256 digests",
+          },
+          {
+            x: 33,
+            y: 58,
+            location: "Alchemist Lab",
+            activity: "Running ATIF-v1.8 eval",
+          },
+          {
+            x: 39,
+            y: 69,
+            location: "Hearth Perimeter",
+            activity: "Redacting secret tokens",
+          },
+        ],
       },
     ],
   },
@@ -252,6 +430,7 @@ const scenes = [
     width: 1344,
     height: 756,
     alt: "HD-2D isometric Refinery Forge diorama showing a glowing furnace hearth, master anvil, quenching basin, and iron-bound vault door representing Veasel's merge queue and CI verification gate",
+    bounds: { minX: 26, maxX: 76, minY: 42, maxY: 80 },
     stations: [
       {
         id: "furnace-hearth",
@@ -299,7 +478,29 @@ const scenes = [
           "Rebasing and forging a clean candidate worktree commit on the Master Anvil.",
         x: "49%",
         y: "68%",
+        state: "working",
+        facing: "right",
         bobDelay: "-0.4s",
+        waypoints: [
+          {
+            x: 49,
+            y: 68,
+            location: "Master Anvil",
+            activity: "Forging worktree commit",
+          },
+          {
+            x: 43,
+            y: 60,
+            location: "Anvil Approach",
+            activity: "Rebasing candidate branch",
+          },
+          {
+            x: 60,
+            y: 70,
+            location: "Quench Edge",
+            activity: "Preparing release build",
+          },
+        ],
       },
       {
         id: "reviewer",
@@ -309,7 +510,29 @@ const scenes = [
           "Running all 138 V test suites and lint checks in the serialized merge verification gate.",
         x: "36%",
         y: "52%",
+        state: "working",
+        facing: "right",
         bobDelay: "-1.1s",
+        waypoints: [
+          {
+            x: 36,
+            y: 52,
+            location: "Furnace Hearth",
+            activity: "Running 138 V test suites",
+          },
+          {
+            x: 44,
+            y: 57,
+            location: "Forge Walkway",
+            activity: "Checking two-stage gate",
+          },
+          {
+            x: 51,
+            y: 62,
+            location: "Anvil Inspection",
+            activity: "Verifying zero warnings",
+          },
+        ],
       },
       {
         id: "security",
@@ -319,7 +542,29 @@ const scenes = [
           "Auditing O_CLOEXEC descriptor hygiene, OS sandbox ACLs, and signed release provenance.",
         x: "65%",
         y: "52%",
+        state: "idle",
+        facing: "left",
         bobDelay: "-1.8s",
+        waypoints: [
+          {
+            x: 65,
+            y: 52,
+            location: "Reinforced Vault Door",
+            activity: "Checking O_CLOEXEC & ACLs",
+          },
+          {
+            x: 58,
+            y: 50,
+            location: "Vault Apron",
+            activity: "Signing provenance trace",
+          },
+          {
+            x: 67,
+            y: 62,
+            location: "Basin Guardrail",
+            activity: "Auditing hermetic sandbox",
+          },
+        ],
       },
       {
         id: "architect",
@@ -329,7 +574,29 @@ const scenes = [
           "Coordinating FIFO merge #940 through the hermetic verification queue without breaking main.",
         x: "69%",
         y: "78%",
+        state: "working",
+        facing: "left",
         bobDelay: "0s",
+        waypoints: [
+          {
+            x: 69,
+            y: 78,
+            location: "Quench Basin",
+            activity: "Queued FIFO merge #940",
+          },
+          {
+            x: 58,
+            y: 74,
+            location: "Merge Queue Rail",
+            activity: "Serializing land order",
+          },
+          {
+            x: 52,
+            y: 65,
+            location: "Master Anvil",
+            activity: "Confirming main green",
+          },
+        ],
       },
     ],
   },
@@ -344,6 +611,7 @@ const scenes = [
     width: 2880,
     height: 1800,
     alt: "Veasel World Creative Studio room showing Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk with seated collaborator sessions",
+    bounds: { minX: 28, maxX: 68, minY: 44, maxY: 78 },
     stations: [
       {
         id: "directors-desk",
@@ -391,7 +659,29 @@ const scenes = [
           "Locking shot plan and non-destructive production brief at the Director's Desk.",
         x: "36%",
         y: "50%",
+        state: "working",
+        facing: "right",
         bobDelay: "0s",
+        waypoints: [
+          {
+            x: 36,
+            y: 50,
+            location: "Director's Desk",
+            activity: "Planning HorneroOS showcase",
+          },
+          {
+            x: 46,
+            y: 54,
+            location: "Studio Walkway",
+            activity: "Reviewing shot storyboard",
+          },
+          {
+            x: 52,
+            y: 50,
+            location: "Edit Monitor",
+            activity: "Approving voiceover pacing",
+          },
+        ],
       },
       {
         id: "implementer",
@@ -401,7 +691,29 @@ const scenes = [
           "Executing non-destructive ffmpeg preview transcoding and loudness checks in the Edit Suite.",
         x: "57%",
         y: "52%",
+        state: "working",
+        facing: "left",
         bobDelay: "-0.7s",
+        waypoints: [
+          {
+            x: 57,
+            y: 52,
+            location: "Edit Suite",
+            activity: "Rendering preview proxy",
+          },
+          {
+            x: 48,
+            y: 59,
+            location: "Center Studio Floor",
+            activity: "Normalizing -14 LUFS audio",
+          },
+          {
+            x: 58,
+            y: 64,
+            location: "Dispatch Corner",
+            activity: "Exporting MP4 + lineage",
+          },
+        ],
       },
       {
         id: "reviewer",
@@ -411,7 +723,29 @@ const scenes = [
           "Running brand-lint and allowlist checks before queueing drafts for human approval.",
         x: "60%",
         y: "72%",
+        state: "working",
+        facing: "left",
         bobDelay: "-1.4s",
+        waypoints: [
+          {
+            x: 60,
+            y: 72,
+            location: "Social Dispatch Desk",
+            activity: "Auditing YouTube & X drafts",
+          },
+          {
+            x: 49,
+            y: 69,
+            location: "Studio Floor",
+            activity: "Running zero-hype brand lint",
+          },
+          {
+            x: 56,
+            y: 58,
+            location: "Edit Review Desk",
+            activity: "Checking thumbnail contrast",
+          },
+        ],
       },
       {
         id: "security",
@@ -421,7 +755,29 @@ const scenes = [
           "Confirming private client directories remain excluded while studio assets pass QA.",
         x: "37%",
         y: "70%",
+        state: "idle",
+        facing: "right",
         bobDelay: "-2.1s",
+        waypoints: [
+          {
+            x: 37,
+            y: 70,
+            location: "Motion & Sound Booth",
+            activity: "Verifying public allowlist",
+          },
+          {
+            x: 43,
+            y: 64,
+            location: "Sound Booth Door",
+            activity: "Checking social_enabled flag",
+          },
+          {
+            x: 35,
+            y: 56,
+            location: "Director's Corner",
+            activity: "Auditing capture metadata",
+          },
+        ],
       },
     ],
   },
@@ -510,6 +866,7 @@ const scenes = [
           class="world-figure"
           hidden={index !== 0}
           data-world-panel={scene.id}
+          data-scene-bounds={JSON.stringify(scene.bounds)}
         >
           <div class="world-chrome">
             <div class="world-chrome-dots" aria-hidden="true">
@@ -586,6 +943,9 @@ const scenes = [
                     data-agent-location={placement.location}
                     data-agent-activity={placement.activity}
                     data-agent-workflow={placement.workflow}
+                    data-npc-state={placement.state}
+                    data-facing={placement.facing}
+                    data-waypoints={JSON.stringify(placement.waypoints)}
                   >
                     <span class="world-agent-bubble" aria-hidden="true">
                       <span class="world-agent-bubble-dot"></span>
@@ -601,14 +961,840 @@ const scenes = [
                         aria-hidden="true"
                       ></span>
                       <span class="world-agent-avatar">
-                        <img
-                          src={hero.portrait}
-                          alt=""
-                          width="44"
-                          height="44"
-                          loading={index === 0 ? "eager" : "lazy"}
-                          decoding="async"
-                        />
+                        <svg
+                          class={`world-npc-sprite world-npc-${hero.id}`}
+                          viewBox="0 0 36 48"
+                          width="48"
+                          height="64"
+                          shape-rendering="crispEdges"
+                          aria-hidden="true"
+                        >
+                          <ellipse
+                            class="npc-aura"
+                            cx="18"
+                            cy="43"
+                            rx="11"
+                            ry="3.2"
+                          />
+                          <g class="npc-legs">
+                            <g class="npc-leg-left">
+                              <rect
+                                x="13"
+                                y="33"
+                                width="4"
+                                height="7"
+                                fill={
+                                  hero.id === "security"
+                                    ? "#334155"
+                                    : hero.id === "implementer"
+                                      ? "#1e293b"
+                                      : "#1f2937"
+                                }
+                              />
+                              <rect
+                                x="12"
+                                y="39"
+                                width="5"
+                                height="4"
+                                fill={
+                                  hero.id === "security" ? "#78350f" : "#3b2314"
+                                }
+                              />
+                              <rect
+                                x="12"
+                                y="42"
+                                width="5"
+                                height="1"
+                                fill="#0f172a"
+                              />
+                            </g>
+                            <g class="npc-leg-right">
+                              <rect
+                                x="19"
+                                y="33"
+                                width="4"
+                                height="7"
+                                fill={
+                                  hero.id === "security"
+                                    ? "#334155"
+                                    : hero.id === "implementer"
+                                      ? "#1e293b"
+                                      : "#1f2937"
+                                }
+                              />
+                              <rect
+                                x="19"
+                                y="39"
+                                width="5"
+                                height="4"
+                                fill={
+                                  hero.id === "security" ? "#78350f" : "#3b2314"
+                                }
+                              />
+                              <rect
+                                x="19"
+                                y="42"
+                                width="5"
+                                height="1"
+                                fill="#0f172a"
+                              />
+                            </g>
+                          </g>
+
+                          {hero.id === "architect" && (
+                            <>
+                              <g class="npc-arm-back">
+                                <rect
+                                  x="9"
+                                  y="21"
+                                  width="3"
+                                  height="9"
+                                  fill="#312e81"
+                                />
+                                <rect
+                                  x="9"
+                                  y="29"
+                                  width="3"
+                                  height="3"
+                                  fill="#f1c29b"
+                                />
+                              </g>
+                              <g class="npc-torso">
+                                <rect
+                                  x="11"
+                                  y="20"
+                                  width="14"
+                                  height="14"
+                                  fill="#1e1b4b"
+                                />
+                                <rect
+                                  x="12"
+                                  y="21"
+                                  width="12"
+                                  height="13"
+                                  fill="#312e81"
+                                />
+                                <rect
+                                  x="16"
+                                  y="21"
+                                  width="4"
+                                  height="13"
+                                  fill="#f59e0b"
+                                />
+                                <rect
+                                  x="12"
+                                  y="29"
+                                  width="12"
+                                  height="2"
+                                  fill="#d97706"
+                                />
+                                <rect
+                                  x="17"
+                                  y="29"
+                                  width="2"
+                                  height="2"
+                                  fill="#fef3c7"
+                                />
+                                <rect
+                                  x="13"
+                                  y="20"
+                                  width="10"
+                                  height="2"
+                                  fill="#fbbf24"
+                                />
+                              </g>
+                              <g class="npc-head">
+                                <rect
+                                  x="12"
+                                  y="7"
+                                  width="12"
+                                  height="13"
+                                  fill="#312e81"
+                                />
+                                <rect
+                                  x="14"
+                                  y="5"
+                                  width="8"
+                                  height="3"
+                                  fill="#4338ca"
+                                />
+                                <rect
+                                  x="13"
+                                  y="10"
+                                  width="10"
+                                  height="2"
+                                  fill="#fbbf24"
+                                />
+                                <rect
+                                  x="17"
+                                  y="10"
+                                  width="2"
+                                  height="2"
+                                  fill="#fef3c7"
+                                />
+                                <rect
+                                  x="13"
+                                  y="12"
+                                  width="10"
+                                  height="8"
+                                  fill="#f3cfb0"
+                                />
+                                <rect
+                                  x="13"
+                                  y="12"
+                                  width="2"
+                                  height="6"
+                                  fill="#e2e8f0"
+                                />
+                                <rect
+                                  x="21"
+                                  y="12"
+                                  width="2"
+                                  height="5"
+                                  fill="#e2e8f0"
+                                />
+                                <rect
+                                  x="15"
+                                  y="15"
+                                  width="2"
+                                  height="2"
+                                  fill="#0f172a"
+                                />
+                                <rect
+                                  x="19"
+                                  y="15"
+                                  width="2"
+                                  height="2"
+                                  fill="#0f172a"
+                                />
+                                <rect
+                                  x="16"
+                                  y="18"
+                                  width="4"
+                                  height="1"
+                                  fill="#c08460"
+                                />
+                              </g>
+                              <g class="npc-arm-front">
+                                <rect
+                                  x="23"
+                                  y="21"
+                                  width="4"
+                                  height="8"
+                                  fill="#4338ca"
+                                />
+                                <rect
+                                  x="24"
+                                  y="28"
+                                  width="3"
+                                  height="3"
+                                  fill="#f3cfb0"
+                                />
+                                <g class="npc-prop">
+                                  <rect
+                                    x="28"
+                                    y="18"
+                                    width="2"
+                                    height="21"
+                                    fill="#78350f"
+                                  />
+                                  <rect
+                                    x="27"
+                                    y="16"
+                                    width="4"
+                                    height="2"
+                                    fill="#fbbf24"
+                                  />
+                                  <rect
+                                    x="27"
+                                    y="10"
+                                    width="4"
+                                    height="5"
+                                    fill="#38bdf8"
+                                  />
+                                  <rect
+                                    x="28"
+                                    y="9"
+                                    width="2"
+                                    height="6"
+                                    fill="#bae6fd"
+                                  />
+                                  <rect
+                                    x="28"
+                                    y="11"
+                                    width="2"
+                                    height="2"
+                                    fill="#ffffff"
+                                  />
+                                </g>
+                              </g>
+                            </>
+                          )}
+
+                          {hero.id === "implementer" && (
+                            <>
+                              <g class="npc-arm-back">
+                                <rect
+                                  x="9"
+                                  y="21"
+                                  width="3"
+                                  height="8"
+                                  fill="#334155"
+                                />
+                                <rect
+                                  x="9"
+                                  y="28"
+                                  width="3"
+                                  height="3"
+                                  fill="#78350f"
+                                />
+                              </g>
+                              <g class="npc-torso">
+                                <rect
+                                  x="12"
+                                  y="20"
+                                  width="12"
+                                  height="14"
+                                  fill="#1e293b"
+                                />
+                                <rect
+                                  x="13"
+                                  y="22"
+                                  width="10"
+                                  height="11"
+                                  fill="#0284c7"
+                                />
+                                <rect
+                                  x="14"
+                                  y="20"
+                                  width="2"
+                                  height="12"
+                                  fill="#78350f"
+                                />
+                                <rect
+                                  x="20"
+                                  y="20"
+                                  width="2"
+                                  height="12"
+                                  fill="#78350f"
+                                />
+                                <rect
+                                  x="12"
+                                  y="29"
+                                  width="12"
+                                  height="2"
+                                  fill="#92400e"
+                                />
+                                <rect
+                                  x="16"
+                                  y="29"
+                                  width="4"
+                                  height="2"
+                                  fill="#fbbf24"
+                                />
+                                <rect
+                                  x="15"
+                                  y="24"
+                                  width="6"
+                                  height="3"
+                                  fill="#38bdf8"
+                                />
+                              </g>
+                              <g class="npc-head">
+                                <rect
+                                  x="12"
+                                  y="7"
+                                  width="12"
+                                  height="6"
+                                  fill="#9a3412"
+                                />
+                                <rect
+                                  x="11"
+                                  y="9"
+                                  width="14"
+                                  height="3"
+                                  fill="#b45309"
+                                />
+                                <rect
+                                  x="13"
+                                  y="12"
+                                  width="10"
+                                  height="8"
+                                  fill="#f1c29b"
+                                />
+                                <rect
+                                  x="12"
+                                  y="10"
+                                  width="12"
+                                  height="3"
+                                  fill="#d97706"
+                                />
+                                <rect
+                                  x="13"
+                                  y="10"
+                                  width="4"
+                                  height="3"
+                                  fill="#38bdf8"
+                                />
+                                <rect
+                                  x="19"
+                                  y="10"
+                                  width="4"
+                                  height="3"
+                                  fill="#38bdf8"
+                                />
+                                <rect
+                                  x="15"
+                                  y="15"
+                                  width="2"
+                                  height="2"
+                                  fill="#0f172a"
+                                />
+                                <rect
+                                  x="19"
+                                  y="15"
+                                  width="2"
+                                  height="2"
+                                  fill="#0f172a"
+                                />
+                                <rect
+                                  x="16"
+                                  y="18"
+                                  width="4"
+                                  height="1"
+                                  fill="#b45309"
+                                />
+                              </g>
+                              <g class="npc-arm-front">
+                                <rect
+                                  x="23"
+                                  y="21"
+                                  width="4"
+                                  height="8"
+                                  fill="#334155"
+                                />
+                                <rect
+                                  x="24"
+                                  y="28"
+                                  width="3"
+                                  height="3"
+                                  fill="#78350f"
+                                />
+                                <g class="npc-prop">
+                                  <rect
+                                    x="27"
+                                    y="16"
+                                    width="2"
+                                    height="14"
+                                    fill="#cbd5e1"
+                                  />
+                                  <rect
+                                    x="25"
+                                    y="13"
+                                    width="6"
+                                    height="3"
+                                    fill="#94a3b8"
+                                  />
+                                  <rect
+                                    x="27"
+                                    y="12"
+                                    width="2"
+                                    height="2"
+                                    fill="#0f172a"
+                                  />
+                                  <rect
+                                    x="26"
+                                    y="14"
+                                    width="4"
+                                    height="1"
+                                    fill="#f8fafc"
+                                  />
+                                </g>
+                              </g>
+                            </>
+                          )}
+
+                          {hero.id === "reviewer" && (
+                            <>
+                              <g class="npc-arm-back">
+                                <rect
+                                  x="9"
+                                  y="21"
+                                  width="3"
+                                  height="8"
+                                  fill="#065f46"
+                                />
+                                <rect
+                                  x="9"
+                                  y="28"
+                                  width="3"
+                                  height="3"
+                                  fill="#f3cfb0"
+                                />
+                              </g>
+                              <g class="npc-torso">
+                                <rect
+                                  x="11"
+                                  y="20"
+                                  width="14"
+                                  height="14"
+                                  fill="#064e3b"
+                                />
+                                <rect
+                                  x="13"
+                                  y="21"
+                                  width="10"
+                                  height="12"
+                                  fill="#047857"
+                                />
+                                <rect
+                                  x="16"
+                                  y="21"
+                                  width="4"
+                                  height="11"
+                                  fill="#ecfdf5"
+                                />
+                                <rect
+                                  x="17"
+                                  y="23"
+                                  width="2"
+                                  height="6"
+                                  fill="#10b981"
+                                />
+                                <rect
+                                  x="12"
+                                  y="20"
+                                  width="2"
+                                  height="13"
+                                  fill="#78350f"
+                                />
+                                <rect
+                                  x="12"
+                                  y="29"
+                                  width="12"
+                                  height="2"
+                                  fill="#92400e"
+                                />
+                                <rect
+                                  x="17"
+                                  y="29"
+                                  width="2"
+                                  height="2"
+                                  fill="#fbbf24"
+                                />
+                              </g>
+                              <g class="npc-head">
+                                <rect
+                                  x="11"
+                                  y="7"
+                                  width="13"
+                                  height="5"
+                                  fill="#047857"
+                                />
+                                <rect
+                                  x="13"
+                                  y="5"
+                                  width="9"
+                                  height="3"
+                                  fill="#10b981"
+                                />
+                                <rect
+                                  x="15"
+                                  y="8"
+                                  width="2"
+                                  height="2"
+                                  fill="#fbbf24"
+                                />
+                                <rect
+                                  x="13"
+                                  y="12"
+                                  width="10"
+                                  height="8"
+                                  fill="#f3cfb0"
+                                />
+                                <rect
+                                  x="12"
+                                  y="11"
+                                  width="3"
+                                  height="5"
+                                  fill="#334155"
+                                />
+                                <rect
+                                  x="21"
+                                  y="11"
+                                  width="3"
+                                  height="5"
+                                  fill="#334155"
+                                />
+                                <rect
+                                  x="15"
+                                  y="15"
+                                  width="2"
+                                  height="2"
+                                  fill="#0f172a"
+                                />
+                                <rect
+                                  x="19"
+                                  y="15"
+                                  width="2"
+                                  height="2"
+                                  fill="#0f172a"
+                                />
+                                <rect
+                                  x="18"
+                                  y="14"
+                                  width="4"
+                                  height="4"
+                                  fill="none"
+                                  stroke="#fbbf24"
+                                  stroke-width="1"
+                                />
+                                <rect
+                                  x="16"
+                                  y="18"
+                                  width="4"
+                                  height="1"
+                                  fill="#b45309"
+                                />
+                              </g>
+                              <g class="npc-arm-front">
+                                <rect
+                                  x="23"
+                                  y="21"
+                                  width="4"
+                                  height="8"
+                                  fill="#047857"
+                                />
+                                <rect
+                                  x="24"
+                                  y="28"
+                                  width="3"
+                                  height="3"
+                                  fill="#f3cfb0"
+                                />
+                                <g class="npc-prop">
+                                  <rect
+                                    x="26"
+                                    y="24"
+                                    width="5"
+                                    height="2"
+                                    fill="#d97706"
+                                  />
+                                  <rect
+                                    x="27"
+                                    y="26"
+                                    width="3"
+                                    height="5"
+                                    fill="#3ef0a8"
+                                  />
+                                  <rect
+                                    x="28"
+                                    y="27"
+                                    width="1"
+                                    height="3"
+                                    fill="#ecfdf5"
+                                  />
+                                  <rect
+                                    x="26"
+                                    y="31"
+                                    width="5"
+                                    height="2"
+                                    fill="#92400e"
+                                  />
+                                </g>
+                              </g>
+                            </>
+                          )}
+
+                          {hero.id === "security" && (
+                            <>
+                              <g class="npc-arm-back">
+                                <rect
+                                  x="8"
+                                  y="20"
+                                  width="4"
+                                  height="4"
+                                  fill="#c2410c"
+                                />
+                                <rect
+                                  x="9"
+                                  y="24"
+                                  width="3"
+                                  height="7"
+                                  fill="#475569"
+                                />
+                              </g>
+                              <g class="npc-torso">
+                                <rect
+                                  x="11"
+                                  y="20"
+                                  width="14"
+                                  height="14"
+                                  fill="#334155"
+                                />
+                                <rect
+                                  x="12"
+                                  y="21"
+                                  width="12"
+                                  height="10"
+                                  fill="#b45309"
+                                />
+                                <rect
+                                  x="14"
+                                  y="22"
+                                  width="8"
+                                  height="7"
+                                  fill="#d97706"
+                                />
+                                <rect
+                                  x="16"
+                                  y="28"
+                                  width="4"
+                                  height="7"
+                                  fill="#9a3412"
+                                />
+                                <rect
+                                  x="10"
+                                  y="19"
+                                  width="4"
+                                  height="4"
+                                  fill="#fb923c"
+                                />
+                                <rect
+                                  x="22"
+                                  y="19"
+                                  width="4"
+                                  height="4"
+                                  fill="#fb923c"
+                                />
+                                <rect
+                                  x="12"
+                                  y="29"
+                                  width="12"
+                                  height="2"
+                                  fill="#1e293b"
+                                />
+                                <rect
+                                  x="17"
+                                  y="29"
+                                  width="2"
+                                  height="2"
+                                  fill="#fbbf24"
+                                />
+                              </g>
+                              <g class="npc-head">
+                                <rect
+                                  x="16"
+                                  y="5"
+                                  width="4"
+                                  height="3"
+                                  fill="#ea580c"
+                                />
+                                <rect
+                                  x="12"
+                                  y="8"
+                                  width="12"
+                                  height="12"
+                                  fill="#9a3412"
+                                />
+                                <rect
+                                  x="13"
+                                  y="9"
+                                  width="10"
+                                  height="10"
+                                  fill="#d97706"
+                                />
+                                <rect
+                                  x="14"
+                                  y="13"
+                                  width="8"
+                                  height="4"
+                                  fill="#0f172a"
+                                />
+                                <rect
+                                  x="15"
+                                  y="14"
+                                  width="2"
+                                  height="2"
+                                  fill="#fb923c"
+                                />
+                                <rect
+                                  x="19"
+                                  y="14"
+                                  width="2"
+                                  height="2"
+                                  fill="#fb923c"
+                                />
+                                <rect
+                                  x="15"
+                                  y="18"
+                                  width="6"
+                                  height="2"
+                                  fill="#78350f"
+                                />
+                              </g>
+                              <g class="npc-arm-front">
+                                <rect
+                                  x="23"
+                                  y="22"
+                                  width="4"
+                                  height="8"
+                                  fill="#475569"
+                                />
+                                <rect
+                                  x="24"
+                                  y="29"
+                                  width="3"
+                                  height="2"
+                                  fill="#fb923c"
+                                />
+                                <g class="npc-prop">
+                                  <rect
+                                    x="26"
+                                    y="19"
+                                    width="7"
+                                    height="11"
+                                    fill="#78350f"
+                                  />
+                                  <rect
+                                    x="27"
+                                    y="20"
+                                    width="5"
+                                    height="9"
+                                    fill="#d97706"
+                                  />
+                                  <rect
+                                    x="28"
+                                    y="22"
+                                    width="3"
+                                    height="5"
+                                    fill="#fb923c"
+                                  />
+                                  <rect
+                                    x="27"
+                                    y="30"
+                                    width="5"
+                                    height="2"
+                                    fill="#b45309"
+                                  />
+                                  <rect
+                                    x="28"
+                                    y="32"
+                                    width="3"
+                                    height="1"
+                                    fill="#92400e"
+                                  />
+                                </g>
+                              </g>
+                            </>
+                          )}
+
+                          <g class="npc-work-sparks">
+                            <rect x="29" y="10" width="2" height="2" />
+                            <rect x="33" y="15" width="2" height="2" />
+                            <rect x="25" y="12" width="1" height="2" />
+                          </g>
+                        </svg>
                       </span>
                       <span
                         class="world-agent-shadow"
@@ -867,6 +2053,203 @@ const scenes = [
         }
       });
     }
+
+    interface SceneBounds {
+      minX: number;
+      maxX: number;
+      minY: number;
+      maxY: number;
+    }
+
+    interface NpcWaypoint {
+      x: number;
+      y: number;
+      location: string;
+      activity: string;
+    }
+
+    type NpcState = "idle" | "walk" | "working";
+
+    interface NpcTrack {
+      panel: HTMLElement;
+      token: HTMLButtonElement;
+      bubbleText: HTMLElement | null;
+      bounds: SceneBounds;
+      waypoints: NpcWaypoint[];
+      wpIndex: number;
+      currentX: number;
+      state: NpcState;
+      ticksInState: number;
+    }
+
+    const clampCoord = (value: number, min: number, max: number): number =>
+      Math.min(max, Math.max(min, value));
+
+    const parseJsonAttr = <T,>(el: Element, attr: string, fallback: T): T => {
+      const raw = el.getAttribute(attr);
+      if (!raw) return fallback;
+      try {
+        return JSON.parse(raw) as T;
+      } catch {
+        return fallback;
+      }
+    };
+
+    const npcTracks: NpcTrack[] = [];
+    for (const panel of panels) {
+      const bounds = parseJsonAttr<SceneBounds>(panel, "data-scene-bounds", {
+        minX: 18,
+        maxX: 82,
+        minY: 36,
+        maxY: 84,
+      });
+      const tokens = Array.from(
+        panel.querySelectorAll<HTMLButtonElement>("[data-agent-token]"),
+      );
+      tokens.forEach((token, idx) => {
+        const waypoints = parseJsonAttr<NpcWaypoint[]>(
+          token,
+          "data-waypoints",
+          [],
+        );
+        if (waypoints.length === 0) return;
+        const initialStateAttr = token.getAttribute("data-npc-state");
+        const initialState: NpcState =
+          initialStateAttr === "idle" || initialStateAttr === "walk"
+            ? initialStateAttr
+            : "working";
+        npcTracks.push({
+          panel,
+          token,
+          bubbleText: token.querySelector<HTMLElement>(
+            ".world-agent-bubble-text",
+          ),
+          bounds,
+          waypoints,
+          wpIndex: 0,
+          currentX: clampCoord(waypoints[0].x, bounds.minX, bounds.maxX),
+          state: initialState,
+          ticksInState: idx % 2,
+        });
+      });
+    }
+
+    const syncTokenMetadata = (
+      token: HTMLButtonElement,
+      bubbleText: HTMLElement | null,
+      location: string,
+      activity: string,
+    ) => {
+      const name = token.getAttribute("data-agent-name") ?? "";
+      token.setAttribute("data-agent-location", location);
+      token.setAttribute("data-agent-activity", activity);
+      token.setAttribute("aria-label", `${name} at ${location}: ${activity}`);
+      if (bubbleText) {
+        bubbleText.textContent = activity;
+      }
+    };
+
+    const stepNpcTracks = () => {
+      if (document.hidden) return;
+      for (const track of npcTracks) {
+        if (track.panel.hidden) continue;
+        track.ticksInState += 1;
+        const currentWp = track.waypoints[track.wpIndex];
+
+        if (track.state === "working") {
+          if (track.ticksInState < 2 || track.waypoints.length < 2) continue;
+          const nextIndex = (track.wpIndex + 1) % track.waypoints.length;
+          const nextWp = track.waypoints[nextIndex];
+          const nx = clampCoord(nextWp.x, track.bounds.minX, track.bounds.maxX);
+          const ny = clampCoord(nextWp.y, track.bounds.minY, track.bounds.maxY);
+          if (nx < track.currentX) {
+            track.token.setAttribute("data-facing", "left");
+          } else if (nx > track.currentX) {
+            track.token.setAttribute("data-facing", "right");
+          }
+          track.wpIndex = nextIndex;
+          track.currentX = nx;
+          track.state = "walk";
+          track.ticksInState = 0;
+          track.token.setAttribute("data-npc-state", "walk");
+          track.token.style.left = `${nx}%`;
+          track.token.style.top = `${ny}%`;
+          syncTokenMetadata(
+            track.token,
+            track.bubbleText,
+            nextWp.location,
+            `Moving → ${nextWp.location}`,
+          );
+        } else if (track.state === "walk") {
+          track.state = "idle";
+          track.ticksInState = 0;
+          track.token.setAttribute("data-npc-state", "idle");
+          syncTokenMetadata(
+            track.token,
+            track.bubbleText,
+            currentWp.location,
+            `At ${currentWp.location}`,
+          );
+        } else {
+          track.state = "working";
+          track.ticksInState = 0;
+          track.token.setAttribute("data-npc-state", "working");
+          syncTokenMetadata(
+            track.token,
+            track.bubbleText,
+            currentWp.location,
+            currentWp.activity,
+          );
+        }
+
+        const tokenAgentId = track.token.getAttribute("data-agent-token");
+        if (
+          activeAgentId &&
+          tokenAgentId === activeAgentId &&
+          track.token.classList.contains("is-highlighted")
+        ) {
+          panelControllers.get(track.panel)?.selectAgent(activeAgentId);
+        }
+      }
+    };
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let patrolTimer: number | null = null;
+
+    const startPatrol = () => {
+      if (patrolTimer !== null || motionQuery.matches || npcTracks.length === 0)
+        return;
+      patrolTimer = window.setInterval(stepNpcTracks, 2200);
+    };
+
+    const stopPatrol = () => {
+      if (patrolTimer !== null) {
+        window.clearInterval(patrolTimer);
+        patrolTimer = null;
+      }
+    };
+
+    startPatrol();
+    motionQuery.addEventListener("change", (event) => {
+      if (event.matches) {
+        stopPatrol();
+        for (const track of npcTracks) {
+          const wp = track.waypoints[track.wpIndex];
+          track.state = "idle";
+          track.token.setAttribute("data-npc-state", "idle");
+          if (wp) {
+            syncTokenMetadata(
+              track.token,
+              track.bubbleText,
+              wp.location,
+              wp.activity,
+            );
+          }
+        }
+      } else {
+        startPatrol();
+      }
+    });
   }
 </script>
 
@@ -904,7 +2287,7 @@ const scenes = [
   }
   .world-switcher {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
   }
   .world-pill {
@@ -1241,7 +2624,7 @@ const scenes = [
     --agent-dot: #fbbf24;
     position: absolute;
     z-index: 4;
-    transform: translate(-50%, -50%);
+    transform: translate(-50%, -72%);
     pointer-events: auto;
     display: inline-flex;
     flex-direction: column;
@@ -1250,7 +2633,10 @@ const scenes = [
     border: 0;
     background: transparent;
     cursor: pointer;
-    transition: transform 0.18s ease;
+    transition:
+      left 2.1s linear,
+      top 2.1s linear,
+      transform 0.18s ease;
   }
   .world-agent-amber {
     --agent-ring: #fbbf24;
@@ -1274,18 +2660,18 @@ const scenes = [
   }
   .world-agent-token:hover,
   .world-agent-token.is-highlighted {
-    z-index: 5;
-    transform: translate(-50%, -50%) scale(1.08);
+    z-index: 6;
+    transform: translate(-50%, -72%) scale(1.08);
   }
   .world-agent-token:focus-visible {
-    z-index: 5;
+    z-index: 6;
     outline: 2px solid var(--agent-ring);
     outline-offset: 6px;
-    border-radius: 999px;
+    border-radius: 14px;
   }
   .world-agent-bubble {
     position: absolute;
-    bottom: calc(100% + 7px);
+    bottom: calc(100% + 4px);
     left: 50%;
     transform: translateX(-50%);
     display: inline-flex;
@@ -1321,6 +2707,12 @@ const scenes = [
     background: var(--agent-dot);
     flex-shrink: 0;
   }
+  .world-agent-token[data-npc-state="walk"] .world-agent-bubble-dot {
+    animation: agent-dot-blink 0.6s ease-in-out infinite;
+  }
+  .world-agent-token[data-npc-state="working"] .world-agent-bubble-dot {
+    box-shadow: 0 0 6px var(--agent-ring);
+  }
   .world-agent-bubble-name {
     color: #f8fafc;
     font-weight: 700;
@@ -1337,11 +2729,15 @@ const scenes = [
     display: flex;
     flex-direction: column;
     align-items: center;
-    animation: agent-idle-bob 3.4s ease-in-out var(--bob-delay, 0s) infinite;
+    animation: agent-idle-bob 3.2s ease-in-out var(--bob-delay, 0s) infinite;
   }
   .world-agent-beacon {
     position: absolute;
-    inset: -5px;
+    bottom: -3px;
+    left: 50%;
+    width: 44px;
+    height: 16px;
+    transform: translateX(-50%);
     border-radius: 50%;
     border: 2px solid var(--agent-ring);
     opacity: 0;
@@ -1354,40 +2750,86 @@ const scenes = [
   .world-agent-avatar {
     position: relative;
     z-index: 1;
-    display: block;
-    width: 42px;
-    height: 42px;
-    padding: 2px;
-    border-radius: 50%;
-    border: 2px solid var(--agent-ring);
-    background: linear-gradient(
-      145deg,
-      rgba(15, 23, 42, 0.96),
-      rgba(10, 13, 18, 0.96)
-    );
-    box-shadow:
-      0 6px 16px rgba(0, 0, 0, 0.68),
-      0 0 0 2px rgba(10, 13, 18, 0.85),
-      0 0 14px var(--agent-glow);
-    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    width: 48px;
+    height: 64px;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    overflow: visible;
+    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.72));
   }
-  .world-agent-avatar img {
+  .world-npc-sprite {
     display: block;
     width: 100%;
     height: 100%;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #0a0d12;
+    overflow: visible;
+    transition: transform 0.14s ease;
+  }
+  .world-agent-token[data-facing="left"] .world-npc-sprite {
+    transform: scaleX(-1);
+  }
+  .world-npc-sprite .npc-aura {
+    fill: var(--agent-glow);
+    opacity: 0.45;
+    transition: opacity 0.2s ease;
+  }
+  .world-agent-token[data-npc-state="working"] .npc-aura {
+    opacity: 0.8;
+  }
+  .world-npc-sprite .npc-leg-left,
+  .world-npc-sprite .npc-leg-right {
+    transform-box: fill-box;
+    transform-origin: 50% 0%;
+  }
+  .world-npc-sprite .npc-arm-front {
+    transform-box: fill-box;
+    transform-origin: 20% 18%;
+  }
+  .world-npc-sprite .npc-arm-back {
+    transform-box: fill-box;
+    transform-origin: 50% 15%;
+  }
+  .world-npc-sprite .npc-work-sparks {
+    fill: var(--agent-ring);
+    opacity: 0;
+  }
+  .world-agent-token[data-npc-state="walk"] .world-agent-avatar-wrap {
+    animation: npc-walk-bounce 0.44s ease-in-out infinite;
+  }
+  .world-agent-token[data-npc-state="walk"] .npc-leg-left {
+    animation: npc-stride-left 0.44s ease-in-out infinite;
+  }
+  .world-agent-token[data-npc-state="walk"] .npc-leg-right {
+    animation: npc-stride-right 0.44s ease-in-out infinite;
+  }
+  .world-agent-token[data-npc-state="walk"] .npc-arm-front {
+    animation: npc-stride-right 0.44s ease-in-out infinite;
+  }
+  .world-agent-token[data-npc-state="walk"] .npc-arm-back {
+    animation: npc-stride-left 0.44s ease-in-out infinite;
+  }
+  .world-agent-token[data-npc-state="working"] .world-agent-avatar-wrap {
+    animation: npc-work-bob 0.95s ease-in-out var(--bob-delay, 0s) infinite;
+  }
+  .world-agent-token[data-npc-state="working"] .npc-arm-front {
+    animation: npc-work-arm 0.95s ease-in-out var(--bob-delay, 0s) infinite;
+  }
+  .world-agent-token[data-npc-state="working"] .npc-work-sparks {
+    animation: npc-spark-twinkle 1.1s ease-in-out infinite;
   }
   .world-agent-shadow {
     display: block;
-    width: 34px;
-    height: 10px;
-    margin-top: -3px;
+    width: 36px;
+    height: 11px;
+    margin-top: -6px;
     border-radius: 50%;
     background: radial-gradient(
       ellipse at center,
-      rgba(0, 0, 0, 0.78) 0%,
+      rgba(0, 0, 0, 0.82) 0%,
       rgba(0, 0, 0, 0) 74%
     );
     pointer-events: none;
@@ -1398,16 +2840,81 @@ const scenes = [
       transform: translateY(0);
     }
     50% {
-      transform: translateY(-3px);
+      transform: translateY(-2.5px);
+    }
+  }
+  @keyframes npc-walk-bounce {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-3.5px);
+    }
+  }
+  @keyframes npc-stride-left {
+    0%,
+    100% {
+      transform: rotate(-16deg);
+    }
+    50% {
+      transform: rotate(16deg);
+    }
+  }
+  @keyframes npc-stride-right {
+    0%,
+    100% {
+      transform: rotate(16deg);
+    }
+    50% {
+      transform: rotate(-16deg);
+    }
+  }
+  @keyframes npc-work-bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-1.5px);
+    }
+  }
+  @keyframes npc-work-arm {
+    0%,
+    100% {
+      transform: rotate(-6deg);
+    }
+    50% {
+      transform: rotate(14deg);
+    }
+  }
+  @keyframes npc-spark-twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+      transform: translateY(0);
+    }
+    50% {
+      opacity: 0.95;
+      transform: translateY(-2px);
+    }
+  }
+  @keyframes agent-dot-blink {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
     }
   }
   @keyframes agent-beacon-pulse {
     0% {
-      transform: scale(0.96);
-      opacity: 0.9;
+      transform: translateX(-50%) scale(0.95);
+      opacity: 0.95;
     }
     100% {
-      transform: scale(1.52);
+      transform: translateX(-50%) scale(1.48);
       opacity: 0;
     }
   }
@@ -1525,7 +3032,8 @@ const scenes = [
   }
 
   @media (max-width: 1120px) {
-    .roster-strip {
+    .roster-strip,
+    .world-switcher {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
@@ -1554,8 +3062,12 @@ const scenes = [
       padding: 6px;
     }
     .world-agent-avatar {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 50px;
+    }
+    .world-agent-shadow {
+      width: 28px;
+      height: 9px;
     }
     .world-agent-bubble {
       padding: 2px 7px;
@@ -1576,15 +3088,25 @@ const scenes = [
     .world-agent-token,
     .world-agent-bubble,
     .world-station-chip,
-    .world-zoom-btn {
+    .world-zoom-btn,
+    .world-npc-sprite {
       transition: none;
     }
-    .world-agent-avatar-wrap {
+    .world-agent-avatar-wrap,
+    .world-agent-token[data-npc-state="walk"] .world-agent-avatar-wrap,
+    .world-agent-token[data-npc-state="working"] .world-agent-avatar-wrap,
+    .world-agent-token[data-npc-state="walk"] .npc-leg-left,
+    .world-agent-token[data-npc-state="walk"] .npc-leg-right,
+    .world-agent-token[data-npc-state="walk"] .npc-arm-front,
+    .world-agent-token[data-npc-state="walk"] .npc-arm-back,
+    .world-agent-token[data-npc-state="working"] .npc-arm-front,
+    .world-agent-token[data-npc-state="working"] .npc-work-sparks,
+    .world-agent-token[data-npc-state="walk"] .world-agent-bubble-dot {
       animation: none;
     }
     .world-agent-token.is-highlighted .world-agent-beacon {
       animation: none;
-      transform: scale(1.16);
+      transform: translateX(-50%) scale(1.16);
       opacity: 0.85;
     }
   }
