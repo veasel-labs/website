@@ -5,6 +5,7 @@ import ProductStage from "../components/ProductStage.astro";
 import BigNumbersStrip from "../components/BigNumbersStrip.astro";
 import BenchmarkCharts from "../components/BenchmarkCharts.astro";
 import WorldGallery from "../components/WorldGallery.astro";
+import HeroMiniWorld from "../components/HeroMiniWorld.astro";
 import verifiedRelease from "../data/verified-release.json";
 import { resolveScreenshot } from "../scripts/screenshots.js";
 
@@ -81,29 +82,26 @@ const capabilities = [
   title="Veasel — The unified agentic work environment"
   description="One local-first V core runtime. Native Vulpi desktop (4.4 MB), SolidJS + OpenTUI terminal, Universal Projects, Creative & Social Studios, Durable People, and ATIF-v1.8 evals."
 >
-  <!-- Chapter 1: Full-Viewport 100svh Interactive Three.js 3D Foundry Hero -->
-  <div class="hero-flagship hero-3d-theatre" data-hero-stage>
-    <canvas
-      class="studio-hero-canvas"
-      data-studio-hero-canvas
-      aria-hidden="true"
-    ></canvas>
+  <!-- Chapter 1: Editorial Hero + Playable 2-NPC Isometric Mini-World -->
+  <div class="hero-flagship hero-studio-stage" data-hero-stage>
     <div class="hero-grid-fallback" aria-hidden="true"></div>
-    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="hero-radial-glow" aria-hidden="true"></div>
 
     <div class="hero-hud-top wrap-wide">
       <div class="hero-hud-tag">
         <span class="hero-live-dot" aria-hidden="true"></span>
-        <span>{release} · V 0.5.3 · NATIVE AGENTIC ENGINE</span>
+        <span>{release} · V 0.5.3 · NATIVE AGENTIC WORKSPACE</span>
       </div>
       <div class="hero-hud-tag hero-hud-telemetry tabular-nums">
-        <span data-hud-fps>WEBGL2 · 60 FPS</span>
+        <span>2.94 ms CLI</span>
         <span aria-hidden="true">·</span>
-        <span>DRAG TO ORBIT · CLICK SATELLITES</span>
+        <span>4.4 MB VULPI DESKTOP</span>
+        <span aria-hidden="true">·</span>
+        <span>MIT OPEN SOURCE</span>
       </div>
     </div>
 
-    <section class="hero-3d-overlay wrap-wide" aria-labelledby="hero-title">
+    <section class="hero-split wrap-wide" aria-labelledby="hero-title">
       <div class="hero-editorial">
         <h1 id="hero-title" class="hero-display">
           Build. Create.
@@ -138,58 +136,8 @@ const capabilities = [
         </div>
       </div>
 
-      <div class="hero-3d-dock" aria-label="Interactive 3D engine pillars">
-        <div
-          class="hero-pillar-controls"
-          role="group"
-          aria-label="Focus 3D pillar"
-        >
-          <button
-            type="button"
-            class="hero-pillar-btn"
-            data-pillar-select="core"
-            aria-pressed="false"
-          >
-            <b>01</b> Runtime
-          </button>
-          <button
-            type="button"
-            class="hero-pillar-btn"
-            data-pillar-select="world"
-            aria-pressed="false"
-          >
-            <b>02</b> World &amp; People
-          </button>
-          <button
-            type="button"
-            class="hero-pillar-btn"
-            data-pillar-select="creative"
-            aria-pressed="false"
-          >
-            <b>03</b> Creative Studio
-          </button>
-          <button
-            type="button"
-            class="hero-pillar-btn"
-            data-pillar-select="security"
-            aria-pressed="false"
-          >
-            <b>04</b> Containment
-          </button>
-        </div>
-
-        <div class="hero-pillar-readout" aria-live="polite">
-          <div class="hero-pillar-readout-head">
-            <strong data-hud-pillar-name>01 · V-Native Runtime</strong>
-            <span class="tabular-nums" data-hud-pillar-metric>
-              2.94 ms CLI · 4.4 MB Vulpi
-            </span>
-          </div>
-          <p data-hud-pillar-detail>
-            One compiled V 0.5.3 core drives Desktop, OpenTUI, SQLite WAL, and
-            resumable SSE.
-          </p>
-        </div>
+      <div class="hero-miniworld-col">
+        <HeroMiniWorld basePath={basePath} />
       </div>
     </section>
   </div>
@@ -1059,48 +1007,31 @@ const capabilities = [
     border-bottom: 1px solid var(--line);
   }
 
-  .hero-3d-theatre {
-    min-height: clamp(660px, calc(100svh - 62px), 940px);
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
+  .hero-studio-stage {
+    padding-bottom: clamp(2.8rem, 5vw, 4.5rem);
   }
 
-  .studio-hero-canvas {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: auto;
-    cursor: grab;
-    z-index: 0;
-  }
-
-  .hero-scrim {
+  .hero-radial-glow {
     position: absolute;
     inset: 0;
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
     background:
       radial-gradient(
-        ellipse 62% 74% at 22% 52%,
-        color-mix(in srgb, var(--paper) 82%, transparent) 0%,
-        color-mix(in srgb, var(--paper) 34%, transparent) 58%,
-        transparent 100%
+        ellipse 52% 62% at 76% 52%,
+        var(--accent-emerald-soft) 0%,
+        transparent 72%
       ),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--paper) 55%, transparent) 0%,
-        transparent 18%,
-        transparent 76%,
-        color-mix(in srgb, var(--paper) 88%, transparent) 100%
+      radial-gradient(
+        ellipse 42% 48% at 22% 44%,
+        var(--accent-amber-soft) 0%,
+        transparent 70%
       );
   }
 
   .hero-hud-top {
     position: relative;
     z-index: 2;
-    pointer-events: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -1123,30 +1054,37 @@ const capabilities = [
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--gold);
-    box-shadow: 0 0 12px var(--gold);
+    background: var(--accent-emerald);
+    box-shadow: 0 0 10px var(--accent-emerald);
   }
 
-  .hero-3d-overlay {
+  .hero-split {
     position: relative;
     z-index: 2;
-    pointer-events: none;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    padding-top: clamp(2.2rem, 6vh, 4.8rem);
-    padding-bottom: clamp(1.5rem, 3.2vh, 2.5rem);
-    gap: 2rem;
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(2rem, 4.5vw, 4rem);
+    align-items: center;
+    padding-top: clamp(2rem, 4.5vh, 3.6rem);
+  }
+
+  .hero-miniworld-col {
+    width: 100%;
+    min-width: 0;
   }
 
   .hero-editorial {
-    max-width: 560px;
-    pointer-events: none;
+    max-width: 540px;
   }
 
-  .hero-editorial .hero-actions {
-    pointer-events: auto;
+  @media (max-width: 1020px) {
+    .hero-split {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .hero-editorial {
+      max-width: 680px;
+    }
   }
 
   .hero-display {

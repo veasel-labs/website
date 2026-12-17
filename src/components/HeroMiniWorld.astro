@@ -1,0 +1,831 @@
+---
+interface Props {
+  basePath: string;
+}
+
+const { basePath } = Astro.props;
+
+const miniRooms = [
+  {
+    id: "village",
+    code: "01",
+    label: "Engineering Village",
+    src: `${basePath}/world-art/village.webp`,
+    alt: "Playable miniature HD-2D Engineering Village with Implementer and Reviewer agents walking between the Worktree Forge and Guild Hall",
+    bounds: { minX: 18, maxX: 82, minY: 40, maxY: 82 },
+    agents: [
+      {
+        id: "implementer",
+        name: "Implementer",
+        accent: "cyan",
+        activity: "Editing editor_buffer.v",
+        location: "Worktree Forge",
+        x: "32%",
+        y: "66%",
+        state: "working",
+        facing: "right",
+        waypoints: [
+          {
+            x: 32,
+            y: 66,
+            location: "Worktree Forge",
+            activity: "Editing editor_buffer.v",
+          },
+          {
+            x: 46,
+            y: 62,
+            location: "Village Crossroads",
+            activity: "Staging CoW checkpoint",
+          },
+          {
+            x: 38,
+            y: 74,
+            location: "Stone Bridge",
+            activity: "Verifying worktree diff",
+          },
+        ],
+      },
+      {
+        id: "reviewer",
+        name: "Reviewer",
+        accent: "emerald",
+        activity: "Spec → Quality gate",
+        location: "Guild Hall",
+        x: "64%",
+        y: "56%",
+        state: "working",
+        facing: "left",
+        waypoints: [
+          {
+            x: 64,
+            y: 56,
+            location: "Guild Hall",
+            activity: "Spec → Quality gate",
+          },
+          {
+            x: 52,
+            y: 58,
+            location: "Courtyard Path",
+            activity: "Checking diff hygiene",
+          },
+          {
+            x: 70,
+            y: 68,
+            location: "Archive Trail",
+            activity: "138 V suites · green",
+          },
+        ],
+      },
+    ],
+  },
+  {
+    id: "creative",
+    code: "02",
+    label: "Creative Atelier",
+    src: `${basePath}/world-art/creative-atelier.webp`,
+    alt: "Playable miniature HD-2D Creative Atelier with Creative Director and Video Editor agents walking between the Video Bay and Sound Booth",
+    bounds: { minX: 29, maxX: 71, minY: 38, maxY: 78 },
+    agents: [
+      {
+        id: "architect",
+        name: "Creative Director",
+        accent: "amber",
+        activity: "Directing 4K trailer",
+        location: "Video & Color Bay",
+        x: "38%",
+        y: "49%",
+        state: "working",
+        facing: "right",
+        waypoints: [
+          {
+            x: 38,
+            y: 49,
+            location: "Video & Color Bay",
+            activity: "Directing 4K trailer",
+          },
+          {
+            x: 47,
+            y: 55,
+            location: "Atelier Hall",
+            activity: "Reviewing storyboard",
+          },
+          {
+            x: 39,
+            y: 69,
+            location: "Design Workbench",
+            activity: "Locking brand palette",
+          },
+        ],
+      },
+      {
+        id: "implementer",
+        name: "Video Editor",
+        accent: "cyan",
+        activity: "Grading Kdenlive cut",
+        location: "Sound & Foley Booth",
+        x: "61%",
+        y: "52%",
+        state: "working",
+        facing: "left",
+        waypoints: [
+          {
+            x: 61,
+            y: 52,
+            location: "Sound & Foley Booth",
+            activity: "Grading Kdenlive cut",
+          },
+          {
+            x: 54,
+            y: 56,
+            location: "Central Floor",
+            activity: "Syncing -14 LUFS stems",
+          },
+          {
+            x: 62,
+            y: 71,
+            location: "Broadcast Deck",
+            activity: "Queueing launch reel",
+          },
+        ],
+      },
+    ],
+  },
+];
+---
+
+<div class="mini-world-shell" data-hero-miniworld>
+  <div class="mini-world-tilt" data-miniworld-tilt>
+    <div class="mini-world-chrome">
+      <div class="mini-world-tabs" role="tablist" aria-label="Mini-world room">
+        {miniRooms.map((room, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class:list={["mini-world-tab", idx === 0 && "is-active"]}
+            aria-selected={idx === 0 ? "true" : "false"}
+            data-mini-tab={room.id}
+          >
+            <span class="mini-world-tab-code">{room.code}</span>
+            <span>{room.label}</span>
+          </button>
+        ))}
+      </div>
+      <span class="mini-world-live-pill">
+        <span class="mini-world-live-dot" aria-hidden="true"></span>2 LIVE NPCs
+      </span>
+    </div>
+
+    <div class="mini-world-viewport">
+      {miniRooms.map((room, idx) => (
+        <div
+          class="mini-world-panel"
+          hidden={idx !== 0}
+          data-world-panel={room.id}
+          data-scene-bounds={JSON.stringify(room.bounds)}
+        >
+          <div class="mini-world-canvas" data-world-canvas>
+            <img
+              class="mini-world-img"
+              src={room.src}
+              alt={room.alt}
+              width="1344"
+              height="756"
+              loading={idx === 0 ? "eager" : "lazy"}
+              decoding="async"
+            />
+            <canvas class="world-physics-fx" aria-hidden="true" />
+
+            {room.agents.map((npc) => (
+              <button
+                type="button"
+                class={`mini-npc mini-npc-accent-${npc.accent}`}
+                style={`left: ${npc.x}; top: ${npc.y};`}
+                data-agent-token={npc.id}
+                data-agent-name={npc.name}
+                data-agent-location={npc.location}
+                data-agent-activity={npc.activity}
+                data-npc-state={npc.state}
+                data-facing={npc.facing}
+                data-waypoints={JSON.stringify(npc.waypoints)}
+                aria-label={`${npc.name} at ${npc.location}: ${npc.activity}. Click to make them hop.`}
+              >
+                <span class="mini-npc-bubble" aria-hidden="true">
+                  <span class="mini-npc-dot" />
+                  <strong class="mini-npc-name">{npc.name}</strong>
+                  <span class="mini-npc-sep">·</span>
+                  <span class="world-agent-bubble-text">{npc.activity}</span>
+                </span>
+                <span class="world-agent-avatar-wrap mini-npc-body">
+                  <svg
+                    class="mini-npc-sprite"
+                    viewBox="0 0 36 48"
+                    width="44"
+                    height="58"
+                    shape-rendering="crispEdges"
+                    aria-hidden="true"
+                  >
+                    <g class="npc-legs">
+                      <g class="npc-leg-left">
+                        <rect
+                          x="13"
+                          y="33"
+                          width="4"
+                          height="7"
+                          fill="#1e293b"
+                        />
+                        <rect
+                          x="12"
+                          y="39"
+                          width="5"
+                          height="4"
+                          fill="#3b2314"
+                        />
+                      </g>
+                      <g class="npc-leg-right">
+                        <rect
+                          x="19"
+                          y="33"
+                          width="4"
+                          height="7"
+                          fill="#1e293b"
+                        />
+                        <rect
+                          x="19"
+                          y="39"
+                          width="5"
+                          height="4"
+                          fill="#3b2314"
+                        />
+                      </g>
+                    </g>
+                    {npc.id === "architect" && (
+                      <>
+                        <rect
+                          x="11"
+                          y="20"
+                          width="14"
+                          height="14"
+                          fill="#312e81"
+                        />
+                        <rect
+                          x="16"
+                          y="21"
+                          width="4"
+                          height="13"
+                          fill="#f59e0b"
+                        />
+                        <rect
+                          x="12"
+                          y="7"
+                          width="12"
+                          height="13"
+                          fill="#312e81"
+                        />
+                        <rect
+                          x="13"
+                          y="10"
+                          width="10"
+                          height="2"
+                          fill="#fbbf24"
+                        />
+                        <rect
+                          x="13"
+                          y="12"
+                          width="10"
+                          height="8"
+                          fill="#f3cfb0"
+                        />
+                        <rect
+                          x="15"
+                          y="14"
+                          width="2"
+                          height="2"
+                          fill="#0f172a"
+                        />
+                        <rect
+                          x="20"
+                          y="14"
+                          width="2"
+                          height="2"
+                          fill="#0f172a"
+                        />
+                        <rect
+                          x="14"
+                          y="18"
+                          width="8"
+                          height="3"
+                          fill="#e2e8f0"
+                        />
+                      </>
+                    )}
+                    {npc.id === "implementer" && (
+                      <>
+                        <rect
+                          x="11"
+                          y="20"
+                          width="14"
+                          height="14"
+                          fill="#0f766e"
+                        />
+                        <rect
+                          x="12"
+                          y="22"
+                          width="12"
+                          height="10"
+                          fill="#14b8a6"
+                        />
+                        <rect
+                          x="12"
+                          y="8"
+                          width="12"
+                          height="5"
+                          fill="#9a3412"
+                        />
+                        <rect
+                          x="13"
+                          y="11"
+                          width="10"
+                          height="2"
+                          fill="#f59e0b"
+                        />
+                        <rect
+                          x="14"
+                          y="11"
+                          width="3"
+                          height="2"
+                          fill="#38bdf8"
+                        />
+                        <rect
+                          x="19"
+                          y="11"
+                          width="3"
+                          height="2"
+                          fill="#38bdf8"
+                        />
+                        <rect
+                          x="13"
+                          y="13"
+                          width="10"
+                          height="7"
+                          fill="#f5d0b5"
+                        />
+                        <rect
+                          x="15"
+                          y="15"
+                          width="2"
+                          height="2"
+                          fill="#0f172a"
+                        />
+                        <rect
+                          x="20"
+                          y="15"
+                          width="2"
+                          height="2"
+                          fill="#0f172a"
+                        />
+                      </>
+                    )}
+                    {npc.id === "reviewer" && (
+                      <>
+                        <rect
+                          x="11"
+                          y="20"
+                          width="14"
+                          height="14"
+                          fill="#065f46"
+                        />
+                        <rect
+                          x="16"
+                          y="21"
+                          width="4"
+                          height="13"
+                          fill="#34d399"
+                        />
+                        <rect
+                          x="12"
+                          y="7"
+                          width="12"
+                          height="6"
+                          fill="#e2e8f0"
+                        />
+                        <rect
+                          x="13"
+                          y="12"
+                          width="10"
+                          height="8"
+                          fill="#f5d5be"
+                        />
+                        <rect
+                          x="15"
+                          y="14"
+                          width="2"
+                          height="2"
+                          fill="#059669"
+                        />
+                        <rect
+                          x="20"
+                          y="14"
+                          width="2"
+                          height="2"
+                          fill="#059669"
+                        />
+                      </>
+                    )}
+                  </svg>
+                  <span
+                    class="world-agent-shadow mini-npc-shadow"
+                    aria-hidden="true"
+                  />
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="mini-world-foot">
+      <span class="mini-world-hint">
+        CLICK FLOOR TO WALK · CLICK NPC TO HOP · WASD
+      </span>
+      <a class="mini-world-jump" href="#world">
+        All 4 rooms &amp; 16 NPCs ↓
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const shell = document.querySelector<HTMLElement>("[data-hero-miniworld]");
+  if (shell) {
+    const tabs = Array.from(
+      shell.querySelectorAll<HTMLButtonElement>("[data-mini-tab]"),
+    );
+    const panels = Array.from(
+      shell.querySelectorAll<HTMLElement>("[data-world-panel]"),
+    );
+    const tilt = shell.querySelector<HTMLElement>("[data-miniworld-tilt]");
+
+    const activateRoom = (id: string) => {
+      for (const tab of tabs) {
+        const active = tab.getAttribute("data-mini-tab") === id;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+      }
+      for (const panel of panels) {
+        panel.hidden = panel.getAttribute("data-world-panel") !== id;
+      }
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        const id = tab.getAttribute("data-mini-tab");
+        if (id) activateRoom(id);
+      });
+    }
+
+    // Subtle 3D float tilt on pointer move
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    if (tilt && !reducedMotion) {
+      shell.addEventListener("pointermove", (ev) => {
+        const rect = shell.getBoundingClientRect();
+        const nx = (ev.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+        const ny = (ev.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+        tilt.style.setProperty("--mw-ry", `${(nx * 5.2).toFixed(2)}deg`);
+        tilt.style.setProperty("--mw-rx", `${(-ny * 4.2).toFixed(2)}deg`);
+      });
+      shell.addEventListener("pointerleave", () => {
+        tilt.style.setProperty("--mw-ry", "0deg");
+        tilt.style.setProperty("--mw-rx", "0deg");
+      });
+    }
+
+    void import("../scripts/world-game-engine.js").then(
+      ({ mountWorldGameEngine }) => {
+        mountWorldGameEngine(shell);
+      },
+    );
+  }
+</script>
+
+<style>
+  .mini-world-shell {
+    perspective: 1200px;
+    width: 100%;
+  }
+
+  .mini-world-tilt {
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--card-border-strong);
+    background: #0d1117;
+    box-shadow: var(--shadow-stage);
+    overflow: hidden;
+    transform: rotateX(var(--mw-rx, 0deg)) rotateY(var(--mw-ry, 0deg));
+    transition: transform 0.22s var(--ease-studio);
+    will-change: transform;
+  }
+
+  :global(:root[data-theme="dark"]) .mini-world-tilt {
+    border-color: var(--hearth-hairline-strong);
+    box-shadow:
+      0 28px 70px -24px rgba(0, 0, 0, 0.8),
+      0 0 0 1px rgba(229, 154, 60, 0.14);
+  }
+
+  .mini-world-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    background: #11161c;
+    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
+  }
+
+  .mini-world-tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mini-world-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(237, 241, 238, 0.12);
+    background: transparent;
+    color: #98a49e;
+    font: 600 0.68rem var(--mono);
+    cursor: pointer;
+    transition:
+      border-color 0.16s var(--ease-studio),
+      background-color 0.16s var(--ease-studio),
+      color 0.16s var(--ease-studio);
+  }
+
+  .mini-world-tab:hover {
+    color: #edf1ee;
+    border-color: rgba(237, 241, 238, 0.28);
+  }
+
+  .mini-world-tab.is-active {
+    background: rgba(62, 240, 168, 0.12);
+    border-color: rgba(62, 240, 168, 0.42);
+    color: #edf1ee;
+  }
+
+  .mini-world-tab-code {
+    color: #3ef0a8;
+  }
+
+  .mini-world-live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid rgba(229, 154, 60, 0.34);
+    background: rgba(229, 154, 60, 0.1);
+    color: #f0b454;
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .mini-world-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3ef0a8;
+    box-shadow: 0 0 8px rgba(62, 240, 168, 0.9);
+  }
+
+  .mini-world-viewport {
+    position: relative;
+    background: #090c10;
+  }
+
+  .mini-world-panel[hidden] {
+    display: none;
+  }
+
+  .mini-world-canvas {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    overflow: hidden;
+    cursor: crosshair;
+  }
+
+  .mini-world-img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    user-select: none;
+    pointer-events: none;
+  }
+
+  .world-physics-fx,
+  :global(.world-physics-fx) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 8;
+  }
+
+  .mini-npc {
+    position: absolute;
+    transform: translate(-50%, -74%);
+    z-index: 12;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    will-change: left, top;
+  }
+
+  .mini-npc:focus-visible {
+    outline: 2px solid #3ef0a8;
+    outline-offset: 4px;
+    border-radius: 6px;
+  }
+
+  .mini-npc-bubble {
+    position: absolute;
+    bottom: calc(100% + 4px);
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(237, 241, 238, 0.22);
+    background: rgba(12, 16, 20, 0.92);
+    color: #edf1ee;
+    font: 500 0.62rem var(--mono);
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+  }
+
+  .mini-npc-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3ef0a8;
+  }
+
+  .mini-npc-accent-amber .mini-npc-dot {
+    background: #f59e0b;
+  }
+
+  .mini-npc-accent-cyan .mini-npc-dot {
+    background: #38bdf8;
+  }
+
+  .mini-npc-name {
+    color: #edf1ee;
+    font-weight: 700;
+  }
+
+  .mini-npc-sep {
+    color: #8d9993;
+  }
+
+  .mini-npc-body {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translateY(var(--npc-jump-y, 0px));
+    animation: mini-npc-bob 2.8s ease-in-out infinite;
+  }
+
+  .mini-npc[data-facing="left"] .mini-npc-sprite {
+    transform: scaleX(-1);
+  }
+
+  .mini-npc[data-npc-state="walk"] .mini-npc-body {
+    animation: mini-npc-walk-bob 0.34s ease-in-out infinite;
+  }
+
+  .mini-npc[data-npc-state="walk"] .npc-leg-left {
+    transform-origin: 15px 34px;
+    animation: mini-leg-l 0.34s ease-in-out infinite;
+  }
+
+  .mini-npc[data-npc-state="walk"] .npc-leg-right {
+    transform-origin: 21px 34px;
+    animation: mini-leg-r 0.34s ease-in-out infinite;
+  }
+
+  .mini-npc-shadow {
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 28px;
+    height: 9px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.58);
+    filter: blur(2px);
+    z-index: -1;
+  }
+
+  .mini-world-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 9px 14px;
+    background: #11161c;
+    border-top: 1px solid rgba(237, 241, 238, 0.1);
+  }
+
+  .mini-world-hint {
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.08em;
+    color: #98a49e;
+  }
+
+  .mini-world-jump {
+    font: 600 0.68rem var(--mono);
+    color: #3ef0a8;
+    text-decoration: none;
+  }
+
+  .mini-world-jump:hover {
+    text-decoration: underline;
+  }
+
+  @keyframes mini-npc-bob {
+    0%,
+    100% {
+      transform: translateY(var(--npc-jump-y, 0px));
+    }
+    50% {
+      transform: translateY(calc(var(--npc-jump-y, 0px) - 2.5px));
+    }
+  }
+
+  @keyframes mini-npc-walk-bob {
+    0%,
+    100% {
+      transform: translateY(var(--npc-jump-y, 0px));
+    }
+    50% {
+      transform: translateY(calc(var(--npc-jump-y, 0px) - 3.5px));
+    }
+  }
+
+  @keyframes mini-leg-l {
+    0%,
+    100% {
+      transform: rotate(-14deg);
+    }
+    50% {
+      transform: rotate(14deg);
+    }
+  }
+
+  @keyframes mini-leg-r {
+    0%,
+    100% {
+      transform: rotate(14deg);
+    }
+    50% {
+      transform: rotate(-14deg);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .mini-world-live-pill,
+    .mini-npc-sep,
+    .world-agent-bubble-text {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mini-world-tilt,
+    .mini-npc-body,
+    .mini-npc[data-npc-state="walk"] .mini-npc-body,
+    .mini-npc[data-npc-state="walk"] .npc-leg-left,
+    .mini-npc[data-npc-state="walk"] .npc-leg-right {
+      animation: none;
+      transition: none;
+    }
+  }
+</style>

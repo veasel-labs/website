@@ -147,6 +147,14 @@ export function mountWorldGameEngine(gallery, options = {}) {
       fxCanvas.setAttribute("aria-hidden", "true");
       wrap.appendChild(fxCanvas);
     }
+    // Defense-in-depth inline overlay styles so canvas never enters normal flow
+    // (Astro scoped CSS selectors do not match dynamically appended elements).
+    fxCanvas.style.position = "absolute";
+    fxCanvas.style.inset = "0";
+    fxCanvas.style.width = "100%";
+    fxCanvas.style.height = "100%";
+    fxCanvas.style.pointerEvents = "none";
+    fxCanvas.style.zIndex = "8";
 
     const bounds = parseJson(panel, "data-scene-bounds", {
       minX: 18,

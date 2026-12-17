@@ -1049,6 +1049,7 @@ const scenes = [
               decoding="async"
             />
             <canvas class="world-atmosphere-canvas" aria-hidden="true"></canvas>
+            <canvas class="world-physics-fx" aria-hidden="true"></canvas>
 
             <div class="world-pins" aria-label={`${scene.name} stations`}>
               {scene.stations.map((station, sIdx) => (
@@ -2643,6 +2644,7 @@ const scenes = [
 
   .world-canvas {
     position: relative;
+    aspect-ratio: 16 / 9;
     background: #090c10;
     overflow: hidden;
   }
@@ -2847,7 +2849,8 @@ const scenes = [
     transition: transform 0.14s var(--ease-studio);
     will-change: left, top;
   }
-  .world-physics-fx {
+  .world-physics-fx,
+  :global(.world-physics-fx) {
     position: absolute;
     inset: 0;
     width: 100%;
