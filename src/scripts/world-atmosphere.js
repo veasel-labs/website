@@ -9,7 +9,7 @@ const PARALLAX_PARTICLE_DEPTH = 1.6;
 const DPR_CAP = 1.75;
 
 /**
- * @typedef {"village" | "studio" | "forge" | "creative"} SceneId
+ * @typedef {"openworld" | "village" | "studio" | "forge" | "creative"} SceneId
  */
 
 /**
@@ -27,7 +27,20 @@ function rand(min, max) {
 function createParticles(sceneId, count) {
   const particles = [];
   for (let i = 0; i < count; i += 1) {
-    if (sceneId === "village") {
+    if (sceneId === "openworld") {
+      // Golden compass plaza lanterns and drifting island fireflies
+      particles.push({
+        nx: rand(0.12, 0.88),
+        ny: rand(0.16, 0.84),
+        vx: rand(-0.007, 0.007),
+        vy: rand(-0.006, 0.004),
+        phase: rand(0, Math.PI * 2),
+        speed: rand(0.9, 2.0),
+        radius: rand(1.1, 2.5),
+        alpha: rand(0.32, 0.84),
+        hue: Math.random() > 0.3 ? "gold" : "emerald",
+      });
+    } else if (sceneId === "village") {
       // Twilight lantern fireflies drifting gently across observatory & cottages
       particles.push({
         nx: rand(0.06, 0.94),
@@ -205,7 +218,20 @@ export function mountWorldAtmosphere(galleryRoot) {
     ctx.clearRect(0, 0, width, height);
 
     // Subtle scene-specific atmospheric wash
-    if (sceneId === "village") {
+    if (sceneId === "openworld") {
+      // Golden compass plaza lanterns and drifting island fireflies
+      particles.push({
+        nx: rand(0.12, 0.88),
+        ny: rand(0.16, 0.84),
+        vx: rand(-0.007, 0.007),
+        vy: rand(-0.006, 0.004),
+        phase: rand(0, Math.PI * 2),
+        speed: rand(0.9, 2.0),
+        radius: rand(1.1, 2.5),
+        alpha: rand(0.32, 0.84),
+        hue: Math.random() > 0.3 ? "gold" : "emerald",
+      });
+    } else if (sceneId === "village") {
       const shimmer = 0.045 + Math.sin(elapsedSec * 0.7) * 0.015;
       const beam = ctx.createRadialGradient(
         width * 0.44 + currentPx * 0.8,

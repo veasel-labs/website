@@ -7,10 +7,86 @@ const { basePath } = Astro.props;
 
 const miniRooms = [
   {
+    id: "openworld",
+    code: "00",
+    label: "Open-World MMO",
+    src: `${basePath}/world-art/open-world-mmo.webp`,
+    width: 1600,
+    height: 900,
+    alt: "Playable HD-2D Open-World MMO floating island connecting Citadel Keep, Guild Town Square, Refinery Forge, and Creative Atelier across the central Compass Mosaic Plaza",
+    bounds: { minX: 28, maxX: 74, minY: 36, maxY: 75 },
+    agents: [
+      {
+        id: "architect",
+        name: "Architect",
+        accent: "amber",
+        activity: "Crossing Compass Plaza",
+        location: "Citadel Keep Bridge",
+        x: "41%",
+        y: "42%",
+        state: "working",
+        facing: "right",
+        waypoints: [
+          {
+            x: 41,
+            y: 42,
+            location: "Citadel Keep Bridge",
+            activity: "Routing citadel spec",
+          },
+          {
+            x: 50,
+            y: 50,
+            location: "Compass Mosaic Plaza",
+            activity: "Crossing Compass Plaza",
+          },
+          {
+            x: 61,
+            y: 58,
+            location: "Creative Atelier Gate",
+            activity: "Syncing studio brief",
+          },
+        ],
+      },
+      {
+        id: "implementer",
+        name: "Implementer",
+        accent: "cyan",
+        activity: "Walking to Citadel Keep",
+        location: "Creative Atelier Path",
+        x: "60%",
+        y: "58%",
+        state: "working",
+        facing: "left",
+        waypoints: [
+          {
+            x: 60,
+            y: 58,
+            location: "Creative Atelier Path",
+            activity: "Shipping broadcast cut",
+          },
+          {
+            x: 50,
+            y: 52,
+            location: "Compass Mosaic Plaza",
+            activity: "Walking to Citadel Keep",
+          },
+          {
+            x: 39,
+            y: 44,
+            location: "Citadel Keep Arch",
+            activity: "Syncing worktree diff",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "village",
     code: "01",
     label: "Engineering Village",
     src: `${basePath}/world-art/village.webp`,
+    width: 1344,
+    height: 756,
     alt: "Playable miniature HD-2D Engineering Village with Implementer and Reviewer agents walking between the Worktree Forge and Guild Hall",
     bounds: { minX: 18, maxX: 82, minY: 40, maxY: 82 },
     agents: [
@@ -83,6 +159,8 @@ const miniRooms = [
     code: "02",
     label: "Creative Atelier",
     src: `${basePath}/world-art/creative-atelier.webp`,
+    width: 1344,
+    height: 756,
     alt: "Playable miniature HD-2D Creative Atelier with Creative Director and Video Editor agents walking between the Video Bay and Sound Booth",
     bounds: { minX: 29, maxX: 71, minY: 38, maxY: 78 },
     agents: [
@@ -188,8 +266,8 @@ const miniRooms = [
               class="mini-world-img"
               src={room.src}
               alt={room.alt}
-              width="1344"
-              height="756"
+              width={room.width}
+              height={room.height}
               loading={idx === 0 ? "eager" : "lazy"}
               decoding="async"
             />
@@ -449,7 +527,7 @@ const miniRooms = [
         CLICK FLOOR TO WALK · CLICK NPC TO HOP · WASD
       </span>
       <a class="mini-world-jump" href="#world">
-        All 4 rooms &amp; 16 NPCs ↓
+        All 5 maps &amp; 20 NPCs ↓
       </a>
     </div>
   </div>

@@ -15,6 +15,12 @@
  */
 
 const ROOM_OBSTACLES = {
+  openworld: [
+    // Central river canal north of Compass Mosaic Plaza
+    { x1: 42, y1: 28, x2: 49, y2: 40 },
+    // Central river canal south of Compass Mosaic Plaza
+    { x1: 43, y1: 60, x2: 56, y2: 73 },
+  ],
   village: [
     // River bottom-left curve
     { x1: 12, y1: 72, x2: 34, y2: 88 },
@@ -40,6 +46,11 @@ const ROOM_OBSTACLES = {
 };
 
 const ROOM_BANTER = {
+  openworld: [
+    ["Compass Plaza clear?", "All 4 districts synced ✓"],
+    ["SQLite WAL healthy?", "Zero .ai-workspace needed"],
+    ["Worktree ready?", "Crossing to Refinery Forge"],
+  ],
   village: [
     ["Worktree clean?", "Shadow checkpoint saved ✓"],
     ["Repo map fresh?", "16 files indexed in 4 ms"],

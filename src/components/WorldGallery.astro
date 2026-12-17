@@ -39,6 +39,40 @@ interface ScenePerson {
 }
 
 const scenePeople: Record<string, ScenePerson[]> = {
+  openworld: [
+    {
+      id: "architect",
+      name: "Citadel Architect",
+      role: "CITADEL KEEP",
+      capability: "ModelRoleRouter + Telemetry",
+      summary:
+        "Coordinates multi-district plans from the Citadel Observatory and routes specs to the right model tier.",
+    },
+    {
+      id: "implementer",
+      name: "Guild Builder",
+      role: "TOWN SQUARE",
+      capability: "Projects + Thread Worktrees",
+      summary:
+        "Spawns isolated Git worktrees across Guild Town Square and walks diffs over Compass Mosaic Plaza to the Forge.",
+    },
+    {
+      id: "reviewer",
+      name: "Forge Verifier",
+      role: "REFINERY FORGE",
+      capability: "Waterwheel CI + Merge Gate",
+      summary:
+        "Runs two-stage spec-to-quality checks and serialized merges at the Refinery Forge before landing on main.",
+    },
+    {
+      id: "security",
+      name: "Atelier Sentinel",
+      role: "CREATIVE ATELIER",
+      capability: "SQLite WAL + Fail-Closed ACL",
+      summary:
+        "Guards broadcast approvals, private-repo allowlists, and sandboxed tools across the Creative Atelier and Garden.",
+    },
+  ],
   village: [
     {
       id: "architect",
@@ -178,6 +212,187 @@ const scenePeople: Record<string, ScenePerson[]> = {
 };
 
 const scenes = [
+  {
+    id: "openworld",
+    name: "Open-World MMO",
+    tag: "4 DISTRICTS · COMPASS PLAZA",
+    windowTitle: "veasel-world · open-world-mmo",
+    summary:
+      "A single connected floating-island world linking Citadel Keep, Guild Town Square, Refinery Forge, and Creative Atelier around the central Compass Mosaic Plaza with live 2D steering physics.",
+    src: `${basePath}/world-art/open-world-mmo.webp`,
+    width: 1600,
+    height: 900,
+    alt: "HD-2D panoramic floating-island Open-World MMO diorama connecting Citadel Keep and Observatory, Guild Town Square, Refinery Forge and Waterwheel, and Creative Atelier and Broadcast Garden via the central Compass Mosaic Plaza",
+    bounds: { minX: 25, maxX: 77, minY: 34, maxY: 78 },
+    stations: [
+      {
+        id: "citadel-keep",
+        label: "Citadel Keep",
+        system: "Observatory · Model Routing & Telemetry",
+        detail:
+          "Plans multi-agent architecture, monitors live USD cost schedules, and dispatches role-routed turns across every connected district.",
+        x: "31%",
+        y: "26%",
+      },
+      {
+        id: "guild-town-square",
+        label: "Guild Town Square",
+        system: "Projects, Threads & Worktrees",
+        detail:
+          "Registers software repositories and non-git workspaces directly in SQLite WAL with isolated Thread & Worktree sessions.",
+        x: "65%",
+        y: "34%",
+      },
+      {
+        id: "refinery-forge",
+        label: "Refinery Forge",
+        system: "Waterwheel CI & Merge Queue",
+        detail:
+          "Rebases candidate worktrees, runs hermetic sandboxed test suites, and lands verified commits through the serialized merge gate.",
+        x: "28%",
+        y: "64%",
+      },
+      {
+        id: "creative-atelier",
+        label: "Creative Atelier",
+        system: "Broadcast Garden & Media Pipeline",
+        detail:
+          "Produces non-destructive Kdenlive cuts, -14 LUFS voiceovers, and review-gated YouTube and X drafts in the glass studio and amphitheater.",
+        x: "75%",
+        y: "58%",
+      },
+    ],
+    agents: [
+      {
+        id: "architect",
+        activity: "Crossing Compass Plaza",
+        location: "Citadel Keep Bridge",
+        workflow:
+          "Routing district specs from Citadel Keep across the Compass Mosaic Plaza toward Guild Town Square.",
+        x: "41%",
+        y: "42%",
+        state: "working",
+        facing: "right",
+        bobDelay: "0s",
+        waypoints: [
+          {
+            x: 41,
+            y: 42,
+            location: "Citadel Keep Bridge",
+            activity: "Routing citadel spec",
+          },
+          {
+            x: 50,
+            y: 50,
+            location: "Compass Mosaic Plaza",
+            activity: "Crossing Compass Plaza",
+          },
+          {
+            x: 61,
+            y: 40,
+            location: "Guild Town Fountain",
+            activity: "Syncing project threads",
+          },
+        ],
+      },
+      {
+        id: "implementer",
+        activity: "Syncing Thread Worktree",
+        location: "Guild Town Square",
+        workflow:
+          "Building isolated Thread & Worktree edits in Guild Town Square and walking checkpoints to the Refinery Forge.",
+        x: "62%",
+        y: "38%",
+        state: "working",
+        facing: "left",
+        bobDelay: "-0.7s",
+        waypoints: [
+          {
+            x: 62,
+            y: 38,
+            location: "Guild Town Square",
+            activity: "Syncing Thread Worktree",
+          },
+          {
+            x: 52,
+            y: 49,
+            location: "Compass Mosaic Plaza",
+            activity: "Carrying worktree diff",
+          },
+          {
+            x: 37,
+            y: 66,
+            location: "Refinery Forge Yard",
+            activity: "Staging waterwheel build",
+          },
+        ],
+      },
+      {
+        id: "reviewer",
+        activity: "Waterwheel CI · green",
+        location: "Refinery Forge Bridge",
+        workflow:
+          "Verifying hermetic sandbox tests and two-stage spec-to-quality gates at the Refinery Forge.",
+        x: "35%",
+        y: "68%",
+        state: "working",
+        facing: "right",
+        bobDelay: "-1.4s",
+        waypoints: [
+          {
+            x: 35,
+            y: 68,
+            location: "Refinery Forge Yard",
+            activity: "Waterwheel CI · green",
+          },
+          {
+            x: 44,
+            y: 55,
+            location: "South Plaza Arch",
+            activity: "Auditing merge queue",
+          },
+          {
+            x: 56,
+            y: 54,
+            location: "East Plaza Lamp",
+            activity: "Reviewing release notes",
+          },
+        ],
+      },
+      {
+        id: "security",
+        activity: "Broadcast gate · armed",
+        location: "Creative Atelier Garden",
+        workflow:
+          "Checking fail-closed allowlists, SQLite WAL provenance, and human approval gates at the Creative Atelier.",
+        x: "68%",
+        y: "66%",
+        state: "idle",
+        facing: "left",
+        bobDelay: "-2.1s",
+        waypoints: [
+          {
+            x: 68,
+            y: 66,
+            location: "Creative Atelier Garden",
+            activity: "Broadcast gate · armed",
+          },
+          {
+            x: 60,
+            y: 59,
+            location: "Broadcast Amphitheater",
+            activity: "Verifying brand lint",
+          },
+          {
+            x: 50,
+            y: 52,
+            location: "Compass Mosaic Plaza",
+            activity: "Auditing sandbox ACLs",
+          },
+        ],
+      },
+    ],
+  },
   {
     id: "village",
     name: "Engineering Village",
@@ -1018,8 +1233,9 @@ const scenes = [
             </span>
             <span class="world-chrome-title">{scene.windowTitle}</span>
             <span class="world-chrome-telemetry tabular-nums">
-              SCENE {String(index + 1).padStart(2, "0")}/04 · CLICK FLOOR TO
-              WALK · WASD
+              SCENE {String(index + 1).padStart(2, "0")}/
+              {String(scenes.length).padStart(2, "0")} · CLICK FLOOR TO WALK ·
+              WASD
             </span>
             <span class="world-chrome-badge tabular-nums">
               {scene.agents.length} AGENTS · {scene.stations.length} STATIONS
@@ -2396,7 +2612,7 @@ const scenes = [
   }
   .world-switcher {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0;
     border-top: 1px solid var(--line-strong);
     border-left: 1px solid var(--line-strong);

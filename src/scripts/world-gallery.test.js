@@ -11,11 +11,13 @@ async function readDoc(relativePath) {
 }
 
 describe("WorldGallery and ProductStage HD-2D showcase", () => {
-  it("bundles all 3 HD-2D dioramas and 4 hero portraits in public/world-art", async () => {
+  it("bundles all HD-2D dioramas and 4 hero portraits in public/world-art", async () => {
     const expectedAssets = [
+      "public/world-art/open-world-mmo.webp",
       "public/world-art/village.webp",
       "public/world-art/studio.webp",
       "public/world-art/forge.webp",
+      "public/world-art/creative-atelier.webp",
       "public/world-art/portrait-architect.webp",
       "public/world-art/portrait-implementer.webp",
       "public/world-art/portrait-reviewer.webp",
@@ -48,7 +50,13 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       assert.match(worldGallery, new RegExp(portrait));
     }
 
-    for (const diorama of ["village.webp", "studio.webp", "forge.webp"]) {
+    for (const diorama of [
+      "open-world-mmo.webp",
+      "village.webp",
+      "studio.webp",
+      "forge.webp",
+      "creative-atelier.webp",
+    ]) {
       assert.match(worldGallery, new RegExp(diorama));
     }
 
@@ -166,12 +174,12 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       );
     }
 
-    // All 4 hero agents must be placed in all 4 scenes (5 total id matches per hero)
+    // All 4 hero agents must be placed in all 5 scenes (6+ total id matches per hero)
     for (const heroId of ["architect", "implementer", "reviewer", "security"]) {
       const matches = worldGallery.match(new RegExp(`id:\\s*"${heroId}"`, "g"));
       assert.ok(
-        (matches?.length ?? 0) >= 5,
-        `Hero "${heroId}" must appear in archetypes and all 4 diorama scenes`,
+        (matches?.length ?? 0) >= 6,
+        `Hero "${heroId}" must appear in archetypes and all 5 diorama scenes`,
       );
     }
   });
@@ -180,10 +188,10 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
     const worldGallery = await readDoc("src/components/WorldGallery.astro");
     const gitattributes = await readDoc(".gitattributes");
 
-    // 4-column desktop scene switcher and updated Guild Hall harness copy
+    // 5-column desktop scene switcher and updated Guild Hall harness copy
     assert.match(
       worldGallery,
-      /\.world-switcher\s*\{[\s\S]*?grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/,
+      /\.world-switcher\s*\{[\s\S]*?grid-template-columns:\s*repeat\(5,\s*minmax\(0,\s*1fr\)\)/,
     );
     assert.match(worldGallery, /Antigravity CLI \(agy\)/);
     assert.match(worldGallery, /Copilot/);
@@ -214,15 +222,16 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
     assert.match(worldGallery, /prefers-reduced-motion:\s*reduce/);
     assert.match(worldGallery, /clampCoord/);
     assert.match(worldGallery, /mountWorldGameEngine/);
+    assert.match(worldGallery, /open-world-mmo\.webp/);
     assert.match(worldGallery, /creative-atelier\.webp/);
 
-    // Verify all 4 scenes define bounds and all 16 NPC placements stay strictly within their room bounds
-    const sceneIds = ["village", "studio", "forge", "creative"];
+    // Verify all 5 scenes define bounds and all 20 NPC placements stay strictly within their room bounds
+    const sceneIds = ["openworld", "village", "studio", "forge", "creative"];
     const wpCoords = [...worldGallery.matchAll(/waypoints:\s*\[([\s\S]*?)\]/g)];
     assert.equal(
       wpCoords.length,
-      16,
-      "All 16 NPC placements across the 4 scenes must define waypoints",
+      20,
+      "All 20 NPC placements across the 5 scenes must define waypoints",
     );
 
     sceneIds.forEach((sceneId, sceneIdx) => {
