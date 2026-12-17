@@ -196,7 +196,7 @@ const scenes = [
         label: "Observatory Tower",
         system: "Telemetry & Cost Watchtower",
         detail:
-          "Tracks live session budgets, prompt-cache hits, and OpenTelemetry spans against the pinned USD cost schedule—never guessed savings.",
+          "Tracks live session budgets, prompt-cache hits, and OpenTelemetry spans against the pinned USD cost schedule, never guessed savings.",
         x: "44%",
         y: "24%",
       },
@@ -404,7 +404,7 @@ const scenes = [
         label: "Provision Stall",
         system: "MCP Tools & Skills Registry",
         detail:
-          "Connects OAuth PKCE MCP servers with auto-refresh and one-shot SKILL.md invokes—scripts never auto-run without consent.",
+          "Connects OAuth PKCE MCP servers with auto-refresh and one-shot SKILL.md invokes, scripts never auto-run without consent.",
         x: "74%",
         y: "51%",
       },
@@ -546,7 +546,7 @@ const scenes = [
     tag: "SERIALIZED MERGE QUEUE · CI & BUILD FORGE",
     windowTitle: "veasel-world · refinery-forge",
     summary:
-      "Where candidate worktrees are rebased, verified, and landed cleanly—one serialized merge gate at a time with auditable build provenance.",
+      "Where candidate worktrees are rebased, verified, and landed cleanly, one serialized merge gate at a time with auditable build provenance.",
     src: `${basePath}/world-art/forge.webp`,
     width: 1344,
     height: 756,
@@ -727,7 +727,7 @@ const scenes = [
     tag: "PERSISTENT PEOPLE · 11-STAGE MEDIA · SOCIAL QUEUE",
     windowTitle: "veasel-world · creative-studio",
     summary:
-      "A warm, aesthetic Creative & Film Production Atelier—no medieval castle in sight. Named Persistent People and Ephemeral Specialists walk between the Video & Color Bay, Glass Sound & Foley Booth, Brand & Design Workbench, and Social Broadcast Deck with live 2D game physics.",
+      "A warm, aesthetic Creative & Film Production Atelier, no medieval castle in sight. Named Persistent People and Ephemeral Specialists walk between the Video & Color Bay, Glass Sound & Foley Booth, Brand & Design Workbench, and Social Broadcast Deck with live 2D game physics.",
     src: `${basePath}/world-art/creative-atelier.webp`,
     width: 1344,
     height: 756,
@@ -924,8 +924,8 @@ const scenes = [
       <div class="world-summary">
         <p>
           HD-2D spatial command over the same local daemon. Every building maps
-          to a real project, Git worktree, or live session—switch between World,
-          Focus, and Code IDE in one click.
+          to a real project, Git worktree, or live session, switch between
+          World, Focus, and Code IDE in one click.
         </p>
         <div class="world-switcher" role="tablist" aria-label="World dioramas">
           {scenes.map((scene, index) => (
@@ -969,7 +969,7 @@ const scenes = [
                 <span class="roster-portrait-bezel">
                   <img
                     src={visual.portrait}
-                    alt={`${agent.name} — ${visual.alt}`}
+                    alt={`${agent.name}, ${visual.alt}`}
                     width="256"
                     height="256"
                     loading="lazy"
@@ -2130,7 +2130,7 @@ const scenes = [
           systemOut.textContent = `${name} · ${role} · ${location}`;
         }
         if (detailOut) {
-          detailOut.textContent = `${activity} — ${workflow}`;
+          detailOut.textContent = `${activity}, ${workflow}`;
         }
       };
 

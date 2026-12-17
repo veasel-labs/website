@@ -82,7 +82,7 @@
           "text": "workspace.search \"4097\" → pending review of results in context"
         }
       ],
-      "note": "Tool excerpts may be sent to your configured provider — local storage is not local inference."
+      "note": "Tool excerpts may be sent to your configured provider, local storage is not local inference."
     },
     {
       "id": "review-edit",
@@ -119,7 +119,7 @@
       "title": "Approve a shell command",
       "kicker": "05 · /COMMANDS",
       "summary": "Shell shows the exact command, cwd, timeout, and sandbox wrap.",
-      "prompt": "Authorize one command — not a blank check.",
+      "prompt": "Authorize one command, not a blank check.",
       "lines": [
         {
           "kind": "command",
@@ -145,7 +145,7 @@
       "title": "Configure and review MCP",
       "kicker": "06 · /MCP",
       "summary": "User or project scope, portable .mcp.json import, then trust + per-call approval.",
-      "prompt": "Tools stay visible — every call pauses.",
+      "prompt": "Tools stay visible, every call pauses.",
       "lines": [
         {
           "kind": "command",
@@ -178,7 +178,7 @@
       "id": "headless",
       "title": "Run headless when you need a script",
       "kicker": "07 · VEASEL RUN",
-      "summary": "Same approvals and API — machine-readable JSON for automation.",
+      "summary": "Same approvals and API, machine-readable JSON for automation.",
       "prompt": "Keep the harness honest: no invented scores.",
       "lines": [
         {
@@ -194,7 +194,7 @@
           "text": "# Harbor adapter uses veasel run inside Bubblewrap + verified Linux release"
         }
       ],
-      "note": "Harbor Index is still Not submitted (auth + human PR + budget blockers on /evals/). A sanitized ATIF smoke sample from the mock-provider path is linked there — plumbing only, not a score."
+      "note": "Harbor Index is still Not submitted (auth + human PR + budget blockers on /evals/). A sanitized ATIF smoke sample from the mock-provider path is linked there, plumbing only, not a score."
     }
   ]
 }

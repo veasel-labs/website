@@ -93,7 +93,7 @@ const scoreboardMetrics = [
           <p class="lede">
             Every number links to its raw report and method. Verified local
             runtime measurements stay separate from task evaluations and schema
-            fixtures—a fast CLI launch does not measure coding accuracy.
+            fixtures, a fast CLI launch does not measure coding accuracy.
           </p>
           <div class="bench-hero-links tabular-nums">
             <a href="#trace-explorer">OTLP / ATIF Explorer ↓</a>
@@ -239,8 +239,8 @@ const scoreboardMetrics = [
         <p class="bench-copy">
           Median peak RSS for each CLI's <code>--version</code> child, measured
           with Linux <code>RUSAGE_CHILDREN.ru_maxrss</code> (kilobytes). This is
-          process-launch memory only — not an idle server, TUI session, or
-          coding task working set.
+          process-launch memory only, not an idle server, TUI session, or coding
+          task working set.
         </p>
 
         <ol
@@ -377,7 +377,7 @@ const scoreboardMetrics = [
             Medians on this Linux x64 host only: <code>--version</code>{" "}
             {fmtMs(tuiVersionP50)} ms · <code>--help</code> {fmtMs(tuiHelpP50)}{" "}
             ms · PTY connected {fmtMs(tuiPtyP50)} ms. Windows ConPTY interactive
-            smoke is still open in the product checklist — this page does not
+            smoke is still open in the product checklist, this page does not
             claim it.
           </p>
         </div>
@@ -484,7 +484,7 @@ const scoreboardMetrics = [
                 A local installed-agent adapter exists (Harbor 0.24.0 contract,
                 Bubblewrap + verified Linux release, ATIF validation in CI). No
                 Index trial set, leaderboard score, or upstream registry
-                submission — see{" "}
+                submission, see{" "}
                 <a href="https://github.com/veasel-labs/veasel/blob/main/docs/compatibility/harbor.md">
                   harbor.md
                 </a>

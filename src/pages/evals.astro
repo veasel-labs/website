@@ -31,7 +31,7 @@ const qualityScoreboard =
 
 <SiteLayout
   title="Evaluations and ATIF traces"
-  description="Honest status of Veasel ATIF trajectory validation, Harbor smoke coverage, and Harbor Index submission prep — no invented scores."
+  description="Honest status of Veasel ATIF trajectory validation, Harbor smoke coverage, and Harbor Index submission prep, no invented scores."
 >
   <section class="band-canvas evals-hero-band">
     <div class="wrap-wide evals-hero-grid">
@@ -44,7 +44,7 @@ const qualityScoreboard =
         </h1>
         <p class="lede">
           What evaluation infrastructure exists today, what CI proves, and what
-          remains unpublished—without fabricated scores or model runs.
+          remains unpublished, without fabricated scores or model runs.
         </p>
       </div>
 
@@ -93,7 +93,7 @@ const qualityScoreboard =
               Veasel is <strong>not</strong> in Harbor’s built-in agent registry
               and has no Index trial set or leaderboard placement. A local{" "}
               <code>BaseInstalledAgent</code> adapter and CI ATIF validation
-              exist; upstream Index work stays open—see the blockers and prep
+              exist; upstream Index work stays open, see the blockers and prep
               package below. This is not a claim of Index support.
             </p>
           </div>
@@ -112,7 +112,7 @@ const qualityScoreboard =
               deterministic <a href={mockProvider}>mock-provider</a> path (same
               contract Linux CI validates, then discards). Harbor{" "}
               <code>0.24.0</code> validator passed locally. This is{" "}
-              <strong>plumbing only</strong>—not an Index trial and not a
+              <strong>plumbing only</strong>, not an Index trial and not a
               capability score.{" "}
               <a href={atifSampleHref}>Download sample JSON</a>
               {" · "}
@@ -317,7 +317,7 @@ veasel eval score runs/ --suite evals/trajectory-regression.json --k 3 --min-pas
           </li>
           <li>
             Uploaded CI artifacts include platform binaries,{" "}
-            <code>benchmark-session-store</code>, and Trivy results—
+            <code>benchmark-session-store</code>, and Trivy results,
             <strong>not</strong> ATIF JSON (CI discards the raw smoke trace).
             The public sample above is a separately regenerated, sanitized copy
             of that same deterministic path.
@@ -345,7 +345,7 @@ veasel eval score runs/ --suite evals/trajectory-regression.json --k 3 --min-pas
           </li>
           <li>
             Interactive <a href={`${basePath}/demo/`}>product walkthrough</a>{" "}
-            (labeled script of shipped commands—not a live model run).
+            (labeled script of shipped commands, not a live model run).
           </li>
           <li>
             Full Harbor installed-agent smoke locally with{" "}
@@ -358,11 +358,11 @@ veasel eval score runs/ --suite evals/trajectory-regression.json --k 3 --min-pas
         </ul>
         <pre class="evals-pre"><code># From a veasel checkout, after a verified release exists:
 VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
-# Inspect the Harbor job directory locally — do not upload raw ATIF.</code></pre>
+# Inspect the Harbor job directory locally, do not upload raw ATIF.</code></pre>
       </div>
 
       <div class="doc-panel">
-        <h2>Harbor Index — blockers (evidence)</h2>
+        <h2>Harbor Index: blockers (evidence)</h2>
         <p>
           Index submission was <strong>not</strong> performed from this
           workstation. Exact blockers checked 2026-10-15:
@@ -392,10 +392,10 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
       </div>
 
       <div class="doc-panel">
-        <h2>Harbor Index — strongest prep package (not a submission)</h2>
+        <h2>Harbor Index: strongest prep package (not a submission)</h2>
         <p>
           Status remains <strong>Not submitted</strong>. Package contents for a
-          future human maintainer—not Index placement:
+          future human maintainer, not Index placement:
         </p>
         <ul class="guide-list">
           <li>
@@ -415,7 +415,7 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
             <code>
               VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
             </code>{" "}
-            (fixture model; reward plumbing only—not an Index score).
+            (fixture model; reward plumbing only, not an Index score).
           </li>
           <li>
             <strong>Public ATIF evidence:</strong>{" "}
@@ -424,7 +424,7 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
           </li>
           <li>
             <strong>
-              Contribution PR draft (outline only — human must write):
+              Contribution PR draft (outline only: human must write):
             </strong>{" "}
             propose registering a custom installed agent that downloads the
             verified Linux release, maps Harbor providers honestly, writes ATIF
@@ -435,7 +435,7 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
           <li>
             <strong>Index trial set (not started):</strong> pin Harbor Index
             dataset digest + agent image + model/provider + env revisions; run
-            under authenticated Hub org with recorded uncertainty—only after
+            under authenticated Hub org with recorded uncertainty, only after
             budget + human PR path clear.
           </li>
         </ul>
@@ -467,7 +467,7 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
           </li>
           <li>
             <span class="evals-check open">Open</span> Authorized Index trial
-            set with recorded dataset/agent/model/env revisions—no unpaid
+            set with recorded dataset/agent/model/env revisions, no unpaid
             leaderboard claims.
           </li>
         </ol>
