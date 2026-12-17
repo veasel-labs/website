@@ -4,6 +4,125 @@ import verifiedRelease from "../../data/verified-release.json";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const release = verifiedRelease.tag;
+
+const categories = [
+  {
+    index: "01",
+    title: "Start Here",
+    summary:
+      "Install the binary, connect a provider, and run your first reviewed turn.",
+    featured: true,
+    items: [
+      {
+        href: "/docs/install/",
+        title: "Install",
+        note: "Verified archives, Homebrew, AUR, or build from source.",
+      },
+      {
+        href: "/docs/quickstart/",
+        title: "First session",
+        note: "Run /connect, open a workspace, and review an action.",
+      },
+      {
+        href: "/docs/tui/",
+        title: "Terminal UI",
+        note: "SolidJS + OpenTUI · mint · Ctrl+P · Compose · / @ $ · reviews.",
+      },
+      {
+        href: "/docs/troubleshooting/",
+        title: "Troubleshooting",
+        note: "Server health, /connect, sandbox backends, and uncertain turns.",
+      },
+    ],
+  },
+  {
+    index: "02",
+    title: "Runtime & Architecture",
+    summary:
+      "Loopback V daemon, provider catalog, context engine, and headless CLI.",
+    featured: false,
+    items: [
+      {
+        href: "/docs/architecture/",
+        title: "Architecture",
+        note: "V loopback server, SQLite WAL, SSE stream, and tool boundaries.",
+      },
+      {
+        href: "/docs/providers/",
+        title: "Providers",
+        note: "OpenAI-compatible, Responses, Anthropic, Gemini, and Meta.",
+      },
+      {
+        href: "/docs/sessions/",
+        title: "Sessions & context",
+        note: "Compaction, repo map, prompt cache, parallel reads, async turns.",
+      },
+      {
+        href: "/docs/api/",
+        title: "API & headless",
+        note: "Loopback HTTP, SSE, veasel run, and headless CLI tools.",
+      },
+    ],
+  },
+  {
+    index: "03",
+    title: "Desktop & World",
+    summary:
+      "Graphical Vulpi Desktop workspace, 4-room HD-2D World, and project roadmap.",
+    featured: false,
+    items: [
+      {
+        href: "/docs/desktop/",
+        title: "Vulpi Desktop",
+        note: "Focus, Code IDE, Studios, and 4-room HD-2D World.",
+      },
+      {
+        href: "/demo/",
+        title: "Interactive demo",
+        note: "Walkthrough of terminal, desktop, and review surfaces.",
+      },
+      {
+        href: "/docs/faq/",
+        title: "FAQ",
+        note: "Loopback auth, OAuth PKCE, sandboxes, and scope.",
+      },
+      {
+        href: "/docs/roadmap/",
+        title: "Roadmap",
+        note: "Shipped milestones, active tracks, and open items.",
+      },
+    ],
+  },
+  {
+    index: "04",
+    title: "Extensions & Security",
+    summary:
+      "Universal skills, configured MCP servers, local plugins, and fail-closed sandboxes.",
+    featured: false,
+    items: [
+      {
+        href: "/docs/skills/",
+        title: "Skills & plugins",
+        note: "Universal SKILL.md discovery, trust, and one-shot invoke.",
+      },
+      {
+        href: "/docs/mcp/",
+        title: "MCP servers",
+        note: "Configured servers, credentials, OAuth PKCE + refresh, per-call review.",
+      },
+      {
+        href: "/docs/plugins/",
+        title: "Plugins ledger",
+        note: "Local Agent Plugins conformance ledger and component status.",
+      },
+      {
+        href: "/docs/security/",
+        title: "Security",
+        note: "Graduated policy, three-OS sandboxes, and data boundary.",
+      },
+    ],
+  },
+];
 ---
 
 <DocsLayout
@@ -11,33 +130,56 @@ const release = verifiedRelease.tag;
   description="Adopt Veasel Code — the local coding-agent standard: install, connect, skills, MCP, sandboxes, TUI, and the loopback API."
 >
   <section class="doc-page">
-    <p class="kicker">FIELD GUIDE</p>
-    <h1>
-      The standard,
-      <br />
-      <em>documented.</em>
-    </h1>
-    <p class="lede">
-      Install release <code>{release}</code>, connect a provider, and run every
-      surface that ships—Desktop, SolidJS + OpenTUI, skills, MCP, sandboxes, and
-      the loopback API—without fabricated benchmarks.
-    </p>
+    <header class="docs-hero">
+      <p class="kicker">00 / DOCUMENTATION</p>
+      <h1>
+        The standard,
+        <br />
+        <em>documented.</em>
+      </h1>
+      <p class="lede">
+        Install release <code>{release}</code>, connect a provider, and run
+        every shipped surface — Vulpi Desktop, SolidJS + OpenTUI, skills, MCP,
+        sandboxes, and the loopback API.
+      </p>
+      <dl class="docs-hero-strip tabular-nums">
+        <div>
+          <dt>Release</dt>
+          <dd>
+            <code>{release}</code>
+          </dd>
+        </div>
+        <div>
+          <dt>Loopback API</dt>
+          <dd>
+            <code>127.0.0.1:4097</code>
+          </dd>
+        </div>
+        <div>
+          <dt>Stdio Sandbox</dt>
+          <dd>
+            <code>require</code> (fail-closed)
+          </dd>
+        </div>
+        <div>
+          <dt>License</dt>
+          <dd>MIT (code &amp; art)</dd>
+        </div>
+      </dl>
+    </header>
 
-    <div class="compatibility-banner">
+    <div class="compatibility-banner" data-reveal>
       <span class="compatibility-mark" aria-hidden="true">
         //
       </span>
       <div>
-        <strong>Product claims tied directly to shipped code</strong>
+        <strong>Every claim maps directly to shipped code</strong>
         <p>
           Universal Projects (Git &amp; non-git Goals) · Mission Control
-          Attention inbox · opt-in Creative &amp; Social Studios (11-stage
-          media, draft-first YouTube/X, brand lint, pause switch) · Durable
+          Attention inbox · opt-in Creative &amp; Social Studios · Durable
           People &amp; 4-room World · universal <code>SKILL.md</code> discovery
           and one-shot invoke · graduated execution policy · fail-closed shell
-          and MCP stdio sandboxes on Linux/macOS/Windows · compaction, repo map,
-          prompt-cache accounting, parallel reads, durable jobs · pinned cost
-          schedule · OAuth refresh · SolidJS + OpenTUI TUI (
+          and MCP stdio sandboxes on Linux/macOS/Windows · SolidJS + OpenTUI (
           <code>/projects</code>, <code>/attention</code>, <code>/studios</code>
           , Ctrl+P, reviews, <code>/</code> <code>@</code> <code>$</code>).
           Local Agent Plugins are READY; no remote marketplace is claimed.
@@ -45,121 +187,55 @@ const release = verifiedRelease.tag;
       </div>
     </div>
 
-    <nav class="guide-grid" aria-label="Documentation paths">
-      <a
-        class="guide-card guide-card-featured"
-        href={`${basePath}/docs/install/`}
-      >
-        <span class="guide-card-mark">01</span>
-        <h2>Install</h2>
-        <p>Verified archives, Homebrew, AUR, or build from source.</p>
-        <span class="guide-card-link">
-          Install <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/desktop/`}>
-        <span class="guide-card-mark">02</span>
-        <h2>Desktop</h2>
-        <p>Vulpi Desktop shell with Focus, Code IDE, Studios, and World.</p>
-        <span class="guide-card-link">
-          Desktop guide <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/quickstart/`}>
-        <span class="guide-card-mark">03</span>
-        <h2>First session</h2>
-        <p>
-          Run <code>/connect</code>, open a workspace, and review an action.
-        </p>
-        <span class="guide-card-link">
-          Quickstart <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/tui/`}>
-        <span class="guide-card-mark">04</span>
-        <h2>Terminal UI</h2>
-        <p>
-          SolidJS + OpenTUI · mint · Ctrl+P · Compose · <code>/</code>{" "}
-          <code>@</code> <code>$</code> · reviews.
-        </p>
-        <span class="guide-card-link">
-          TUI <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/providers/`}>
-        <span class="guide-card-mark">05</span>
-        <h2>Providers</h2>
-        <p>OpenAI-compatible, Responses, Anthropic, Gemini, and Meta.</p>
-        <span class="guide-card-link">
-          Providers <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/skills/`}>
-        <span class="guide-card-mark">06</span>
-        <h2>Skills &amp; plugins</h2>
-        <p>
-          Universal <code>SKILL.md</code> discovery, trust, and one-shot invoke.
-        </p>
-        <span class="guide-card-link">
-          Skills <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/mcp/`}>
-        <span class="guide-card-mark">07</span>
-        <h2>MCP servers</h2>
-        <p>
-          Configured servers, credentials, OAuth PKCE + refresh, per-call
-          review.
-        </p>
-        <span class="guide-card-link">
-          MCP <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/sessions/`}>
-        <span class="guide-card-mark">08</span>
-        <h2>Sessions &amp; context</h2>
-        <p>Compaction, repo map, prompt cache, parallel reads, async turns.</p>
-        <span class="guide-card-link">
-          Sessions <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/api/`}>
-        <span class="guide-card-mark">09</span>
-        <h2>API &amp; headless</h2>
-        <p>
-          Loopback HTTP, SSE, <code>veasel run</code>, and headless CLI tools.
-        </p>
-        <span class="guide-card-link">
-          API <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/security/`}>
-        <span class="guide-card-mark">10</span>
-        <h2>Security</h2>
-        <p>Graduated policy, three-OS sandboxes, and data boundary.</p>
-        <span class="guide-card-link">
-          Security <span aria-hidden="true">→</span>
-        </span>
-      </a>
-      <a class="guide-card" href={`${basePath}/docs/troubleshooting/`}>
-        <span class="guide-card-mark">11</span>
-        <h2>Troubleshooting</h2>
-        <p>Server health, /connect, sandbox backends, and uncertain turns.</p>
-        <span class="guide-card-link">
-          Troubleshooting <span aria-hidden="true">→</span>
-        </span>
-      </a>
+    <nav class="docs-bento" aria-label="Documentation categories">
+      {categories.map((category, idx) => (
+        <section
+          class:list={[
+            "docs-bento-card",
+            category.featured && "docs-bento-card-featured",
+          ]}
+          data-reveal
+          data-reveal-delay={String((idx % 2) + 1)}
+        >
+          <div class="docs-bento-head">
+            <span class="docs-bento-index">{category.index}</span>
+            <h2>{category.title}</h2>
+            <p>{category.summary}</p>
+          </div>
+          <ul class="docs-bento-list">
+            {category.items.map((item) => (
+              <li>
+                <a class="docs-bento-link" href={`${basePath}${item.href}`}>
+                  <span class="docs-bento-link-body">
+                    <strong>{item.title}</strong>
+                    <span>{item.note}</span>
+                  </span>
+                  <span class="docs-bento-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
     </nav>
 
-    <div class="doc-panel">
+    <div class="doc-panel" data-reveal>
       <h2>Five-minute path</h2>
-      <pre><code>veasel
+      <div class="code-chrome">
+        <div class="code-chrome-bar">
+          <span>TERMINAL · QUICKSTART</span>
+          <span>127.0.0.1:4097</span>
+        </div>
+        <pre><code>veasel
 # In the TUI:
 /connect          # paste key → pick model
 # open a workspace session, then ask a question
 /patches          # inspect a proposed file edit
 /commands         # inspect a proposed shell command
 /mcp · /skills    # manage tools or skills</code></pre>
+      </div>
       <p>
         Default loopback API: <code>127.0.0.1:4097</code>. API-only:{" "}
         <code>veasel serve</code>. Headless:{" "}
@@ -167,7 +243,7 @@ const release = verifiedRelease.tag;
       </p>
     </div>
 
-    <div class="doc-panel">
+    <div class="doc-panel" data-reveal>
       <h2>What ships in the runtime</h2>
       <ul class="guide-list">
         <li>
@@ -192,7 +268,7 @@ const release = verifiedRelease.tag;
         <li>
           Configured MCP (user/project + read-only <code>.mcp.json</code>),
           named credentials, OAuth PKCE authorize/complete/refresh, and READY
-          local Agent Plugins—see the{" "}
+          local Agent Plugins — see the{" "}
           <a href={`${basePath}/docs/mcp/`}>MCP guide</a> and{" "}
           <a href="https://github.com/veasel-labs/veasel/blob/main/docs/compatibility/agent-plugins.md">
             compatibility ledger
@@ -201,12 +277,12 @@ const release = verifiedRelease.tag;
         </li>
         <li>
           USD cost computed strictly from the pinned schedule when every turn
-          matches—never invented savings or Harbor Index claims.
+          matches — never invented savings or Harbor Index claims.
         </li>
       </ul>
     </div>
 
-    <aside class="callout">
+    <aside class="callout" data-reveal>
       <strong>Deep contracts.</strong> OpenAPI schemas, provider rules, shell
       risk notes, and the threat model live in the{" "}
       <a href="https://github.com/veasel-labs/veasel/tree/main/docs">
@@ -215,7 +291,7 @@ const release = verifiedRelease.tag;
       .
     </aside>
 
-    <p class="callout">
+    <p class="callout" data-reveal>
       <strong>Brand artwork.</strong> The pixel companion is original Veasel
       artwork distributed under this site's MIT license. It does not reuse or
       adapt the official V mascot.

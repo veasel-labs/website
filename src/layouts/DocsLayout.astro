@@ -117,16 +117,26 @@ const activePage = navGroups
 <SiteLayout title={title} description={description}>
   <div class="docs-shell wrap-wide">
     <aside class="docs-sidebar" aria-label="Documentation">
-      <p class="docs-sidebar-kicker">{section}</p>
+      <div class="docs-sidebar-head">
+        <p class="docs-sidebar-kicker">{section}</p>
+        <span class="docs-sidebar-count" aria-hidden="true">
+          {navGroups.reduce((sum, group) => sum + group.items.length, 0)} docs
+        </span>
+      </div>
       <label class="docs-search" for="docs-nav-filter">
         <span>Search docs</span>
-        <input
-          id="docs-nav-filter"
-          type="search"
-          placeholder="MCP, install, providers…"
-          autocomplete="off"
-          aria-controls="docs-nav-groups"
-        />
+        <span class="docs-search-field">
+          <input
+            id="docs-nav-filter"
+            type="search"
+            placeholder="MCP, install, providers…"
+            autocomplete="off"
+            aria-controls="docs-nav-groups"
+          />
+          <kbd class="docs-search-kbd" aria-hidden="true">
+            /
+          </kbd>
+        </span>
       </label>
       <p
         id="docs-search-status"
@@ -147,9 +157,14 @@ const activePage = navGroups
         )}
       </button>
       <nav id="docs-nav-groups" aria-label="Documentation sections">
-        {navGroups.map((group) => (
+        {navGroups.map((group, groupIndex) => (
           <div class="docs-nav-group" data-docs-nav-group>
-            <p class="docs-nav-label">{group.label}</p>
+            <p class="docs-nav-label">
+              <span class="docs-nav-index" aria-hidden="true">
+                {String(groupIndex + 1).padStart(2, "0")}
+              </span>
+              <span>{group.label}</span>
+            </p>
             <ul>
               {group.items.map((item) => (
                 <li
@@ -160,7 +175,7 @@ const activePage = navGroups
                     href={`${basePath}${item.href}`}
                     aria-current={isActive(item.href) ? "page" : undefined}
                   >
-                    {item.label}
+                    <span>{item.label}</span>
                   </a>
                 </li>
               ))}
@@ -261,5 +276,22 @@ const activePage = navGroups
   filter?.addEventListener("input", () => {
     if (mobileDocs.matches && filter?.value.trim()) setNavExpanded(true);
     refresh();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "/" &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.altKey &&
+      !(
+        document.activeElement instanceof HTMLInputElement ||
+        document.activeElement instanceof HTMLTextAreaElement ||
+        document.activeElement?.getAttribute("contenteditable") === "true"
+      )
+    ) {
+      event.preventDefault();
+      filter?.focus();
+    }
   });
 </script>

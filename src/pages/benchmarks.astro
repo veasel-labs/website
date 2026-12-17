@@ -80,18 +80,28 @@ const scoreboardMetrics = [
 >
   <section class="band-canvas bench-hero-band">
     <div class="wrap-wide bench-hero-inner">
-      <div class="bench-hero-copy">
-        <p class="kicker">01 / MEASUREMENTS · OPEN NOTEBOOK</p>
-        <h1>
-          Show the work.
-          <br />
-          <em>Then show the data.</em>
-        </h1>
-        <p class="lede">
-          Every number links to its raw report and method. Verified local
-          runtime measurements stay separate from task evaluations and schema
-          fixtures—a fast CLI launch does not measure coding accuracy.
-        </p>
+      <div class="bench-hero-top">
+        <div class="bench-hero-copy">
+          <p class="kicker">01 / BENCHMARKS</p>
+          <h1>
+            Show the work.
+            <br />
+            <em>Then show the data.</em>
+          </h1>
+        </div>
+        <div class="bench-hero-aside">
+          <p class="lede">
+            Every number links to its raw report and method. Verified local
+            runtime measurements stay separate from task evaluations and schema
+            fixtures—a fast CLI launch does not measure coding accuracy.
+          </p>
+          <div class="bench-hero-links tabular-nums">
+            <a href="#trace-explorer">OTLP / ATIF Explorer ↓</a>
+            <a href="#startup-title">CLI Startup ↓</a>
+            <a href="#tui-startup-title">TUI + PTY ↓</a>
+            <a href="#evaluation-title">Task Status ↓</a>
+          </div>
+        </div>
       </div>
 
       <div
@@ -561,13 +571,33 @@ const scoreboardMetrics = [
 
 <style>
   .bench-hero-band {
-    padding: clamp(44px, 5vw, 68px) 0 clamp(36px, 4vw, 52px);
+    padding: clamp(52px, 6.5vw, 88px) 0 clamp(40px, 4.5vw, 60px);
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(
+        circle at 12% 0%,
+        var(--accent-emerald-soft) 0%,
+        transparent 52%
+      ),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      48px 48px,
+      48px 48px;
   }
 
   .bench-hero-inner {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 36px;
+  }
+
+  .bench-hero-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    gap: 24px clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
   }
 
   .bench-hero-copy .kicker {
@@ -575,9 +605,9 @@ const scoreboardMetrics = [
   }
 
   .bench-hero-copy h1 {
-    font: 700 clamp(2.4rem, 4.6vw, 3.85rem) / 1.02 var(--display);
+    font: 700 clamp(2.4rem, 5vw, 4.2rem) / 1 var(--display);
     letter-spacing: -0.035em;
-    margin: 14px 0 16px;
+    margin: 14px 0 0;
     color: var(--ink);
   }
 
@@ -586,12 +616,39 @@ const scoreboardMetrics = [
     font-style: normal;
   }
 
-  .bench-hero-copy .lede {
-    max-width: 62ch;
+  .bench-hero-aside {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-bottom: 4px;
+  }
+
+  .bench-hero-aside .lede {
+    max-width: 54ch;
     margin: 0;
     color: var(--muted);
-    font-size: 1rem;
+    font-size: clamp(0.95rem, 1.1vw, 1.04rem);
     line-height: 1.65;
+  }
+
+  .bench-hero-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .bench-hero-links a {
+    color: var(--ink-subtle);
+    font: 600 0.68rem var(--mono);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition: color 0.22s var(--ease-studio);
+  }
+
+  .bench-hero-links a:hover {
+    color: var(--green-ink);
   }
 
   .bench-scoreboard {
@@ -638,9 +695,11 @@ const scoreboardMetrics = [
   .bench-scoreboard-grid {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--line-strong);
-    border-left: 1px solid var(--line-strong);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
     background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
 
   .bench-score-card {
@@ -648,12 +707,18 @@ const scoreboardMetrics = [
     display: flex;
     flex-direction: column;
     gap: 6px;
-    padding: 20px 18px;
-    border-right: 1px solid var(--line-strong);
-    border-bottom: 1px solid var(--line-strong);
+    padding: 22px 20px;
+    border-right: 1px solid var(--line);
     background: var(--surface);
     text-decoration: none;
-    transition: background-color 0.15s var(--ease-studio);
+    transition:
+      transform 0.22s var(--ease-studio),
+      background-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
+  }
+
+  .bench-score-card:last-child {
+    border-right: 0;
   }
 
   .bench-score-card::before {
@@ -661,10 +726,13 @@ const scoreboardMetrics = [
     position: absolute;
     inset: 0 0 auto 0;
     height: 2px;
+    transform-origin: left center;
+    transform: scaleX(0.38);
+    transition: transform 0.28s var(--ease-studio);
   }
 
   .bench-accent-emerald::before {
-    background: var(--green-dark);
+    background: var(--accent-emerald);
   }
 
   .bench-accent-amber::before {
@@ -676,7 +744,14 @@ const scoreboardMetrics = [
   }
 
   .bench-score-card:hover {
+    z-index: 2;
     background: var(--card-elevated);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+  }
+
+  .bench-score-card:hover::before {
+    transform: scaleX(1);
   }
 
   .bench-score-num {
@@ -744,11 +819,19 @@ const scoreboardMetrics = [
   }
 
   .bench-evidence {
-    padding: clamp(20px, 3vw, 30px);
+    padding: clamp(22px, 3vw, 32px);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     background: var(--surface);
     box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
+  }
+
+  .bench-evidence:hover {
+    border-color: var(--accent-emerald-border);
+    box-shadow: var(--shadow-card);
   }
 
   .bench-section-head {
@@ -812,10 +895,18 @@ const scoreboardMetrics = [
 
   .bench-result {
     --bar-color: var(--chart-ref-bar);
+    padding: 8px 10px;
+    margin: 0 -10px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.22s var(--ease-studio);
+  }
+
+  .bench-result:hover {
+    background: var(--band-alt);
   }
 
   .bench-result-veasel {
-    --bar-color: var(--green-dark);
+    --bar-color: var(--accent-emerald);
   }
 
   .bench-result-head {
@@ -939,8 +1030,14 @@ const scoreboardMetrics = [
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 14px;
-    padding: 16px 4px;
+    padding: 16px 10px;
     border-bottom: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    transition: background-color 0.22s var(--ease-studio);
+  }
+
+  .bench-status-row:hover {
+    background: var(--card-elevated);
   }
 
   .bench-status-row:last-child {
@@ -982,10 +1079,21 @@ const scoreboardMetrics = [
   }
 
   .bench-method {
-    padding: clamp(20px, 3vw, 28px);
+    padding: clamp(22px, 3vw, 30px);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
+  }
+
+  .bench-method:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-emerald-border);
+    box-shadow: var(--shadow-card);
   }
 
   .bench-method-links {
@@ -1000,8 +1108,24 @@ const scoreboardMetrics = [
   }
 
   @media (max-width: 1020px) {
+    .bench-hero-top {
+      grid-template-columns: 1fr;
+    }
+
     .bench-scoreboard-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bench-score-card {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bench-score-card:nth-child(2n) {
+      border-right: 0;
+    }
+
+    .bench-score-card:nth-last-child(-n + 2) {
+      border-bottom: 0;
     }
 
     .bench-evidence-grid,
@@ -1016,6 +1140,15 @@ const scoreboardMetrics = [
       grid-template-columns: 1fr;
     }
 
+    .bench-score-card {
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .bench-score-card:last-child {
+      border-bottom: 0;
+    }
+
     .bench-section-head {
       flex-direction: column;
       gap: 12px;
@@ -1028,6 +1161,23 @@ const scoreboardMetrics = [
     .bench-status-row > strong {
       grid-column: 2;
       text-align: left;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bench-hero-links a,
+    .bench-score-card,
+    .bench-score-card::before,
+    .bench-evidence,
+    .bench-result,
+    .bench-status-row,
+    .bench-method {
+      transition: none;
+    }
+
+    .bench-score-card:hover,
+    .bench-method:hover {
+      transform: none;
     }
   }
 </style>
