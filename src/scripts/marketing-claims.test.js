@@ -24,7 +24,7 @@ describe("Marketing claims stay declarative and honest", () => {
     );
     assert.match(index, /Release downloads paused pending an immutable build/);
     assert.match(index, /\{release\}/);
-    assert.match(index, /Build, create,/);
+    assert.match(index, /Build[\s\S]*Create[\s\S]*Command/);
     assert.match(index, /one-shot invoke/i);
     assert.match(index, /Graduated/);
     assert.match(index, /Reviewed shell \+ MCP calls/);
