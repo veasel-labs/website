@@ -21,7 +21,7 @@ const canonicalUrl = Astro.site
   ? new URL(Astro.url.pathname, Astro.site).toString()
   : undefined;
 const ogImageUrl = Astro.site
-  ? new URL(`${basePath}/og-card.png?v=2`, Astro.site).toString()
+  ? new URL(`${basePath}/og-card.png?v=3`, Astro.site).toString()
   : undefined;
 const ogTitle = /^veasel\b/i.test(title) ? title : `${title} | Veasel`;
 
@@ -69,7 +69,7 @@ function navCurrent(href: string, path: string) {
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Veasel: Build. Create. Command. Native 4.4 MB V runtime with playable HD-2D agent worlds and Creative Studio."
+      content="Veasel: Build, create, and command with a native 4.4 MB V runtime, playable HD-2D agent worlds, and Creative Studio"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
