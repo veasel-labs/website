@@ -104,9 +104,11 @@ const capabilities = [
     <section class="hero-split wrap-wide" aria-labelledby="hero-title">
       <div class="hero-editorial">
         <h1 id="hero-title" class="hero-display">
-          Build, create,
+          Build
           <br />
-          <span class="hero-accent">and command</span>
+          Create
+          <br />
+          <span class="hero-accent">Command</span>
         </h1>
 
         <p class="hero-lead-cinematic">
@@ -121,12 +123,21 @@ const capabilities = [
             href={basePath + "/downloads/#desktop-installers"}
             data-os-cta
           >
-            <span data-os-cta-label>Get Veasel Desktop</span>{" "}
+            <span data-os-cta-label>Download Veasel</span>{" "}
             <span aria-hidden="true">↓</span>
           </a>
           <a class="button button-secondary" href="#world">
             Enter Veasel World <span aria-hidden="true">→</span>
           </a>
+        </div>
+
+        <div class="hero-os-strip" aria-label="Supported operating systems">
+          <a href={basePath + "/downloads/#desktop-installers"}>
+            Linux · macOS · Windows
+          </a>
+          <span class="hero-os-sep" aria-hidden="true">
+            /
+          </span>
           <a
             class="hero-github-link"
             href="https://github.com/veasel-labs/veasel"
@@ -822,11 +833,11 @@ const capabilities = [
     if (ctaLabel) {
       const ua = navigator.userAgent.toLowerCase();
       if (ua.includes("mac")) {
-        ctaLabel.textContent = "Download for macOS (.dmg)";
+        ctaLabel.textContent = "Download for macOS";
       } else if (ua.includes("win")) {
-        ctaLabel.textContent = "Download for Windows (.exe)";
+        ctaLabel.textContent = "Download for Windows";
       } else if (ua.includes("linux")) {
-        ctaLabel.textContent = "Download for Linux (.AppImage / .deb)";
+        ctaLabel.textContent = "Download for Linux";
       }
     }
 
@@ -1075,6 +1086,31 @@ const capabilities = [
 
   .hero-editorial {
     max-width: 540px;
+  }
+
+  .hero-os-strip {
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    font: 500 0.78rem/1.4 var(--mono);
+    letter-spacing: 0.03em;
+    color: var(--muted);
+  }
+
+  .hero-os-strip a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.16s var(--ease-studio);
+  }
+
+  .hero-os-strip a:hover {
+    color: var(--ink);
+  }
+
+  .hero-os-sep {
+    opacity: 0.45;
   }
 
   @media (max-width: 1020px) {
