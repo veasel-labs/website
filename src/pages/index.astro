@@ -17,6 +17,22 @@ const immutableRelease = verifiedRelease.immutable === true;
 const assets = verifiedRelease.assets as Record<string, string>;
 const linuxArchiveUrl = assets["veasel-Linux.tar.gz"];
 const windowsArchiveUrl = assets["veasel-Windows.zip"];
+const desktopFallbackUrl = `${basePath}/downloads/#desktop-installers`;
+const linuxDesktopAsset = verifiedRelease.desktop?.linux?.assets?.[0];
+const macosDesktopAsset = verifiedRelease.desktop?.macos?.assets?.[0];
+const windowsDesktopAsset = verifiedRelease.desktop?.windows?.assets?.[0];
+const linuxDesktopUrl =
+  immutableRelease && linuxDesktopAsset && assets[linuxDesktopAsset]
+    ? assets[linuxDesktopAsset]
+    : desktopFallbackUrl;
+const macosDesktopUrl =
+  immutableRelease && macosDesktopAsset && assets[macosDesktopAsset]
+    ? assets[macosDesktopAsset]
+    : desktopFallbackUrl;
+const windowsDesktopUrl =
+  immutableRelease && windowsDesktopAsset && assets[windowsDesktopAsset]
+    ? assets[windowsDesktopAsset]
+    : desktopFallbackUrl;
 
 const capabilities = [
   {
@@ -117,24 +133,85 @@ const capabilities = [
           review.
         </p>
 
-        <div class="hero-actions">
+        <div
+          class="hero-download-row"
+          role="group"
+          aria-label="Download Veasel Desktop for Linux, macOS, or Windows"
+        >
           <a
-            class="button button-primary hero-cta-magnetic"
-            href={basePath + "/downloads/#desktop-installers"}
-            data-os-cta
+            class="button button-primary hero-os-btn"
+            href={linuxDesktopUrl}
+            data-os-btn="linux"
           >
-            <span data-os-cta-label>Download Veasel</span>{" "}
+            <svg
+              class="os-icon"
+              viewBox="0 0 16 16"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              aria-hidden="true"
+            >
+              <rect x="2" y="2.5" width="12" height="11" rx="2" />
+              <path
+                d="M5 6.5l2 1.8-2 1.8M8.5 10.1h2.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span>Linux</span>
+            <span class="os-ext">.AppImage</span>
             <span aria-hidden="true">↓</span>
           </a>
-          <a class="button button-secondary" href="#world">
-            Enter Veasel World <span aria-hidden="true">→</span>
+          <a
+            class="button button-secondary hero-os-btn"
+            href={macosDesktopUrl}
+            data-os-btn="macos"
+          >
+            <svg
+              class="os-icon"
+              viewBox="0 0 16 16"
+              width="15"
+              height="15"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M11.6 8.4c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.5 1.9 1.5.8 0 1.1-.5 2-.5.9 0 1.2.5 2 .5.8 0 1.4-.7 1.9-1.5.6-.9.8-1.7.9-1.8 0 0-1.8-.7-1.8-2.4zM10 3.7c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.5-.7 1.2-.6 1.9.7.1 1.4-.3 1.8-.9z" />
+            </svg>
+            <span>macOS</span>
+            <span class="os-ext">.dmg</span>
+            <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            class="button button-secondary hero-os-btn"
+            href={windowsDesktopUrl}
+            data-os-btn="windows"
+          >
+            <svg
+              class="os-icon"
+              viewBox="0 0 16 16"
+              width="14"
+              height="14"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M1.5 3.1l5.6-.8v5.3H1.5V3.1zm6.4-.9l6.6-1v6.4H7.9V2.2zM1.5 8.4h5.6v5.3l-5.6-.8V8.4zm6.4 0h6.6v6.4l-6.6-1V8.4z" />
+            </svg>
+            <span>Windows</span>
+            <span class="os-ext">.exe</span>
+            <span aria-hidden="true">↓</span>
           </a>
         </div>
 
-        <div class="hero-os-strip" aria-label="Supported operating systems">
-          <a href={basePath + "/downloads/#desktop-installers"}>
-            Linux · macOS · Windows
+        <div class="hero-os-strip" aria-label="Explore Veasel">
+          <a class="hero-world-link" href="#world">
+            Enter Veasel World <span aria-hidden="true">→</span>
           </a>
+          <span class="hero-os-sep" aria-hidden="true">
+            /
+          </span>
+          <a href={basePath + "/downloads/"}>All installers &amp; SHA256</a>
           <span class="hero-os-sep" aria-hidden="true">
             /
           </span>
@@ -828,16 +905,21 @@ const capabilities = [
   </section>
 
   <script>
-    // Progressive OS-aware primary CTA label
-    const ctaLabel = document.querySelector("[data-os-cta-label]");
-    if (ctaLabel) {
+    // Highlight the visitor's detected OS button in the 3-OS download row
+    const osButtons = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("[data-os-btn]"),
+    );
+    if (osButtons.length > 0) {
       const ua = navigator.userAgent.toLowerCase();
-      if (ua.includes("mac")) {
-        ctaLabel.textContent = "Download for macOS";
-      } else if (ua.includes("win")) {
-        ctaLabel.textContent = "Download for Windows";
-      } else if (ua.includes("linux")) {
-        ctaLabel.textContent = "Download for Linux";
+      const detected = ua.includes("mac")
+        ? "macos"
+        : ua.includes("win")
+          ? "windows"
+          : "linux";
+      for (const btn of osButtons) {
+        const isCurrent = btn.getAttribute("data-os-btn") === detected;
+        btn.classList.toggle("button-primary", isCurrent);
+        btn.classList.toggle("button-secondary", !isCurrent);
       }
     }
 
@@ -1086,6 +1168,36 @@ const capabilities = [
 
   .hero-editorial {
     max-width: 540px;
+  }
+
+  .hero-download-row {
+    margin-top: 1.55rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+  }
+
+  .hero-os-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.68rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .hero-os-btn .os-icon {
+    flex-shrink: 0;
+  }
+
+  .hero-os-btn .os-ext {
+    font: 500 0.7rem/1 var(--mono);
+    opacity: 0.72;
+  }
+
+  .hero-world-link {
+    color: var(--accent-emerald);
+    font-weight: 600;
   }
 
   .hero-os-strip {
