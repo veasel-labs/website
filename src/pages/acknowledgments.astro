@@ -265,21 +265,50 @@ const groups = [
   title="Built on open source — Acknowledgments"
   description="The open-source projects Veasel Code depends on, implements, adapts, and learns from — with licenses and precise attribution."
 >
-  <section class="band-canvas section-pad">
-    <div class="wrap ack-wrap">
-      <p class="kicker">ACKNOWLEDGMENTS</p>
-      <h1 class="ack-title">
-        Built on open source.
-        <br />
-        <em>Proudly, and by name.</em>
-      </h1>
-      <p class="lede">
-        Credit only matters when it is exact. This ledger separates what Veasel{" "}
-        <strong>depends on</strong>, what it <strong>implements</strong>, what
-        it <strong>adapted</strong> from source, and what it{" "}
-        <strong>studied</strong>.
-      </p>
+  <section class="band-canvas ack-hero-band">
+    <div class="wrap-wide ack-hero-grid">
+      <div>
+        <p class="kicker">05 / ACKNOWLEDGMENTS</p>
+        <h1 class="ack-title">
+          Built on open source.
+          <br />
+          <em>Proudly, and by name.</em>
+        </h1>
+        <p class="lede">
+          Credit only matters when it is exact. This ledger separates what
+          Veasel <strong>depends on</strong>, what it{" "}
+          <strong>implements</strong>, what it <strong>adapted</strong> from
+          source, and what it <strong>studied</strong>.
+        </p>
+      </div>
 
+      <nav
+        class="studio-frame ack-index-card"
+        aria-label="Acknowledgment categories"
+      >
+        <div class="studio-frame-bar">
+          <span>ATTRIBUTION LEDGER · INDEX</span>
+          <span class="tabular-nums">
+            {groups.reduce((sum, g) => sum + g.items.length, 0)} PROJECTS
+          </span>
+        </div>
+        <ol class="ack-index-list tabular-nums">
+          {groups.map((group) => (
+            <li>
+              <a href={`#ack-${group.id}`}>
+                <span class="ack-index-num">{group.code}</span>
+                <span class="ack-index-name">{group.title}</span>
+                <span class="ack-index-count">{group.items.length}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad">
+    <div class="wrap ack-wrap">
       {groups.map((group) => (
         <section class="ack-group" aria-labelledby={`ack-${group.id}`}>
           <div class="ack-group-head">
@@ -328,13 +357,37 @@ const groups = [
 </SiteLayout>
 
 <style>
+  .ack-hero-band {
+    padding: clamp(52px, 6.5vw, 88px) 0 clamp(40px, 4.5vw, 60px);
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(
+        circle at 86% 6%,
+        var(--accent-amber-soft) 0%,
+        transparent 50%
+      ),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      48px 48px,
+      48px 48px;
+  }
+
+  .ack-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+    gap: 28px clamp(2rem, 4.5vw, 4rem);
+    align-items: end;
+  }
+
   .ack-wrap {
-    max-width: 960px;
+    max-width: 1020px;
   }
 
   .ack-title {
     margin: 14px 0 18px;
-    font: 700 clamp(2.25rem, 4.4vw, 3.5rem) / 1.03 var(--display);
+    font: 700 clamp(2.4rem, 5vw, 4.2rem) / 1 var(--display);
     letter-spacing: -0.035em;
     color: var(--ink);
   }
@@ -344,8 +397,68 @@ const groups = [
     font-style: normal;
   }
 
-  .ack-group {
-    margin-top: 48px;
+  .ack-index-card {
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
+  }
+
+  .ack-index-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-amber-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .ack-index-list {
+    margin: 0;
+    padding: 4px 12px 8px;
+    list-style: none;
+  }
+
+  .ack-index-list li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  .ack-index-list a {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 6px;
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.82rem;
+    font-weight: 600;
+    border-radius: 4px;
+    transition:
+      background-color 0.2s var(--ease-studio),
+      color 0.2s var(--ease-studio);
+  }
+
+  .ack-index-list a:hover {
+    background: var(--card-elevated);
+    color: var(--green-ink);
+  }
+
+  .ack-index-num {
+    color: var(--accent-amber);
+    font: 700 0.68rem var(--mono);
+  }
+
+  .ack-index-count {
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid var(--line);
+    background: var(--surface-soft);
+    color: var(--ink-subtle);
+    font: 600 0.64rem var(--mono);
+  }
+
+  .ack-group + .ack-group {
+    margin-top: 52px;
   }
 
   .ack-group-head {
@@ -364,8 +477,8 @@ const groups = [
 
   .ack-group-head h2 {
     margin: 0;
-    font: 700 1.45rem/1.2 var(--display);
-    letter-spacing: -0.02em;
+    font: 700 clamp(1.35rem, 2.2vw, 1.65rem) / 1.18 var(--display);
+    letter-spacing: -0.025em;
     color: var(--ink);
   }
 
@@ -375,18 +488,35 @@ const groups = [
     font-size: 0.88rem;
   }
 
+  .ack-ledger {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+
   .ack-row {
     grid-template-columns: minmax(190px, 0.34fr) minmax(0, 1fr);
     gap: 12px 28px;
     align-items: start;
-    padding: 18px 8px;
+    padding: 18px 20px;
+    border-left: 2px solid transparent;
+    transition:
+      background-color 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio);
+  }
+
+  .ack-row:hover {
+    background: var(--card-elevated);
+    border-left-color: var(--accent-emerald);
   }
 
   .ack-identity {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 6px;
+    gap: 7px;
   }
 
   .ack-identity h3 {
@@ -399,6 +529,7 @@ const groups = [
     color: var(--ink);
     text-decoration: none;
     text-underline-offset: 4px;
+    transition: color 0.18s var(--ease-studio);
   }
 
   .ack-identity a:hover {
@@ -407,8 +538,12 @@ const groups = [
   }
 
   .ack-license {
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
     color: var(--ink-subtle);
-    font: 600 0.68rem var(--mono);
+    font: 600 0.64rem var(--mono);
     letter-spacing: 0.06em;
   }
 
@@ -433,10 +568,30 @@ const groups = [
     margin-top: 40px;
   }
 
+  @media (max-width: 960px) {
+    .ack-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 640px) {
     .ack-row {
       grid-template-columns: 1fr;
       gap: 8px;
+      padding: 16px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ack-index-card,
+    .ack-index-list a,
+    .ack-row,
+    .ack-identity a {
+      transition: none;
+    }
+
+    .ack-index-card:hover {
+      transform: none;
     }
   }
 </style>

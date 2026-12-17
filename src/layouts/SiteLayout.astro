@@ -286,16 +286,22 @@ function navCurrent(href: string, path: string) {
                   height="16"
                 />
               </span>
-              <span>Veasel Code</span>
+              <span>
+                veasel<span class="wordmark-light">code</span>
+              </span>
             </div>
             <p class="footer-provenance">
               Local-first V coding runtime, Vulpi Desktop, SolidJS + OpenTUI
               terminal, and 4-room HD-2D World.
             </p>
+            <div class="footer-spec-pill">
+              <span class="release-indicator" aria-hidden="true"></span>
+              <span>{release} · loopback 127.0.0.1</span>
+            </div>
           </div>
 
           <div class="footer-col">
-            <p class="footer-col-title">Product</p>
+            <p class="footer-col-title">01 / Product</p>
             <ul class="footer-col-list">
               <li>
                 <a href={`${basePath}/`}>Overview</a>
@@ -313,7 +319,7 @@ function navCurrent(href: string, path: string) {
           </div>
 
           <div class="footer-col">
-            <p class="footer-col-title">Documentation</p>
+            <p class="footer-col-title">02 / Documentation</p>
             <ul class="footer-col-list">
               <li>
                 <a href={`${basePath}/docs/`}>Field Guide</a>
@@ -327,11 +333,14 @@ function navCurrent(href: string, path: string) {
               <li>
                 <a href={`${basePath}/docs/providers/`}>Providers</a>
               </li>
+              <li>
+                <a href={`${basePath}/docs/architecture/`}>Architecture</a>
+              </li>
             </ul>
           </div>
 
           <div class="footer-col">
-            <p class="footer-col-title">Verification</p>
+            <p class="footer-col-title">03 / Trust &amp; Source</p>
             <ul class="footer-col-list">
               <li>
                 <a href={`${basePath}/benchmarks/`}>Benchmarks</a>
@@ -343,15 +352,6 @@ function navCurrent(href: string, path: string) {
                 <a href={`${basePath}/docs/security/`}>Security</a>
               </li>
               <li>
-                <a href={`${basePath}/docs/architecture/`}>Architecture</a>
-              </li>
-            </ul>
-          </div>
-
-          <div class="footer-col">
-            <p class="footer-col-title">Open Source</p>
-            <ul class="footer-col-list">
-              <li>
                 <a href="https://github.com/veasel-labs/veasel">GitHub</a>
               </li>
               <li>
@@ -360,17 +360,17 @@ function navCurrent(href: string, path: string) {
               <li>
                 <a href={`${basePath}/docs/roadmap/`}>Roadmap</a>
               </li>
-              <li>
-                <a href="https://github.com/veasel-labs/website/blob/main/THIRD_PARTY_NOTICES.md">
-                  Brand art MIT
-                </a>
-              </li>
             </ul>
           </div>
         </div>
 
         <div class="footer-bottom">
-          <span>Built in V · Loopback daemon + SQLite WAL · Code MIT</span>
+          <span class="footer-colophon">
+            BUILT IN V · LOOPBACK DAEMON + SQLITE WAL · CODE MIT ·{" "}
+            <a href="https://github.com/veasel-labs/website/blob/main/THIRD_PARTY_NOTICES.md">
+              BRAND ART MIT
+            </a>
+          </span>
           <div class="footer-bottom-meta">
             <a href={`${basePath}/downloads/`}>Release {release}</a>
             <span aria-hidden="true">·</span>
@@ -387,7 +387,12 @@ function navCurrent(href: string, path: string) {
       const menuToggle =
         document.querySelector<HTMLButtonElement>("#site-menu-toggle");
       const drawer = document.querySelector<HTMLElement>("#site-mobile-drawer");
+      const headerShell =
+        document.querySelector<HTMLElement>(".site-header-shell");
       const desktopBreakpoint = window.matchMedia("(min-width: 961px)");
+      const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      );
 
       const setOpen = (open: boolean) => {
         if (!drawer || !menuToggle) return;
@@ -413,6 +418,39 @@ function navCurrent(href: string, path: string) {
       desktopBreakpoint.addEventListener("change", (event) => {
         if (event.matches) setOpen(false);
       });
+
+      const syncHeaderScroll = () => {
+        if (!headerShell) return;
+        headerShell.classList.toggle("is-scrolled", window.scrollY > 8);
+      };
+      syncHeaderScroll();
+      window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+
+      const revealNodes = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-reveal]"),
+      );
+      if (revealNodes.length > 0) {
+        if (reducedMotion.matches || !("IntersectionObserver" in window)) {
+          for (const node of revealNodes) {
+            node.classList.add("is-revealed");
+          }
+        } else {
+          document.documentElement.classList.add("reveal-ready");
+          const observer = new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add("is-revealed");
+                observer.unobserve(entry.target);
+              }
+            },
+            { threshold: 0.08, rootMargin: "0px 0px -24px 0px" },
+          );
+          for (const node of revealNodes) {
+            observer.observe(node);
+          }
+        }
+      }
     </script>
   </body>
 </html>

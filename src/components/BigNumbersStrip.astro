@@ -63,8 +63,13 @@ const metrics = [
           href={metric.href}
           class:list={["impact-cell", `impact-accent-${metric.accent}`]}
         >
-          <span class="impact-index" aria-hidden="true">
-            {metric.index}
+          <span class="impact-cell-top">
+            <span class="impact-index" aria-hidden="true">
+              {metric.index}
+            </span>
+            <span class="impact-arrow" aria-hidden="true">
+              ↗
+            </span>
           </span>
           <div class="impact-number-row tabular-nums">
             <strong class="impact-number">{metric.value}</strong>
@@ -91,16 +96,28 @@ const metrics = [
   .impact-strip-shell {
     position: relative;
     width: 100%;
-    background: var(--band-alt);
+    background-color: var(--band-alt);
+    background-image:
+      radial-gradient(
+        circle at 14% 0%,
+        var(--accent-emerald-soft) 0%,
+        transparent 52%
+      ),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      48px 48px,
+      48px 48px;
     border-bottom: 1px solid var(--line);
     color: var(--ink);
-    padding: clamp(2.25rem, 4vw, 3.25rem) 0;
+    padding: clamp(2.5rem, 4.5vw, 3.75rem) 0;
   }
 
   .impact-strip-inner {
     display: flex;
     flex-direction: column;
-    gap: 18px;
+    gap: 20px;
   }
 
   .impact-strip-header {
@@ -112,15 +129,21 @@ const metrics = [
   }
 
   .impact-method-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
     color: var(--accent-cyan);
     font: 600 0.72rem var(--mono);
     text-decoration: none;
     letter-spacing: 0.02em;
-    transition: color 0.15s var(--ease-studio);
+    transition:
+      color 0.22s var(--ease-studio),
+      transform 0.22s var(--ease-studio);
   }
 
   .impact-method-link:hover {
     color: var(--green-ink);
+    transform: translateX(2px);
     text-decoration: underline;
     text-underline-offset: 4px;
   }
@@ -128,9 +151,11 @@ const metrics = [
   .impact-ledger {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-top: 1px solid var(--line-strong);
-    border-bottom: 1px solid var(--line-strong);
-    background: var(--canvas);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
   }
 
   .impact-cell {
@@ -139,12 +164,15 @@ const metrics = [
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
-    gap: 7px;
-    padding: 24px 22px 22px;
+    gap: 8px;
+    padding: 26px 24px 24px;
     border-right: 1px solid var(--line);
-    background: var(--canvas);
+    background: var(--surface);
     text-decoration: none;
-    transition: background-color 0.16s var(--ease-studio);
+    transition:
+      transform 0.22s var(--ease-studio),
+      background-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
   }
 
   .impact-cell:last-child {
@@ -156,28 +184,60 @@ const metrics = [
     position: absolute;
     inset: 0 0 auto 0;
     height: 2px;
-    opacity: 0.88;
-    transition: opacity 0.16s var(--ease-studio);
+    transform-origin: left center;
+    transform: scaleX(0.36);
+    opacity: 0.82;
+    transition:
+      transform 0.28s var(--ease-studio),
+      opacity 0.22s var(--ease-studio);
   }
 
   .impact-accent-emerald::before {
-    background: linear-gradient(90deg, var(--green-dark), transparent 82%);
+    background: var(--accent-emerald);
   }
 
   .impact-accent-amber::before {
-    background: linear-gradient(90deg, var(--accent-amber), transparent 82%);
+    background: var(--accent-amber);
   }
 
   .impact-accent-cyan::before {
-    background: linear-gradient(90deg, var(--accent-cyan), transparent 82%);
+    background: var(--accent-cyan);
   }
 
   .impact-cell:hover {
+    z-index: 2;
     background: var(--card-elevated);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
   }
 
   .impact-cell:hover::before {
+    transform: scaleX(1);
     opacity: 1;
+  }
+
+  .impact-cell-top {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .impact-arrow {
+    color: var(--ink-subtle);
+    font: 600 0.72rem var(--mono);
+    opacity: 0.45;
+    transition:
+      transform 0.22s var(--ease-studio),
+      opacity 0.22s var(--ease-studio),
+      color 0.22s var(--ease-studio);
+  }
+
+  .impact-cell:hover .impact-arrow {
+    opacity: 1;
+    color: var(--ink);
+    transform: translate(2px, -2px);
   }
 
   .impact-cell:focus-visible {
@@ -305,8 +365,14 @@ const metrics = [
   @media (prefers-reduced-motion: reduce) {
     .impact-cell,
     .impact-cell::before,
+    .impact-arrow,
     .impact-method-link {
       transition: none;
+    }
+    .impact-cell:hover,
+    .impact-cell:hover .impact-arrow,
+    .impact-method-link:hover {
+      transform: none;
     }
   }
 </style>

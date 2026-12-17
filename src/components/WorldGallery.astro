@@ -727,151 +727,151 @@ const scenes = [
     tag: "PERSISTENT PEOPLE · 11-STAGE MEDIA · SOCIAL QUEUE",
     windowTitle: "veasel-world · creative-studio",
     summary:
-      "Home for Creative Production and Social Distribution. Named Persistent People and Ephemeral Specialists seat around the Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk—with zero fake presence once a session exits.",
-    src: `${basePath}/screenshots/desktop-world-creative.png`,
-    width: 2880,
-    height: 1800,
-    alt: "Veasel World Creative Studio room showing Director's Desk, Edit Suite, Motion & Sound Booth, and Social Dispatch Desk with seated collaborator sessions",
-    bounds: { minX: 28, maxX: 68, minY: 44, maxY: 78 },
+      "A warm, aesthetic Creative & Film Production Atelier—no medieval castle in sight. Named Persistent People and Ephemeral Specialists walk between the Video & Color Bay, Glass Sound & Foley Booth, Brand & Design Workbench, and Social Broadcast Deck with live 2D game physics.",
+    src: `${basePath}/world-art/creative-atelier.webp`,
+    width: 1344,
+    height: 756,
+    alt: "HD-2D isometric Creative & Film Production Atelier diorama featuring a Video & Color Bay, glass Sound & Foley Booth, Brand & Design Workbench, and Social Broadcast & Espresso Deck",
+    bounds: { minX: 29, maxX: 71, minY: 36, maxY: 79 },
     stations: [
       {
-        id: "directors-desk",
-        label: "Director's Desk",
-        system: "Creative Brief & Storyboard",
+        id: "video-color-bay",
+        label: "Video & Color Bay",
+        system: "Kdenlive NLE · Color Grading · Cinema Rig",
         detail:
-          "Plans shot lists, voiceover scripts, and non-destructive Kdenlive, Blender, GIMP, and PXL asset graphs tied to real project folders.",
-        x: "35%",
-        y: "45%",
-      },
-      {
-        id: "edit-suite",
-        label: "Edit Suite",
-        system: "11-Stage Media & QA Gate",
-        detail:
-          "Renders proxies, normalizes audio loudness, runs ffmpeg QA checks, and stores source lineage alongside every exported asset.",
-        x: "56%",
-        y: "47%",
-      },
-      {
-        id: "motion-booth",
-        label: "Motion & Sound Booth",
-        system: "Hornero Capture & Transcription",
-        detail:
-          "Pairs HorneroOS Studio capture metadata and 16 kHz PCM transcription with deterministic local video and audio tooling.",
+          "Assembles non-destructive Kdenlive timelines, Blender motion graphics, and 16:9 / 9:16 exports with SHA-256 source lineage.",
         x: "36%",
-        y: "65%",
+        y: "35%",
       },
       {
-        id: "social-dispatch",
-        label: "Social Dispatch Desk",
-        system: "YouTube & X Approval Queue",
+        id: "sound-foley-booth",
+        label: "Sound & Foley Booth",
+        system: "Vocal Booth · -14 LUFS Mastering",
+        detail:
+          "Records voiceovers, normalizes loudness to -14 LUFS, and runs deterministic FFmpeg audio QA inside the glass acoustic booth.",
+        x: "61%",
+        y: "39%",
+      },
+      {
+        id: "design-workbench",
+        label: "Design Workbench",
+        system: "Brand · Illustration · Penpot & Inkscape",
+        detail:
+          "Drafts thumbnails, brand palettes, vector illustrations, and poster mockups tied directly to your project's design tokens.",
+        x: "37%",
+        y: "66%",
+      },
+      {
+        id: "social-broadcast",
+        label: "Social Broadcast Deck",
+        system: "Storyboard · YouTube & X Approval Queue",
         detail:
           "Enforces public-allowlist checks, zero-hype brand lint, YouTube Data API v3 upload gates, X xurl dispatch, and Pause All Social.",
-        x: "59%",
-        y: "67%",
+        x: "60%",
+        y: "72%",
       },
     ],
     agents: [
       {
         id: "architect",
-        activity: "Planning HorneroOS showcase",
-        location: "Director's Desk",
+        activity: "Directing showcase cut",
+        location: "Video & Color Bay",
         workflow:
-          "Locking shot plan and non-destructive production brief at the Director's Desk.",
-        x: "36%",
-        y: "50%",
+          "Locking shot plan, pacing, and non-destructive Kdenlive brief at the Video & Color Bay.",
+        x: "38%",
+        y: "46%",
         state: "working",
         facing: "right",
         bobDelay: "0s",
         waypoints: [
           {
-            x: 36,
-            y: 50,
-            location: "Director's Desk",
-            activity: "Planning HorneroOS showcase",
+            x: 38,
+            y: 46,
+            location: "Video & Color Bay",
+            activity: "Directing showcase cut",
           },
           {
-            x: 46,
-            y: 54,
-            location: "Studio Walkway",
+            x: 47,
+            y: 52,
+            location: "Atelier Central Hall",
             activity: "Reviewing shot storyboard",
           },
           {
-            x: 52,
-            y: 50,
-            location: "Edit Monitor",
-            activity: "Approving voiceover pacing",
+            x: 39,
+            y: 68,
+            location: "Design Workbench",
+            activity: "Checking brand typography",
           },
         ],
       },
       {
         id: "implementer",
-        activity: "Rendering preview proxy",
-        location: "Edit Suite",
+        activity: "Grading 4K timeline",
+        location: "Video & Color Bay",
         workflow:
-          "Executing non-destructive ffmpeg preview transcoding and loudness checks in the Edit Suite.",
-        x: "57%",
-        y: "52%",
+          "Assembling native Kdenlive edits, Blender motion graphics, and color grading at the Video & Color Bay.",
+        x: "45%",
+        y: "49%",
         state: "working",
         facing: "left",
         bobDelay: "-0.7s",
         waypoints: [
           {
-            x: 57,
-            y: 52,
-            location: "Edit Suite",
-            activity: "Rendering preview proxy",
+            x: 45,
+            y: 49,
+            location: "Video & Color Bay",
+            activity: "Grading 4K timeline",
           },
           {
-            x: 48,
-            y: 59,
-            location: "Center Studio Floor",
-            activity: "Normalizing -14 LUFS audio",
+            x: 54,
+            y: 53,
+            location: "Acoustic Hallway",
+            activity: "Syncing audio stems",
           },
           {
-            x: 58,
-            y: 64,
-            location: "Dispatch Corner",
+            x: 62,
+            y: 49,
+            location: "Sound & Foley Booth",
             activity: "Exporting MP4 + lineage",
           },
         ],
       },
       {
         id: "reviewer",
-        activity: "Auditing YouTube & X drafts",
-        location: "Social Dispatch Desk",
+        activity: "Queueing YouTube & X",
+        location: "Social Broadcast Deck",
         workflow:
-          "Running brand-lint and allowlist checks before queueing drafts for human approval.",
-        x: "60%",
-        y: "72%",
+          "Running brand-lint and allowlist checks at the Social Broadcast Deck before human approval.",
+        x: "61%",
+        y: "74%",
         state: "working",
         facing: "left",
         bobDelay: "-1.4s",
         waypoints: [
           {
-            x: 60,
-            y: 72,
-            location: "Social Dispatch Desk",
-            activity: "Auditing YouTube & X drafts",
-          },
-          {
-            x: 49,
-            y: 69,
-            location: "Studio Floor",
-            activity: "Running zero-hype brand lint",
+            x: 61,
+            y: 74,
+            location: "Social Broadcast Deck",
+            activity: "Queueing YouTube & X",
           },
           {
             x: 56,
-            y: 58,
-            location: "Edit Review Desk",
+            y: 64,
+            location: "Storyboard Wall",
+            activity: "Running zero-hype brand lint",
+          },
+          {
+            x: 66,
+            y: 70,
+            location: "Espresso Corner",
             activity: "Checking thumbnail contrast",
           },
         ],
       },
       {
         id: "security",
-        activity: "Verifying public allowlist",
-        location: "Motion & Sound Booth",
+        activity: "Mastering -14 LUFS audio",
+        location: "Sound & Foley Booth",
         workflow:
           "Confirming private client directories remain excluded while studio assets pass QA.",
         x: "37%",
@@ -1018,8 +1018,8 @@ const scenes = [
             </span>
             <span class="world-chrome-title">{scene.windowTitle}</span>
             <span class="world-chrome-telemetry tabular-nums">
-              SCENE {String(index + 1).padStart(2, "0")}/04 · {scene.width}×
-              {scene.height}
+              SCENE {String(index + 1).padStart(2, "0")}/04 · CLICK FLOOR TO
+              WALK · WASD
             </span>
             <span class="world-chrome-badge tabular-nums">
               {scene.agents.length} AGENTS · {scene.stations.length} STATIONS
@@ -2310,112 +2310,32 @@ const scenes = [
       }
     };
 
-    const stepNpcTracks = () => {
-      if (document.hidden) return;
-      for (const track of npcTracks) {
-        if (track.panel.hidden) continue;
-        track.ticksInState += 1;
-        const currentWp = track.waypoints[track.wpIndex];
+    // Legacy CSS patrol replaced by real-time 60fps world-game-engine.js physics
+    void npcTracks;
+    void syncTokenMetadata;
 
-        if (track.state === "working") {
-          if (track.ticksInState < 2 || track.waypoints.length < 2) continue;
-          const nextIndex = (track.wpIndex + 1) % track.waypoints.length;
-          const nextWp = track.waypoints[nextIndex];
-          const nx = clampCoord(nextWp.x, track.bounds.minX, track.bounds.maxX);
-          const ny = clampCoord(nextWp.y, track.bounds.minY, track.bounds.maxY);
-          if (nx < track.currentX) {
-            track.token.setAttribute("data-facing", "left");
-          } else if (nx > track.currentX) {
-            track.token.setAttribute("data-facing", "right");
-          }
-          track.wpIndex = nextIndex;
-          track.currentX = nx;
-          track.state = "walk";
-          track.ticksInState = 0;
-          track.token.setAttribute("data-npc-state", "walk");
-          track.token.style.left = `${nx}%`;
-          track.token.style.top = `${ny}%`;
-          syncTokenMetadata(
-            track.token,
-            track.bubbleText,
-            nextWp.location,
-            `Moving → ${nextWp.location}`,
-          );
-        } else if (track.state === "walk") {
-          track.state = "idle";
-          track.ticksInState = 0;
-          track.token.setAttribute("data-npc-state", "idle");
-          syncTokenMetadata(
-            track.token,
-            track.bubbleText,
-            currentWp.location,
-            `At ${currentWp.location}`,
-          );
-        } else {
-          track.state = "working";
-          track.ticksInState = 0;
-          track.token.setAttribute("data-npc-state", "working");
-          syncTokenMetadata(
-            track.token,
-            track.bubbleText,
-            currentWp.location,
-            currentWp.activity,
-          );
-        }
-
-        const tokenAgentId = track.token.getAttribute("data-agent-token");
-        if (
-          activeAgentId &&
-          tokenAgentId === activeAgentId &&
-          track.token.classList.contains("is-highlighted")
-        ) {
-          panelControllers.get(track.panel)?.selectAgent(activeAgentId);
-        }
-      }
+    // Boot real-time 2D game physics, steering, obstacle collision & click-to-walk engine
+    let gameEngineBooted = false;
+    const loadGameEngine = () => {
+      if (gameEngineBooted) return;
+      gameEngineBooted = true;
+      void import("../scripts/world-game-engine.js").then(
+        ({ mountWorldGameEngine }) => {
+          mountWorldGameEngine(gallery, {
+            onAgentSelect: (agentId: string, panel: HTMLElement) => {
+              activeAgentId = agentId;
+              panelControllers.get(panel)?.selectAgent(agentId);
+            },
+          });
+        },
+      );
     };
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    let patrolTimer: number | null = null;
-
-    const startPatrol = () => {
-      if (patrolTimer !== null || motionQuery.matches || npcTracks.length === 0)
-        return;
-      patrolTimer = window.setInterval(stepNpcTracks, 2200);
-    };
-
-    const stopPatrol = () => {
-      if (patrolTimer !== null) {
-        window.clearInterval(patrolTimer);
-        patrolTimer = null;
-      }
-    };
-
-    startPatrol();
-    motionQuery.addEventListener("change", (event) => {
-      if (event.matches) {
-        stopPatrol();
-        for (const track of npcTracks) {
-          const wp = track.waypoints[track.wpIndex];
-          track.state = "idle";
-          track.token.setAttribute("data-npc-state", "idle");
-          if (wp) {
-            syncTokenMetadata(
-              track.token,
-              track.bubbleText,
-              wp.location,
-              wp.activity,
-            );
-          }
-        }
-      } else {
-        startPatrol();
-      }
-    });
 
     let atmosphereBooted = false;
     const loadAtmosphere = () => {
       if (atmosphereBooted) return;
       atmosphereBooted = true;
+      loadGameEngine();
       void import("../scripts/world-atmosphere.js").then(
         ({ mountWorldAtmosphere }) => {
           mountWorldAtmosphere(gallery);
@@ -2923,11 +2843,27 @@ const scenes = [
     color: #b7c2bc;
     font-weight: 500;
   }
+  .world-agent-token.is-physics-driven {
+    transition: transform 0.14s var(--ease-studio);
+    will-change: left, top;
+  }
+  .world-physics-fx {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 8;
+  }
+  [data-world-canvas] {
+    cursor: crosshair;
+  }
   .world-agent-avatar-wrap {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
+    transform: translateY(var(--npc-jump-y, 0px));
     animation: agent-idle-bob 3.2s ease-in-out var(--bob-delay, 0s) infinite;
   }
   .world-agent-beacon {

@@ -1364,16 +1364,28 @@ const archNodes = [
 <style>
   .charts-section-shell {
     width: 100%;
-    background: var(--band-alt);
+    background-color: var(--band-alt);
+    background-image:
+      radial-gradient(
+        circle at 86% 6%,
+        var(--accent-cyan-soft) 0%,
+        transparent 48%
+      ),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      56px 56px,
+      56px 56px;
     color: var(--ink);
-    padding: clamp(3.5rem, 6vw, 5.25rem) 0;
+    padding: clamp(3.75rem, 6.5vw, 5.5rem) 0;
     border-bottom: 1px solid var(--line);
   }
 
   .charts-section-inner {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 26px;
   }
 
   .charts-head {
@@ -1409,13 +1421,14 @@ const archNodes = [
   .charts-duo {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
+    gap: 20px;
   }
 
   .chart-panel-box,
   .arch-panel-box {
+    position: relative;
     margin: 0;
-    padding: 22px;
+    padding: 24px;
     border-radius: var(--radius-md);
     border: 1px solid var(--line-strong);
     background: var(--surface);
@@ -1423,6 +1436,17 @@ const archNodes = [
     flex-direction: column;
     gap: 16px;
     box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
+  }
+
+  .chart-panel-box:hover,
+  .arch-panel-box:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-emerald-border);
+    box-shadow: var(--shadow-card);
   }
 
   .chart-card-head {
@@ -1689,10 +1713,16 @@ const archNodes = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .chart-panel-box,
+    .arch-panel-box,
     .chart-toggle-btn,
     .arch-node,
     .arch-wire {
       transition: none;
+    }
+    .chart-panel-box:hover,
+    .arch-panel-box:hover {
+      transform: none;
     }
     .arch-wire-signal {
       animation: none;

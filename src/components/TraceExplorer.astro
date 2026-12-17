@@ -940,6 +940,12 @@ const verifiedBenchmarks = [
 <style>
   .trace-explorer {
     color: var(--ink);
+    box-shadow: var(--shadow-card);
+    transition: border-color 0.22s var(--ease-studio);
+  }
+
+  .trace-explorer:hover {
+    border-color: var(--accent-cyan-border);
   }
 
   .trace-body {
@@ -1173,9 +1179,16 @@ const verifiedBenchmarks = [
     font: 600 0.74rem var(--body);
     font-variant-numeric: tabular-nums;
     transition:
-      border-color 0.14s var(--ease-studio),
-      background-color 0.14s var(--ease-studio),
-      color 0.14s var(--ease-studio);
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio),
+      background-color 0.22s var(--ease-studio),
+      color 0.22s var(--ease-studio);
+  }
+
+  .trace-filter-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent-cyan-border);
+    color: var(--ink);
   }
 
   .trace-filter-btn small {
@@ -1260,23 +1273,24 @@ const verifiedBenchmarks = [
     gap: 12px;
     padding: 10px 12px 10px calc(12px + var(--span-depth, 0) * 14px);
     border: 0;
-    border-left: 2px solid transparent;
+    border-left: 3px solid transparent;
     background: var(--surface);
     color: var(--ink);
     text-align: left;
     cursor: pointer;
     font-variant-numeric: tabular-nums;
     transition:
-      border-color 0.14s var(--ease-studio),
-      background-color 0.14s var(--ease-studio);
+      border-color 0.22s var(--ease-studio),
+      background-color 0.22s var(--ease-studio);
   }
 
   .trace-span-row:hover {
     background: var(--card-elevated);
+    border-left-color: var(--line-strong);
   }
 
   .trace-span-row[aria-selected="true"] {
-    border-left-color: var(--green-dark);
+    border-left-color: var(--accent-emerald);
     background: var(--accent-emerald-soft);
   }
 
@@ -1444,6 +1458,17 @@ const verifiedBenchmarks = [
     color: var(--ink);
     cursor: pointer;
     font: 600 0.66rem var(--mono);
+    transition:
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio),
+      background-color 0.22s var(--ease-studio),
+      color 0.22s var(--ease-studio);
+  }
+
+  .trace-copy-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent-emerald);
+    color: var(--green-ink);
   }
 
   .trace-copy-btn[data-copied="true"] {
@@ -1577,9 +1602,16 @@ const verifiedBenchmarks = [
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .trace-explorer,
     .trace-dataset-btn,
-    .trace-span-row {
+    .trace-filter-btn,
+    .trace-span-row,
+    .trace-copy-btn {
       transition: none;
+    }
+    .trace-filter-btn:hover,
+    .trace-copy-btn:hover {
+      transform: none;
     }
   }
 </style>

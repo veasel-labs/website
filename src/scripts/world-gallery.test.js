@@ -213,7 +213,8 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
     assert.match(worldGallery, /data-facing="left"/);
     assert.match(worldGallery, /prefers-reduced-motion:\s*reduce/);
     assert.match(worldGallery, /clampCoord/);
-    assert.match(worldGallery, /stepNpcTracks/);
+    assert.match(worldGallery, /mountWorldGameEngine/);
+    assert.match(worldGallery, /creative-atelier\.webp/);
 
     // Verify all 4 scenes define bounds and all 16 NPC placements stay strictly within their room bounds
     const sceneIds = ["village", "studio", "forge", "creative"];

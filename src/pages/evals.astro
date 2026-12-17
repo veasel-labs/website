@@ -33,19 +33,55 @@ const qualityScoreboard =
   title="Evaluations and ATIF traces"
   description="Honest status of Veasel ATIF trajectory validation, Harbor smoke coverage, and Harbor Index submission prep — no invented scores."
 >
-  <section class="band-canvas evals-band">
-    <div class="doc-page evals-page wrap">
-      <p class="kicker">01 / EVALS · HONEST STATUS</p>
-      <h1>
-        Traces when we can.
-        <br />
-        <em>Scores when we earn them.</em>
-      </h1>
-      <p class="lede">
-        What evaluation infrastructure exists today, what CI proves, and what
-        remains unpublished—without fabricated scores or model runs.
-      </p>
+  <section class="band-canvas evals-hero-band">
+    <div class="wrap-wide evals-hero-grid">
+      <div class="evals-hero-copy">
+        <p class="kicker">02 / EVALS</p>
+        <h1>
+          Traces when we can.
+          <br />
+          <em>Scores when we earn them.</em>
+        </h1>
+        <p class="lede">
+          What evaluation infrastructure exists today, what CI proves, and what
+          remains unpublished—without fabricated scores or model runs.
+        </p>
+      </div>
 
+      <aside
+        class="studio-frame evals-posture-card"
+        aria-label="Evaluation posture summary"
+      >
+        <div class="studio-frame-bar">
+          <span>EVALUATION POSTURE · LIVE STATUS</span>
+          <span class="evals-posture-pill">ATIF-V1.8</span>
+        </div>
+        <dl class="evals-posture-ledger tabular-nums">
+          <div class="evals-posture-row">
+            <dt>HARBOR INDEX</dt>
+            <dd class="is-open">Not submitted</dd>
+          </div>
+          <div class="evals-posture-row">
+            <dt>ATIF SMOKE</dt>
+            <dd class="is-ok">Harbor 0.24.0 pass</dd>
+          </div>
+          <div class="evals-posture-row">
+            <dt>MATCHED PAIR</dt>
+            <dd>0/1 verified full pass</dd>
+          </div>
+          <div class="evals-posture-row">
+            <dt>EVAL CLI</dt>
+            <dd>
+              <code>veasel eval inspect|grade|score</code>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-alt evals-band">
+    <div class="doc-page evals-page wrap">
       <div class="evals-banners">
         <aside class="compatibility-banner" role="note">
           <span class="compatibility-mark" aria-hidden="true">
@@ -456,46 +492,172 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
 </SiteLayout>
 
 <style>
-  .evals-band {
+  .evals-hero-band {
+    padding: clamp(52px, 6.5vw, 88px) 0 clamp(40px, 4.5vw, 56px);
+    background-color: var(--canvas);
+    background-image:
+      radial-gradient(
+        circle at 84% 4%,
+        var(--accent-cyan-soft) 0%,
+        transparent 52%
+      ),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      48px 48px,
+      48px 48px;
+  }
+
+  .evals-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(290px, 0.8fr);
+    gap: 28px clamp(2rem, 4.5vw, 4rem);
+    align-items: end;
+  }
+
+  .evals-hero-copy h1 {
+    margin: 14px 0 18px;
+    font: 700 clamp(2.4rem, 5vw, 4.2rem) / 1 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .evals-hero-copy h1 em {
+    color: var(--green-ink);
+    font-style: normal;
+  }
+
+  .evals-hero-copy .lede {
+    margin: 0;
+  }
+
+  .evals-posture-card {
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    transition:
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
+  }
+
+  .evals-posture-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-cyan-border);
+    box-shadow: var(--shadow-card);
+  }
+
+  .evals-posture-pill {
+    color: var(--accent-cyan);
+  }
+
+  .evals-posture-ledger {
+    margin: 0;
+    padding: 6px 18px 12px;
+  }
+
+  .evals-posture-row {
+    display: grid;
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 10px;
+    align-items: baseline;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .evals-posture-row:last-child {
     border-bottom: 0;
   }
-  .evals-page {
-    width: min(1040px, calc(100% - clamp(2rem, 5vw, 4rem)));
-    margin-inline: auto;
+
+  .evals-posture-row dt {
+    color: var(--ink-subtle);
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.08em;
   }
-  .evals-page > h1 em {
+
+  .evals-posture-row dd {
+    margin: 0;
+    color: var(--ink);
+    font: 600 0.78rem var(--mono);
+    overflow-wrap: anywhere;
+  }
+
+  .evals-posture-row dd.is-ok {
     color: var(--green-ink);
   }
+
+  .evals-posture-row dd.is-open {
+    color: var(--accent-amber);
+  }
+
+  .evals-band {
+    border-bottom: 0;
+    padding: clamp(32px, 4vw, 52px) 0 clamp(48px, 6vw, 72px);
+  }
+
+  .evals-page {
+    width: min(1080px, calc(100% - clamp(2rem, 5vw, 4rem)));
+    margin-inline: auto;
+    padding-top: 0;
+  }
+
+  .evals-page :global(.doc-panel) {
+    border-color: var(--line-strong);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.22s var(--ease-studio),
+      box-shadow 0.22s var(--ease-studio);
+  }
+
+  .evals-page :global(.doc-panel:hover) {
+    border-color: var(--accent-emerald-border);
+    box-shadow: var(--shadow-card);
+  }
+
   .evals-banners {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    margin: 20px 0 8px;
+    margin: 0 0 20px;
   }
+
   .evals-banners .compatibility-banner {
     margin: 0;
+    transition:
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio);
   }
+
+  .evals-banners .compatibility-banner:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-emerald-border);
+  }
+
   .evals-pre {
     margin: 16px 0 0;
     padding: 16px 18px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-sm);
-    background: #0c1014;
-    color: #edf1ee;
+    background: var(--surface-soft);
+    color: var(--ink);
     overflow-x: auto;
     font: 500 0.8rem/1.65 var(--mono);
   }
+
   .evals-checklist {
     list-style: none;
     padding: 0;
   }
+
   .evals-checklist li {
     position: relative;
     padding-left: calc(3.6rem + 12px);
   }
+
   .evals-checklist code {
     overflow-wrap: anywhere;
   }
+
   .evals-check {
     position: absolute;
     top: 2px;
@@ -510,31 +672,62 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
     text-transform: uppercase;
     text-align: center;
   }
+
   .evals-check.done {
     border-color: var(--accent-emerald-border);
     background: var(--accent-emerald-soft);
     color: var(--green-ink);
   }
+
   .evals-check.open {
-    border-color: var(--line-strong);
-    background: var(--band-alt);
-    color: var(--ink-subtle);
+    border-color: var(--accent-amber-border);
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
   }
+
   .evals-pair-table .provider-table-row {
     grid-template-columns: minmax(140px, 1.15fr) minmax(0, 1fr) minmax(0, 1fr);
+    transition: background-color 0.22s var(--ease-studio);
   }
+
+  .evals-pair-table .provider-table-row:not(.provider-table-head):hover {
+    background: var(--card-elevated);
+  }
+
   .evals-table-note {
     margin-top: 16px;
   }
+
+  @media (max-width: 960px) {
+    .evals-hero-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 820px) {
     .evals-banners {
       grid-template-columns: 1fr;
     }
   }
+
   @media (max-width: 720px) {
     .evals-pair-table .provider-table-row {
       grid-template-columns: 1fr;
       gap: 4px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .evals-posture-card,
+    .evals-page :global(.doc-panel),
+    .evals-banners .compatibility-banner,
+    .evals-pair-table .provider-table-row {
+      transition: none;
+    }
+
+    .evals-posture-card:hover,
+    .evals-banners .compatibility-banner:hover {
+      transform: none;
     }
   }
 </style>

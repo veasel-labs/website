@@ -81,51 +81,53 @@ const capabilities = [
   title="Veasel — The unified agentic work environment"
   description="One local-first V core runtime. Native Vulpi desktop (4.4 MB), SolidJS + OpenTUI terminal, Universal Projects, Creative & Social Studios, Durable People, and ATIF-v1.8 evals."
 >
-  <!-- Chapter 1: Hero Split + Interactive 3D Workbench Stage -->
-  <div class="hero-flagship" data-hero-stage>
+  <!-- Chapter 1: Full-Viewport 100svh Interactive Three.js 3D Foundry Hero -->
+  <div class="hero-flagship hero-3d-theatre" data-hero-stage>
     <canvas
       class="studio-hero-canvas"
       data-studio-hero-canvas
       aria-hidden="true"
     ></canvas>
     <div class="hero-grid-fallback" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-    <section class="hero-split wrap-wide" aria-labelledby="hero-title">
-      <div class="hero-left">
-        <p class="kicker">{release} · V 0.5.3 · LOCAL AGENT WORKBENCH</p>
+    <div class="hero-hud-top wrap-wide">
+      <div class="hero-hud-tag">
+        <span class="hero-live-dot" aria-hidden="true"></span>
+        <span>{release} · V 0.5.3 · NATIVE AGENTIC ENGINE</span>
+      </div>
+      <div class="hero-hud-tag hero-hud-telemetry tabular-nums">
+        <span data-hud-fps>WEBGL2 · 60 FPS</span>
+        <span aria-hidden="true">·</span>
+        <span>DRAG TO ORBIT · CLICK SATELLITES</span>
+      </div>
+    </div>
 
-        <h1 id="hero-title" class="hero-headline">
-          <span class="hero-eyebrow-line">The new standard</span>
-          Local control.
+    <section class="hero-3d-overlay wrap-wide" aria-labelledby="hero-title">
+      <div class="hero-editorial">
+        <h1 id="hero-title" class="hero-display">
+          Build. Create.
           <br />
-          <span class="hero-accent">Native speed.</span>
+          <span class="hero-accent">Command.</span>
         </h1>
 
-        <p class="hero-lead">
-          One compiled V core uniting a <strong>4.4 MB</strong> native{" "}
-          <strong>Vulpi</strong> Desktop, <strong>2.94 ms</strong> CLI, and{" "}
-          <strong>SolidJS + OpenTUI</strong> terminal client across{" "}
-          <strong>Universal Projects</strong>,{" "}
-          <strong>Creative &amp; Social Studios</strong>,{" "}
-          <strong>Durable People</strong>, fail-closed OS sandboxes, and{" "}
-          <code>veasel eval</code> (<code>ATIF-v1.8</code>). Every edit, shell
-          command, MCP call, and social draft waits for human review.
+        <p class="hero-lead-cinematic">
+          One <strong>4.4 MB</strong> native V runtime uniting code, HD-2D agent
+          worlds, and creative studios—under fail-closed OS sandboxes and human
+          review.
         </p>
 
         <div class="hero-actions">
           <a
-            class="button button-primary"
+            class="button button-primary hero-cta-magnetic"
             href={basePath + "/downloads/#desktop-installers"}
             data-os-cta
           >
             <span data-os-cta-label>Get Veasel Desktop</span>{" "}
             <span aria-hidden="true">↓</span>
           </a>
-          <a
-            class="button button-secondary"
-            href={basePath + "/downloads/#terminal-downloads"}
-          >
-            Get Veasel Terminal <span aria-hidden="true">↓</span>
+          <a class="button button-secondary" href="#world">
+            Enter Veasel World <span aria-hidden="true">→</span>
           </a>
           <a
             class="hero-github-link"
@@ -134,196 +136,276 @@ const capabilities = [
             GitHub <span aria-hidden="true">↗</span>
           </a>
         </div>
-
-        <InstallTabs
-          basePath={basePath}
-          release={release}
-          immutableRelease={immutableRelease}
-          linuxArchiveUrl={linuxArchiveUrl}
-          windowsArchiveUrl={windowsArchiveUrl}
-        />
-
-        <div
-          class="hero-proof-strip tabular-nums"
-          aria-label="Verified runtime and eval facts"
-        >
-          <a href={`${basePath}/benchmarks/`} class="proof-cell">
-            <strong>2.9 ms</strong>
-            <span>CLI --version p50</span>
-          </a>
-          <a href={`${basePath}/benchmarks/`} class="proof-cell">
-            <strong>14.2 MiB</strong>
-            <span>Peak launch RSS</span>
-          </a>
-          <a href={`${basePath}/docs/providers/`} class="proof-cell">
-            <strong>5 CLIs</strong>
-            <span>Live status check</span>
-          </a>
-          <a href={`${basePath}/evals/`} class="proof-cell">
-            <strong>ATIF-v1.8</strong>
-            <span>Native veasel eval</span>
-          </a>
-        </div>
-
-        <p class="hero-meta">
-          <span class="hero-meta-dot" aria-hidden="true"></span>
-          {immutableRelease
-            ? `Verified immutable prerelease · ${release}`
-            : "Release downloads paused pending an immutable build"}{" "}
-          · MIT Open Source · Built in V
-        </p>
       </div>
 
-      <div class="hero-right">
+      <div class="hero-3d-dock" aria-label="Interactive 3D engine pillars">
         <div
-          class="vulpi-workbench-3d"
-          data-workbench-stage
-          aria-label="Interactive Vulpi desktop workbench preview showing split V diff, Focus Composer, and Obsidian TUI"
+          class="hero-pillar-controls"
+          role="group"
+          aria-label="Focus 3D pillar"
         >
-          <div class="vulpi-glare" aria-hidden="true"></div>
-          <div class="vulpi-window">
-            <div class="studio-frame-bar vulpi-topbar">
-              <div class="vulpi-topbar-left">
-                <span class="vulpi-led" aria-hidden="true"></span>
-                <span class="vulpi-cmd-title">
-                  veasel-desktop · veasel-core
-                </span>
-                <kbd>Ctrl+P</kbd>
-              </div>
-              <div class="vulpi-topbar-tags">
-                <span class="vulpi-tag-amber">ASK POLICY</span>
-                <span class="vulpi-tag-emerald">vls · 0 errors</span>
-              </div>
-            </div>
+          <button
+            type="button"
+            class="hero-pillar-btn"
+            data-pillar-select="core"
+            aria-pressed="false"
+          >
+            <b>01</b> Runtime
+          </button>
+          <button
+            type="button"
+            class="hero-pillar-btn"
+            data-pillar-select="world"
+            aria-pressed="false"
+          >
+            <b>02</b> World &amp; People
+          </button>
+          <button
+            type="button"
+            class="hero-pillar-btn"
+            data-pillar-select="creative"
+            aria-pressed="false"
+          >
+            <b>03</b> Creative Studio
+          </button>
+          <button
+            type="button"
+            class="hero-pillar-btn"
+            data-pillar-select="security"
+            aria-pressed="false"
+          >
+            <b>04</b> Containment
+          </button>
+        </div>
 
-            <div class="vulpi-roster-strip" aria-label="Live hero agent roster">
-              <div class="vulpi-roster-chip">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-architect.webp`}
-                    alt="Architect agent portrait"
-                    width="24"
-                    height="24"
-                    decoding="async"
-                  />
-                  <span class="vulpi-roster-dot" aria-hidden="true"></span>
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Architect</span>
-                  <span class="vulpi-roster-state">spec ok</span>
-                </span>
-              </div>
-              <div class="vulpi-roster-chip is-active">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-implementer.webp`}
-                    alt="Implementer agent portrait"
-                    width="24"
-                    height="24"
-                    decoding="async"
-                  />
-                  <span
-                    class="vulpi-roster-dot is-waiting"
-                    aria-hidden="true"
-                  ></span>
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Implementer</span>
-                  <span class="vulpi-roster-state">diff +4 -1</span>
-                </span>
-              </div>
-              <div class="vulpi-roster-chip">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-reviewer.webp`}
-                    alt="Reviewer agent portrait"
-                    width="24"
-                    height="24"
-                    decoding="async"
-                  />
-                  <span
-                    class="vulpi-roster-dot is-waiting"
-                    aria-hidden="true"
-                  ></span>
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Reviewer</span>
-                  <span class="vulpi-roster-state">ask gate</span>
-                </span>
-              </div>
-              <div class="vulpi-roster-chip">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-security.webp`}
-                    alt="Security agent portrait"
-                    width="24"
-                    height="24"
-                    decoding="async"
-                  />
-                  <span class="vulpi-roster-dot" aria-hidden="true"></span>
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Security</span>
-                  <span class="vulpi-roster-state">sandbox</span>
-                </span>
-              </div>
-            </div>
+        <div class="hero-pillar-readout" aria-live="polite">
+          <div class="hero-pillar-readout-head">
+            <strong data-hud-pillar-name>01 · V-Native Runtime</strong>
+            <span class="tabular-nums" data-hud-pillar-metric>
+              2.94 ms CLI · 4.4 MB Vulpi
+            </span>
+          </div>
+          <p data-hud-pillar-detail>
+            One compiled V 0.5.3 core drives Desktop, OpenTUI, SQLite WAL, and
+            resumable SSE.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
 
-            <div
-              class="vulpi-mode-tabs"
-              role="tablist"
-              aria-label="Hero workbench inspection views"
-            >
-              <button
-                type="button"
-                role="tab"
-                id="hero-wb-tab-diff"
-                class="vulpi-mode-tab"
-                aria-selected="true"
-                aria-controls="hero-wb-panel-diff"
-                tabindex={0}
-                data-wb-tab="diff"
-              >
-                Diff Gate
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="hero-wb-tab-focus"
-                class="vulpi-mode-tab"
-                aria-selected="false"
-                aria-controls="hero-wb-panel-focus"
-                tabindex={-1}
-                data-wb-tab="focus"
-              >
-                Focus Composer
-              </button>
-              <button
-                type="button"
-                role="tab"
-                id="hero-wb-tab-tui"
-                class="vulpi-mode-tab"
-                aria-selected="false"
-                aria-controls="hero-wb-panel-tui"
-                tabindex={-1}
-                data-wb-tab="tui"
-              >
-                Terminal TUI
-              </button>
-              <span class="vulpi-mode-hint">sandbox_policy.v · +4 -1</span>
-            </div>
+  <!-- Chapter 1B: Command Deck, Verified Telemetry & Live Approval Gate -->
+  <section
+    class="command-deck-band"
+    aria-label="Install and interactive workbench preview"
+  >
+    <div class="wrap-wide">
+      <div
+        class="hero-proof-strip tabular-nums"
+        aria-label="Verified runtime and eval facts"
+      >
+        <a href={`${basePath}/benchmarks/`} class="proof-cell">
+          <strong>2.9 ms</strong>
+          <span>CLI --version p50</span>
+        </a>
+        <a href={`${basePath}/benchmarks/`} class="proof-cell">
+          <strong>14.2 MiB</strong>
+          <span>Peak launch RSS</span>
+        </a>
+        <a href={`${basePath}/docs/providers/`} class="proof-cell">
+          <strong>5 CLIs</strong>
+          <span>Live status check</span>
+        </a>
+        <a href={`${basePath}/evals/`} class="proof-cell">
+          <strong>ATIF-v1.8</strong>
+          <span>Native veasel eval</span>
+        </a>
+      </div>
 
-            <!-- Panel 1: Live Diff & Interactive Approval Gate Preview -->
-            <div
-              id="hero-wb-panel-diff"
-              role="tabpanel"
-              aria-labelledby="hero-wb-tab-diff"
-              class="vulpi-mode-panel"
-              data-wb-panel="diff"
-            >
-              <div class="vulpi-split-panes">
-                <div class="vulpi-code-pane">
-                  <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
+      <div class="hero-split command-deck-grid">
+        <div class="hero-left">
+          <p class="kicker">INSTALL · INSPECT · APPROVE</p>
+          <h2 class="command-deck-title">
+            Every edit, shell call, and social draft waits at your gate.
+          </h2>
+          <p class="hero-lead">
+            Install the native <strong>Vulpi</strong> Desktop or{" "}
+            <strong>SolidJS + OpenTUI</strong> terminal client in seconds, then
+            test the live <strong>Diff Gate</strong>,{" "}
+            <strong>Focus Composer</strong>, and <strong>Obsidian TUI</strong>{" "}
+            on the right.
+          </p>
+
+          <InstallTabs
+            basePath={basePath}
+            release={release}
+            immutableRelease={immutableRelease}
+            linuxArchiveUrl={linuxArchiveUrl}
+            windowsArchiveUrl={windowsArchiveUrl}
+          />
+
+          <p class="hero-meta">
+            <span class="hero-meta-dot" aria-hidden="true"></span>
+            {immutableRelease
+              ? `Verified immutable prerelease · ${release}`
+              : "Release downloads paused pending an immutable build"}{" "}
+            · MIT Open Source · Built in V
+          </p>
+        </div>
+
+        <div class="hero-right">
+          <div
+            class="vulpi-workbench-3d"
+            data-workbench-stage
+            aria-label="Interactive Vulpi desktop workbench preview showing split V diff, Focus Composer, and Obsidian TUI"
+          >
+            <div class="vulpi-glare" aria-hidden="true"></div>
+            <div class="vulpi-window">
+              <div class="studio-frame-bar vulpi-topbar">
+                <div class="vulpi-topbar-left">
+                  <span class="vulpi-led" aria-hidden="true"></span>
+                  <span class="vulpi-cmd-title">
+                    veasel-desktop · veasel-core
+                  </span>
+                  <kbd>Ctrl+P</kbd>
+                </div>
+                <div class="vulpi-topbar-tags">
+                  <span class="vulpi-tag-amber">ASK POLICY</span>
+                  <span class="vulpi-tag-emerald">vls · 0 errors</span>
+                </div>
+              </div>
+
+              <div
+                class="vulpi-roster-strip"
+                aria-label="Live hero agent roster"
+              >
+                <div class="vulpi-roster-chip">
+                  <span class="vulpi-roster-avatar">
+                    <img
+                      src={`${basePath}/world-art/portrait-architect.webp`}
+                      alt="Architect agent portrait"
+                      width="24"
+                      height="24"
+                      decoding="async"
+                    />
+                    <span class="vulpi-roster-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="vulpi-roster-meta">
+                    <span class="vulpi-roster-name">Architect</span>
+                    <span class="vulpi-roster-state">spec ok</span>
+                  </span>
+                </div>
+                <div class="vulpi-roster-chip is-active">
+                  <span class="vulpi-roster-avatar">
+                    <img
+                      src={`${basePath}/world-art/portrait-implementer.webp`}
+                      alt="Implementer agent portrait"
+                      width="24"
+                      height="24"
+                      decoding="async"
+                    />
+                    <span
+                      class="vulpi-roster-dot is-waiting"
+                      aria-hidden="true"
+                    ></span>
+                  </span>
+                  <span class="vulpi-roster-meta">
+                    <span class="vulpi-roster-name">Implementer</span>
+                    <span class="vulpi-roster-state">diff +4 -1</span>
+                  </span>
+                </div>
+                <div class="vulpi-roster-chip">
+                  <span class="vulpi-roster-avatar">
+                    <img
+                      src={`${basePath}/world-art/portrait-reviewer.webp`}
+                      alt="Reviewer agent portrait"
+                      width="24"
+                      height="24"
+                      decoding="async"
+                    />
+                    <span
+                      class="vulpi-roster-dot is-waiting"
+                      aria-hidden="true"
+                    ></span>
+                  </span>
+                  <span class="vulpi-roster-meta">
+                    <span class="vulpi-roster-name">Reviewer</span>
+                    <span class="vulpi-roster-state">ask gate</span>
+                  </span>
+                </div>
+                <div class="vulpi-roster-chip">
+                  <span class="vulpi-roster-avatar">
+                    <img
+                      src={`${basePath}/world-art/portrait-security.webp`}
+                      alt="Security agent portrait"
+                      width="24"
+                      height="24"
+                      decoding="async"
+                    />
+                    <span class="vulpi-roster-dot" aria-hidden="true"></span>
+                  </span>
+                  <span class="vulpi-roster-meta">
+                    <span class="vulpi-roster-name">Security</span>
+                    <span class="vulpi-roster-state">sandbox</span>
+                  </span>
+                </div>
+              </div>
+
+              <div
+                class="vulpi-mode-tabs"
+                role="tablist"
+                aria-label="Hero workbench inspection views"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  id="hero-wb-tab-diff"
+                  class="vulpi-mode-tab"
+                  aria-selected="true"
+                  aria-controls="hero-wb-panel-diff"
+                  tabindex={0}
+                  data-wb-tab="diff"
+                >
+                  Diff Gate
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="hero-wb-tab-focus"
+                  class="vulpi-mode-tab"
+                  aria-selected="false"
+                  aria-controls="hero-wb-panel-focus"
+                  tabindex={-1}
+                  data-wb-tab="focus"
+                >
+                  Focus Composer
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  id="hero-wb-tab-tui"
+                  class="vulpi-mode-tab"
+                  aria-selected="false"
+                  aria-controls="hero-wb-panel-tui"
+                  tabindex={-1}
+                  data-wb-tab="tui"
+                >
+                  Terminal TUI
+                </button>
+                <span class="vulpi-mode-hint">sandbox_policy.v · +4 -1</span>
+              </div>
+
+              <!-- Panel 1: Live Diff & Interactive Approval Gate Preview -->
+              <div
+                id="hero-wb-panel-diff"
+                role="tabpanel"
+                aria-labelledby="hero-wb-tab-diff"
+                class="vulpi-mode-panel"
+                data-wb-panel="diff"
+              >
+                <div class="vulpi-split-panes">
+                  <div class="vulpi-code-pane">
+                    <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
 <span class="ln">42</span>   <span class="cm">// Fail-closed default on 3 OSes</span>
 <span class="ln">43</span> <span class="d-del">- if mode == '' &#123; return .auto &#125;</span>
 <span class="ln">44</span> <span class="d-add">+ if mode == '' &#123; return .require &#125;</span>
@@ -334,140 +416,141 @@ const capabilities = [
 <span class="ln">49</span>     <span class="kw">else</span>      &#123; <span class="kw">error</span>(<span class="str">'invalid mode'</span>) &#125;
 <span class="ln">50</span>   &#125;
 <span class="ln">51</span> &#125;</code></pre>
-                </div>
+                  </div>
 
-                <div class="vulpi-agent-pane">
-                  <div class="vulpi-agent-head">
-                    <span>AGENT STREAM</span>
-                    <b>Claude Code</b>
-                  </div>
-                  <div class="vulpi-stream-card">
-                    <strong>Fail-closed MCP stdio containment</strong>
-                    Parallel repo map and policy check finished. Patch queued
-                    for review.
-                  </div>
-                  <div class="vulpi-tool-chip">
-                    <span>read · search · /map</span>
-                    <b>done</b>
-                  </div>
-                  <div
-                    class="vulpi-gate-box"
-                    data-gate-box
-                    data-gate-state="waiting"
-                    aria-live="polite"
-                  >
-                    <small data-gate-status>PREVIEW · ASK GATE WAITING</small>
-                    <p data-gate-prompt>
-                      Apply 1 patch to <code>sandbox_policy.v</code> in isolated
-                      CoW worktree?
-                    </p>
-                    <div class="vulpi-gate-btns">
-                      <button
-                        type="button"
-                        class="vulpi-btn-ok"
-                        data-gate-action="approve"
-                      >
-                        Approve [a]
-                      </button>
-                      <button
-                        type="button"
-                        class="vulpi-btn-no"
-                        data-gate-action="reject"
-                      >
-                        Reject [x]
-                      </button>
-                      <button
-                        type="button"
-                        class="vulpi-btn-reset"
-                        data-gate-action="reset"
-                        hidden
-                      >
-                        Reset
-                      </button>
+                  <div class="vulpi-agent-pane">
+                    <div class="vulpi-agent-head">
+                      <span>AGENT STREAM</span>
+                      <b>Claude Code</b>
+                    </div>
+                    <div class="vulpi-stream-card">
+                      <strong>Fail-closed MCP stdio containment</strong>
+                      Parallel repo map and policy check finished. Patch queued
+                      for review.
+                    </div>
+                    <div class="vulpi-tool-chip">
+                      <span>read · search · /map</span>
+                      <b>done</b>
+                    </div>
+                    <div
+                      class="vulpi-gate-box"
+                      data-gate-box
+                      data-gate-state="waiting"
+                      aria-live="polite"
+                    >
+                      <small data-gate-status>PREVIEW · ASK GATE WAITING</small>
+                      <p data-gate-prompt>
+                        Apply 1 patch to <code>sandbox_policy.v</code> in
+                        isolated CoW worktree?
+                      </p>
+                      <div class="vulpi-gate-btns">
+                        <button
+                          type="button"
+                          class="vulpi-btn-ok"
+                          data-gate-action="approve"
+                        >
+                          Approve [a]
+                        </button>
+                        <button
+                          type="button"
+                          class="vulpi-btn-no"
+                          data-gate-action="reject"
+                        >
+                          Reject [x]
+                        </button>
+                        <button
+                          type="button"
+                          class="vulpi-btn-reset"
+                          data-gate-action="reset"
+                          hidden
+                        >
+                          Reset
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <!-- Panel 2: Focus Composer (Daylight authentic capture) -->
-            <div
-              id="hero-wb-panel-focus"
-              role="tabpanel"
-              aria-labelledby="hero-wb-tab-focus"
-              class="vulpi-mode-panel"
-              data-wb-panel="focus"
-              hidden
-            >
-              <button
-                type="button"
-                class="vulpi-shot-trigger"
-                data-lightbox-src={focusDaylightShot.src}
-                data-lightbox-alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
-                data-lightbox-title="Focus · Daylight Composer"
-                data-lightbox-caption="Authentic Vulpi Desktop Focus view in Drafting Vellum light theme."
-                data-lightbox-group="hero-workbench"
-                aria-label="Expand Focus Composer screenshot"
+              <!-- Panel 2: Focus Composer (Daylight authentic capture) -->
+              <div
+                id="hero-wb-panel-focus"
+                role="tabpanel"
+                aria-labelledby="hero-wb-tab-focus"
+                class="vulpi-mode-panel"
+                data-wb-panel="focus"
+                hidden
               >
-                <img
-                  src={focusDaylightShot.src}
-                  alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
-                  width={focusDaylightShot.width}
-                  height={focusDaylightShot.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="vulpi-shot-caption">
-                  Focus Composer · Daylight theme · Expand ↗
-                </span>
-              </button>
-            </div>
+                <button
+                  type="button"
+                  class="vulpi-shot-trigger"
+                  data-lightbox-src={focusDaylightShot.src}
+                  data-lightbox-alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
+                  data-lightbox-title="Focus · Daylight Composer"
+                  data-lightbox-caption="Authentic Vulpi Desktop Focus view in Drafting Vellum light theme."
+                  data-lightbox-group="hero-workbench"
+                  aria-label="Expand Focus Composer screenshot"
+                >
+                  <img
+                    src={focusDaylightShot.src}
+                    alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
+                    width={focusDaylightShot.width}
+                    height={focusDaylightShot.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="vulpi-shot-caption">
+                    Focus Composer · Daylight theme · Expand ↗
+                  </span>
+                </button>
+              </div>
 
-            <!-- Panel 3: Obsidian Terminal TUI -->
-            <div
-              id="hero-wb-panel-tui"
-              role="tabpanel"
-              aria-labelledby="hero-wb-tab-tui"
-              class="vulpi-mode-panel"
-              data-wb-panel="tui"
-              hidden
-            >
-              <button
-                type="button"
-                class="vulpi-shot-trigger"
-                data-lightbox-src={tuiShot.src}
-                data-lightbox-alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
-                data-lightbox-title="Obsidian TUI · SolidJS + OpenTUI"
-                data-lightbox-caption="Keyboard-first SolidJS + OpenTUI terminal client sharing the same local V daemon."
-                data-lightbox-group="hero-workbench"
-                aria-label="Expand Terminal TUI screenshot"
+              <!-- Panel 3: Obsidian Terminal TUI -->
+              <div
+                id="hero-wb-panel-tui"
+                role="tabpanel"
+                aria-labelledby="hero-wb-tab-tui"
+                class="vulpi-mode-panel"
+                data-wb-panel="tui"
+                hidden
               >
-                <img
-                  src={tuiShot.src}
-                  alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
-                  width={tuiShot.width}
-                  height={tuiShot.height}
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span class="vulpi-shot-caption">
-                  Obsidian TUI · SolidJS + OpenTUI · Expand ↗
-                </span>
-              </button>
-            </div>
+                <button
+                  type="button"
+                  class="vulpi-shot-trigger"
+                  data-lightbox-src={tuiShot.src}
+                  data-lightbox-alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
+                  data-lightbox-title="Obsidian TUI · SolidJS + OpenTUI"
+                  data-lightbox-caption="Keyboard-first SolidJS + OpenTUI terminal client sharing the same local V daemon."
+                  data-lightbox-group="hero-workbench"
+                  aria-label="Expand Terminal TUI screenshot"
+                >
+                  <img
+                    src={tuiShot.src}
+                    alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
+                    width={tuiShot.width}
+                    height={tuiShot.height}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="vulpi-shot-caption">
+                    Obsidian TUI · SolidJS + OpenTUI · Expand ↗
+                  </span>
+                </button>
+              </div>
 
-            <div class="vulpi-statusbar tabular-nums">
-              <span>
-                <b aria-hidden="true">■</b> loopback · 95.9 µs IPC
-              </span>
-              <span>4.4 MB Vulpi</span>
-              <span>2.94 ms CLI</span>
+              <div class="vulpi-statusbar tabular-nums">
+                <span>
+                  <b aria-hidden="true">■</b> loopback · 95.9 µs IPC
+                </span>
+                <span>4.4 MB Vulpi</span>
+                <span>2.94 ms CLI</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
-  </div>
+    </div>
+  </section>
 
   <!-- Chapter 2: Measured Impact Ledger -->
   <BigNumbersStrip basePath={basePath} />
@@ -939,9 +1022,12 @@ const capabilities = [
                 window.requestIdleCallback(cb, { timeout: 600 })
             : (cb: () => void) => window.setTimeout(cb, 60);
         schedule(() => {
-          import("../scripts/studio-stage.js").then(({ initStudioStage }) => {
-            initStudioStage(heroStage);
-          });
+          import("../scripts/studio-stage.js").then(
+            ({ initStudioStage, initKineticReveals }) => {
+              initStudioStage(heroStage);
+              initKineticReveals();
+            },
+          );
         });
       };
 
@@ -964,7 +1050,7 @@ const capabilities = [
 </SiteLayout>
 
 <style>
-  /* ── Chapter 1: Hero & Interactive 3D Workbench Stage ─────────────── */
+  /* ── Chapter 1: Full-Viewport 100svh Three.js 3D Foundry Hero ─────── */
 
   .hero-flagship {
     position: relative;
@@ -973,13 +1059,241 @@ const capabilities = [
     border-bottom: 1px solid var(--line);
   }
 
+  .hero-3d-theatre {
+    min-height: clamp(660px, calc(100svh - 62px), 940px);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
   .studio-hero-canvas {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    pointer-events: none;
+    pointer-events: auto;
+    cursor: grab;
     z-index: 0;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background:
+      radial-gradient(
+        ellipse 62% 74% at 22% 52%,
+        color-mix(in srgb, var(--paper) 82%, transparent) 0%,
+        color-mix(in srgb, var(--paper) 34%, transparent) 58%,
+        transparent 100%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--paper) 55%, transparent) 0%,
+        transparent 18%,
+        transparent 76%,
+        color-mix(in srgb, var(--paper) 88%, transparent) 100%
+      );
+  }
+
+  .hero-hud-top {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.25rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-hud-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 0.72rem/1 var(--mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .hero-live-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .hero-3d-overlay {
+    position: relative;
+    z-index: 2;
+    pointer-events: none;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding-top: clamp(2.2rem, 6vh, 4.8rem);
+    padding-bottom: clamp(1.5rem, 3.2vh, 2.5rem);
+    gap: 2rem;
+  }
+
+  .hero-editorial {
+    max-width: 560px;
+    pointer-events: none;
+  }
+
+  .hero-editorial .hero-actions {
+    pointer-events: auto;
+  }
+
+  .hero-display {
+    margin: 0;
+    font-family: var(--display);
+    font-size: clamp(3.3rem, 7.1vw, 6.2rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+
+  .hero-lead-cinematic {
+    margin: 1.35rem 0 0;
+    max-width: 44ch;
+    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
+    line-height: 1.5;
+    color: var(--muted);
+  }
+
+  .hero-lead-cinematic strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .hero-3d-dock {
+    pointer-events: auto;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+    gap: 1.25rem 2rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
+  }
+
+  .hero-pillar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .hero-pillar-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface) 78%, transparent);
+    backdrop-filter: blur(8px);
+    color: var(--muted);
+    font: 600 0.76rem/1 var(--mono);
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition:
+      border-color 140ms ease,
+      color 140ms ease,
+      background-color 140ms ease,
+      transform 140ms ease;
+  }
+
+  .hero-pillar-btn b {
+    color: var(--gold);
+  }
+
+  .hero-pillar-btn:hover,
+  .hero-pillar-btn.is-active {
+    border-color: var(--gold);
+    color: var(--ink);
+    background: color-mix(in srgb, var(--gold) 14%, var(--surface));
+    transform: translateY(-1px);
+  }
+
+  .hero-pillar-readout {
+    min-width: 0;
+    justify-self: end;
+    max-width: 520px;
+    text-align: right;
+  }
+
+  .hero-pillar-readout-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .hero-pillar-readout-head strong {
+    font: 700 0.82rem/1.2 var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  .hero-pillar-readout-head span {
+    font: 600 0.78rem/1.2 var(--mono);
+    color: var(--ink);
+  }
+
+  .hero-pillar-readout p {
+    margin: 4px 0 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  .command-deck-band {
+    background: var(--paper-2, var(--paper));
+    border-bottom: 1px solid var(--line);
+    padding-top: clamp(2rem, 3.6vw, 3rem);
+    padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
+  }
+
+  .command-deck-band .hero-proof-strip {
+    margin-top: 0;
+    margin-bottom: clamp(2rem, 3.5vw, 3rem);
+  }
+
+  .command-deck-grid {
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+
+  .command-deck-title {
+    margin: 10px 0 0;
+    font-family: var(--display);
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    line-height: 1.08;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  @media (max-width: 980px) {
+    .hero-3d-theatre {
+      min-height: 760px;
+    }
+    .hero-3d-dock {
+      grid-template-columns: 1fr;
+    }
+    .hero-pillar-readout {
+      justify-self: start;
+      text-align: left;
+    }
+    .hero-pillar-readout-head {
+      justify-content: flex-start;
+    }
   }
 
   .hero-grid-fallback {

@@ -366,14 +366,16 @@ const tabs = [
     flex-direction: column;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
-    background: var(--band-alt);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
     overflow: hidden;
   }
 
   .stage-rail-title {
     margin: 0;
-    padding: 10px 14px;
+    padding: 11px 14px;
     border-bottom: 1px solid var(--line);
+    background: var(--band-alt);
     color: var(--ink-subtle);
     font: 600 0.62rem var(--mono);
     letter-spacing: 0.12em;
@@ -403,8 +405,10 @@ const tabs = [
     text-align: left;
     font: 600 0.78rem var(--body);
     transition:
-      background-color 0.14s var(--ease-studio),
-      color 0.14s var(--ease-studio);
+      background-color 0.2s var(--ease-studio),
+      color 0.2s var(--ease-studio),
+      padding-left 0.2s var(--ease-studio),
+      box-shadow 0.2s var(--ease-studio);
   }
 
   .stage-tab:last-child {
@@ -414,16 +418,14 @@ const tabs = [
   .stage-tab:hover {
     background: var(--surface-soft);
     color: var(--ink);
+    padding-left: 17px;
   }
 
   .stage-tab[aria-selected="true"] {
-    background: var(--surface);
+    background: var(--card-elevated);
     color: var(--ink);
-    box-shadow: inset 3px 0 0 var(--accent-amber);
-  }
-
-  :global(:root[data-theme="dark"]) .stage-tab[aria-selected="true"] {
-    background: var(--surface-elevated);
+    padding-left: 17px;
+    box-shadow: inset 3px 0 0 var(--accent-emerald);
   }
 
   .stage-tab:focus-visible {
@@ -470,34 +472,35 @@ const tabs = [
     overflow: hidden;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
-    background: #0c1014;
+    background: var(--surface);
     box-shadow: var(--shadow-stage);
+    transition: border-color 0.22s var(--ease-studio);
   }
 
-  :global(:root[data-theme="dark"]) .stage-window {
-    border-color: var(--hearth-hairline-strong);
+  .stage-window:hover {
+    border-color: var(--accent-emerald-border);
   }
 
   .stage-chrome {
     display: flex;
     align-items: center;
     gap: 10px;
-    min-height: 40px;
-    padding: 0 14px;
-    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
-    background: #11161c;
+    min-height: 42px;
+    padding: 0 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--band-alt);
   }
 
   .stage-chrome-led {
     width: 7px;
     height: 7px;
     border-radius: 1px;
-    background: #3ef0a8;
+    background: var(--accent-emerald);
     flex: 0 0 auto;
   }
 
   .stage-window-title {
-    color: #edf1ee;
+    color: var(--ink);
     font: 500 0.72rem var(--mono);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -508,22 +511,22 @@ const tabs = [
     margin-left: auto;
     padding: 2px 8px;
     border-radius: 3px;
-    border: 1px solid rgba(62, 240, 168, 0.32);
-    background: rgba(62, 240, 168, 0.12);
-    color: #7ee8b7;
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
     font: 600 0.56rem var(--mono);
     letter-spacing: 0.08em;
     white-space: nowrap;
   }
 
   .stage-dpi-tag.is-amber {
-    border-color: rgba(229, 154, 60, 0.38);
-    background: rgba(229, 154, 60, 0.14);
-    color: #f0b454;
+    border-color: var(--accent-amber-border);
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
   }
 
   .stage-panels {
-    background: #090c10;
+    background: var(--surface-inset);
   }
 
   .stage-panel[hidden] {
@@ -531,15 +534,17 @@ const tabs = [
   }
 
   .stage-panel:not([hidden]) {
-    animation: stageFade 0.18s var(--ease-studio);
+    animation: stageFade 0.22s var(--ease-studio);
   }
 
   @keyframes stageFade {
     from {
-      opacity: 0.5;
+      opacity: 0.45;
+      transform: translateY(2px);
     }
     to {
       opacity: 1;
+      transform: translateY(0);
     }
   }
 
@@ -549,9 +554,10 @@ const tabs = [
     width: 100%;
     padding: 0;
     border: 0;
-    background: #090c10;
+    background: var(--surface-inset);
     cursor: zoom-in;
     text-align: left;
+    overflow: hidden;
   }
 
   .stage-shot-button img {
@@ -560,10 +566,15 @@ const tabs = [
     height: auto;
     aspect-ratio: 16 / 10;
     object-fit: cover;
+    transition: transform 0.36s var(--ease-studio);
+  }
+
+  .stage-shot-button:hover img {
+    transform: scale(1.015);
   }
 
   .stage-shot-button:focus-visible {
-    outline: 2px solid #3ef0a8;
+    outline: 2px solid var(--accent-emerald);
     outline-offset: -3px;
   }
 
@@ -572,20 +583,25 @@ const tabs = [
     right: 14px;
     bottom: 14px;
     padding: 6px 12px;
-    border: 1px solid rgba(237, 241, 238, 0.24);
+    border: 1px solid var(--line-strong);
     border-radius: 4px;
-    background: rgba(12, 16, 20, 0.88);
-    color: #edf1ee;
+    background: var(--header-bg);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--ink);
     font: 600 0.66rem var(--mono);
     letter-spacing: 0.04em;
+    box-shadow: var(--shadow-sm);
     transition:
-      transform 0.14s var(--ease-studio),
-      border-color 0.14s var(--ease-studio);
+      transform 0.22s var(--ease-studio),
+      border-color 0.22s var(--ease-studio),
+      color 0.22s var(--ease-studio);
   }
 
   .stage-shot-button:hover .shot-zoom-badge {
-    transform: translateY(-1px);
-    border-color: #e59a3c;
+    transform: translateY(-2px);
+    border-color: var(--accent-emerald);
+    color: var(--green-ink);
   }
 
   .stage-caption-bar {
@@ -593,21 +609,21 @@ const tabs = [
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 12px 16px;
-    border-top: 1px solid rgba(237, 241, 238, 0.1);
-    background: #11161c;
+    padding: 13px 16px;
+    border-top: 1px solid var(--line);
+    background: var(--band-alt);
   }
 
   .stage-caption {
     margin: 0;
-    color: #edf1ee;
+    color: var(--ink);
     font-size: 0.82rem;
     line-height: 1.5;
   }
 
   .stage-key-hint {
     flex: 0 0 auto;
-    color: #98a49e;
+    color: var(--muted);
     font: 500 0.64rem var(--mono);
     white-space: nowrap;
   }
@@ -631,8 +647,12 @@ const tabs = [
       padding: 6px 12px;
       border-right: 1px solid var(--line);
     }
+    .stage-tab:hover,
     .stage-tab[aria-selected="true"] {
-      box-shadow: inset 0 -2px 0 var(--accent-amber);
+      padding-left: 12px;
+    }
+    .stage-tab[aria-selected="true"] {
+      box-shadow: inset 0 -2px 0 var(--accent-emerald);
     }
   }
 
@@ -660,8 +680,14 @@ const tabs = [
 
   @media (prefers-reduced-motion: reduce) {
     .stage-tab,
+    .stage-window,
+    .stage-shot-button img,
     .shot-zoom-badge {
       transition: none;
+    }
+    .stage-shot-button:hover img,
+    .stage-shot-button:hover .shot-zoom-badge {
+      transform: none;
     }
     .stage-panel:not([hidden]) {
       animation: none;
