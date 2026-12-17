@@ -111,6 +111,16 @@ const galleryItems = [
       "Configure persistent collaborators, role priority bindings, and promotion from Ephemeral specialists.",
   },
   {
+    title: "World · Open-World MMO",
+    tag: "4 DISTRICTS",
+    src: `${basePath}/world-art/open-world-mmo.webp`,
+    width: 1600,
+    height: 900,
+    alt: "HD-2D panoramic floating-island Open-World MMO diorama connecting Citadel Keep, Guild Town Square, Refinery Forge, and Creative Atelier around the Compass Mosaic Plaza",
+    caption:
+      "Connected floating-island map linking Citadel Keep, Guild Town Square, Refinery Forge, and Creative Atelier across the Compass Mosaic Plaza.",
+  },
+  {
     title: "World · Engineering Village",
     tag: "HD-2D MAP",
     src: `${basePath}/world-art/village.webp`,
@@ -187,10 +197,10 @@ const galleryItems = [
       <em>in Focus</em>
     </h1>
     <p class="lede">
-      Veasel Desktop is the native <strong>Vulpi</strong> shell over the local V
-      core runtime. Move across Projects, Focus, Code IDE, Mission Control,
-      Creative &amp; Social Studios, People, Library, and the 4-room HD-2D World
-      in one application.
+      Veasel Desktop is the native <strong>Vulpi</strong> shell over the local{" "}
+      <code>veasel serve</code> V runtime. Move across Projects, Focus, Code
+      IDE, Mission Control, Creative &amp; Social Studios, People, Library, and
+      the Open-World MMO HD-2D World in one application.
     </p>
 
     <div class="compatibility-banner">
@@ -321,6 +331,25 @@ const galleryItems = [
           <a href={`${basePath}/downloads/`}>downloads page</a>.
         </p>
       )}
+    </div>
+
+    <div class="doc-panel">
+      <h2>Clean-slate local storage</h2>
+      <p>
+        Desktop talks directly to <code>veasel serve</code> backed by SQLite WAL
+        at <code>~/.local/share/veasel/veasel.sqlite3</code> as the sole
+        operational truth, with zero mandatory <code>~/.ai-workspace</code>{" "}
+        setup required. Every view organizes around four core primitives:{" "}
+        <strong>Project</strong>, <strong>Thread &amp; Worktree</strong>,{" "}
+        <strong>Preset</strong>, and <strong>Automation</strong>.
+      </p>
+      <p>
+        Repositories can opt into per-project FTS5 memory by adding{" "}
+        <code>.veasel/memory.md</code>. Keep configurations portable across
+        machines with <code>veasel manifest export</code> and{" "}
+        <code>veasel manifest apply</code>, and prune stale worktrees or cache
+        entries with <code>veasel gc</code>.
+      </p>
     </div>
 
     <div class="doc-panel">

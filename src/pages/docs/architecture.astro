@@ -17,8 +17,8 @@ const nodeSpecs: Record<string, { label: string; spec: string }> = {
     spec: "Single compiled V binary using strings.Builder hot paths and json2 serialization. Proposals freeze before workspace writes or shell execution.",
   },
   storage: {
-    label: "SQLite WAL · Durable Sessions & Monotonic Event Log",
-    spec: "State transitions and event rows commit inside one database transaction so reconnecting clients resume cleanly from Last-Event-ID.",
+    label: "SQLite WAL · ~/.local/share/veasel/veasel.sqlite3",
+    spec: "Sole operational truth for Projects, Threads & Worktrees, Presets, and Automations. State transitions and event rows commit in one transaction so clients resume cleanly from Last-Event-ID.",
   },
   workspace: {
     label: "Workspace · Snapshot-Checked Edits & OS Sandboxes",
@@ -284,6 +284,42 @@ const nodeSpecs: Record<string, { label: string; spec: string }> = {
         <strong data-arch-readout-title>{nodeSpecs.runtime.label}</strong>
         <p data-arch-readout-body>{nodeSpecs.runtime.spec}</p>
       </div>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Clean-slate local-first model</h2>
+      <p>
+        <code>veasel serve</code> and a single SQLite WAL database at{" "}
+        <code>~/.local/share/veasel/veasel.sqlite3</code> act as the sole
+        operational truth. There is zero mandatory <code>~/.ai-workspace</code>{" "}
+        setup: point Veasel at any repository or folder and start working
+        immediately.
+      </p>
+      <ul class="guide-list">
+        <li>
+          <strong>Project</strong>: any Git repository or local folder
+          registered directly in SQLite.
+        </li>
+        <li>
+          <strong>Thread &amp; Worktree</strong>: a durable conversation bound
+          to an isolated Git worktree and monotonic SSE event stream.
+        </li>
+        <li>
+          <strong>Preset</strong>: reusable model, permission policy, and skill
+          configuration without external scaffold files.
+        </li>
+        <li>
+          <strong>Automation</strong>: scheduled or event-driven runs executed
+          under the same permission and sandbox boundaries.
+        </li>
+      </ul>
+      <p>
+        Per-project memory is opt-in via SQLite FTS5 indexing over{" "}
+        <code>.veasel/memory.md</code> inside the repository. Export or restore
+        portable definitions with <code>veasel manifest export</code> and{" "}
+        <code>veasel manifest apply</code>, and reclaim stale worktrees or
+        orphaned artifacts with <code>veasel gc</code>.
+      </p>
     </div>
 
     <div class="doc-panel">
