@@ -46,16 +46,16 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <h2>Scopes &amp; precedence</h2>
       <ul class="guide-list">
         <li>
-          <strong>user</strong> — writable{" "}
+          <strong>user</strong>, writable{" "}
           <code>$VEASEL_DATA_DIR/mcp-servers.json</code> (default for{" "}
           <code>veasel mcp add</code>).
         </li>
         <li>
-          <strong>project</strong> — writable{" "}
+          <strong>project</strong>, writable{" "}
           <code>&lt;workspace&gt;/.veasel/mcp-servers.json</code>.
         </li>
         <li>
-          <strong>project-import</strong> — read-only <code>mcpServers</code>{" "}
+          <strong>project-import</strong>, read-only <code>mcpServers</code>{" "}
           from <code>.mcp.json</code> then <code>.cursor/mcp.json</code> (
           <code>.vscode/mcp.json</code> is not imported).
         </li>

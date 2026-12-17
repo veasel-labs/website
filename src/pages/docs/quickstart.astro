@@ -50,10 +50,9 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         Press <kbd>n</kbd> to bind a new session to an existing project folder;
         sessions and events persist in local SQLite. On home, navigate with{" "}
         <kbd>j</kbd>/<kbd>k</kbd>, type to filter, jump slots <kbd>1</kbd>–
-        <kbd>9</kbd>, and press Enter to open. Ask a question about the
-        repo—Veasel can request bounded read-only tools inside that root. See
-        the <a href={`${basePath}/docs/tui/`}>TUI guide</a> or{" "}
-        <code>/help</code>.
+        <kbd>9</kbd>, and press Enter to open. Ask a question about the repo,
+        Veasel can request bounded read-only tools inside that root. See the{" "}
+        <a href={`${basePath}/docs/tui/`}>TUI guide</a> or <code>/help</code>.
       </p>
     </div>
 
@@ -87,7 +86,7 @@ veasel mcp add [user|project] stdio &lt;name&gt; &lt;command&gt; [args…]
       <strong>Know the boundary.</strong> History stays local; prompts and
       approved tool excerpts go to your configured provider. Approved shell and
       trusted MCP stdio default to fail-closed Bubblewrap / Seatbelt / Windows
-      AppContainer+Job containment—missing backends fail closed unless explicit{" "}
+      AppContainer+Job containment, missing backends fail closed unless explicit{" "}
       <code>VEASEL_MCP_STDIO_SANDBOX=auto|off</code> (or shell equivalent) is
       set. See <a href={`${basePath}/docs/security/`}>security</a>.
     </aside>

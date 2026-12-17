@@ -17,7 +17,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     </h1>
     <p class="lede">
       Veasel runs on loopback and stores history in SQLite. Prompts go to the
-      provider you configure—local storage is not local inference. Every edit,
+      provider you configure, local storage is not local inference. Every edit,
       shell command, and MCP call pauses for review by default, backed by
       fail-closed three-OS sandboxes.
     </p>
@@ -61,7 +61,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div
       class="architecture-map security-map"
       role="img"
-      aria-label="Diagram: a model proposal — file edit, shell command, or MCP call — pauses for user inspection; approval executes the effect and records it durably in SQLite, while rejection records the decision with no effect and no automatic replay"
+      aria-label="Diagram: a model proposal, file edit, shell command, or MCP call, pauses for user inspection; approval executes the effect and records it durably in SQLite, while rejection records the decision with no effect and no automatic replay"
     >
       <svg
         viewBox="0 0 760 290"
@@ -291,18 +291,18 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       </p>
       <ul class="guide-list">
         <li>
-          <strong>Linux — Bubblewrap:</strong> active when <code>bwrap</code> is
+          <strong>Linux: Bubblewrap:</strong> active when <code>bwrap</code> is
           on <code>PATH</code> (<code>shell.sandbox.bubblewrap</code>).
           Read-only host bind, writable workspace, tempfs over sensitive homes,
           network denied by default.
         </li>
         <li>
-          <strong>macOS — Seatbelt:</strong> uses{" "}
+          <strong>macOS: Seatbelt:</strong> uses{" "}
           <code>/usr/bin/sandbox-exec</code> (
           <code>shell.sandbox.seatbelt</code>).
         </li>
         <li>
-          <strong>Windows — AppContainer + Job:</strong> workspace ACL for the
+          <strong>Windows: AppContainer + Job:</strong> workspace ACL for the
           AppContainer SID, job memory/process limits, and network denied by
           default (<code>shell.sandbox.windows</code>; not Codex-level
           WFP/LPAC).
@@ -310,7 +310,7 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       </ul>
       <p>
         Under <code>require</code> (default), missing backends fail closed.
-        Sandboxes are defense-in-depth, not VMs—inherited environment variables
+        Sandboxes are defense-in-depth, not VMs, inherited environment variables
         may still carry secrets. See{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/SHELL_COMMANDS.md">
           docs/SHELL_COMMANDS.md
