@@ -39,44 +39,84 @@ const assetLabels = (name: string) => {
 
 const galleryItems = [
   {
+    title: "Focus · Auto Working Context",
+    tag: "AUTO CONTEXT",
+    ...resolveScreenshot("desktop-focus-auto", basePath),
+    alt: "Veasel Desktop Focus start screen defaulting to Auto working context where Veasel decides the right repository automatically alongside detected local CLIs",
+    caption:
+      "Start any task in Auto mode so Veasel routes to the right repository or multi-repo project automatically, with Pin folder available when needed.",
+  },
+  {
+    title: "Focus · Obsidian Thread & Diffs",
+    tag: "LIVE STEER",
+    ...resolveScreenshot("desktop-focus-session", basePath),
+    alt: "Veasel Desktop Focus workspace in Obsidian theme showing active thread, inline file edit approval, syntax-highlighted Working tree diff, and Subagents inspector",
+    caption:
+      "Steer active turns live with Ctrl+Enter, inspect syntax-highlighted diffs, fork or rewind checkpoints, and watch parallel subagents.",
+  },
+  {
+    title: "Focus · Daylight Theme",
+    tag: "LIGHT MODE",
+    ...resolveScreenshot("desktop-focus-daylight", basePath),
+    alt: "Veasel Desktop Focus workbench rendered in Daylight light theme showing active session transcript, syntax-highlighted diffs, and reading width controls",
+    caption:
+      "Full Daylight light theme across Focus threads, diffs, reading width toggles, and colorblind-safe diff palettes.",
+  },
+  {
+    title: "Mission Control · 5-Column Ops Board",
+    tag: "KANBAN",
+    ...resolveScreenshot("desktop-ops-board", basePath),
+    alt: "Veasel Desktop Mission Control 5-column Ops Kanban Board showing Backlog, Todo, In Progress, In Review, and Done issues assigned to agents",
+    caption:
+      "Coordinate issues across Backlog, Todo, In Progress, In Review, and Done with @mention assignment, Wakeup triggers, and Focus launch.",
+  },
+  {
+    title: "Mission Control · Live Fleet",
+    tag: "MULTI-AGENT",
+    ...resolveScreenshot("desktop-mission-control", basePath),
+    alt: "Veasel Desktop Mission Control showing Live Fleet sessions, goals, git worktrees, token usage, and Ops Board, Autopilots, and Governance tabs",
+    caption:
+      "Triage the unified Attention inbox alongside parallel sessions, git worktrees, goals, Governance breakers, and provider health.",
+  },
+  {
+    title: "Mission Control · Autopilots",
+    tag: "CRON · CI",
+    ...resolveScreenshot("desktop-autopilots", basePath),
+    alt: "Veasel Desktop Autopilots tab showing scheduled cron, CI pull-request, and webhook automations with Run History",
+    caption:
+      "Run scheduled cron, CI pull-request, and HMAC webhook automations with SQLite single-writer leases and inspectable run history.",
+  },
+  {
+    title: "Global Veasel Assistant",
+    tag: "CTRL+SHIFT+A",
+    ...resolveScreenshot("desktop-assistant", basePath),
+    alt: "Veasel Desktop Global Management Assistant drawer showing cross-project overview, quick actions, and tool execution receipts",
+    caption:
+      "Open the workspace-wide Veasel Assistant from any screen with Ctrl+Shift+A to manage projects, sync manifests, and inspect receipts.",
+  },
+  {
+    title: "Project Workbench · Multi-Repo",
+    tag: "8 TABS",
+    ...resolveScreenshot("desktop-project-workbench", basePath),
+    alt: "Veasel Desktop multi-repo Project Workbench showing Repository Selector, Git staging controls, and syntax-highlighted Diff Inspector",
+    caption:
+      "Manage linked repositories, Git staging, diffs, goals, sessions, creative pipelines, social ops, and board activity in one project surface.",
+  },
+  {
+    title: "Command Palette 2.0",
+    tag: "CTRL+K",
+    ...resolveScreenshot("desktop-command-palette", basePath),
+    alt: "Veasel Desktop Command Palette 2.0 showing All, Actions, and Threads scopes, Code Quick-Open Ctrl+P, and highlighted matches",
+    caption:
+      "Jump across destinations, > Actions, and # Threads with frecency ranking, g-chords, and direct Ctrl+P Quick-Open.",
+  },
+  {
     title: "Projects · Universal Hub",
     tag: "GIT + NON-GIT",
     ...resolveScreenshot("desktop-projects", basePath),
     alt: "Veasel Desktop Projects hub listing multidisciplinary software repositories and non-git creative workspaces",
     caption:
       "Unify software repositories, non-git creative folders, websites, and social channels in one searchable hub.",
-  },
-  {
-    title: "Project Workbench · 8 Tabs",
-    tag: "HORNERO OS",
-    ...resolveScreenshot("desktop-project-workbench", basePath),
-    alt: "Veasel Desktop Project Workbench showing Overview, Goals, Sessions, Code, Creative, Social, Feedback, and People tabs",
-    caption:
-      "Switch across Overview, Goals, Sessions, Code, Creative, Social, Feedback, and People inside the active project.",
-  },
-  {
-    title: "Focus · Session Composer (Obsidian)",
-    tag: "ASK POLICY",
-    ...resolveScreenshot("desktop-focus-session", basePath),
-    alt: "Veasel Desktop Focus composer in Obsidian dark theme selecting HorneroOS, Ask before changes policy, and local CLI runner",
-    caption:
-      "Launch single sessions or adaptive /teamwork runs against verified permission modes and live CLI diagnostics.",
-  },
-  {
-    title: "Focus · Daylight Theme",
-    tag: "LIGHT MODE",
-    ...resolveScreenshot("desktop-focus-daylight", basePath),
-    alt: "Veasel Desktop Focus workbench rendered in Daylight light theme showing active session transcript and tool controls",
-    caption:
-      "Full Daylight light theme across Focus threads, diffs, and approval controls.",
-  },
-  {
-    title: "Focus · Session Setup",
-    tag: "NEW SESSION",
-    ...resolveScreenshot("desktop-focus-setup", basePath),
-    alt: "Veasel Desktop session setup choosing a repository, Ask before changes policy, and local agent runner",
-    caption:
-      "Pick a project folder, set the execution policy, and choose an available local runner.",
   },
   {
     title: "Creative Studio · 11-Stage Pipeline",
@@ -167,20 +207,12 @@ const galleryItems = [
       "Edit files with native V CoW rope buffers, git diffs, and LSP diagnostics.",
   },
   {
-    title: "Mission Control · Attention & Telemetry",
-    tag: "MULTI-AGENT",
-    ...resolveScreenshot("desktop-mission-control", basePath),
-    alt: "Veasel Desktop Mission Control showing Attention queue, live sessions, pending approvals, git worktrees, and provider health",
-    caption:
-      "Triage the unified Attention inbox alongside parallel sessions, git worktrees, and provider health.",
-  },
-  {
     title: "Providers · CLI Detection",
-    tag: "5 CLIs",
+    tag: "7 CLIs",
     ...resolveScreenshot("desktop-providers", basePath),
-    alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, Codex, OpenCode, Muse, and Cursor Agent",
+    alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, OpenAI Codex, OpenCode, Muse Code, Cursor Agent, Antigravity, and Copilot",
     caption:
-      "Verify installed local CLIs, sign-in status, and active permission modes.",
+      "Verify installed local CLIs, sign-in status, execution policies, and runtime budgets live without restarting.",
   },
 ];
 ---

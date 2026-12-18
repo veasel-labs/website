@@ -1,7 +1,63 @@
 {
-  "commit_sha": "b0d5c91572c0b6183fc028deb64031b6249b0812",
-  "captured_at": "2026-12-17T12:59:13.000Z",
+  "commit_sha": "7619223e0d6003d63ed12c5b40300e9",
+  "captured_at": "2026-12-18T21:23:33.339Z",
   "files": [
+    {
+      "slot": "desktop-focus-auto",
+      "name": "desktop-focus-auto.png",
+      "sha256": "d6aeecc68e8a53a188e8cf70c540e761aad686e08ba44c03bc531b0d8b7c58d0",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-focus-session",
+      "name": "desktop-focus-session.png",
+      "sha256": "bf731a802c7ffbe59bf8d482793456fa428e57e6bd08163a16634a0e200c8d50",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-focus-daylight",
+      "name": "desktop-focus-daylight.png",
+      "sha256": "189761968a39017059dcc80800f73709e1e536288ade18f404ecbebf2bef52ae",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-ops-board",
+      "name": "desktop-ops-board.png",
+      "sha256": "64f2238ee855154561599989c05d51a525418d1af39424139a2b7408b7e3a2be",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-mission-control",
+      "name": "desktop-mission-control.png",
+      "sha256": "eb0b17ba71413ca06d94d133abc9deba3c570ee938b2b37cc3a63369192e2391",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-autopilots",
+      "name": "desktop-autopilots.png",
+      "sha256": "3b0be76fe6ca0c6ee40139b63aa30c67c6e69d81ec2da74267d7c6e2553e1d2b",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-assistant",
+      "name": "desktop-assistant.png",
+      "sha256": "a5f7b7d134d514a05de792e2f5cce7806c5fea8084fdffdbf6e4f0db9c0dc550",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-project-workbench",
+      "name": "desktop-project-workbench.png",
+      "sha256": "a1e0fd3b1cbcd4b9c09dc003fc5230433648ecbeb11c2dd77c78ac49eb70879b",
+      "width": 2880,
+      "height": 1800
+    },
     {
       "slot": "desktop-projects",
       "name": "desktop-projects.png",
@@ -10,9 +66,16 @@
       "height": 1800
     },
     {
-      "slot": "desktop-project-workbench",
-      "name": "desktop-project-workbench.png",
-      "sha256": "245c26a42e832cf95558852f11b2f2ed3bcb8822ba6c5a231d7fd8d8919ebe72",
+      "slot": "desktop-code",
+      "name": "desktop-code.png",
+      "sha256": "e6592b6bd265eb3af3167a7c610599a973ddf9faf0b17cc7acde053e54d7ed9f",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-command-palette",
+      "name": "desktop-command-palette.png",
+      "sha256": "65e703141958cde3c115b6f49c88659ebfec7d7b0e6d626802d04ca8b85c6502",
       "width": 2880,
       "height": 1800
     },
@@ -45,44 +108,16 @@
       "height": 1800
     },
     {
-      "slot": "desktop-focus-session",
-      "name": "desktop-focus-session.png",
-      "sha256": "c44c0b330b7d2d5d227b8c92f99febb9ea0c43f227edcf2044ea02abcc095d13",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-focus-daylight",
-      "name": "desktop-focus-daylight.png",
-      "sha256": "230c98bf97f6eb93db0cbe6d270dad61c3889fc510afe7b58d2dc5ed856b6a50",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-code",
-      "name": "desktop-code.png",
-      "sha256": "4b2dc22fec2f76a39ad65e5307352f79091b2d4fc88fe8d1a60573007c74eee7",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-mission-control",
-      "name": "desktop-mission-control.png",
-      "sha256": "d2f346d3fa20ca54f09f9d752adc09a3c2ba29583b20e63daaf66e8bd7790097",
-      "width": 2880,
-      "height": 1800
-    },
-    {
       "slot": "desktop-providers",
       "name": "desktop-providers.png",
-      "sha256": "e47b37f30d9f3aa9d77b44d6b5e886baf30a74dae2846d41865ed7d02889bc05",
+      "sha256": "8ae5e0e4e74acda56c7a81fad78239ac2e6a1b6aa384fe9e30fec07cab6f3497",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-world-obsidian",
       "name": "desktop-world-obsidian.png",
-      "sha256": "9ac5d392c47f3667d799630350a18958e38092c464392c670945b5ecb0c5e395",
+      "sha256": "561e2ae8e3f3ab6ee44a9541a68ef1e9f750132bb4a8864eb1af36a1e77dbfa2",
       "width": 2880,
       "height": 1800
     },
