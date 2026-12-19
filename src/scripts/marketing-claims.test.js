@@ -164,6 +164,7 @@ describe("Marketing claims stay declarative and honest", () => {
   it("omits Electron and legacy Veasel version strings from marketing copy", async () => {
     const pagesAndComponents = [
       "src/pages/index.astro",
+      "src/pages/compare.astro",
       "src/pages/evals.astro",
       "src/pages/benchmarks.astro",
       "src/pages/demo.astro",
@@ -178,6 +179,9 @@ describe("Marketing claims stay declarative and honest", () => {
       "src/components/WorldGallery.astro",
       "src/components/AtifExplorer.astro",
       "src/components/TraceExplorer.astro",
+      "src/components/EcosystemSwitcher.astro",
+      "src/components/SandboxShowcase.astro",
+      "src/components/FaqAccordion.astro",
     ];
     for (const rel of pagesAndComponents) {
       const content = await readDoc(rel);

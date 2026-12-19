@@ -117,6 +117,46 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     </div>
 
     <div class="doc-panel">
+      <h2>Mission Control 2.0: Ops Board &amp; Unified Autopilots</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>4-layout Ops Board &amp; Saved Views:</strong> switch across{" "}
+          <code>Board</code> (drag-and-drop), <code>List</code>,{" "}
+          <code>Table</code>, and <code>Timeline</code> layouts with per-project
+          column workflow routing, QA rejection loop-backs, and{" "}
+          <code>localStorage</code> Saved Views.
+        </li>
+        <li>
+          <strong>
+            <code>@mention</code> Trigger Preview &amp; active-run steering:
+          </strong>{" "}
+          preview which <code>@preset</code>, <code>@fleet</code>, or{" "}
+          <code>@member</code> targets will trigger before posting, opt out
+          individual targets, and steer live runs via{" "}
+          <code>Add to current run</code>, <code>Start after this run</code>,{" "}
+          <code>Stop &amp; start over</code>, or <code>Comment only</code> with{" "}
+          <code>Read by agent</code> receipts.
+        </li>
+        <li>
+          <strong>
+            Unified Autopilots (<code>/v1/autopilots</code>):
+          </strong>{" "}
+          combine cron, CI, and HMAC webhook triggers with IANA timezones, live{" "}
+          <strong>Next 5 scheduled runs</strong> preview, payload condition
+          filters (<code>equals</code>, <code>not_equals</code>,{" "}
+          <code>contains</code>, <code>in</code>, <code>exists</code>), 1-click{" "}
+          <strong>Replay</strong>, and auto-pause protection (7-day{" "}
+          <code>&gt;= 50</code> runs at <code>&gt;= 90%</code> failure rate).
+        </li>
+        <li>
+          <strong>Usage &amp; Error Analytics:</strong> inspect aggregated runs,
+          token/spend totals, error buckets, and daily activity directly inside
+          Mission Control via <code>GET /v1/analytics/summary</code>.
+        </li>
+      </ul>
+    </div>
+
+    <div class="doc-panel">
       <h2>Shared agent fleets, squads, and project sharing</h2>
       <ul class="guide-list">
         <li>
@@ -173,7 +213,14 @@ veasel node run \
   --server https://veasel.example.com \
   --token vs_node_... \
   --workspace-root /var/lib/veasel-runner/workspace \
-  --labels linux,bwrap</code></pre>
+  --labels linux,bwrap
+
+# 3. Or install as a boot-persistent systemd --user / LaunchAgent service
+veasel node autostart enable \
+  --server https://veasel.example.com \
+  --token vs_node_... \
+  --workspace-root /var/lib/veasel-runner/workspace
+veasel node autostart status</code></pre>
       </div>
       <ul class="guide-list">
         <li>
@@ -193,8 +240,29 @@ veasel node run \
     </div>
 
     <div class="doc-panel">
-      <h2>Authentication and AES-256-GCM sealed secrets</h2>
+      <h2>Authentication, magic-code onboarding, and AES-256-GCM secrets</h2>
       <ul class="guide-list">
+        <li>
+          <strong>Passwordless 6-digit email magic-code:</strong> browser login
+          defaults to email magic-code onboarding (
+          <code>POST /v1/auth/magic-code/request</code> &amp;{" "}
+          <code>/v1/auth/magic-code/verify</code>) backed by SHA-256 code
+          digests, 10-minute TTL, and max 5 attempts. Configure optional SMTP (
+          <code>VEASEL_SMTP_HOST</code>, <code>VEASEL_SMTP_PORT</code>,{" "}
+          <code>VEASEL_SMTP_FROM</code>) or read codes cleanly from container
+          stdout during zero-dependency setup.
+        </li>
+        <li>
+          <strong>
+            PKCE <code>--remote</code> CLI pairing:
+          </strong>{" "}
+          authenticate headless SSH or remote terminals with{" "}
+          <code>
+            veasel auth login --server https://veasel.example.com --remote
+          </code>
+          , saving a scoped bearer token to{" "}
+          <code>~/.config/veasel/credentials.json</code> (<code>0600</code>).
+        </li>
         <li>
           <strong>Host &amp; Origin enforcement:</strong> pass{" "}
           <code>--self-hosted</code> with <code>--public-url</code>,{" "}

@@ -168,7 +168,7 @@ const windowsVerifyCommand =
   <section class="band-alt section-pad" aria-labelledby="surface-title">
     <div class="wrap-wide">
       <div class="surface-head">
-        <p class="kicker">01 / TWO SURFACES · ONE LOCAL RUNTIME</p>
+        <p class="kicker">01 / THREE SURFACES · ONE LOCAL RUNTIME</p>
         <h2 id="surface-title">Pick your primary interface</h2>
       </div>
       <div class="studio-matrix surface-matrix">
@@ -177,8 +177,9 @@ const windowsVerifyCommand =
           <h3>Veasel Desktop</h3>
           <p>
             Native <strong>Vulpi</strong> shell over the V core daemon. Includes
-            Projects, Focus, Code IDE, Mission Control, Studios, People, and the
-            optional 4-room HD-2D World.
+            Focus Studio 3.0, CoW Rope Code IDE, 4-layout Mission Control,
+            Creative &amp; Social Studios, People, and the HD-2D World across 5
+            curated themes.
           </p>
           <a href="#desktop-installers" class="text-link">
             Jump to Desktop installers <span aria-hidden="true">↓</span>
@@ -189,11 +190,24 @@ const windowsVerifyCommand =
           <h3>Veasel Terminal</h3>
           <p>
             Run <code>veasel</code> for the SolidJS + OpenTUI client,{" "}
-            <code>veasel run</code> for headless automation, or{" "}
-            <code>veasel serve</code> for the loopback API alone.
+            <code>veasel run</code> for headless automation and{" "}
+            <code>veasel eval</code>, or <code>veasel auth login --remote</code>{" "}
+            to pair with a team server.
           </p>
           <a href="#terminal-downloads" class="text-link">
             Jump to Terminal downloads <span aria-hidden="true">↓</span>
+          </a>
+        </article>
+        <article class="surface-cell">
+          <span class="surface-code">SURFACE 03 · TEAMS / SELF-HOSTED</span>
+          <h3>Veasel Self-Hosted</h3>
+          <p>
+            Boot <code>veasel serve --self-hosted</code> with SQLite WAL,
+            passwordless 6-digit email magic-code login, RBAC, OIDC, unified
+            Autopilots, and <code>veasel node autostart</code> workers.
+          </p>
+          <a href={`${basePath}/docs/self-hosted/`} class="text-link">
+            Deploy Self-Hosted <span aria-hidden="true">→</span>
           </a>
         </article>
       </div>
@@ -696,7 +710,7 @@ const windowsVerifyCommand =
   }
 
   .surface-matrix {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .surface-cell {
@@ -1035,7 +1049,8 @@ const windowsVerifyCommand =
     }
 
     .desktop-matrix,
-    .archive-matrix {
+    .archive-matrix,
+    .surface-matrix {
       grid-template-columns: 1fr;
     }
   }
