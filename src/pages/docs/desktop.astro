@@ -52,7 +52,23 @@ const galleryItems = [
     ...resolveScreenshot("desktop-focus-session", basePath),
     alt: "Veasel Desktop Focus workspace in Obsidian theme showing active thread, inline file edit approval, syntax-highlighted Working tree diff, and Subagents inspector",
     caption:
-      "Steer active turns live with Ctrl+Enter, inspect syntax-highlighted diffs, fork or rewind checkpoints, and watch parallel subagents.",
+      "Steer active turns live with Ctrl+Enter (or Alt+ArrowUp to revise queued directives), inspect word-diffs, cite into Side Chat, and triage with Settled + Ctrl+Z undo.",
+  },
+  {
+    title: "Focus · Work Groups & Triage",
+    tag: "WORK GROUPS",
+    ...resolveScreenshot("desktop-focus-work-group", basePath),
+    alt: "Veasel Desktop Focus workspace showing collapsible Work Group step summaries, Settled triage pill, and approval context",
+    caption:
+      "Collapse multi-step reasoning and tool calls into expandable Work Groups while keeping Settled and Snoozed triage one click or Ctrl+Z away.",
+  },
+  {
+    title: "Focus · Split Word-Diff & Hunk Actions",
+    tag: "WORD DIFF",
+    ...resolveScreenshot("desktop-focus-split-diff", basePath),
+    alt: "Veasel Desktop Focus workspace displaying Split side-by-side intra-line word-diffs, Merge base compare, Wrap lines, Hide whitespace, and Stage or Discard hunk buttons",
+    caption:
+      "Inspect Split or Unified intra-line word-diffs with Wrap lines, Hide whitespace, Merge base comparison, Markdown preview outline, and hunk Stage/Discard.",
   },
   {
     title: "Focus · Daylight Theme",
@@ -77,6 +93,14 @@ const galleryItems = [
     alt: "Veasel Desktop Mission Control showing Live Fleet sessions, goals, git worktrees, token usage, and Ops Board, Autopilots, and Governance tabs",
     caption:
       "Triage the unified Attention inbox alongside parallel sessions, git worktrees, goals, Governance breakers, and provider health.",
+  },
+  {
+    title: "Mission Control · Sharing & Runner Nodes",
+    tag: "SELF-HOSTED",
+    ...resolveScreenshot("desktop-sharing-nodes", basePath),
+    alt: "Veasel Desktop Mission Control Sharing and Nodes tab displaying Organizations, Teams, Shared Agent Fleets and Squads, Remote Runner Nodes, and Audit Log",
+    caption:
+      "Administer Organizations, Teams, Shared Fleets and Squads, and Remote Runner Nodes in self-hosted mode.",
   },
   {
     title: "Mission Control · Autopilots",
@@ -363,6 +387,41 @@ const galleryItems = [
           <a href={`${basePath}/downloads/`}>downloads page</a>.
         </p>
       )}
+    </div>
+
+    <div class="doc-panel">
+      <h2>Focus Studio 3.0 &amp; visual craft</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>Typography &amp; contrast:</strong> bundled <code>Inter</code>{" "}
+          and <code>JetBrains Mono</code> variable fonts with tabular figure
+          alignment across Obsidian and Daylight themes, plus{" "}
+          <kbd>Alt+Shift+D</kbd> to toggle Comfortable vs Compact density.
+        </li>
+        <li>
+          <strong>Work Groups, Cite &amp; Side Chat:</strong> consecutive
+          reasoning and tool calls collapse into expandable{" "}
+          <strong>Work Groups</strong>; highlight assistant output to{" "}
+          <strong>Cite in composer</strong> or <strong>Ask in Side Chat</strong>
+          ; search transcripts cleanly via CSS Highlights (<kbd>Find</kbd>).
+        </li>
+        <li>
+          <strong>Composer safety &amp; triage:</strong> pasted API keys and
+          tokens trigger an inline <strong>Secret paste guard</strong> (
+          <code>Redact secret</code> / <code>Keep</code>),{" "}
+          <kbd>Alt+ArrowUp</kbd> pulls queued steer directives back into the
+          composer, and repo-grouped worktrees pair with <code>Settled</code> /{" "}
+          <code>Snoozed</code> shelves and <kbd>Ctrl+Z</kbd> undo.
+        </li>
+        <li>
+          <strong>Review &amp; Code ergonomics:</strong> Split and Unified
+          intra-line word-diffs, <code>Wrap lines</code>,{" "}
+          <code>Hide whitespace</code>, <code>Merge base</code> worktree
+          compare, hunk <code>Stage</code> / <code>Discard</code>, preview-first
+          Markdown cards with sticky outlines, and clickable terminal{" "}
+          <code>path:line:col</code> links straight into Code IDE.
+        </li>
+      </ul>
     </div>
 
     <div class="doc-panel">

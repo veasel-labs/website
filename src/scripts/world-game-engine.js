@@ -1,5 +1,5 @@
 /**
- * Veasel World — Real-Time 2D Isometric Game Physics & NPC Behavior Engine
+ * Veasel World: Real-Time 2D Isometric Game Physics & NPC Behavior Engine
  *
  * Powers interactive playable maps in WorldGallery:
  *  - Smooth steering physics (velocity, acceleration, damping, arrival deceleration)

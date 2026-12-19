@@ -65,6 +65,18 @@ describe("Desktop documentation entry points", () => {
     assert.match(overview, /\/docs\/desktop\//);
   });
 
+  it("exposes the Self-hosted guide in the docs navigation and overview", async () => {
+    const overview = await readFile(
+      new URL("src/pages/docs/index.astro", root),
+      "utf8",
+    );
+    assert.match(
+      layout,
+      /href: "\/docs\/self-hosted\/",[\s\S]*?label: "Self-hosted"/,
+    );
+    assert.match(overview, /\/docs\/self-hosted\//);
+  });
+
   it("renders only installers from the immutable verified release record", async () => {
     const desktop = await readFile(
       new URL("src/pages/docs/desktop.astro", root),

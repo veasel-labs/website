@@ -319,6 +319,48 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       </p>
     </div>
 
+    <div class="doc-panel">
+      <h2>Self-hosted RBAC, sealed secrets, and secret paste guard</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>Explicit self-hosted boundary:</strong> non-loopback binds via{" "}
+          <code>veasel serve --self-hosted</code> enforce{" "}
+          <code>--allow-hosts</code> / <code>--allow-origins</code>, never allow
+          unauthenticated access, and verify the peer TCP socket against{" "}
+          <code>VEASEL_TRUSTED_PROXIES</code> CIDRs before honoring{" "}
+          <code>proxy_header</code> SSO identities (<code>vs_org_...</code>,
+          native <code>HS256</code>/<code>ES256</code> OIDC, or{" "}
+          <code>oauth2-proxy</code>).
+        </li>
+        <li>
+          <strong>RBAC &amp; intersection least-privilege:</strong>{" "}
+          <code>owner</code>, <code>admin</code>, <code>member</code>,{" "}
+          <code>viewer</code>, and <code>guest</code> roles enforce private
+          project visibility (hidden even from admins unless explicitly shared)
+          and clamp fleet runs to{" "}
+          <code>min(caller_role, project_share_role)</code> and{" "}
+          <code>min(caller_policy, fleet.execution_policy, server_policy)</code>
+          .
+        </li>
+        <li>
+          <strong>Scoped runner tokens &amp; AES-256-GCM secrets:</strong>{" "}
+          remote runner nodes authenticate with scoped <code>vs_node_...</code>{" "}
+          tokens restricted to node heartbeat and lease endpoints, while{" "}
+          <code>enterprise_secrets</code> encrypt fail-closed via V stdlib
+          AES-256-GCM (<code>VEASEL_MASTER_KEY</code> + AAD scope binding +{" "}
+          <code>VEASEL_MASTER_KEY_PREVIOUS</code> rotation).
+        </li>
+        <li>
+          <strong>Composer secret paste guard:</strong> pasting API keys or
+          bearer tokens (<code>sk-...</code>, <code>ghp_...</code>,{" "}
+          <code>xoxb-...</code>, <code>AKIA...</code>, private keys) into Focus
+          Composer surfaces an inline <code>Redact secret</code> /{" "}
+          <code>Keep</code> chip before anything reaches a prompt. See the{" "}
+          <a href={`${basePath}/docs/self-hosted/`}>Self-hosted guide</a>.
+        </li>
+      </ul>
+    </div>
+
     <aside class="callout">
       <strong>Threat model.</strong> Read{" "}
       <a href="https://github.com/veasel-labs/veasel/blob/main/docs/security/threat-model.md">

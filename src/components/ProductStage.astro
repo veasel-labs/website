@@ -30,7 +30,31 @@ const tabs = [
     ...resolveScreenshot("desktop-focus-session", basePath),
     alt: "Veasel Desktop Focus workspace in Obsidian theme showing active thread, inline file edit approval, syntax-highlighted Working tree diff, and Subagents inspector",
     caption:
-      "Inspect syntax-highlighted diffs, steer running turns live with Ctrl+Enter, fork or rewind checkpoints, and monitor parallel subagents from one unified Focus thread.",
+      "Inspect syntax-highlighted word-diffs, steer running turns live with Ctrl+Enter (or Alt+ArrowUp to edit queued directives), cite or open Side Chat, and settle threads with Ctrl+Z undo.",
+  },
+  {
+    id: "focus-work-group",
+    label: "Focus · Work Groups",
+    badge: "WORK GROUPS",
+    badgeTone: "cyan",
+    windowTitle: "veasel-desktop · Focus · Collapsible Work Groups & Triage",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-focus-work-group", basePath),
+    alt: "Veasel Desktop Focus thread showing collapsible Work Group step summaries, Settled triage shelf, and inline approval context",
+    caption:
+      "Collapse consecutive reasoning and tool calls into expandable Work Groups, keep final prose scannable, and triage threads across Settled and Snoozed shelves with Ctrl+Z undo.",
+  },
+  {
+    id: "focus-split-diff",
+    label: "Focus · Split Diff",
+    badge: "WORD DIFF",
+    badgeTone: "emerald",
+    windowTitle: "veasel-desktop · Focus · Split Word-Diff & Hunk Actions",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-focus-split-diff", basePath),
+    alt: "Veasel Desktop Focus workspace displaying Split side-by-side intra-line word-diffs, Merge base selector, Wrap lines, Hide whitespace, and Stage or Discard hunk controls",
+    caption:
+      "Review Split or Unified intra-line word-diffs with Wrap lines, Hide whitespace, Merge base compare, Markdown preview outline, and direct hunk Stage or Discard controls.",
   },
   {
     id: "focus-daylight",
@@ -67,6 +91,18 @@ const tabs = [
     alt: "Veasel Desktop Mission Control Live Fleet showing active multi-provider sessions, goals, git worktrees, token usage, and Ops Board, Autopilots, and Governance tabs",
     caption:
       "Unified fleet telemetry uniting Live Fleet sessions, Ops Board Kanban, scheduled Autopilots, Governance circuit breakers, Git worktrees, and token usage.",
+  },
+  {
+    id: "sharing-nodes",
+    label: "Sharing & Nodes",
+    badge: "SELF-HOSTED",
+    badgeTone: "amber",
+    windowTitle: "veasel-desktop · Mission Control · Sharing & Runner Nodes",
+    pill: "REAL CAPTURE",
+    ...resolveScreenshot("desktop-sharing-nodes", basePath),
+    alt: "Veasel Desktop Mission Control Sharing and Nodes tab showing Organizations, Teams, Shared Agent Fleets and Squads, Remote Runner Nodes, and Enterprise Audit Log",
+    caption:
+      "Manage Organizations, Teams, RBAC, Shared Agent Fleets and Squads (with portable veasel.fleet.json export), and Remote Runner Nodes from one self-hosted tab.",
   },
   {
     id: "autopilots",
@@ -126,7 +162,7 @@ const tabs = [
     ...resolveScreenshot("desktop-code", basePath),
     alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, V syntax highlighting, git branch badge, LSP connected status, and diagnostics drawer",
     caption:
-      "Native V CoW rope editor and LSP workspace surface with multi-tab syntax highlighting, Git diff inspection, and integrated diagnostics.",
+      "Native V CoW rope editor and LSP workspace surface with Split/Unified word-diffs, Markdown outline preview, clickable terminal file links, and unified Ctrl+P Quick-Open.",
   },
   {
     id: "command-palette",
@@ -138,7 +174,7 @@ const tabs = [
     ...resolveScreenshot("desktop-command-palette", basePath),
     alt: "Veasel Desktop Command Palette 2.0 showing All, Actions, and Threads tabs, Code Quick-Open Ctrl+P shortcut, and highlighted search matches",
     caption:
-      "Keyboard-first Command Palette with All, > Actions, and # Threads scopes, frecency ranking, highlighted matches, g-chords, and direct Ctrl+P Quick-Open.",
+      "Keyboard-first Command Palette with All, > Actions, # Threads, / Files, and @ Fleets/Nodes scopes, Alt+Shift+D density toggle, g-chords, and Ctrl+P Quick-Open.",
   },
   {
     id: "creative",
