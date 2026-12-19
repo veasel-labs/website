@@ -1,0 +1,298 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<DocsLayout
+  title="Self-hosted and enterprise sharing"
+  description="Run Veasel Code on your own infrastructure with organizations, teams, RBAC, shared agent fleets and squads, project sharing, remote runner nodes, AES-256-GCM sealed secrets, and OIDC/proxy auth."
+>
+  <section class="doc-page">
+    <p class="kicker">ENTERPRISE / SELF-HOSTED</p>
+    <h1>
+      Your infrastructure
+      <br />
+      <em>Shared fleets and runners</em>
+    </h1>
+    <p class="lede">
+      Run the same single compiled V runtime in multi-user mode via{" "}
+      <code>veasel serve --self-hosted</code>, backed by embedded SQLite WAL and
+      the bundled Web UI. Zero PostgreSQL, Redis, or Node sidecar required, 100%
+      MIT licensed, and zero telemetry.
+    </p>
+
+    <div class="compatibility-banner">
+      <span class="compatibility-mark" aria-hidden="true">
+        //
+      </span>
+      <div>
+        <strong>veasel-labs/veasel-self-hosted · MIT · zero phone-home</strong>
+        <p>
+          Dedicated deployment repository with multi-stage Dockerfiles, Docker
+          Compose + Caddy automatic HTTPS (<code>flush_interval -1</code> for
+          SSE), Kubernetes Helm chart, hardened systemd units, and WAL-safe
+          SQLite backup/restore scripts.
+        </p>
+      </div>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Organizations, teams, and RBAC</h2>
+      <p>
+        Self-hosted mode adds first-class organizations, teams, invite links,
+        and audit logging directly in <code>veasel.sqlite3</code> while keeping
+        loopback single-user mode unchanged when <code>--self-hosted</code> is
+        off.
+      </p>
+      <div
+        class="provider-table"
+        role="table"
+        aria-label="Organization RBAC roles"
+      >
+        <div class="provider-table-row provider-table-head" role="row">
+          <b role="columnheader">Role</b>
+          <b role="columnheader">Scope</b>
+          <b role="columnheader">Capabilities</b>
+        </div>
+        <div class="provider-table-row" role="row">
+          <span role="cell">
+            <code>owner</code> / <code>admin</code>
+          </span>
+          <span role="cell">Organization</span>
+          <span role="cell">
+            Manage org settings, teams, invites, members, runner nodes, budgets,
+            audit log, and shared fleets.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <span role="cell">
+            <code>member</code>
+          </span>
+          <span role="cell">Teams &amp; projects</span>
+          <span role="cell">
+            Create/edit own projects and fleets, launch <code>org</code> or{" "}
+            <code>team</code> shared squads, and view runner nodes.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <span role="cell">
+            <code>viewer</code>
+          </span>
+          <span role="cell">Read-only</span>
+          <span role="cell">
+            Inspect shared projects, fleets, runs, and Ops Board without
+            mutating state or launching runs.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <span role="cell">
+            <code>guest</code>
+          </span>
+          <span role="cell">Explicit shares</span>
+          <span role="cell">
+            Sees only explicitly shared projects (<code>project_shares</code>);
+            cannot browse org directory, nodes, or launch agents.
+          </span>
+        </div>
+      </div>
+      <ul class="guide-list">
+        <li>
+          <strong>Private project boundary:</strong> projects with{" "}
+          <code>visibility = 'private'</code> stay hidden even from org{" "}
+          <code>admin</code> users unless they are the owner or explicitly
+          listed in shared users or teams.
+        </li>
+        <li>
+          <strong>Intersection least-privilege:</strong> launching a shared
+          fleet against a project computes{" "}
+          <code>effective_role = min(caller_role, project_share_role)</code> and{" "}
+          <code>
+            effective_policy = min(caller_policy_ceiling,
+            fleet.execution_policy, server_policy)
+          </code>
+          .
+        </li>
+      </ul>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Shared agent fleets, squads, and project sharing</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>
+            Reusable Squads (<code>/v1/fleets</code>):
+          </strong>{" "}
+          group self-contained agent specs into shared fleets with{" "}
+          <code>leader</code> or <code>direct</code> handoff modes, configurable
+          max handoff rounds (default 3), execution policy ceilings, and{" "}
+          <code>private</code> / <code>team</code> / <code>org</code>{" "}
+          visibility.
+        </li>
+        <li>
+          <strong>
+            Portable <code>veasel.fleet.json</code>:
+          </strong>{" "}
+          export any shared fleet with <code>GET /v1/fleets/:id/export</code> or{" "}
+          <code>veasel fleet export</code> and import it into another
+          self-hosted instance.
+        </li>
+        <li>
+          <strong>
+            Project sharing (<code>/v1/projects/:id/sharing</code>):
+          </strong>{" "}
+          configure <code>private | team | org | public</code> visibility,
+          allowed teams or members, and a default shared fleet directly from
+          Project Workbench or CLI.
+        </li>
+        <li>
+          <strong>Mission Control Sharing &amp; Nodes tab:</strong> manage orgs,
+          teams, invites, shared fleets, 1-click fleet launches, audit events,
+          and remote runner nodes from one unified UI tab.
+        </li>
+      </ul>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Remote runner nodes and lease dispatch</h2>
+      <p>
+        Offload fleet and project executions onto dedicated Linux or macOS
+        machines without giving workers direct access to the server SQLite
+        database, admin endpoints, or org secret stores.
+      </p>
+      <div class="code-chrome">
+        <div class="code-chrome-bar">
+          <span>CLI · RUNNER NODE SETUP</span>
+          <span>vs_node_... SCOPED</span>
+        </div>
+        <pre><code># 1. Register a runner node as owner or admin (returns one-time vs_node_... token)
+veasel node register --org veasel-labs --name build-node-1 --labels linux,bwrap
+
+# 2. Start the confined worker loop on the runner host
+veasel node run \
+  --server https://veasel.example.com \
+  --token vs_node_... \
+  --workspace-root /var/lib/veasel-runner/workspace \
+  --labels linux,bwrap</code></pre>
+      </div>
+      <ul class="guide-list">
+        <li>
+          <strong>Atomic lease protocol:</strong> runners send periodic
+          heartbeats (<code>POST /v1/nodes/:id/heartbeat</code>), atomically
+          claim queued dispatches (<code>POST /v1/nodes/:id/claim</code>) with
+          90-second lease TTLs, stream progress, and support graceful{" "}
+          <code>veasel node drain</code>.
+        </li>
+        <li>
+          <strong>Self-contained payloads &amp; confinement:</strong> each{" "}
+          <code>node_dispatch_lease</code> carries a portable snapshot of
+          branch, fleet spec, and execution policy, and executes strictly inside
+          the runner's <code>--workspace-root</code>.
+        </li>
+      </ul>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Authentication and AES-256-GCM sealed secrets</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>Host &amp; Origin enforcement:</strong> pass{" "}
+          <code>--self-hosted</code> with <code>--public-url</code>,{" "}
+          <code>--allow-hosts</code>, <code>--allow-origins</code>, and{" "}
+          <code>--web-dir</code> to serve the Web UI safely on non-loopback
+          interfaces while rejecting unauthorized <code>Host</code> or{" "}
+          <code>Origin</code> headers with <code>403</code>.
+        </li>
+        <li>
+          <strong>Browser sessions, OIDC, and Trusted Proxy:</strong>{" "}
+          <code>POST /v1/auth/session</code> exchanges <code>vs_org_...</code>{" "}
+          bearer tokens or verified identity headers for an{" "}
+          <code>HttpOnly; SameSite=Lax</code> cookie (
+          <code>veasel_session</code>) that authenticates both{" "}
+          <code>fetch</code> and native <code>EventSource('/v1/events')</code>.
+          Supports native <code>HS256</code> / <code>ES256</code> OIDC JWT
+          verification or Caddy + <code>oauth2-proxy</code> (<code>RS256</code>{" "}
+          IdPs such as Keycloak, Okta, Entra ID, Google) gated by peer socket
+          CIDR checks against <code>VEASEL_TRUSTED_PROXIES</code>.
+        </li>
+        <li>
+          <strong>Zero-KMS-lock-in sealed secrets:</strong> org, fleet, node,
+          and MCP secrets encrypt with V stdlib AES-256-GCM using{" "}
+          <code>VEASEL_MASTER_KEY</code> (32-byte key or <code>0600</code>{" "}
+          <code>master.key</code>), AAD bound strictly to{" "}
+          <code>org_id:scope_kind:scope_id:name</code>, fail-closed missing-key
+          checks, and seamless rotation via{" "}
+          <code>VEASEL_MASTER_KEY_PREVIOUS</code>.
+        </li>
+      </ul>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Deploy with veasel-self-hosted</h2>
+      <div class="code-chrome">
+        <div class="code-chrome-bar">
+          <span>DOCKER COMPOSE · CADDY TLS</span>
+          <span>veasel-labs/veasel-self-hosted</span>
+        </div>
+        <pre><code>git clone https://github.com/veasel-labs/veasel-self-hosted.git
+cd veasel-self-hosted
+
+# Generate 0600 .env with random VEASEL_API_TOKEN + VEASEL_MASTER_KEY and boot
+./scripts/quickstart.sh
+curl -fsS http://127.0.0.1:4097/v1/readyz
+
+# Optional: enable Caddy automatic HTTPS with unbuffered SSE (flush_interval -1)
+docker compose -f docker-compose.yml -f docker-compose.caddy.yml up -d
+
+# Optional: attach a containerized remote runner node
+docker compose --profile runner up -d veasel-runner</code></pre>
+      </div>
+      <p>
+        Production manifests in{" "}
+        <a href="https://github.com/veasel-labs/veasel-self-hosted">
+          veasel-labs/veasel-self-hosted
+        </a>{" "}
+        also include a Kubernetes Helm chart (<code>deploy/helm/veasel/</code>),
+        hardened <code>systemd</code> services for server and runner nodes, and{" "}
+        <code>scripts/backup-restore.sh</code> using hot SQLite{" "}
+        <code>.backup</code> snapshots verified with{" "}
+        <code>PRAGMA integrity_check</code>.
+      </p>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Enterprise CLI reference</h2>
+      <pre><code>veasel serve --self-hosted --bind 0.0.0.0 --port 4097 --public-url https://veasel.example.com --web-dir /app/web
+
+veasel org create --name "Acme Engineering" --slug acme --sso-mode oidc
+veasel org invite --org acme --email dev@acme.example --role member
+veasel org accept-invite --code vs_inv_...
+
+veasel fleet list --org acme
+veasel fleet create --org acme --name "Gate Squad" --visibility team
+veasel fleet launch &lt;fleet-id&gt; --project &lt;id&gt; --node &lt;node-id&gt; --prompt "..."
+veasel fleet export &lt;fleet-id&gt; --out gate-squad.veasel.fleet.json
+
+veasel project share &lt;project-id&gt; --org acme --visibility team --teams &lt;team-id&gt;</code></pre>
+      <p>
+        Pass <code>--server &lt;url&gt;</code> or set{" "}
+        <code>VEASEL_SERVER_URL</code> to target any remote self-hosted Veasel
+        server from your local terminal, or inspect orgs, fleets, and nodes
+        directly inside the TUI via <code>/org</code>, <code>/fleet</code>, and{" "}
+        <code>/node</code>.
+      </p>
+    </div>
+
+    <p class="doc-next">
+      <a class="text-link" href={`${basePath}/docs/security/`}>
+        Security model <span aria-hidden="true">→</span>
+      </a>
+      <a class="text-link" href={`${basePath}/docs/architecture/`}>
+        Architecture <span aria-hidden="true">→</span>
+      </a>
+      <a class="text-link" href={`${basePath}/docs/tui/`}>
+        Terminal UI <span aria-hidden="true">→</span>
+      </a>
+    </p>
+  </section>
+</DocsLayout>

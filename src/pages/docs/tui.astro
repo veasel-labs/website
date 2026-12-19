@@ -178,8 +178,10 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         <li>
           <code>/theme</code> previews and switches builtins (<code>mint</code>,{" "}
           <code>ember</code>, <code>slate</code>, <code>mono</code>,{" "}
-          <code>aurora</code>, <code>day</code>, <code>contrast</code>) stored
-          in <code>~/.config/veasel/tui-theme</code> (override via{" "}
+          <code>aurora</code>, <code>day</code>, <code>contrast</code>, plus
+          Pass-2 Obsidian-aligned surface tokens <code>#090a0d</code> /{" "}
+          <code>#101218</code>) stored in{" "}
+          <code>~/.config/veasel/tui-theme</code> (override via{" "}
           <code>VEASEL_TUI_THEME</code>).
         </li>
       </ul>
@@ -216,7 +218,8 @@ veasel mcp enable|disable|remove [user|project] &lt;name&gt;
 /mcp trust configured/&lt;name&gt;
 
 /skills [filter] · /skill on|off &lt;name&gt; · /plugin add|remove &lt;path&gt;
-/steer &lt;instruction&gt; · /board [status] · /map · /usage · /fork</code></pre>
+/steer &lt;instruction&gt; · /board [status] · /map · /usage · /fork
+/fleet [list|launch &lt;id&gt;] · /node [list] · /org</code></pre>
       <ul class="guide-list">
         <li>
           <kbd>Space</kbd> multi-select · <kbd>a</kbd> / <kbd>x</kbd> approve or
@@ -251,6 +254,18 @@ veasel mcp enable|disable|remove [user|project] &lt;name&gt;
           <strong>Forks &amp; attention:</strong> <code>/fork</code> copies
           conversation history to a new session while preserving source usage
           state. Blurred terminals notify when a turn completes or fails.
+        </li>
+        <li>
+          <strong>Self-hosted organizations, fleets &amp; runner nodes:</strong>{" "}
+          run <code>/org</code> to inspect your active organization, teams, and
+          RBAC role; <code>/fleet [list|launch &lt;id&gt;]</code> to list or
+          launch shared squads; and <code>/node [list]</code> to monitor
+          connected remote runner nodes. Pass <code>--server &lt;url&gt;</code>{" "}
+          or set <code>VEASEL_SERVER_URL</code> for remote{" "}
+          <code>veasel org</code>, <code>veasel fleet</code>,{" "}
+          <code>veasel project share</code>, and <code>veasel node</code>{" "}
+          commands. See the{" "}
+          <a href={`${basePath}/docs/self-hosted/`}>Self-hosted guide</a>.
         </li>
         <li>
           <strong>Usage &amp; cost:</strong> <code>/usage</code> shows

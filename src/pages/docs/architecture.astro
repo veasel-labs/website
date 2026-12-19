@@ -352,6 +352,42 @@ const nodeSpecs: Record<string, { label: string; spec: string }> = {
     </div>
 
     <div class="doc-panel">
+      <h2>Self-hosted mode and remote runner nodes</h2>
+      <p>
+        Pass <code>--self-hosted</code> (<code>VEASEL_SELF_HOSTED=1</code>) to{" "}
+        <code>veasel serve</code> along with <code>--allow-hosts</code>,{" "}
+        <code>--allow-origins</code>, <code>--public-url</code>, and{" "}
+        <code>--web-dir</code> to run the same V binary and SQLite WAL store as
+        a multi-user server with zero PostgreSQL, Redis, or Node/Go sidecars.
+      </p>
+      <ul class="guide-list">
+        <li>
+          <strong>Browser session &amp; readiness probes:</strong>{" "}
+          <code>GET /v1/readyz</code> verifies open SQLite WAL handles without
+          leaking PID or version data; <code>POST /v1/auth/session</code> sets
+          an <code>HttpOnly; SameSite=Lax</code> <code>veasel_session</code>{" "}
+          cookie for same-origin <code>fetch</code> and{" "}
+          <code>EventSource('/v1/events')</code>.
+        </li>
+        <li>
+          <strong>Orgs, fleets, and portable runner leases:</strong>{" "}
+          organizations, teams, shared fleets (<code>/v1/fleets</code>), project
+          shares (<code>/v1/projects/:id/sharing</code>), and remote runner
+          nodes (<code>veasel node run</code> polling{" "}
+          <code>/v1/nodes/:id/claim</code>) serialize through SQLite WAL with
+          self-contained <code>node_dispatch_leases</code> payloads.
+        </li>
+        <li>
+          <strong>Sealed secrets without KMS lock-in:</strong> V stdlib{" "}
+          <code>crypto.aes</code> AES-256-GCM encrypts org, fleet, node, and MCP
+          secrets using <code>VEASEL_MASTER_KEY</code> with AAD bound to{" "}
+          <code>org_id:scope_kind:scope_id:name</code>. See the{" "}
+          <a href={`${basePath}/docs/self-hosted/`}>Self-hosted guide</a>.
+        </li>
+      </ul>
+    </div>
+
+    <div class="doc-panel">
       <h2>What stays out of marketing math</h2>
       <p>
         Shipping a feature is not a task-resolution score. Cross-agent latency,

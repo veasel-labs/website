@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -50,7 +50,7 @@ describe("Marketing claims stay declarative and honest", () => {
       /cost schedule honesty|Honest dollars|pinned schedule/i,
     );
     assert.match(index, /Builder · SSE · json2|json2/);
-    // Build Board: SolidJS + OpenTUI session client is READY (not EARLY) —
+    // Build Board: SolidJS + OpenTUI session client is READY (not EARLY):
     // mint shell, Ctrl+P, reviews, / @ $ autocomplete. ConPTY stays open.
     assert.match(
       index,
@@ -95,8 +95,16 @@ describe("Marketing claims stay declarative and honest", () => {
     assert.match(tui, /Context footers/);
     assert.match(tui, /systemLabel|system\/tool/);
     assert.match(tui, /VEASEL_TUI_REDUCED_MOTION/);
+    assert.match(tui, /\/fleet/);
+    assert.match(tui, /\/node/);
+    assert.match(tui, /\/org/);
     assert.doesNotMatch(tui, /dual-path|experimental Solid/i);
     assert.match(docs, /SolidJS \+ OpenTUI/);
+    const selfHosted = await readDoc("src/pages/docs/self-hosted.astro");
+    assert.match(selfHosted, /veasel serve --self-hosted/);
+    assert.match(selfHosted, /veasel-labs\/veasel-self-hosted/);
+    assert.match(selfHosted, /AES-256-GCM/);
+    assert.match(selfHosted, /veasel node run/);
     const architecture = await readDoc("src/pages/docs/architecture.astro");
     const faq = await readDoc("src/pages/docs/faq.astro");
     const downloads = await readDoc("src/pages/downloads.astro");
@@ -161,6 +169,7 @@ describe("Marketing claims stay declarative and honest", () => {
       "src/pages/demo.astro",
       "src/pages/downloads.astro",
       "src/pages/docs/desktop.astro",
+      "src/pages/docs/self-hosted.astro",
       "src/pages/docs/roadmap.astro",
       "src/pages/docs/architecture.astro",
       "src/components/BigNumbersStrip.astro",
@@ -181,6 +190,30 @@ describe("Marketing claims stay declarative and honest", () => {
         content,
         /\b0\.(40|41|64|118|129)\.\d+-next\.\d+\b/,
         `${rel} must not reference legacy Veasel version strings`,
+      );
+    }
+  });
+
+  it("contains zero em-dashes (U+2014) across website/src", async () => {
+    async function walk(dir) {
+      const entries = await readdir(dir, { withFileTypes: true });
+      const files = [];
+      for (const entry of entries) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) {
+          files.push(...(await walk(full)));
+        } else {
+          files.push(full);
+        }
+      }
+      return files;
+    }
+    const srcFiles = await walk(path.join(root, "src"));
+    for (const file of srcFiles) {
+      const text = await readFile(file, "utf8");
+      assert.ok(
+        !text.includes("\u2014"),
+        `${path.relative(root, file)} must not contain em-dash (U+2014)`,
       );
     }
   });
