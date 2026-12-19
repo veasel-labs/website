@@ -1,0 +1,848 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CopyButton from "../components/CopyButton.astro";
+import verifiedRelease from "../data/verified-release.json";
+import { getPlatformData } from "../data/platform-data";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const platform = getPlatformData(basePath);
+const m = platform.metricsSummary;
+const release = platform.release;
+const immutableRelease = platform.immutableRelease;
+const hasSignedDesktop = Object.values(verifiedRelease.desktop ?? {}).some(
+  (entry) => entry?.signed === true,
+);
+
+const quickstartCmd = `veasel triage
+veasel
+# Inside Focus or OpenTUI:
+/connect   # Claude, Codex, OpenCode, Gemini, or local Ollama`;
+
+const installCliCmd = `# macOS Apple Silicon (Veasel Terminal CLI/TUI)
+brew tap veasel-labs/tap
+brew install --cask veasel-code
+
+# Arch Linux AUR (Veasel Terminal CLI/TUI)
+yay -S veasel-code-bin`;
+
+const focusGalleries = [
+  {
+    id: "focus-auto",
+    badge: "AUTO CONTEXT",
+    tone: "amber",
+    title: "Focus Studio 3.0 · Auto Working Context",
+    shot: platform.shots.focusAuto,
+    alt: "Veasel Desktop Focus start screen defaulting to Auto working context alongside detected local CLIs",
+    caption:
+      "Start with Auto - Veasel decides so prompts route to the right repository or multi-repo project automatically, with Pin folder and Shift-click multi-model worktree fan-out ready.",
+  },
+  {
+    id: "focus-steer",
+    badge: "THEME-PAIRED · LIVE STEER",
+    tone: "emerald",
+    title: "Live Steer, Approvals & Settled Triage",
+    shot: platform.shots.focusSession,
+    lightShot: platform.shots.focusDaylight,
+    alt: "Veasel Desktop Focus workspace in Obsidian or Daylight theme showing live coding thread, file edit approval, and working tree diff",
+    caption:
+      "Pairs Obsidian captures in dark mode and Daylight captures in light mode. Switch providers mid-thread, attach >=32 KiB pastes, recall prompts with ArrowUp, and settle turns with Ctrl+Z undo.",
+  },
+  {
+    id: "focus-split-diff",
+    badge: "SPLIT WORD-DIFF",
+    tone: "cyan",
+    title: "Split & Unified Intra-Line Word-Diffs",
+    shot: platform.shots.focusSplitDiff,
+    alt: "Veasel Desktop Focus workspace displaying Split side-by-side intra-line word-diffs, Merge base compare, and Stage or Discard hunk controls",
+    caption:
+      "Inspect Split or Unified word-diffs with Ctrl+F diff search, Hide test files, arbitrary 2-dot and 3-dot ref compare, and direct hunk Stage or Discard controls.",
+  },
+  {
+    id: "focus-work-group",
+    badge: "WORK GROUPS",
+    tone: "emerald",
+    title: "Collapsible Work Groups & Reading Width",
+    shot: platform.shots.focusWorkGroup,
+    alt: "Veasel Desktop Focus thread showing collapsible Work Group step summaries and Settled triage shelf",
+    caption:
+      "Collapse multi-step reasoning and tool calls into expandable Work Groups so final engineering prose stays scannable across Settled and Snoozed triage shelves.",
+  },
+];
+
+const ideAndCreativeGalleries = [
+  {
+    id: "opentui",
+    badge: `${m.tuiVersionMs} MS TUI`,
+    tone: "emerald",
+    title: "Obsidian OpenTUI Terminal Client",
+    shot: platform.shots.tuiObsidian,
+    alt: "Veasel SolidJS and OpenTUI Obsidian interface showing session tabs, pending review gate, and Compose bar",
+    caption: `SolidJS + OpenTUI starts in ${m.tuiVersionMs} ms (${m.tuiPtyMs} ms PTY connected, ${m.tuiRssMiB} MiB RSS) with Ctrl+P quick open, DiffRenderable, MarkdownRenderable, DEC Mode 2031 theme sync, and 4.5:1 minimum contrast.`,
+  },
+  {
+    id: "code-ide",
+    badge: "COW ROPE IDE",
+    tone: "cyan",
+    title: "Native V CoW Rope Code IDE & LSP",
+    shot: platform.shots.codeIde,
+    alt: "Veasel Desktop Code IDE showing workspace file tree, V syntax highlighting, LSP status, and diagnostics drawer",
+    caption:
+      "Native Copy-on-Write rope buffer and MultiBuffer IDE with full-repo search (Aa / ab / .*), Explorer CRUD, ImagePreview, default-preview Markdown, LSP diagnostics, and one-click Git Push + PR.",
+  },
+  {
+    id: "creative-studio",
+    badge: "11-STAGE MEDIA",
+    tone: "amber",
+    title: "Creative Studio & Draft-First Social",
+    shot: platform.shots.creative,
+    alt: "Veasel Desktop Creative Studio 11-stage non-destructive production pipeline with preview proxy and Social handoff",
+    caption:
+      "Run non-destructive 11-stage media pipelines across Kdenlive, Blender, GIMP, PXL, and FFmpeg, then hand off into draft-first Social queues with brand lint and a global pause kill-switch.",
+  },
+  {
+    id: "world-mmo",
+    badge: "HD-2D WORLD",
+    tone: "amber",
+    title: "Cozy Open-World HD-2D Districts",
+    shot: platform.shots.worldObsidian,
+    alt: "Veasel Desktop HD-2D floating island world uniting Citadel Keep, Guild Town Square, Refinery Forge, and Creative Atelier",
+    caption:
+      "Navigate Citadel Keep, Guild Town Square, Refinery Forge, and Creative Atelier mapped directly to your real local repositories, merge queues, and creative rooms (100% MIT original art).",
+  },
+];
+
+const workstationPillars = [
+  {
+    code: "01 · FOCUS STUDIO 3.0",
+    title: "Auto context & worktree fan-out",
+    body: "Default to Auto working context or Pin a folder, switch models mid-thread via portable context handoff, and Shift-click to fan out parallel models across isolated Git worktrees.",
+  },
+  {
+    code: "02 · OBSIDIAN OPENTUI",
+    title: "Keyboard-first terminal cockpit",
+    body: `Built with SolidJS + OpenTUI in ${m.tuiVersionMs} ms startup. Navigate /projects, /attention, /patches, and /commands with Ctrl+P quick-open, fuzzy $skill autocomplete, and hostile-path safety.`,
+  },
+  {
+    code: "03 · COW ROPE CODE IDE",
+    title: "Zero Chromium tax on your machine",
+    body: `A single ${m.desktopFullMiB} MiB (${m.desktopStrippedMiB} MiB stripped) native Vulpi desktop shell replaces ~187 MB Electron/Chromium wrappers while adding MultiBuffer editing, SVG Commit Graph, and GitHub PR flow.`,
+  },
+  {
+    code: "04 · CREATIVE & SOCIAL STUDIOS",
+    title: "Software, media & publishing in one hub",
+    body: "Manage non-git creative folders alongside code repos. Track 11-stage Creative Studio renders with HorneroOS Studio Doctor and stage Social drafts behind explicit human review gates.",
+  },
+];
+
+const sandboxLayers = [
+  {
+    os: "Linux",
+    engine: "Bubblewrap (bwrap)",
+    scope: "VEASEL_SHELL_SANDBOX=require & VEASEL_MCP_STDIO_SANDBOX=require",
+    detail:
+      "Strict user/mount/PID isolation wrapping every approved shell command and trusted MCP stdio server.",
+  },
+  {
+    os: "macOS",
+    engine: "Seatbelt (sandbox-exec)",
+    scope: "Scoped workspace write allowlist + read bounds",
+    detail:
+      "Confines child tool processes to the approved project directory and denies arbitrary home-directory mutation.",
+  },
+  {
+    os: "Windows",
+    engine: "AppContainer + Job Object",
+    scope: "Process capability drop + timeout/tree kill",
+    detail:
+      "Constrains token privileges and process trees on Windows x64; ConPTY interactive TUI smoke remains tracked openly.",
+  },
+];
+---
+
+<SiteLayout
+  title="Veasel for Individuals"
+  description="Solo developer and creative workstation platform: Focus Studio 3.0, Obsidian OpenTUI, native CoW Rope Code IDE, Creative & Social Studios, HD-2D World, and BYO AI on 127.0.0.1 loopback."
+>
+  <section class="band-canvas section-pad ind-hero-band">
+    <div class="wrap-wide ind-hero-grid">
+      <div class="ind-hero-copy">
+        <div class="ind-kicker-row">
+          <p class="kicker">JOURNEY 01 / INDIVIDUAL BUILDERS</p>
+          <span class="ind-pill">127.0.0.1 LOOPBACK · ZERO DOCKER</span>
+        </div>
+        <h1>
+          Your local-first studio
+          <br />
+          <em>without the Chromium tax</em>
+        </h1>
+        <p class="lede">
+          Run Focus Studio 3.0, Obsidian OpenTUI, a native V CoW Rope Code IDE,
+          11-stage Creative &amp; Social Studios, and the HD-2D World on one
+          loopback V daemon + embedded SQLite WAL store. Bring your own API
+          keys, local Ollama models, or 7 verified coding CLIs with strict OS
+          sandboxing.
+        </p>
+
+        <div class="ind-hero-actions">
+          <a class="button button-primary" href={`${basePath}/downloads/`}>
+            Download Desktop &amp; CLI <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            class="button button-secondary"
+            href={`${basePath}/docs/quickstart/`}
+          >
+            Quickstart Guide <span aria-hidden="true">→</span>
+          </a>
+          <a class="text-link" href={`${basePath}/demo/`}>
+            Try interactive demo <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <aside
+        class="studio-frame ind-ledger-card"
+        aria-label="Workstation runtime telemetry"
+      >
+        <div class="studio-frame-bar">
+          <span>WORKSTATION SPEC · {release}</span>
+          <span class="ind-ledger-tag">
+            {immutableRelease ? "IMMUTABLE · MIT" : "PREVIEW"}
+          </span>
+        </div>
+        <div class="ind-ledger-body">
+          <div class="studio-ledger">
+            <div class="studio-ledger-row">
+              <span class="ind-key">VULPI DESKTOP</span>
+              <strong class="ind-val tabular-nums">
+                {m.desktopFullMiB} MiB ({m.desktopStrippedMiB} MiB stripped)
+              </strong>
+              <span class="ind-note">zero Chromium</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="ind-key">CLI / TUI P50</span>
+              <strong class="ind-val tabular-nums">
+                {m.cliP50Ms} ms CLI · {m.tuiVersionMs} ms OpenTUI
+              </strong>
+              <span class="ind-note">{m.cliRssMiB} MiB launch RSS</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="ind-key">LOCAL WAL STORE</span>
+              <strong class="ind-val tabular-nums">
+                {m.sqliteSessionsSec.toLocaleString("en-US")} sess/s ·{" "}
+                {m.loopbackRttMs} ms RTT
+              </strong>
+              <span class="ind-note">single-writer WAL</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="ind-key">SIGNING STATUS</span>
+              <strong class="ind-val">
+                {hasSignedDesktop
+                  ? "Signed desktop installers"
+                  : "Unsigned preview binaries"}
+              </strong>
+              <span class="ind-note">verify via SHA256SUMS</span>
+            </div>
+          </div>
+
+          <div class="code-chrome ind-hero-code">
+            <div class="code-chrome-bar">
+              <span>TERMINAL · FIRST SESSION</span>
+              <CopyButton
+                text={quickstartCmd}
+                label="Copy quickstart commands"
+              />
+            </div>
+            <pre><code>{quickstartCmd}</code></pre>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="focus-studio-heading">
+    <div class="wrap-wide">
+      <div class="section-intro ind-section-head">
+        <p class="kicker">01 / FOCUS STUDIO 3.0</p>
+        <h2 id="focus-studio-heading">
+          Auto working context, Split word-diffs, and <span>Live Steer</span>
+        </h2>
+        <p class="section-lede">
+          Every capture below comes directly from <code>veasel-desktop</code>.
+          Click any frame to open the full-resolution Retina lightbox and step
+          through the workspace surfaces.
+        </p>
+      </div>
+
+      <div class="ind-shot-grid">
+        {focusGalleries.map((item, idx) => (
+          <article class="studio-frame ind-shot-card" data-reveal>
+            <div class="studio-frame-bar">
+              <span>{item.title}</span>
+              <span class:list={["ind-badge", `ind-badge-${item.tone}`]}>
+                {item.badge}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="ind-shot-trigger"
+              data-lightbox-src={item.shot.src}
+              data-lightbox-alt={item.alt}
+              data-lightbox-title={item.title}
+              data-lightbox-caption={item.caption}
+              data-lightbox-group="individuals-focus"
+              aria-label={`Inspect ${item.title} screenshot`}
+            >
+              <img
+                src={item.shot.src}
+                alt={item.alt}
+                width={item.shot.width}
+                height={item.shot.height}
+                data-theme-light-src={
+                  item.lightShot ? item.lightShot.src : undefined
+                }
+                data-theme-dark-src={item.lightShot ? item.shot.src : undefined}
+                loading={idx === 0 ? "eager" : "lazy"}
+                decoding={idx === 0 ? "sync" : "async"}
+              />
+            </button>
+            <p class="ind-shot-caption">{item.caption}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-canvas section-pad" aria-labelledby="surfaces-heading">
+    <div class="wrap-wide">
+      <div class="section-intro ind-section-head">
+        <p class="kicker">02 / FOUR WORKSTATION SURFACES</p>
+        <h2 id="surfaces-heading">
+          OpenTUI, CoW Rope IDE, Creative Studios, and <span>HD-2D World</span>
+        </h2>
+        <p class="section-lede">
+          Switch seamlessly between keyboard-first terminal work, multi-file
+          editing, 11-stage media pipelines, and an interactive floating-island
+          project map over the same local daemon.
+        </p>
+      </div>
+
+      <div class="studio-matrix ind-pillars-matrix">
+        {workstationPillars.map((pillar) => (
+          <article class="ind-pillar-cell">
+            <span class="card-label">{pillar.code}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="ind-shot-grid ind-shot-grid-spaced">
+        {ideAndCreativeGalleries.map((item) => (
+          <article class="studio-frame ind-shot-card" data-reveal>
+            <div class="studio-frame-bar">
+              <span>{item.title}</span>
+              <span class:list={["ind-badge", `ind-badge-${item.tone}`]}>
+                {item.badge}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="ind-shot-trigger"
+              data-lightbox-src={item.shot.src}
+              data-lightbox-alt={item.alt}
+              data-lightbox-title={item.title}
+              data-lightbox-caption={item.caption}
+              data-lightbox-group="individuals-surfaces"
+              aria-label={`Inspect ${item.title} screenshot`}
+            >
+              <img
+                src={item.shot.src}
+                alt={item.alt}
+                width={item.shot.width}
+                height={item.shot.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <p class="ind-shot-caption">{item.caption}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="byo-ai-heading">
+    <div class="wrap-wide">
+      <div class="ind-byo-split">
+        <div>
+          <div class="section-intro">
+            <p class="kicker">03 / BYO AI · 7 VERIFIED CLIS + LOCAL OLLAMA</p>
+            <h2 id="byo-ai-heading">
+              Use your existing subscriptions, API keys, or{" "}
+              <span>local GPUs</span>
+            </h2>
+          </div>
+          <p class="lede">
+            Veasel does not sell inference or lock you into one provider.
+            Connect Anthropic, OpenAI, Gemini, or local OpenAI-compatible
+            endpoints (Ollama, <code>llama.v</code>, llama.cpp, vLLM), or wrap 7
+            verified external agent CLIs behind one unified approval contract.
+          </p>
+
+          <div
+            class="provider-table ind-cli-table"
+            role="table"
+            aria-label="BYO CLI harnesses and adapter status"
+          >
+            <div class="provider-table-row provider-table-head" role="row">
+              <b role="columnheader">Harness / CLI</b>
+              <b role="columnheader">Status</b>
+              <b role="columnheader">Wire Contract</b>
+            </div>
+            {platform.byoClis.map((cli) => (
+              <div class="provider-table-row" role="row">
+                <strong role="cell">{cli.name}</strong>
+                <span role="cell">
+                  <span
+                    class:list={["ind-status-pill", `ind-status-${cli.status}`]}
+                  >
+                    {cli.status}
+                  </span>
+                </span>
+                <span role="cell">
+                  <code>{cli.protocol}</code>
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="ind-byo-right">
+          <article class="studio-frame ind-shot-card">
+            <div class="studio-frame-bar">
+              <span>PROVIDERS &amp; LOCAL CLIS</span>
+              <span class="ind-badge ind-badge-emerald">BYO AI</span>
+            </div>
+            <button
+              type="button"
+              class="ind-shot-trigger"
+              data-lightbox-src={platform.shots.providers.src}
+              data-lightbox-alt="Veasel Desktop Providers screen detecting Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent"
+              data-lightbox-title="Providers & Local CLI Detection"
+              data-lightbox-caption="Inspect detected local CLIs, API endpoints, LimitsChip quota telemetry, and Ollama models without leaving Focus."
+              data-lightbox-group="individuals-surfaces"
+              aria-label="Inspect Providers screenshot"
+            >
+              <img
+                src={platform.shots.providers.src}
+                alt="Veasel Desktop Providers screen detecting installed CLIs and model configurations"
+                width={platform.shots.providers.width}
+                height={platform.shots.providers.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <p class="ind-shot-caption">
+              Automatic binary inspection for 7 verified CLIs alongside native
+              Anthropic, OpenAI Responses, Gemini, and local Ollama presets.
+            </p>
+          </article>
+
+          <div class="studio-frame">
+            <div class="studio-frame-bar">
+              <span>STRICT 3-OS SANDBOXING</span>
+              <span class="ind-badge ind-badge-amber">DEFAULT REQUIRE</span>
+            </div>
+            <div class="ind-sandbox-list">
+              {sandboxLayers.map((layer) => (
+                <div class="ind-sandbox-row">
+                  <div class="ind-sandbox-head">
+                    <strong>{layer.os}</strong>
+                    <code>{layer.engine}</code>
+                  </div>
+                  <p class="ind-sandbox-scope">{layer.scope}</p>
+                  <p class="ind-sandbox-detail">{layer.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="band-canvas section-pad"
+    aria-labelledby="install-next-heading"
+  >
+    <div class="wrap-wide">
+      <div class="ind-bottom-grid">
+        <div>
+          <p class="kicker">04 / START IN 60 SECONDS</p>
+          <h2 id="install-next-heading">Install Desktop or Terminal CLI</h2>
+          <p class="lede">
+            Download signed-manifest-checked archives from{" "}
+            <a href={`${basePath}/downloads/`}>Downloads</a>, or install Veasel
+            Terminal via Homebrew or AUR. Desktop preview builds in{" "}
+            <code>{release}</code> are currently <strong>unsigned</strong>;
+            always verify every archive against <code>SHA256SUMS</code>.
+          </p>
+          <div class="ind-hero-actions">
+            <a class="button button-primary" href={`${basePath}/downloads/`}>
+              Go to Downloads <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="button button-secondary"
+              href={`${basePath}/docs/quickstart/`}
+            >
+              Read Quickstart <span aria-hidden="true">→</span>
+            </a>
+            <a class="text-link" href={`${basePath}/homelab/`}>
+              Moving to a Home Lab? <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="code-chrome">
+          <div class="code-chrome-bar">
+            <span>PACKAGE MANAGERS · VEASEL TERMINAL</span>
+            <CopyButton
+              text={installCliCmd}
+              label="Copy Homebrew and AUR commands"
+            />
+          </div>
+          <pre><code>{installCliCmd}</code></pre>
+        </div>
+      </div>
+
+      <aside class="compatibility-banner ind-honesty-banner" role="note">
+        <span class="compatibility-mark" aria-hidden="true">
+          //
+        </span>
+        <div>
+          <strong>Honest workstation boundaries</strong>
+          <p>
+            Local storage is not local inference: prompts go only to the
+            provider or local Ollama endpoint you configure. Desktop installers
+            are unsigned preview builds verified by SHA256 digests, and Windows
+            ConPTY interactive TUI validation remains an open tracked item.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .ind-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: start;
+  }
+
+  .ind-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .ind-pill {
+    padding: 3px 9px;
+    border: 1px solid var(--accent-emerald-border);
+    border-radius: 4px;
+    background: var(--accent-emerald-soft);
+    color: var(--ink-emerald);
+    font: 600 0.64rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .ind-hero-copy h1 {
+    margin: 14px 0 16px;
+    font: 700 clamp(2.2rem, 4.4vw, 3.6rem) / 1.03 var(--display);
+    letter-spacing: -0.036em;
+    color: var(--ink);
+  }
+
+  .ind-hero-copy h1 em {
+    color: var(--green-dark);
+    font-style: normal;
+  }
+
+  .ind-hero-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .ind-hero-actions .button + .button,
+  .ind-hero-actions .button + .text-link {
+    margin-inline-start: 0;
+  }
+
+  .ind-ledger-body {
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .ind-ledger-tag {
+    color: var(--ink-emerald);
+  }
+
+  .ind-key {
+    color: var(--ink-subtle);
+    font: 600 0.65rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .ind-val {
+    color: var(--ink);
+    font: 600 0.82rem var(--mono);
+  }
+
+  .ind-note {
+    color: var(--muted);
+    font: 500 0.7rem var(--mono);
+  }
+
+  .ind-hero-code {
+    margin: 0;
+  }
+
+  .ind-hero-code pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    color: #edf1ee;
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+
+  .ind-section-head {
+    margin-bottom: 24px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .ind-shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ind-shot-grid-spaced {
+    margin-top: 28px;
+  }
+
+  .ind-shot-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ind-badge {
+    padding: 2px 7px;
+    border-radius: 3px;
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .ind-badge-emerald {
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--ink-emerald);
+  }
+
+  .ind-badge-amber {
+    border: 1px solid var(--accent-amber-border);
+    background: var(--accent-amber-soft);
+    color: var(--ink-amber);
+  }
+
+  .ind-badge-cyan {
+    border: 1px solid var(--accent-cyan-border);
+    background: var(--accent-cyan-soft);
+    color: var(--ink-cyan);
+  }
+
+  .ind-shot-trigger {
+    padding: 0;
+    border: 0;
+    background: #090a0d;
+    cursor: zoom-in;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ind-shot-trigger img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.25s var(--ease-studio);
+  }
+
+  .ind-shot-trigger:hover img {
+    transform: scale(1.015);
+  }
+
+  .ind-shot-caption {
+    margin: 0;
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.58;
+  }
+
+  .ind-pillars-matrix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ind-pillar-cell h3 {
+    margin: 10px 0 8px;
+    font: 700 1.05rem/1.25 var(--display);
+    color: var(--ink);
+  }
+
+  .ind-pillar-cell p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .ind-byo-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .ind-byo-right {
+    display: grid;
+    gap: 20px;
+  }
+
+  .ind-cli-table .provider-table-row {
+    grid-template-columns: 1.1fr 0.75fr 1.15fr;
+  }
+
+  .ind-status-pill {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font: 600 0.64rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .ind-status-verified {
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--ink-emerald);
+  }
+
+  .ind-status-experimental {
+    border: 1px solid var(--accent-amber-border);
+    background: var(--accent-amber-soft);
+    color: var(--ink-amber);
+  }
+
+  .ind-status-blocked {
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    color: var(--ink-subtle);
+  }
+
+  .ind-sandbox-list {
+    display: grid;
+  }
+
+  .ind-sandbox-row {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .ind-sandbox-row:last-child {
+    border-bottom: 0;
+  }
+
+  .ind-sandbox-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .ind-sandbox-head strong {
+    font: 700 0.92rem var(--display);
+    color: var(--ink);
+  }
+
+  .ind-sandbox-scope {
+    margin: 0 0 4px;
+    color: var(--ink-amber);
+    font: 600 0.72rem var(--mono);
+  }
+
+  .ind-sandbox-detail {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.55;
+  }
+
+  .ind-bottom-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 24px;
+    align-items: center;
+  }
+
+  .ind-bottom-grid h2 {
+    margin: 12px 0 10px;
+    font: 700 clamp(1.6rem, 2.8vw, 2.35rem) / 1.08 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .ind-honesty-banner {
+    margin-top: 28px;
+    margin-bottom: 0;
+  }
+
+  .code-chrome pre {
+    margin: 0;
+    padding: 16px 18px;
+    overflow-x: auto;
+    color: #edf1ee;
+    font-size: 0.8rem;
+    line-height: 1.68;
+  }
+
+  @media (max-width: 980px) {
+    .ind-hero-grid,
+    .ind-byo-split,
+    .ind-bottom-grid,
+    .ind-shot-grid {
+      grid-template-columns: 1fr;
+    }
+    .ind-pillars-matrix {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ind-pillars-matrix {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,742 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CopyButton from "../components/CopyButton.astro";
+import { getPlatformData } from "../data/platform-data";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const platform = getPlatformData(basePath);
+const m = platform.metricsSummary;
+const release = platform.release;
+
+const adoptionIssueUrl =
+  "https://github.com/veasel-labs/veasel/issues/new?template=enterprise-adoption.yml";
+const discussionsUrl = "https://github.com/veasel-labs/veasel/discussions";
+const discordUrl = "https://discord.gg/bR5VyATgka";
+const sponsorsUrl = "https://github.com/sponsors/ulises-jeremias";
+const githubRepoUrl = "https://github.com/veasel-labs/veasel";
+const selfHostedRepoUrl = "https://github.com/veasel-labs/veasel-self-hosted";
+
+const teamBootCmd = `# 1. Start the single V + SQLite WAL server in multi-user mode
+veasel serve --self-hosted --public-url https://veasel.example.com
+
+# 2. Register and launch a confined Remote Runner Node
+veasel node register --org acme --name build-01 --labels linux,bwrap
+veasel node autostart enable --server https://veasel.example.com --token vs_node_...`;
+
+const missionShots = [
+  {
+    id: "ops-board",
+    badge: "4 OPS LAYOUTS",
+    tone: "cyan",
+    title: "Mission Control 2.0 · Ops Kanban, List, Table & Timeline",
+    shot: platform.shots.opsBoard,
+    alt: "Veasel Desktop Mission Control 5-column Ops Board showing Backlog, Todo, In Progress, In Review, and Done issues assigned to agents",
+    caption:
+      "Switch across Board, List, Table, and Timeline Ops layouts with Saved Views, QA rejection loop-backs, @mention Trigger Preview, and 4-mode live steering with Read by agent receipts.",
+  },
+  {
+    id: "live-fleet",
+    badge: "GOVERNANCE · ANALYTICS",
+    tone: "emerald",
+    title: "Live Fleet, Budgets & Governance Circuit Breakers",
+    shot: platform.shots.missionControl,
+    alt: "Veasel Desktop Mission Control Live Fleet showing active sessions, goals, git worktrees, and Governance tabs",
+    caption:
+      "Coordinate Live Fleet sessions, Git worktrees, Goals, LimitsChip quotas, and Usage & Error Analytics (/v1/analytics/summary) alongside graduated Governance circuit breakers.",
+  },
+  {
+    id: "autopilots",
+    badge: "CRON · CI · HMAC",
+    tone: "amber",
+    title: "Unified Autopilots & Delivery Replay",
+    shot: platform.shots.autopilots,
+    alt: "Veasel Desktop Autopilots tab showing cron schedules, CI triggers, webhook rules, and run history",
+    caption:
+      "Combine cron, CI, and HMAC webhook triggers with IANA timezones, Next 5 scheduled runs preview, payload filters, 1-click Replay, and automatic failure-rate circuit breaking.",
+  },
+  {
+    id: "sharing-nodes",
+    badge: "RBAC · RUNNERS · AUDIT",
+    tone: "amber",
+    title: "Organizations, Shared Fleets, Runner Nodes & Audit Log",
+    shot: platform.shots.sharingNodes,
+    alt: "Veasel Desktop Mission Control Sharing and Nodes tab displaying Organizations, Teams, Shared Fleets, Runner Nodes, and Audit Log",
+    caption:
+      "Administer 5-tier RBAC, invite links, portable veasel.fleet.json squads, Remote Runner Nodes, and append-only audit logs from one unified workspace view.",
+  },
+];
+
+const rbacRoles = [
+  {
+    role: "owner / admin",
+    scope: "Organization",
+    detail:
+      "Manage org settings, teams, invites, members, runner nodes, budgets, audit log, and shared fleets.",
+  },
+  {
+    role: "member",
+    scope: "Teams & Projects",
+    detail:
+      "Create and edit own projects and fleets, launch org or team shared squads, and view runner nodes.",
+  },
+  {
+    role: "viewer",
+    scope: "Read-Only",
+    detail:
+      "Inspect shared projects, fleets, runs, and Ops Board views without mutating state or launching runs.",
+  },
+  {
+    role: "guest",
+    scope: "Explicit Shares",
+    detail:
+      "Sees only explicitly shared projects (project_shares); cannot browse org directory, nodes, or launch agents.",
+  },
+];
+
+const securityPillars = [
+  {
+    code: "01 · AUTH & PAIRING",
+    title: "Magic-Code, OIDC & PKCE --remote",
+    body: "Ships with 6-digit passwordless email magic-code onboarding (stdout or SMTP), native HS256/ES256 OIDC JWT validation, Caddy + oauth2-proxy RS256 support via VEASEL_TRUSTED_PROXIES, and PKCE CLI pairing.",
+  },
+  {
+    code: "02 · SEALED SECRETS",
+    title: "AES-256-GCM without KMS lock-in",
+    body: "Org, fleet, node, and MCP credentials encrypt with V stdlib AES-256-GCM using VEASEL_MASTER_KEY, AAD bound strictly to org_id:scope_kind:scope_id:name, and rotation via VEASEL_MASTER_KEY_PREVIOUS.",
+  },
+  {
+    code: "03 · RUNNER NODES",
+    title: "Stateless outbound worker leases",
+    body: "Remote Runner Nodes poll via scoped vs_node_... bearer tokens, claim jobs atomically with 90-second lease TTLs, execute confined inside --workspace-root, and drain gracefully with veasel node drain.",
+  },
+  {
+    code: "04 · AUDIT & BOUNDARIES",
+    title: "Least-privilege & append-only audit",
+    body: "Private projects stay hidden even from org admins unless shared. Fleet launches enforce effective_role = min(caller, share) and log org, fleet, secret, and node events in /v1/audit.",
+  },
+];
+
+const iacPaths = [
+  {
+    tag: "AWS OPENTOFU",
+    title: "OpenTofu / Terraform AWS Module",
+    detail:
+      "Single EC2 server backed by an encrypted gp3 EBS volume, Caddy Let's Encrypt or ACM ALB TLS 1.3, S3 WAL backup buckets, and optional runner node pools.",
+    path: "deploy/opentofu/aws/main.tf",
+    href: `${selfHostedRepoUrl}/blob/main/deploy/opentofu/aws/main.tf`,
+  },
+  {
+    tag: "KUBERNETES HELM",
+    title: "Helm Chart & Backup CronJob",
+    detail:
+      "Enforces replicas: 1, strategy.type: Recreate, and ReadWriteOnce PVC for SQLite WAL safety while scaling stateless veasel-runner pods independently.",
+    path: "deploy/helm/veasel/Chart.yaml",
+    href: `${selfHostedRepoUrl}/blob/main/deploy/helm/veasel/Chart.yaml`,
+  },
+  {
+    tag: "GITOPS",
+    title: "ArgoCD & Flux v2 Manifests",
+    detail:
+      "Declarative Application and HelmRelease definitions paired with out-of-band veasel-secrets Kubernetes Secrets and pinned WAL invariants.",
+    path: "deploy/gitops/README.md",
+    href: `${selfHostedRepoUrl}/blob/main/deploy/gitops/README.md`,
+  },
+  {
+    tag: "OBSERVABILITY",
+    title: "OTel, Prometheus & Grafana",
+    detail:
+      "Zero-dependency veasel-exporter polling /v1/health, /v1/readyz, /v1/nodes, /v1/autopilots, and /v1/governance/budgets into OTel Collector and Grafana.",
+    path: "deploy/observability/docker-compose.observability.yml",
+    href: `${selfHostedRepoUrl}/blob/main/deploy/observability/docker-compose.observability.yml`,
+  },
+];
+
+const supportChannels = [
+  {
+    tag: "DIRECT INTAKE",
+    title: "Request Enterprise Adoption Support",
+    body: "Open a structured adoption ticket with your deployment target, OIDC provider, runner topology, and security review questions.",
+    cta: "Open Adoption Issue",
+    href: adoptionIssueUrl,
+    primary: true,
+  },
+  {
+    tag: "ARCHITECTURE Q&A",
+    title: "GitHub Discussions",
+    body: "Discuss self-hosted architecture, Helm/OpenTofu patterns, RBAC modeling, and roadmap priorities directly with maintainers.",
+    cta: "Join Discussions",
+    href: discussionsUrl,
+    primary: false,
+  },
+  {
+    tag: "LIVE ENGINEERING",
+    title: "Discord Community",
+    body: "Ask deployment questions, share runner configurations, and get real-time help from contributors building on Veasel.",
+    cta: "Join Discord",
+    href: discordUrl,
+    primary: false,
+  },
+  {
+    tag: "SUSTAIN MIT",
+    title: "GitHub Sponsors",
+    body: "Back ongoing 100% MIT development of Veasel, Vulpi Desktop, and veasel-self-hosted without proprietary license walls.",
+    cta: "Sponsor on GitHub",
+    href: sponsorsUrl,
+    primary: false,
+  },
+];
+---
+
+<SiteLayout
+  title="Veasel for Teams & Enterprise"
+  description="Self-hosted multi-user agentic engineering platform: Mission Control 2.0, 5-tier RBAC, OIDC and Magic-Code auth, AES-256-GCM secrets, Remote Runner Nodes, OpenTofu AWS, Helm, and GitOps."
+>
+  <section class="band-canvas section-pad ent-hero-band">
+    <div class="wrap-wide ent-hero-grid">
+      <div>
+        <div class="ent-kicker-row">
+          <p class="kicker">JOURNEY 02 / TEAMS &amp; CTO ADOPTION</p>
+          <span class="ent-pill">100% MIT · ZERO TELEMETRY · NO EE GATE</span>
+        </div>
+        <h1>
+          Self-hosted fleet control
+          <br />
+          <em>from one compiled binary</em>
+        </h1>
+        <p class="lede">
+          Flip the exact same V 0.5.3 + SQLite WAL runtime into multi-user mode
+          with <code>veasel serve --self-hosted</code>. Coordinate teams using
+          4-layout Mission Control 2.0, unified Autopilots, 5-tier RBAC, OIDC
+          and Magic-Code auth, AES-256-GCM sealed secrets, and confined Remote
+          Runner Nodes without deploying PostgreSQL or Redis.
+        </p>
+
+        <div class="ent-hero-actions">
+          <a class="button button-primary" href={`${basePath}/deploy/`}>
+            Deploy Self-Hosted <span aria-hidden="true">→</span>
+          </a>
+          <a class="button button-secondary" href={adoptionIssueUrl}>
+            Request Enterprise Adoption Support{" "}
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a class="text-link" href={githubRepoUrl}>
+            Star on GitHub <span aria-hidden="true">★</span>
+          </a>
+        </div>
+      </div>
+
+      <aside
+        class="studio-frame"
+        aria-label="Enterprise self-hosted architecture posture"
+      >
+        <div class="studio-frame-bar">
+          <span>CONTROL PLANE SPEC · {release}</span>
+          <span class="ent-amber-tag">SINGLE-WRITER WAL</span>
+        </div>
+        <div class="ent-ledger-body">
+          <div class="studio-ledger">
+            <div class="studio-ledger-row">
+              <span class="ent-key">SERVER FOOTPRINT</span>
+              <strong class="ent-val tabular-nums">
+                {m.serveIdleRssMiB} MiB idle RSS ({m.serveIdlePssMiB} MiB PSS)
+              </strong>
+              <span class="ent-note">0 Postgres/Redis</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="ent-key">AUTH &amp; RBAC</span>
+              <strong class="ent-val">
+                Magic-Code · HS256/ES256 OIDC · 5 tiers
+              </strong>
+              <span class="ent-note">PKCE --remote</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="ent-key">SECRET VAULT</span>
+              <strong class="ent-val">AES-256-GCM + AAD scope binding</strong>
+              <span class="ent-note">VEASEL_MASTER_KEY</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="ent-key">SCALING MODEL</span>
+              <strong class="ent-val">
+                1x SQLite WAL writer + N Runner Nodes
+              </strong>
+              <span class="ent-note">90s atomic lease</span>
+            </div>
+          </div>
+
+          <div class="code-chrome ent-hero-code">
+            <div class="code-chrome-bar">
+              <span>TEAM SERVER &amp; RUNNER BOOT</span>
+              <CopyButton
+                text={teamBootCmd}
+                label="Copy team server and runner commands"
+              />
+            </div>
+            <pre><code>{teamBootCmd}</code></pre>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="mission-heading">
+    <div class="wrap-wide">
+      <div class="section-intro ent-section-head">
+        <p class="kicker">01 / MISSION CONTROL 2.0</p>
+        <h2 id="mission-heading">
+          Ops Kanban, Autopilots, Governance, and <span>Shared Fleets</span>
+        </h2>
+        <p class="section-lede">
+          Unite engineering coordination, automated cron/CI/HMAC workflows,
+          spending and failure circuit breakers, and Remote Runner dispatch
+          inside one self-hosted surface. Click any screen to zoom.
+        </p>
+      </div>
+
+      <div class="ent-shot-grid">
+        {missionShots.map((item) => (
+          <article class="studio-frame ent-shot-card" data-reveal>
+            <div class="studio-frame-bar">
+              <span>{item.title}</span>
+              <span class:list={["ent-badge", `ent-badge-${item.tone}`]}>
+                {item.badge}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="ent-shot-trigger"
+              data-lightbox-src={item.shot.src}
+              data-lightbox-alt={item.alt}
+              data-lightbox-title={item.title}
+              data-lightbox-caption={item.caption}
+              data-lightbox-group="enterprise-mc"
+              aria-label={`Inspect ${item.title} screenshot`}
+            >
+              <img
+                src={item.shot.src}
+                alt={item.alt}
+                width={item.shot.width}
+                height={item.shot.height}
+                loading="lazy"
+                decoding="async"
+              />
+            </button>
+            <p class="ent-shot-caption">{item.caption}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-canvas section-pad" aria-labelledby="security-heading">
+    <div class="wrap-wide">
+      <div class="section-intro ent-section-head">
+        <p class="kicker">02 / IDENTITY, RBAC, SECRETS &amp; RUNNER NODES</p>
+        <h2 id="security-heading">
+          Enforce least privilege across{" "}
+          <span>humans, squads, and runners</span>
+        </h2>
+        <p class="section-lede">
+          Every authorization check, encrypted secret, and runner lease lives in
+          auditable MIT-licensed V code with zero proprietary enterprise feature
+          flags.
+        </p>
+      </div>
+
+      <div class="studio-matrix ent-security-matrix">
+        {securityPillars.map((pillar) => (
+          <article class="ent-pillar-cell">
+            <span class="card-label">{pillar.code}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="ent-rbac-wrap">
+        <div
+          class="provider-table"
+          role="table"
+          aria-label="Enterprise RBAC role matrix"
+        >
+          <div class="provider-table-row provider-table-head" role="row">
+            <b role="columnheader">RBAC Role</b>
+            <b role="columnheader">Boundary</b>
+            <b role="columnheader">Authorized Operations</b>
+          </div>
+          {rbacRoles.map((row) => (
+            <div class="provider-table-row" role="row">
+              <span role="cell">
+                <code>{row.role}</code>
+              </span>
+              <strong role="cell">{row.scope}</strong>
+              <span role="cell">{row.detail}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <aside class="compatibility-banner ent-wal-banner" role="note">
+        <span class="compatibility-mark" aria-hidden="true">
+          //
+        </span>
+        <div>
+          <strong>
+            Architectural invariant: SQLite WAL single-writer + horizontal
+            runners
+          </strong>
+          <p>
+            <code>veasel-server</code> uses embedded SQLite WAL (
+            <code>veasel.sqlite3</code>) and intentionally runs as a single
+            writer (<code>replicas: 1</code>,{" "}
+            <code>strategy.type: Recreate</code>, <code>ReadWriteOnce</code> PVC
+            in Kubernetes; single EBS volume on AWS). Veasel does not support
+            multi-writer server clustering. Scale execution capacity
+            horizontally by attaching stateless <code>veasel node run</code>{" "}
+            Remote Runner Nodes.
+          </p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="iac-heading">
+    <div class="wrap-wide">
+      <div class="ent-iac-head">
+        <div>
+          <p class="kicker">03 / INFRASTRUCTURE AS CODE</p>
+          <h2 id="iac-heading">OpenTofu AWS, Helm, GitOps &amp; OTel</h2>
+        </div>
+        <a class="button button-secondary" href={`${basePath}/deploy/`}>
+          Open Full Deployment Hub <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <div class="studio-matrix ent-iac-matrix">
+        {iacPaths.map((item) => (
+          <article class="ent-iac-cell">
+            <span class="card-label">{item.tag}</span>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+            <a class="text-link" href={item.href}>
+              <code>{item.path}</code> <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section
+    id="adoption-support"
+    class="band-canvas section-pad"
+    aria-labelledby="support-heading"
+  >
+    <div class="wrap-wide">
+      <div class="section-intro ent-section-head">
+        <p class="kicker">04 / OPEN-SOURCE ADOPTION SUPPORT</p>
+        <h2 id="support-heading">
+          Direct maintainer pathways with <span>zero vendor lock-in</span>
+        </h2>
+        <p class="section-lede">
+          Veasel ships 100% MIT licensed with no paid enterprise tier, no
+          invented SLAs, and no proprietary feature walls. Use the channels
+          below for pilot planning, security reviews, and deployment help.
+        </p>
+      </div>
+
+      <div class="studio-matrix ent-support-matrix">
+        {supportChannels.map((ch) => (
+          <article
+            class:list={[
+              "ent-support-cell",
+              ch.primary && "ent-support-featured",
+            ]}
+          >
+            <span class="card-label">{ch.tag}</span>
+            <h3>{ch.title}</h3>
+            <p>{ch.body}</p>
+            <a
+              class:list={[
+                "button",
+                ch.primary ? "button-primary" : "button-secondary",
+              ]}
+              href={ch.href}
+            >
+              {ch.cta} <span aria-hidden="true">↗</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .ent-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: start;
+  }
+
+  .ent-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .ent-pill {
+    padding: 3px 9px;
+    border: 1px solid var(--accent-amber-border);
+    border-radius: 4px;
+    background: var(--accent-amber-soft);
+    color: var(--ink-amber);
+    font: 600 0.64rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .ent-hero-band h1 {
+    margin: 14px 0 16px;
+    font: 700 clamp(2.2rem, 4.4vw, 3.6rem) / 1.03 var(--display);
+    letter-spacing: -0.036em;
+    color: var(--ink);
+  }
+
+  .ent-hero-band h1 em {
+    color: var(--ink-amber);
+    font-style: normal;
+  }
+
+  .ent-hero-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .ent-hero-actions .button + .button,
+  .ent-hero-actions .button + .text-link {
+    margin-inline-start: 0;
+  }
+
+  .ent-amber-tag {
+    color: var(--ink-amber);
+  }
+
+  .ent-ledger-body {
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .ent-key {
+    color: var(--ink-subtle);
+    font: 600 0.65rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .ent-val {
+    color: var(--ink);
+    font: 600 0.8rem var(--mono);
+  }
+
+  .ent-note {
+    color: var(--muted);
+    font: 500 0.7rem var(--mono);
+  }
+
+  .ent-hero-code {
+    margin: 0;
+  }
+
+  .ent-hero-code pre {
+    margin: 0;
+    padding: 14px 16px;
+    overflow-x: auto;
+    color: #edf1ee;
+    font-size: 0.77rem;
+    line-height: 1.65;
+  }
+
+  .ent-section-head {
+    margin-bottom: 24px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .ent-shot-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .ent-shot-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ent-badge {
+    padding: 2px 7px;
+    border-radius: 3px;
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .ent-badge-emerald {
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--ink-emerald);
+  }
+
+  .ent-badge-amber {
+    border: 1px solid var(--accent-amber-border);
+    background: var(--accent-amber-soft);
+    color: var(--ink-amber);
+  }
+
+  .ent-badge-cyan {
+    border: 1px solid var(--accent-cyan-border);
+    background: var(--accent-cyan-soft);
+    color: var(--ink-cyan);
+  }
+
+  .ent-shot-trigger {
+    padding: 0;
+    border: 0;
+    background: #090a0d;
+    cursor: zoom-in;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .ent-shot-trigger img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    transition: transform 0.25s var(--ease-studio);
+  }
+
+  .ent-shot-trigger:hover img {
+    transform: scale(1.015);
+  }
+
+  .ent-shot-caption {
+    margin: 0;
+    padding: 14px 16px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.58;
+  }
+
+  .ent-security-matrix,
+  .ent-iac-matrix,
+  .ent-support-matrix {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ent-pillar-cell h3,
+  .ent-iac-cell h3,
+  .ent-support-cell h3 {
+    margin: 10px 0 8px;
+    font: 700 1.05rem/1.25 var(--display);
+    color: var(--ink);
+  }
+
+  .ent-pillar-cell p,
+  .ent-iac-cell p,
+  .ent-support-cell p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .ent-rbac-wrap {
+    margin-top: 26px;
+  }
+
+  .ent-rbac-wrap .provider-table-row {
+    grid-template-columns: 0.8fr 0.75fr 1.85fr;
+  }
+
+  .ent-wal-banner {
+    margin-top: 24px;
+    margin-bottom: 0;
+  }
+
+  .ent-iac-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+  }
+
+  .ent-iac-head h2 {
+    margin: 10px 0 0;
+    font: 700 clamp(1.6rem, 2.8vw, 2.4rem) / 1.08 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .ent-iac-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .ent-iac-cell .text-link {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 0.76rem;
+  }
+
+  .ent-support-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ent-support-cell .button {
+    margin-top: auto;
+    margin-inline-start: 0;
+    margin-top: 16px;
+    min-height: 40px;
+    font-size: 0.8rem;
+  }
+
+  .ent-support-featured {
+    background: var(--band-alt);
+    box-shadow: inset 0 2px 0 var(--accent-amber);
+  }
+
+  @media (max-width: 1024px) {
+    .ent-security-matrix,
+    .ent-iac-matrix,
+    .ent-support-matrix {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 960px) {
+    .ent-hero-grid,
+    .ent-shot-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ent-security-matrix,
+    .ent-iac-matrix,
+    .ent-support-matrix {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

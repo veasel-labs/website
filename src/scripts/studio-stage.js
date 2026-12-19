@@ -184,7 +184,7 @@ const PILLARS = [
     id: "core",
     code: "01",
     name: "V-Native Runtime",
-    metric: "2.94 ms CLI · 4.4 MB Vulpi",
+    metric: "3.93 ms CLI · 6.46 MiB Vulpi",
     detail:
       "One compiled V 0.5.3 core drives Desktop, OpenTUI, SQLite WAL, and resumable SSE.",
     orbitRadius: 3.15,

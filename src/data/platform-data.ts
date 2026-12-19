@@ -5,6 +5,14 @@ import storeReport from "../../public/data/benchmarks/store-benchmark-linux-x64-
 import footprintReport from "../../public/data/benchmarks/footprint-and-6dim-linux-x64-2026-12-19.json";
 import { resolveScreenshot } from "../scripts/screenshots.js";
 
+export const GITHUB_REPO_URL = "https://github.com/veasel-labs/veasel";
+export const ENTERPRISE_ADOPTION_URL =
+  "https://github.com/veasel-labs/veasel/issues/new?template=enterprise-adoption.yml";
+export const DISCORD_URL = "https://discord.gg/bR5VyATgka";
+export const SPONSORS_URL = "https://github.com/sponsors/ulises-jeremias";
+export const DISCUSSIONS_URL =
+  "https://github.com/veasel-labs/veasel/discussions";
+
 export interface AudienceProfile {
   id: "individuals" | "teams" | "homelabs";
   label: string;
@@ -120,6 +128,23 @@ export function getPlatformData(basePath: string) {
   const loopbackRttMs =
     footprintReport.dimensions["6_workload_performance"]
       .health_http_loopback_rtt.p50_ms;
+  const loopbackRttUs = Math.round(loopbackRttMs * 1000);
+  const triageIsolatedMs = Number(
+    footprintReport.dimensions[
+      "6_workload_performance"
+    ].veasel_triage_skip_cli_probes_isolated.wall.p50_ms.toFixed(2),
+  );
+  const triageDefaultDbMs = Number(
+    footprintReport.dimensions[
+      "6_workload_performance"
+    ].veasel_triage_skip_cli_probes_default_db.wall.p50_ms.toFixed(2),
+  );
+  const triageLiveProbesS = Number(
+    (
+      footprintReport.dimensions["6_workload_performance"]
+        .veasel_triage_live_cli_probes.wall.p50_ms / 1000
+    ).toFixed(2),
+  );
 
   const metricsSummary = {
     cliP50Ms,
@@ -134,6 +159,10 @@ export function getPlatformData(basePath: string) {
     serveIdlePssMiB,
     sqliteSessionsSec,
     loopbackRttMs,
+    loopbackRttUs,
+    triageIsolatedMs,
+    triageDefaultDbMs,
+    triageLiveProbesS,
     vulpiPinCommit: footprintReport.vulpi_provenance.ci_pinned_commit.slice(
       0,
       8,
@@ -175,8 +204,7 @@ export function getPlatformData(basePath: string) {
       tone: "emerald",
       tagline: "Zero Docker · Local loopback",
       headline: "Local-first workbench with zero cloud ceremony",
-      summary:
-        "Run Focus Studio 3.0, CoW Rope Code IDE, and SolidJS + OpenTUI directly on 127.0.0.1 loopback. Bring your own API keys or local CLIs, run veasel triage in 3 ms, and isolate every turn inside a 3-OS kernel sandbox.",
+      summary: `Run Focus Studio 3.0, CoW Rope Code IDE, and SolidJS + OpenTUI directly on 127.0.0.1 loopback. Bring your own API keys or local CLIs, run veasel triage in ${triageIsolatedMs} ms (--skip-cli-probes isolated DB; ${triageDefaultDbMs} ms default DB; ${triageLiveProbesS} s with live CLI probes), and isolate every turn inside a 3-OS kernel sandbox.`,
       command:
         "veasel triage\nveasel\n# Inside Focus or TUI:\n/connect   # Claude, Codex, OpenCode, Gemini, Ollama",
       installHint: `${desktopFullMiB} MiB Desktop · ${cliP50Ms} ms CLI p50`,
@@ -644,7 +672,7 @@ export function getPlatformData(basePath: string) {
       dimension: "06. Workload & store performance",
       veaselValue: `${sqliteSessionsSec.toLocaleString("en-US")} sess/s`,
       baselineLabel: "Loopback RTT / triage",
-      baselineValue: `${loopbackRttMs} ms · 3.07 ms`,
+      baselineValue: `${loopbackRttMs} ms · ${triageIsolatedMs} ms`,
       delta: "ATIF-v1.8",
       tone: "amber",
       provenance:
@@ -653,9 +681,11 @@ export function getPlatformData(basePath: string) {
   ];
 
   const community = {
-    github: "https://github.com/veasel-labs/veasel",
-    discord: "https://discord.gg/bR5VyATgka",
-    sponsors: "https://github.com/sponsors/ulises-jeremias",
+    github: GITHUB_REPO_URL,
+    discord: DISCORD_URL,
+    sponsors: SPONSORS_URL,
+    discussions: DISCUSSIONS_URL,
+    enterpriseAdoption: ENTERPRISE_ADOPTION_URL,
   };
 
   return {

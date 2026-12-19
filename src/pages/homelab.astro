@@ -1,0 +1,612 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CopyButton from "../components/CopyButton.astro";
+import { getPlatformData } from "../data/platform-data";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const platform = getPlatformData(basePath);
+const m = platform.metricsSummary;
+const release = platform.release;
+
+const selfHostedBase = "https://github.com/veasel-labs/veasel-self-hosted";
+const homelabTreeUrl = `${selfHostedBase}/tree/main/deploy/homelab`;
+
+const tailscaleCmd = `git clone https://github.com/veasel-labs/veasel-self-hosted.git
+cd veasel-self-hosted
+cp .env.example .env && chmod 600 .env
+# Set TS_AUTHKEY, VEASEL_TAILSCALE_DOMAIN, VEASEL_API_TOKEN, VEASEL_MASTER_KEY
+docker compose -f docker-compose.yml -f deploy/homelab/docker-compose.tailscale.yml up -d`;
+
+const gpuAndRemoteCmd = `# Pair a laptop CLI over Tailscale via PKCE
+veasel auth login --server https://veasel.tailnet.ts.net --remote
+
+# Attach a home GPU workstation for Ollama / llama.v / llama.cpp turns
+veasel node run \\
+  --server https://veasel.tailnet.ts.net \\
+  --token vs_node_... \\
+  --workspace-root ~/veasel-workspace \\
+  --labels linux,gpu,ollama`;
+
+const proxmoxCmd = `# Inside an unprivileged Debian 12 Proxmox LXC (1 vCPU, 512 MiB RAM, 8 GiB rootfs)
+useradd --system --home /var/lib/veasel --create-home --shell /usr/sbin/nologin veasel
+mkdir -p /etc/veasel /opt/veasel/web
+cp systemd/veasel-server.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable --now veasel-server`;
+
+const backupCmd = `# Hot SQLite WAL snapshot + PRAGMA integrity_check verification
+./scripts/backup-restore.sh backup
+
+# Restore from a verified snapshot
+./scripts/backup-restore.sh restore ./backups/veasel-YYYYMMDDTHHMMSSZ.sqlite3`;
+
+const homelabStacks = [
+  {
+    tag: "TAILSCALE SERVE",
+    status: "Verified Compose config (x64)",
+    title: "Zero-Port-Forward Tailnet HTTPS",
+    detail:
+      "Pairs veasel-server with a Tailscale Serve sidecar so your tailnet gets automatic TLS and unbuffered SSE without exposing port 4097 to the public internet. Add --profile ollama to co-locate Ollama.",
+    files: [
+      {
+        label: "deploy/homelab/docker-compose.tailscale.yml",
+        href: `${selfHostedBase}/blob/main/deploy/homelab/docker-compose.tailscale.yml`,
+      },
+      {
+        label: "deploy/homelab/tailscale-serve.json",
+        href: `${selfHostedBase}/blob/main/deploy/homelab/tailscale-serve.json`,
+      },
+    ],
+  },
+  {
+    tag: "CASAOS / ZIMAOS",
+    status: "Multi-arch amd64/arm64 manifest",
+    title: "One-Import Appliance Preset",
+    detail:
+      "Import casaos-app.yaml directly in CasaOS or ZimaOS Custom Install. Persists SQLite WAL data to /DATA/AppData/veasel/data and prompts for VEASEL_API_TOKEN, VEASEL_MASTER_KEY, and Ollama URL.",
+    files: [
+      {
+        label: "deploy/homelab/casaos-app.yaml",
+        href: `${selfHostedBase}/blob/main/deploy/homelab/casaos-app.yaml`,
+      },
+    ],
+  },
+  {
+    tag: "PROXMOX / SYSTEMD",
+    status: "Hardened Linux systemd units",
+    title: "Proxmox LXC & Bare-Metal Units",
+    detail:
+      "Run directly inside a 512 MiB Debian 12 Proxmox LXC or Linux mini-PC using hardened systemd services (NoNewPrivileges=yes, ProtectSystem=strict, loopback 127.0.0.1:4097 behind Caddy).",
+    files: [
+      {
+        label: "systemd/veasel-server.service",
+        href: `${selfHostedBase}/blob/main/systemd/veasel-server.service`,
+      },
+      {
+        label: "systemd/veasel-node.service",
+        href: `${selfHostedBase}/blob/main/systemd/veasel-node.service`,
+      },
+    ],
+  },
+  {
+    tag: "BACKUP & RESTORE",
+    status: "Shellcheck + SQLite .backup",
+    title: "Hot SQLite WAL Snapshots",
+    detail:
+      "Safely snapshot a live SQLite WAL database while sessions are running using sqlite3 .backup followed by PRAGMA integrity_check, avoiding raw cp races against -wal files.",
+    files: [
+      {
+        label: "scripts/backup-restore.sh",
+        href: `${selfHostedBase}/blob/main/scripts/backup-restore.sh`,
+      },
+    ],
+  },
+];
+
+const localAiModes = [
+  {
+    mode: "Containerized Ollama (--profile ollama)",
+    endpoint: "http://veasel-ollama:11434/v1",
+    notes:
+      "Included inside deploy/homelab/docker-compose.tailscale.yml when launched with --profile ollama; keeps models on the ollama_data volume.",
+  },
+  {
+    mode: "Host-native Ollama",
+    endpoint: "http://host.docker.internal:11434/v1",
+    notes:
+      "Set VEASEL_MODEL_PROVIDER=openai-compatible and VEASEL_MODEL_API_KEY=ollama to reach Ollama running on the Docker host or LAN GPU box.",
+  },
+  {
+    mode: "llama.v / llama-server / vLLM",
+    endpoint: "http://host.docker.internal:8080/v1",
+    notes:
+      "Point VEASEL_MODEL_BASE_URL to any OpenAI-compatible local inference server, or pair a workstation GPU box via veasel node run.",
+  },
+];
+---
+
+<SiteLayout
+  title="Veasel for Home Labs"
+  description="Always-on low-footprint self-hosted AI studio for mini-PCs, Proxmox LXCs, CasaOS, Raspberry Pi, Tailscale Serve, and local Ollama GPU nodes."
+>
+  <section class="band-canvas section-pad hl-hero-band">
+    <div class="wrap-wide hl-hero-grid">
+      <div>
+        <div class="hl-kicker-row">
+          <p class="kicker">JOURNEY 03 / ALWAYS-ON HOME LABS</p>
+          <span class="hl-pill">
+            {m.serveIdleRssMiB} MIB IDLE RSS · ZERO POSTGRES
+          </span>
+        </div>
+        <h1>
+          Always-on home lab daemon
+          <br />
+          <em>without the database RAM tax</em>
+        </h1>
+        <p class="lede">
+          Run a continuous Veasel server on a mini-PC, NAS, CasaOS box, or
+          unprivileged Proxmox LXC at{" "}
+          <strong>{m.serveIdleRssMiB} MiB idle RSS</strong> ({m.serveIdlePssMiB}{" "}
+          MiB PSS on Linux x64) with embedded SQLite WAL. Expose it privately
+          via Tailscale Serve, pair laptops with PKCE, and offload heavy turns
+          to a home GPU running Ollama or <code>llama.v</code>.
+        </p>
+
+        <div class="hl-hero-actions">
+          <a class="button button-primary" href={homelabTreeUrl}>
+            Home Lab Compose Stack <span aria-hidden="true">↗</span>
+          </a>
+          <a class="button button-secondary" href={`${basePath}/deploy/`}>
+            Deployment Hub <span aria-hidden="true">→</span>
+          </a>
+          <a class="text-link" href={`${basePath}/docs/self-hosted/#homelab`}>
+            Self-hosted guide <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <aside
+        class="studio-frame"
+        aria-label="Home lab footprint and architecture ledger"
+      >
+        <div class="studio-frame-bar">
+          <span>HOME LAB TELEMETRY · {release}</span>
+          <span class="hl-cyan-tag">LINUX X64 MEASURED</span>
+        </div>
+        <div class="hl-ledger-body">
+          <div class="studio-ledger">
+            <div class="studio-ledger-row">
+              <span class="hl-key">VEASEL SERVE IDLE</span>
+              <strong class="hl-val tabular-nums">
+                {m.serveIdleRssMiB} MiB RSS · {m.serveIdlePssMiB} MiB PSS
+              </strong>
+              <span class="hl-note">/proc/smaps_rollup</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="hl-key">SIDECAR DBS</span>
+              <strong class="hl-val">0 (Embedded SQLite WAL)</strong>
+              <span class="hl-note">
+                {m.sqliteSessionsSec.toLocaleString("en-US")} sess/s
+              </span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="hl-key">PRIVATE INGRESS</span>
+              <strong class="hl-val">Tailscale Serve / LAN Caddy</strong>
+              <span class="hl-note">0 open router ports</span>
+            </div>
+            <div class="studio-ledger-row">
+              <span class="hl-key">REMOTE ACCESS</span>
+              <strong class="hl-val">PKCE --remote + P-256 PWA</strong>
+              <span class="hl-note">no app store binary</span>
+            </div>
+          </div>
+
+          <div class="code-chrome hl-hero-code">
+            <div class="code-chrome-bar">
+              <span>DOCKER COMPOSE · TAILSCALE SERVE</span>
+              <CopyButton
+                text={tailscaleCmd}
+                label="Copy Tailscale Compose commands"
+              />
+            </div>
+            <pre><code>{tailscaleCmd}</code></pre>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section
+    class="band-alt section-pad"
+    aria-labelledby="homelab-stacks-heading"
+  >
+    <div class="wrap-wide">
+      <div class="section-intro hl-section-head">
+        <p class="kicker">01 / FOUR VERIFIED HOME LAB PRESETS</p>
+        <h2 id="homelab-stacks-heading">
+          Tailscale Serve, CasaOS, Proxmox LXC, and <span>WAL Backups</span>
+        </h2>
+        <p class="section-lede">
+          Every preset below links directly to its source manifest in{" "}
+          <a href={selfHostedBase}>veasel-labs/veasel-self-hosted</a>. No
+          Postgres, Redis, or external telemetry sidecars.
+        </p>
+      </div>
+
+      <div class="studio-matrix hl-stacks-matrix">
+        {homelabStacks.map((stack) => (
+          <article class="hl-stack-cell">
+            <div class="hl-stack-top">
+              <span class="card-label">{stack.tag}</span>
+              <span class="hl-status-note">{stack.status}</span>
+            </div>
+            <h3>{stack.title}</h3>
+            <p>{stack.detail}</p>
+            <ul class="hl-file-links">
+              {stack.files.map((file) => (
+                <li>
+                  <a class="text-link" href={file.href}>
+                    <code>{file.label}</code> <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-canvas section-pad" aria-labelledby="ollama-heading">
+    <div class="wrap-wide">
+      <div class="hl-split">
+        <div>
+          <div class="section-intro hl-section-head">
+            <p class="kicker">02 / LOCAL OLLAMA &amp; HOME GPU NODES</p>
+            <h2 id="ollama-heading">
+              Split low-wattage control from <span>workstation GPUs</span>
+            </h2>
+          </div>
+          <p class="lede">
+            Keep a quiet mini-PC, NAS, or Proxmox LXC running{" "}
+            <code>veasel serve --self-hosted</code> 24/7, and attach your noisy
+            desktop GPU rig as an outbound Remote Runner Node whenever it is
+            awake.
+          </p>
+
+          <div
+            class="provider-table hl-ai-table"
+            role="table"
+            aria-label="Local model inference endpoints"
+          >
+            <div class="provider-table-row provider-table-head" role="row">
+              <b role="columnheader">Mode</b>
+              <b role="columnheader">Base URL</b>
+              <b role="columnheader">Configuration Notes</b>
+            </div>
+            {localAiModes.map((item) => (
+              <div class="provider-table-row" role="row">
+                <strong role="cell">{item.mode}</strong>
+                <span role="cell">
+                  <code>{item.endpoint}</code>
+                </span>
+                <span role="cell">{item.notes}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="hl-code-stack">
+          <div class="code-chrome">
+            <div class="code-chrome-bar">
+              <span>PKCE LAPTOP PAIRING &amp; GPU RUNNER</span>
+              <CopyButton
+                text={gpuAndRemoteCmd}
+                label="Copy remote pairing and GPU runner commands"
+              />
+            </div>
+            <pre><code>{gpuAndRemoteCmd}</code></pre>
+          </div>
+
+          <div class="code-chrome">
+            <div class="code-chrome-bar">
+              <span>PROXMOX DEBIAN 12 LXC · SYSTEMD</span>
+              <CopyButton
+                text={proxmoxCmd}
+                label="Copy Proxmox LXC systemd setup"
+              />
+            </div>
+            <pre><code>{proxmoxCmd}</code></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="arm64-backup-heading">
+    <div class="wrap-wide">
+      <div class="hl-split">
+        <div>
+          <p class="kicker">03 / BACKUP, RESTORE &amp; ARM64 HONESTY</p>
+          <h2 id="arm64-backup-heading">
+            Hot WAL snapshots and hardware verification scope
+          </h2>
+          <p class="lede">
+            Never copy an active SQLite WAL file directly while{" "}
+            <code>veasel-server</code> is writing. Use{" "}
+            <code>scripts/backup-restore.sh</code> to run{" "}
+            <code>sqlite3 .backup</code> and verify the snapshot with{" "}
+            <code>PRAGMA integrity_check</code>.
+          </p>
+
+          <aside class="compatibility-banner hl-arm-banner" role="note">
+            <span class="compatibility-mark" aria-hidden="true">
+              //
+            </span>
+            <div>
+              <strong>
+                ARM64 / Raspberry Pi / NAS vs Linux x64 verification status
+              </strong>
+              <p>
+                <strong>Verified in CI (Linux x64):</strong> End-to-end Docker
+                Compose smoke tests (<code>tests/compose-smoke.sh</code>) and
+                the <code>{m.serveIdleRssMiB} MiB</code> idle RSS footprint
+                measurement run on Linux x64 (<code>ubuntu-24.04</code>).
+              </p>
+              <p>
+                <strong>ARM64 &amp; Raspberry Pi 4/5 paths:</strong> The GHCR
+                release workflow (<code>publish-images.yml</code>) builds
+                multi-arch OCI images (<code>linux/amd64</code> and{" "}
+                <code>linux/arm64</code> via QEMU/Buildx) and{" "}
+                <code>casaos-app.yaml</code> targets both architectures.
+                Bare-metal release tarballs in{" "}
+                <code>verified-release.json</code> currently cover Linux x64,
+                macOS arm64, and Windows x64; bare-metal ARM64 Linux hosts use
+                the multi-arch container image or compile from source in V.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <div class="hl-code-stack">
+          <div class="code-chrome">
+            <div class="code-chrome-bar">
+              <span>SCRIPTS/BACKUP-RESTORE.SH</span>
+              <CopyButton
+                text={backupCmd}
+                label="Copy backup and restore commands"
+              />
+            </div>
+            <pre><code>{backupCmd}</code></pre>
+          </div>
+
+          <div class="studio-frame hl-next-card">
+            <div class="studio-frame-bar">
+              <span>READY TO DEPLOY</span>
+              <span class="hl-cyan-tag">NEXT STEPS</span>
+            </div>
+            <div class="hl-next-body">
+              <p>
+                Browse every Docker, Caddy, systemd, Helm, OpenTofu, and
+                observability primitive in one catalog, or open the home lab
+                directory directly on GitHub.
+              </p>
+              <div class="hl-hero-actions">
+                <a class="button button-primary" href={`${basePath}/deploy/`}>
+                  Open Deployment Hub <span aria-hidden="true">→</span>
+                </a>
+                <a class="button button-secondary" href={homelabTreeUrl}>
+                  deploy/homelab <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .hl-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    align-items: start;
+  }
+
+  .hl-kicker-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 14px;
+  }
+
+  .hl-pill {
+    padding: 3px 9px;
+    border: 1px solid var(--accent-cyan-border);
+    border-radius: 4px;
+    background: var(--accent-cyan-soft);
+    color: var(--ink-cyan);
+    font: 600 0.64rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .hl-hero-band h1 {
+    margin: 14px 0 16px;
+    font: 700 clamp(2.2rem, 4.4vw, 3.6rem) / 1.03 var(--display);
+    letter-spacing: -0.036em;
+    color: var(--ink);
+  }
+
+  .hl-hero-band h1 em {
+    color: var(--ink-cyan);
+    font-style: normal;
+  }
+
+  .hl-hero-actions {
+    margin-top: 22px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .hl-hero-actions .button + .button,
+  .hl-hero-actions .button + .text-link {
+    margin-inline-start: 0;
+  }
+
+  .hl-cyan-tag {
+    color: var(--ink-cyan);
+  }
+
+  .hl-ledger-body {
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .hl-key {
+    color: var(--ink-subtle);
+    font: 600 0.65rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .hl-val {
+    color: var(--ink);
+    font: 600 0.8rem var(--mono);
+  }
+
+  .hl-note {
+    color: var(--muted);
+    font: 500 0.7rem var(--mono);
+  }
+
+  .hl-hero-code {
+    margin: 0;
+  }
+
+  .code-chrome pre {
+    margin: 0;
+    padding: 15px 17px;
+    overflow-x: auto;
+    color: #edf1ee;
+    font-size: 0.78rem;
+    line-height: 1.66;
+  }
+
+  .hl-section-head {
+    margin-bottom: 22px;
+    display: grid;
+    gap: 10px;
+  }
+
+  .hl-stacks-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hl-stack-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .hl-stack-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .hl-status-note {
+    padding: 2px 7px;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    background: var(--surface-soft);
+    color: var(--ink-secondary);
+    font: 600 0.62rem var(--mono);
+  }
+
+  .hl-stack-cell h3 {
+    margin: 4px 0 2px;
+    font: 700 1.1rem/1.25 var(--display);
+    color: var(--ink);
+  }
+
+  .hl-stack-cell p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.62;
+  }
+
+  .hl-file-links {
+    margin: auto 0 0;
+    padding: 10px 0 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+  }
+
+  .hl-file-links .text-link {
+    font-size: 0.75rem;
+  }
+
+  .hl-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .hl-split h2 {
+    margin: 12px 0 10px;
+    font: 700 clamp(1.6rem, 2.8vw, 2.35rem) / 1.08 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .hl-ai-table .provider-table-row {
+    grid-template-columns: 0.95fr 1fr 1.25fr;
+  }
+
+  .hl-code-stack {
+    display: grid;
+    gap: 16px;
+  }
+
+  .hl-code-stack .code-chrome {
+    margin: 0;
+  }
+
+  .hl-arm-banner {
+    margin-top: 22px;
+    margin-bottom: 0;
+  }
+
+  .hl-arm-banner p + p {
+    margin-top: 10px;
+  }
+
+  .hl-next-body {
+    padding: 18px;
+  }
+
+  .hl-next-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.62;
+  }
+
+  @media (max-width: 960px) {
+    .hl-hero-grid,
+    .hl-split,
+    .hl-stacks-matrix {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

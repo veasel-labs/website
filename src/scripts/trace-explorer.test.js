@@ -64,10 +64,16 @@ describe("TraceExplorer component and /benchmarks wiring", () => {
       traceExplorerSource,
       /VERIFIED SCHEMA FIXTURE · ATIF-V1\.8 \/ OTLP/,
     );
-    assert.match(traceExplorerSource, /2\.94 ms/);
-    assert.match(traceExplorerSource, /4\.4 MB/);
-    assert.match(traceExplorerSource, /95\.9 µs/);
-    assert.match(traceExplorerSource, /14\.3 MB/);
+    assert.match(traceExplorerSource, /from "\.\.\/data\/platform-data"/);
+    assert.match(traceExplorerSource, /metricsSummary\.cliP50Ms/);
+    assert.match(traceExplorerSource, /metricsSummary\.desktopFullMiB/);
+    assert.match(traceExplorerSource, /metricsSummary\.desktopStrippedMiB/);
+    assert.match(traceExplorerSource, /metricsSummary\.loopbackRttUs/);
+    assert.match(traceExplorerSource, /metricsSummary\.cliRssMiB/);
+    assert.doesNotMatch(
+      traceExplorerSource,
+      /2\.94 ms|4\.4 MB|95\.9 µs|14\.3 MB/,
+    );
     assert.match(traceExplorerSource, /tabular-nums/);
     assert.match(traceExplorerSource, /role="tablist"/);
     assert.match(traceExplorerSource, /role="listbox"/);

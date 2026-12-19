@@ -30,19 +30,107 @@ const latinRange =
 
 const latinFontFaces = `@font-face{font-family:'Space Grotesk Variable';font-style:normal;font-display:swap;font-weight:300 700;src:url(${spaceGroteskLatin}) format('woff2-variations');unicode-range:${latinRange};}@font-face{font-family:'Inter Variable';font-style:normal;font-display:swap;font-weight:100 900;src:url(${interLatin}) format('woff2-variations');unicode-range:${latinRange};}@font-face{font-family:'Inter Variable';font-style:italic;font-display:swap;font-weight:100 900;src:url(${interLatinItalic}) format('woff2-variations');unicode-range:${latinRange};}@font-face{font-family:'JetBrains Mono Variable';font-style:normal;font-display:swap;font-weight:100 800;src:url(${jetbrainsMonoLatin}) format('woff2-variations');unicode-range:${latinRange};}`;
 
-const links = [
-  { href: "/", label: "Overview" },
-  { href: "/compare/", label: "Compare" },
-  { href: "/demo/", label: "Demo" },
-  { href: "/docs/", label: "Docs" },
-  { href: "/benchmarks/", label: "Benchmarks" },
-  { href: "/evals/", label: "Evals" },
-  { href: "/downloads/", label: "Downloads" },
+type NavChild = {
+  href: string;
+  label: string;
+  external?: boolean;
+};
+
+type NavEntry =
+  | {
+      type: "link";
+      href: string;
+      label: string;
+    }
+  | {
+      type: "menu";
+      id: string;
+      label: string;
+      items: NavChild[];
+    };
+
+const navEntries: NavEntry[] = [
+  {
+    type: "menu",
+    id: "product",
+    label: "Product",
+    items: [
+      { href: "/", label: "Overview" },
+      { href: "/demo/", label: "Demo" },
+      { href: "/docs/desktop/", label: "Desktop" },
+      { href: "/docs/tui/", label: "Terminal" },
+    ],
+  },
+  {
+    type: "menu",
+    id: "solutions",
+    label: "Solutions",
+    items: [
+      { href: "/individuals/", label: "Individuals" },
+      { href: "/enterprise/", label: "Teams & Enterprise" },
+      { href: "/homelab/", label: "Home Labs" },
+    ],
+  },
+  { type: "link", href: "/deploy/", label: "Deploy" },
+  { type: "link", href: "/compare/", label: "Compare" },
+  {
+    type: "menu",
+    id: "resources",
+    label: "Resources",
+    items: [
+      { href: "/docs/", label: "Docs" },
+      { href: "/benchmarks/", label: "Benchmarks" },
+      { href: "/evals/", label: "Evals" },
+      { href: "/downloads/", label: "Downloads" },
+    ],
+  },
+  {
+    type: "menu",
+    id: "community",
+    label: "Community",
+    items: [
+      {
+        href: "https://github.com/veasel-labs/veasel",
+        label: "GitHub",
+        external: true,
+      },
+      {
+        href: "https://github.com/veasel-labs/veasel/issues/new?template=enterprise-adoption.yml",
+        label: "Enterprise Adoption",
+        external: true,
+      },
+      {
+        href: "https://github.com/veasel-labs/veasel/discussions",
+        label: "Discussions",
+        external: true,
+      },
+      {
+        href: "https://discord.gg/bR5VyATgka",
+        label: "Discord",
+        external: true,
+      },
+      {
+        href: "https://github.com/sponsors/ulises-jeremias",
+        label: "Sponsors",
+        external: true,
+      },
+    ],
+  },
 ];
 
+function resolveNavHref(item: { href: string; external?: boolean }) {
+  return item.external ? item.href : `${basePath}${item.href}`;
+}
+
 function navCurrent(href: string, path: string) {
+  if (href.startsWith("http")) return false;
   if (href === "/docs/") {
-    return path === "/docs/" || path.startsWith("/docs/");
+    return (
+      path === "/docs/" ||
+      (path.startsWith("/docs/") &&
+        path !== "/docs/desktop/" &&
+        path !== "/docs/tui/")
+    );
   }
   if (href === "/demo/") {
     return path === "/demo/" || path.startsWith("/demo/");
@@ -53,7 +141,14 @@ function navCurrent(href: string, path: string) {
   if (href === "/compare/") {
     return path === "/compare/" || path.startsWith("/compare/");
   }
+  if (href === "/deploy/") {
+    return path === "/deploy/" || path.startsWith("/deploy/");
+  }
   return path === href;
+}
+
+function menuCurrent(items: NavChild[], path: string) {
+  return items.some((item) => !item.external && navCurrent(item.href, path));
 }
 
 const orgSchema = {
@@ -176,16 +271,65 @@ const orgSchema = {
         </div>
 
         <nav class="header-nav" aria-label="Main navigation">
-          {links.map((link) => (
-            <a
-              href={`${basePath}${link.href}`}
-              aria-current={
-                navCurrent(link.href, currentPath) ? "page" : undefined
-              }
-            >
-              {link.label}
-            </a>
-          ))}
+          {navEntries.map((entry) =>
+            entry.type === "link" ? (
+              <a
+                class="header-nav-link"
+                href={`${basePath}${entry.href}`}
+                aria-current={
+                  navCurrent(entry.href, currentPath) ? "page" : undefined
+                }
+              >
+                {entry.label}
+              </a>
+            ) : (
+              <details class="header-dropdown" data-nav-dropdown={entry.id}>
+                <summary
+                  class:list={[
+                    "header-dropdown-trigger",
+                    menuCurrent(entry.items, currentPath) && "is-current",
+                  ]}
+                >
+                  <span>{entry.label}</span>
+                  <svg
+                    class="header-dropdown-caret"
+                    viewBox="0 0 12 12"
+                    width="10"
+                    height="10"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2.5 4.5 6 8l3.5-3.5"></path>
+                  </svg>
+                </summary>
+                <div class="header-dropdown-menu">
+                  {entry.items.map((item) => (
+                    <a
+                      href={resolveNavHref(item)}
+                      aria-current={
+                        !item.external && navCurrent(item.href, currentPath)
+                          ? "page"
+                          : undefined
+                      }
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                    >
+                      <span>{item.label}</span>
+                      {item.external && (
+                        <span class="nav-ext-glyph" aria-hidden="true">
+                          ↗
+                        </span>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              </details>
+            ),
+          )}
         </nav>
 
         <div class="header-actions">
@@ -255,17 +399,42 @@ const orgSchema = {
         hidden
         aria-label="Mobile navigation"
       >
-        <nav class="mobile-drawer-nav" aria-label="Mobile sections">
-          {links.map((link) => (
-            <a
-              href={`${basePath}${link.href}`}
-              aria-current={
-                navCurrent(link.href, currentPath) ? "page" : undefined
-              }
-            >
-              {link.label}
-            </a>
-          ))}
+        <nav class="mobile-drawer-sections" aria-label="Mobile sections">
+          {navEntries.map((entry) =>
+            entry.type === "link" ? (
+              <div class="mobile-drawer-single">
+                <a
+                  href={`${basePath}${entry.href}`}
+                  aria-current={
+                    navCurrent(entry.href, currentPath) ? "page" : undefined
+                  }
+                >
+                  {entry.label}
+                </a>
+              </div>
+            ) : (
+              <div class="mobile-drawer-group">
+                <p class="mobile-drawer-group-title">{entry.label}</p>
+                <div class="mobile-drawer-nav">
+                  {entry.items.map((item) => (
+                    <a
+                      href={resolveNavHref(item)}
+                      aria-current={
+                        !item.external && navCurrent(item.href, currentPath)
+                          ? "page"
+                          : undefined
+                      }
+                      target={item.external ? "_blank" : undefined}
+                      rel={item.external ? "noopener noreferrer" : undefined}
+                    >
+                      {item.label}
+                      {item.external ? " ↗" : ""}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ),
+          )}
         </nav>
         <div class="mobile-drawer-foot">
           <div class="mobile-drawer-theme">
@@ -273,11 +442,8 @@ const orgSchema = {
             <ThemeSwitcher compact />
           </div>
           <div class="mobile-drawer-links">
-            <a
-              class="button button-quiet"
-              href="https://github.com/veasel-labs/veasel"
-            >
-              GitHub <span aria-hidden="true">↗</span>
+            <a class="button button-quiet" href={`${basePath}/deploy/`}>
+              Deploy <span aria-hidden="true">→</span>
             </a>
             <a class="button button-dark" href={`${basePath}/downloads/`}>
               Get Veasel <span aria-hidden="true">↓</span>
@@ -321,6 +487,10 @@ const orgSchema = {
             >
               <a href="https://github.com/veasel-labs/veasel">GitHub</a>
               <span aria-hidden="true">·</span>
+              <a href="https://github.com/veasel-labs/veasel/discussions">
+                Discussions
+              </a>
+              <span aria-hidden="true">·</span>
               <a href="https://discord.gg/bR5VyATgka">Discord</a>
               <span aria-hidden="true">·</span>
               <a href="https://github.com/sponsors/ulises-jeremias">Sponsors</a>
@@ -328,10 +498,22 @@ const orgSchema = {
           </div>
 
           <div class="footer-col">
-            <p class="footer-col-title">01 / Product</p>
+            <p class="footer-col-title">01 / Solutions &amp; Product</p>
             <ul class="footer-col-list">
               <li>
                 <a href={`${basePath}/`}>Overview</a>
+              </li>
+              <li>
+                <a href={`${basePath}/individuals/`}>Individuals</a>
+              </li>
+              <li>
+                <a href={`${basePath}/enterprise/`}>Teams &amp; Enterprise</a>
+              </li>
+              <li>
+                <a href={`${basePath}/homelab/`}>Home Labs</a>
+              </li>
+              <li>
+                <a href={`${basePath}/deploy/`}>Deploy Hub</a>
               </li>
               <li>
                 <a href={`${basePath}/compare/`}>Compare</a>
@@ -341,12 +523,6 @@ const orgSchema = {
               </li>
               <li>
                 <a href={`${basePath}/downloads/`}>Downloads</a>
-              </li>
-              <li>
-                <a href={`${basePath}/docs/desktop/`}>Vulpi Desktop</a>
-              </li>
-              <li>
-                <a href={`${basePath}/docs/self-hosted/`}>Self-Hosted</a>
               </li>
             </ul>
           </div>
@@ -361,7 +537,13 @@ const orgSchema = {
                 <a href={`${basePath}/docs/quickstart/`}>Quickstart</a>
               </li>
               <li>
+                <a href={`${basePath}/docs/desktop/`}>Vulpi Desktop</a>
+              </li>
+              <li>
                 <a href={`${basePath}/docs/tui/`}>Terminal UI</a>
+              </li>
+              <li>
+                <a href={`${basePath}/docs/self-hosted/`}>Self-Hosted</a>
               </li>
               <li>
                 <a href={`${basePath}/docs/providers/`}>Providers</a>
@@ -373,7 +555,7 @@ const orgSchema = {
           </div>
 
           <div class="footer-col">
-            <p class="footer-col-title">03 / Trust &amp; Source</p>
+            <p class="footer-col-title">03 / Trust &amp; Community</p>
             <ul class="footer-col-list">
               <li>
                 <a href={`${basePath}/benchmarks/`}>Benchmarks</a>
@@ -385,21 +567,28 @@ const orgSchema = {
                 <a href={`${basePath}/docs/security/`}>Security</a>
               </li>
               <li>
-                <a href="https://github.com/veasel-labs/veasel">GitHub</a>
+                <a href={`${basePath}/docs/roadmap/`}>Roadmap</a>
+              </li>
+              <li>
+                <a href={`${basePath}/acknowledgments/`}>Acknowledgments</a>
+              </li>
+              <li>
+                <a href="https://github.com/veasel-labs/veasel/issues/new?template=enterprise-adoption.yml">
+                  Enterprise Adoption Support
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/veasel-labs/veasel/discussions">
+                  Discussions
+                </a>
               </li>
               <li>
                 <a href="https://discord.gg/bR5VyATgka">Discord</a>
               </li>
               <li>
                 <a href="https://github.com/sponsors/ulises-jeremias">
-                  Sponsors
+                  GitHub Sponsors
                 </a>
-              </li>
-              <li>
-                <a href={`${basePath}/acknowledgments/`}>Acknowledgments</a>
-              </li>
-              <li>
-                <a href={`${basePath}/docs/roadmap/`}>Roadmap</a>
               </li>
             </ul>
           </div>
@@ -430,10 +619,37 @@ const orgSchema = {
       const drawer = document.querySelector<HTMLElement>("#site-mobile-drawer");
       const headerShell =
         document.querySelector<HTMLElement>(".site-header-shell");
+      const navDropdowns = Array.from(
+        document.querySelectorAll<HTMLDetailsElement>("[data-nav-dropdown]"),
+      );
       const desktopBreakpoint = window.matchMedia("(min-width: 961px)");
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       );
+
+      const closeAllDropdowns = (except?: HTMLDetailsElement) => {
+        for (const dropdown of navDropdowns) {
+          if (dropdown !== except && dropdown.open) {
+            dropdown.open = false;
+          }
+        }
+      };
+
+      for (const dropdown of navDropdowns) {
+        dropdown.addEventListener("toggle", () => {
+          if (dropdown.open) closeAllDropdowns(dropdown);
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        const target = event.target;
+        if (!(target instanceof Node)) return;
+        for (const dropdown of navDropdowns) {
+          if (dropdown.open && !dropdown.contains(target)) {
+            dropdown.open = false;
+          }
+        }
+      });
 
       const setOpen = (open: boolean) => {
         if (!drawer || !menuToggle) return;
@@ -447,10 +663,15 @@ const orgSchema = {
       });
 
       document.addEventListener("keydown", (event) => {
-        if (
-          event.key === "Escape" &&
-          menuToggle?.getAttribute("aria-expanded") === "true"
-        ) {
+        if (event.key !== "Escape") return;
+        for (const dropdown of navDropdowns) {
+          if (dropdown.open) {
+            dropdown.open = false;
+            const summary = dropdown.querySelector("summary");
+            if (summary instanceof HTMLElement) summary.focus();
+          }
+        }
+        if (menuToggle?.getAttribute("aria-expanded") === "true") {
           setOpen(false);
           menuToggle.focus();
         }
