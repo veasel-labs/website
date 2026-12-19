@@ -1,0 +1,800 @@
+---
+import { getPlatformData } from "../data/platform-data";
+
+interface Props {
+  basePath: string;
+  sectionIndex?: string;
+}
+
+const { basePath, sectionIndex = "02" } = Astro.props;
+const data = getPlatformData(basePath);
+const m = data.metricsSummary;
+
+const scenarios = [
+  {
+    id: "sandbox",
+    index: "01",
+    tab: "3-OS Containment",
+    badge: "REFINERY FORGE",
+    tone: "amber",
+    title: "Untrusted shell and MCP calls stay inside the amber dome",
+    caption:
+      "Veasel executes shell turns and stdio MCP servers inside Linux Bubblewrap, macOS Seatbelt, or Windows AppContainer+Job. Missing backends fail closed before a single byte touches your host.",
+    stat: "VEASEL_SHELL_SANDBOX=require · VEASEL_MCP_STDIO_SANDBOX=require",
+  },
+  {
+    id: "binary",
+    index: "02",
+    tab: "Single Binary Speed",
+    badge: "CITADEL KEEP",
+    tone: "emerald",
+    title: `One ${m.desktopFullMiB} MiB Vulpi shell and ${m.cliP50Ms} ms V daemon vs container sprawl`,
+    caption:
+      "Focus Studio 3.0, Mission Control 2.0, and SQLite WAL run inside one compiled V 0.5.3 core. No PostgreSQL, Redis, or bundled Chromium sidecar required.",
+    stat: `${m.cliP50Ms} ms CLI p50 · ${m.cliRssMiB} MiB peak RSS · ${m.sqliteSessionsSec.toLocaleString("en-US")} sess/s WAL`,
+  },
+  {
+    id: "atelier",
+    index: "03",
+    tab: "Creative Draft Desk",
+    badge: "CREATIVE ATELIER",
+    tone: "cyan",
+    title: "Media pipelines render cleanly and pause at your Draft Desk",
+    caption:
+      "Run 11-stage Creative Studio workflows with faster-whisper and FFmpeg, then inspect every social artifact at a human approval gate before anything leaves your machine.",
+    stat: "Draft-first Social Studio · 11-stage Creative pipeline · Zero auto-post",
+  },
+];
+---
+
+<section
+  class="story-theater-band band-alt"
+  id="story-theater"
+  aria-labelledby="story-theater-heading"
+>
+  <div class="wrap-wide section-pad">
+    <div class="chapter-head">
+      <div>
+        <p class="kicker">{sectionIndex} / ARCHIPELAGO BEHAVIORAL SCENARIOS</p>
+        <h2 id="story-theater-heading">
+          Containment, speed, and human gates
+          <br />
+          <span>shown in motion</span>
+        </h2>
+      </div>
+      <p class="section-lede">
+        Every scenario maps directly to verified Veasel architecture across{" "}
+        <strong>Refinery Forge</strong>, <strong>Citadel Keep</strong>, and{" "}
+        <strong>Creative Atelier</strong>. Static poster state is preserved
+        under <code>prefers-reduced-motion</code>.
+      </p>
+    </div>
+
+    <div class="st-theater" data-story-theater>
+      <div class="st-theater-top">
+        <div
+          class="st-scenario-tabs"
+          role="tablist"
+          aria-label="Veasel animated scenarios"
+        >
+          {scenarios.map((sc, i) => (
+            <button
+              type="button"
+              role="tab"
+              id={`st-tab-${sc.id}`}
+              class="st-sc-btn"
+              aria-selected={i === 0 ? "true" : "false"}
+              aria-controls={`st-caption-${sc.id}`}
+              tabindex={i === 0 ? 0 : -1}
+              data-st-btn={sc.id}
+            >
+              <span class="st-sc-idx tabular-nums">{sc.index}</span>
+              <span>{sc.tab}</span>
+            </button>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          class="st-replay-btn"
+          data-st-replay
+          aria-label="Replay scenario animation"
+        >
+          Replay <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+
+      <div class="st-canvas-stage">
+        <canvas
+          id="st-scenario-canvas"
+          width="1120"
+          height="284"
+          data-desktop-mib={String(m.desktopFullMiB)}
+          data-cli-ms={String(m.cliP50Ms)}
+          data-cli-rss={String(m.cliRssMiB)}
+          data-wal-rate={String(m.sqliteSessionsSec)}
+          aria-label="Interactive procedural diagram illustrating Veasel 3-OS containment dome at Refinery Forge, single-binary speed at Citadel Keep, and human-gated Creative Draft Desk"
+        ></canvas>
+        <img
+          id="st-src-mascot"
+          src={`${basePath}/veasel-companion-v8.png`}
+          alt=""
+          hidden
+        />
+        <img id="st-src-vlogo" src={`${basePath}/v-logo.png`} alt="" hidden />
+      </div>
+
+      {scenarios.map((sc, i) => (
+        <div
+          id={`st-caption-${sc.id}`}
+          role="tabpanel"
+          aria-labelledby={`st-tab-${sc.id}`}
+          class="st-theater-caption"
+          data-st-caption={sc.id}
+          hidden={i !== 0}
+        >
+          <div class="st-cap-main">
+            <span class:list={["st-pill", `st-pill-${sc.tone}`]}>
+              {sc.badge}
+            </span>
+            <strong>{sc.title}</strong>
+            <p>{sc.caption}</p>
+          </div>
+          <code class="st-cap-stat tabular-nums">{sc.stat}</code>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const theater = document.querySelector("[data-story-theater]");
+  const canvas = document.querySelector<HTMLCanvasElement>(
+    "#st-scenario-canvas",
+  );
+
+  if (theater && canvas) {
+    const cEl = canvas;
+    const ctx = cEl.getContext("2d");
+    const mascotImg =
+      document.querySelector<HTMLImageElement>("#st-src-mascot");
+    const vlogoImg = document.querySelector<HTMLImageElement>("#st-src-vlogo");
+    const scBtns = Array.from(
+      theater.querySelectorAll<HTMLButtonElement>("[data-st-btn]"),
+    );
+    const scCaps = Array.from(
+      theater.querySelectorAll<HTMLElement>("[data-st-caption]"),
+    );
+    const replayBtn =
+      theater.querySelector<HTMLButtonElement>("[data-st-replay]");
+
+    const desktopMib = canvas.dataset.desktopMib || "6.46";
+    const cliMs = canvas.dataset.cliMs || "3.93";
+    const cliRss = canvas.dataset.cliRss || "14.1";
+    const walRate = Number(canvas.dataset.walRate || "6539").toLocaleString(
+      "en-US",
+    );
+
+    let activeScenario = "sandbox";
+    let startTime = performance.now();
+    let isVisible = true;
+    let rafId = 0;
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+
+    function readColors() {
+      const dark = document.documentElement.dataset.theme === "dark";
+      return {
+        bg: dark ? "#090A0D" : "#F7F8FA",
+        surface: dark ? "#101218" : "#FFFFFF",
+        elevated: dark ? "#171A22" : "#EFF1F5",
+        hairline: dark ? "#222633" : "#E2E6EE",
+        strong: dark ? "#5F6A85" : "#8A94A8",
+        ink: dark ? "#F1F3F7" : "#0F1218",
+        muted: dark ? "#A5AEBF" : "#475063",
+        amber: "#F59E0B",
+        amberInk: dark ? "#F59E0B" : "#9A4306",
+        amberFillTint: dark
+          ? "rgba(245, 158, 11, 0.14)"
+          : "rgba(245, 158, 11, 0.11)",
+        cyan: "#38BDF8",
+        cyanInk: dark ? "#38BDF8" : "#0369A1",
+        emerald: "#10B981",
+        emeraldInk: dark ? "#10B981" : "#047857",
+        crimsonFill: "#BE123C",
+      };
+    }
+
+    function drawBox(
+      c: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      w: number,
+      h: number,
+      fill: string,
+      stroke: string,
+      label?: string,
+      sub?: string,
+      labelColor?: string,
+      subColor?: string,
+    ) {
+      c.fillStyle = fill;
+      c.strokeStyle = stroke;
+      c.lineWidth = 1.5;
+      c.beginPath();
+      c.roundRect(x, y, w, h, 8);
+      c.fill();
+      c.stroke();
+
+      if (label) {
+        c.fillStyle = labelColor || "#F1F3F7";
+        c.font = '700 15px "Space Grotesk Variable", Inter, sans-serif';
+        c.fillText(label, x + 16, y + 28);
+      }
+      if (sub) {
+        c.fillStyle = subColor || "#A5AEBF";
+        c.font = '500 12px "JetBrains Mono Variable", monospace';
+        c.fillText(sub, x + 16, y + 48);
+      }
+    }
+
+    function renderFrame(now: number) {
+      if (!ctx) return;
+      const p = readColors();
+      const W = cEl.width;
+      const H = cEl.height;
+      const t = reducedMotion ? 0.42 : ((now - startTime) % 6000) / 6000;
+
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = p.surface;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.strokeStyle = p.hairline;
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < W; gx += 40) {
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, H);
+        ctx.stroke();
+      }
+      for (let gy = 40; gy < H; gy += 40) {
+        ctx.beginPath();
+        ctx.moveTo(0, gy);
+        ctx.lineTo(W, gy);
+        ctx.stroke();
+      }
+
+      if (activeScenario === "sandbox") {
+        drawBox(
+          ctx,
+          48,
+          68,
+          224,
+          148,
+          p.elevated,
+          p.strong,
+          "CoW Worktree",
+          "git/feat-sandbox",
+          p.ink,
+          p.cyanInk,
+        );
+        drawBox(
+          ctx,
+          400,
+          28,
+          320,
+          228,
+          p.elevated,
+          p.amber,
+          "Refinery Forge Gate",
+          "bwrap | seatbelt | appcontainer",
+          p.amberInk,
+          p.muted,
+        );
+        drawBox(
+          ctx,
+          848,
+          68,
+          224,
+          148,
+          p.elevated,
+          p.emerald,
+          "Citadel Keep",
+          "Verified Diff -> main",
+          p.emeraldInk,
+          p.muted,
+        );
+
+        ctx.strokeStyle = p.strong;
+        ctx.lineWidth = 2;
+        ctx.setLineDash([6, 6]);
+        ctx.beginPath();
+        ctx.moveTo(272, 142);
+        ctx.lineTo(400, 142);
+        ctx.moveTo(720, 142);
+        ctx.lineTo(848, 142);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Complete crisp closed containment dome inside Refinery Forge Gate
+        const domeCx = 560;
+        const domeCy = 192;
+        const domeR = 86;
+
+        ctx.save();
+        ctx.fillStyle = p.amberFillTint;
+        ctx.beginPath();
+        ctx.arc(domeCx, domeCy, domeR, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = p.amber;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.arc(domeCx, domeCy, domeR, Math.PI, 0, false);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Inner dashed shield ring
+        ctx.strokeStyle = p.amberInk;
+        ctx.lineWidth = 1.25;
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath();
+        ctx.arc(domeCx, domeCy, domeR - 12, Math.PI + 0.14, -0.14, false);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Base plinth anchor nodes
+        ctx.fillStyle = p.amber;
+        ctx.beginPath();
+        ctx.arc(domeCx - domeR, domeCy, 4.5, 0, Math.PI * 2);
+        ctx.arc(domeCx + domeR, domeCy, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = p.amberInk;
+        ctx.font = '700 11px "JetBrains Mono Variable", monospace';
+        ctx.fillText("KERNEL DOME · REQUIRE", domeCx - 72, domeCy + 20);
+        ctx.restore();
+
+        // Untrusted packet bouncing off the containment dome (--fill-crimson #BE123C + #FFFFFF)
+        const bounceX = t < 0.5 ? 290 + t * 2 * 172 : 462 - (t - 0.5) * 2 * 96;
+        const bounceY =
+          t < 0.5 ? 122 : 122 + Math.sin((t - 0.5) * Math.PI * 2) * 44;
+        ctx.fillStyle = p.crimsonFill;
+        ctx.beginPath();
+        ctx.roundRect(bounceX - 54, bounceY - 14, 108, 28, 4);
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '700 11px "JetBrains Mono Variable", monospace';
+        ctx.fillText("DENIED:NET", bounceX - 38, bounceY + 4);
+
+        // Approved diff packet gliding into Citadel Keep
+        const passX = 560 + t * 336;
+        ctx.fillStyle = p.emerald;
+        ctx.beginPath();
+        ctx.roundRect(passX - 48, 152, 96, 26, 4);
+        ctx.fill();
+        ctx.fillStyle = "#090A0D";
+        ctx.font = '700 11px "JetBrains Mono Variable", monospace';
+        ctx.fillText("DIFF PASS", passX - 34, 169);
+
+        if (mascotImg?.complete && mascotImg.naturalWidth > 0) {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(mascotImg, 130, 140, 58, 58);
+          ctx.imageSmoothingEnabled = true;
+        }
+        if (vlogoImg?.complete && vlogoImg.naturalWidth > 0) {
+          ctx.drawImage(vlogoImg, 938, 142, 44, 44);
+        }
+      } else if (activeScenario === "binary") {
+        drawBox(
+          ctx,
+          52,
+          44,
+          286,
+          192,
+          p.elevated,
+          p.emerald,
+          `V 0.5.3 + Vulpi ${desktopMib} MiB`,
+          `${cliMs} ms p50 · ${cliRss} MiB RSS`,
+          p.emeraldInk,
+          p.ink,
+        );
+        drawBox(
+          ctx,
+          432,
+          30,
+          292,
+          64,
+          p.elevated,
+          p.cyan,
+          "Focus Studio 3.0",
+          "Split diffs + worktrees",
+          p.ink,
+          p.cyanInk,
+        );
+        drawBox(
+          ctx,
+          432,
+          110,
+          292,
+          64,
+          p.elevated,
+          p.amber,
+          "Mission Control 2.0",
+          "4-layout Ops + Autopilots",
+          p.ink,
+          p.amberInk,
+        );
+        drawBox(
+          ctx,
+          432,
+          190,
+          292,
+          64,
+          p.elevated,
+          p.emerald,
+          "SQLite WAL + SSE",
+          `${walRate} sessions/s ACID store`,
+          p.ink,
+          p.emeraldInk,
+        );
+
+        drawBox(
+          ctx,
+          804,
+          44,
+          268,
+          192,
+          p.bg,
+          p.hairline,
+          "Sidecar Baseline",
+          "Postgres + Redis + Chromium",
+          p.muted,
+          p.muted,
+        );
+        ctx.fillStyle = p.muted;
+        ctx.font = '600 12px "JetBrains Mono Variable", monospace';
+        ctx.fillText("187.2 MB Chromium shell", 822, 130);
+        ctx.fillText("Multiple daemon hops", 822, 158);
+        ctx.fillText("0 sidecars in Veasel", 822, 186);
+
+        const pulse = 338 + t * 94;
+        [62, 142, 222].forEach((py, idx) => {
+          ctx.strokeStyle = idx === 1 ? p.amber : p.emerald;
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(338, 140);
+          ctx.lineTo(432, py);
+          ctx.stroke();
+
+          ctx.fillStyle = idx === 1 ? p.amber : p.cyan;
+          const dotY = 140 + (py - 140) * ((pulse - 338) / 94);
+          ctx.beginPath();
+          ctx.arc(pulse, dotY, 5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        if (vlogoImg?.complete && vlogoImg.naturalWidth > 0) {
+          ctx.drawImage(vlogoImg, 72, 132, 54, 54);
+        }
+        if (mascotImg?.complete && mascotImg.naturalWidth > 0) {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(mascotImg, 148, 128, 60, 60);
+          ctx.imageSmoothingEnabled = true;
+        }
+      } else {
+        drawBox(
+          ctx,
+          52,
+          68,
+          236,
+          148,
+          p.elevated,
+          p.cyan,
+          "Sources & Media",
+          "faster-whisper · FFmpeg",
+          p.cyanInk,
+          p.muted,
+        );
+        drawBox(
+          ctx,
+          404,
+          54,
+          268,
+          176,
+          p.elevated,
+          p.strong,
+          "Creative Atelier",
+          "11-stage local render",
+          p.ink,
+          p.muted,
+        );
+        drawBox(
+          ctx,
+          782,
+          54,
+          290,
+          176,
+          p.elevated,
+          p.amber,
+          "Social Draft Desk",
+          "Human [APPROVE] required",
+          p.amberInk,
+          p.muted,
+        );
+
+        const flowX = 288 + t * 494;
+        ctx.strokeStyle = p.cyan;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(288, 142);
+        ctx.lineTo(782, 142);
+        ctx.stroke();
+
+        ctx.fillStyle = p.amber;
+        ctx.beginPath();
+        ctx.roundRect(flowX - 44, 127, 88, 28, 4);
+        ctx.fill();
+        ctx.fillStyle = "#090A0D";
+        ctx.font = '700 11px "JetBrains Mono Variable", monospace';
+        ctx.fillText("DRAFT #11", flowX - 31, 145);
+
+        if (mascotImg?.complete && mascotImg.naturalWidth > 0) {
+          ctx.imageSmoothingEnabled = false;
+          ctx.drawImage(mascotImg, 988, 144, 60, 60);
+          ctx.imageSmoothingEnabled = true;
+        }
+        if (vlogoImg?.complete && vlogoImg.naturalWidth > 0) {
+          ctx.drawImage(vlogoImg, 422, 146, 40, 40);
+        }
+      }
+    }
+
+    function loop(now: number) {
+      renderFrame(now);
+      if (!reducedMotion && isVisible) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    function startLoop() {
+      cancelAnimationFrame(rafId);
+      if (reducedMotion) {
+        renderFrame(performance.now());
+      } else if (isVisible) {
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+
+    const selectScenario = (id: string, { focus = false } = {}) => {
+      activeScenario = id;
+      startTime = performance.now();
+      for (const b of scBtns) {
+        const active = b.dataset.stBtn === id;
+        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focus) b.focus();
+      }
+      for (const c of scCaps) {
+        c.hidden = c.dataset.stCaption !== id;
+      }
+      startLoop();
+    };
+
+    for (const btn of scBtns) {
+      btn.addEventListener("click", () => {
+        selectScenario(btn.dataset.stBtn || "sandbox");
+      });
+      btn.addEventListener("keydown", (event) => {
+        const idx = scBtns.indexOf(btn);
+        if (idx < 0) return;
+        let next = -1;
+        if (event.key === "ArrowRight") next = (idx + 1) % scBtns.length;
+        else if (event.key === "ArrowLeft")
+          next = (idx - 1 + scBtns.length) % scBtns.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = scBtns.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          const targetId = scBtns[next].dataset.stBtn;
+          if (targetId) selectScenario(targetId, { focus: true });
+        }
+      });
+    }
+
+    replayBtn?.addEventListener("click", () => {
+      startTime = performance.now();
+      startLoop();
+    });
+
+    if ("IntersectionObserver" in window) {
+      const obs = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+          if (isVisible) startLoop();
+          else cancelAnimationFrame(rafId);
+        },
+        { threshold: 0.1 },
+      );
+      obs.observe(theater);
+    }
+
+    const themeObs = new MutationObserver(() => renderFrame(performance.now()));
+    themeObs.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+    mascotImg?.addEventListener("load", () => renderFrame(performance.now()));
+    vlogoImg?.addEventListener("load", () => renderFrame(performance.now()));
+    startLoop();
+  }
+</script>
+
+<style>
+  .story-theater-band {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .st-theater {
+    border: 1px solid var(--border-strong);
+    border-radius: 10px;
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .st-theater-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    flex-wrap: wrap;
+  }
+
+  .st-scenario-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .st-sc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: 600 0.8rem / 1.2 var(--body);
+    cursor: pointer;
+    transition:
+      border-color 140ms var(--ease-studio),
+      background-color 140ms var(--ease-studio),
+      color 140ms var(--ease-studio);
+  }
+
+  .st-sc-btn:hover {
+    color: var(--ink-primary);
+  }
+
+  .st-sc-btn[aria-selected="true"] {
+    border-color: var(--accent-amber);
+    background: var(--accent-amber);
+    color: #090a0d;
+  }
+
+  .st-sc-idx {
+    font: 700 0.7rem / 1 var(--mono);
+    opacity: 0.78;
+  }
+
+  .st-replay-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: 600 0.76rem / 1 var(--mono);
+    cursor: pointer;
+  }
+
+  .st-replay-btn:hover {
+    background: var(--bg-overlay);
+    color: var(--ink-primary);
+  }
+
+  .st-canvas-stage {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .st-canvas-stage canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .st-theater-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 18px;
+    background: var(--bg-elevated);
+    flex-wrap: wrap;
+  }
+
+  .st-theater-caption[hidden] {
+    display: none;
+  }
+
+  .st-cap-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    max-width: 68ch;
+  }
+
+  .st-cap-main strong {
+    font: 700 1.02rem / 1.3 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .st-cap-main p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+
+  .st-cap-stat {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ink-cyan);
+    font: 600 0.74rem / 1.4 var(--mono);
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .st-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font: 600 0.6875rem / 1.3 var(--mono);
+    letter-spacing: 0.04em;
+    border: 1px solid transparent;
+  }
+
+  .st-pill-amber {
+    background: var(--tint-amber);
+    color: var(--ink-amber);
+    border-color: var(--accent-amber-border);
+  }
+
+  .st-pill-emerald {
+    background: var(--tint-emerald);
+    color: var(--ink-emerald);
+    border-color: var(--accent-emerald-border);
+  }
+
+  .st-pill-cyan {
+    background: var(--tint-cyan);
+    color: var(--ink-cyan);
+    border-color: var(--accent-cyan-border);
+  }
+</style>

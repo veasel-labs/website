@@ -1,10 +1,22 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import TraceExplorer from "../components/TraceExplorer.astro";
-import startupReport from "../../public/data/benchmarks/cli-startup-linux-x64-2026-10-18.json";
-import tuiStartupReport from "../../public/data/benchmarks/tui-startup-linux-x64-2026-10-19.json";
+import startupReport from "../../public/data/benchmarks/cli-startup-linux-x64-2026-12-19.json";
+import tuiStartupReport from "../../public/data/benchmarks/tui-startup-linux-x64-2026-12-19.json";
+import storeReport from "../../public/data/benchmarks/store-benchmark-linux-x64-2026-12-19.json";
+import footprintReport from "../../public/data/benchmarks/footprint-and-6dim-linux-x64-2026-12-19.json";
+import { getPlatformData } from "../data/platform-data";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const platform = getPlatformData(basePath);
+const m = platform.metricsSummary;
+const dim1 = footprintReport.dimensions["1_minimal_binary_footprint"];
+const dim2 = footprintReport.dimensions["2_full_app_binary_footprint"];
+const dim3 = footprintReport.dimensions["3_installer_and_archive_sizes"];
+const dim4 = footprintReport.dimensions["4_installed_disk_footprint"];
+const dim5 = footprintReport.dimensions["5_startup_and_steady_state_memory"];
+const dim6 = footprintReport.dimensions["6_workload_performance"];
+const toMiB = (bytes: number) => (bytes / (1024 * 1024)).toFixed(2);
 const startupResults = startupReport.operations.version;
 const slowestStartup = Math.max(
   ...startupResults.map((result) => result.p50_ms),
@@ -40,35 +52,35 @@ const fmtMs = (value: number) => value.toFixed(1);
 
 const scoreboardMetrics = [
   {
-    value: "2.94",
+    value: String(m.cliP50Ms),
     unit: "ms",
     accent: "emerald",
     label: "Native V CLI startup (p50)",
-    detail: "veasel --version across 30 interleaved samples on Linux x64",
+    detail: `veasel --version across 30 interleaved samples (${m.cliRssMiB} MiB peak RSS)`,
     href: "#startup-title",
   },
   {
-    value: "4.4",
-    unit: "MB",
+    value: String(m.desktopFullMiB),
+    unit: "MiB",
     accent: "amber",
-    label: "Native Vulpi desktop binary",
-    detail: "Minimal native shell vs 187.2 MB Chromium-shell IDE baseline",
-    href: `${basePath}/docs/architecture/`,
+    label: "Full veasel-desktop binary",
+    detail: `${m.desktopStrippedMiB} MiB stripped (Vulpi ${m.vulpiPinTag} @ ${m.vulpiPinCommit} + libghostty-vt)`,
+    href: "#footprint-title",
   },
   {
-    value: "95.9",
-    unit: "µs",
+    value: m.sqliteSessionsSec.toLocaleString("en-US"),
+    unit: "sess/s",
     accent: "cyan",
-    label: "Local IPC latency (p50)",
-    detail: "Loopback BinaryStore (~4 GiB/s) shared by Desktop, TUI, and CLI",
-    href: `${basePath}/docs/architecture/`,
+    label: "SQLite WAL store throughput",
+    detail: `${storeReport.elapsed_microseconds.p50} µs / 500 ops · ${m.loopbackRttMs} ms HTTP RTT`,
+    href: "#workload-title",
   },
   {
-    value: "14.3",
-    unit: "MB",
+    value: String(m.serveIdleRssMiB),
+    unit: "MiB",
     accent: "emerald",
-    label: "Peak launch RSS (14.2 MiB)",
-    detail: "Linux RUSAGE_CHILDREN.ru_maxrss across 15 isolated launches",
+    label: "veasel serve idle memory",
+    detail: `${m.serveIdlePssMiB} MiB PSS via /proc/<pid>/smaps_rollup on Linux x64`,
     href: "#rss-title",
   },
 ];
@@ -96,10 +108,11 @@ const scoreboardMetrics = [
             fixtures, a fast CLI launch does not measure coding accuracy.
           </p>
           <div class="bench-hero-links tabular-nums">
-            <a href="#trace-explorer">OTLP / ATIF Explorer ↓</a>
+            <a href="#footprint-title">6-Dim Footprint ↓</a>
             <a href="#startup-title">CLI Startup ↓</a>
             <a href="#tui-startup-title">TUI + PTY ↓</a>
-            <a href="#evaluation-title">Task Status ↓</a>
+            <a href="#workload-title">WAL Store ↓</a>
+            <a href="#methodology">Methodology ↓</a>
           </div>
         </div>
       </div>
@@ -219,7 +232,7 @@ const scoreboardMetrics = [
             <dt>Raw report</dt>
             <dd>
               <a
-                href={`${basePath}/data/benchmarks/cli-startup-linux-x64-2026-10-18.json`}
+                href={`${basePath}/data/benchmarks/cli-startup-linux-x64-2026-12-19.json`}
               >
                 JSON · full measurements ↗
               </a>
@@ -402,7 +415,7 @@ const scoreboardMetrics = [
             <dt>Raw report</dt>
             <dd>
               <a
-                href={`${basePath}/data/benchmarks/tui-startup-linux-x64-2026-10-19.json`}
+                href={`${basePath}/data/benchmarks/tui-startup-linux-x64-2026-12-19.json`}
               >
                 JSON · full measurements ↗
               </a>
@@ -427,9 +440,9 @@ const scoreboardMetrics = [
             <div>
               <h3>CLI startup + peak RSS</h3>
               <p>
-                Re-measured 2026-10-18 (CLI) and 2026-10-19 (TUI) against the
-                verified Linux release binaries (and peer CLIs on PATH); wall
-                time and Linux <code>ru_maxrss</code> published above.
+                Re-measured 2026-12-19 against <code>v0.150.0-next.0</code>{" "}
+                Linux binaries and peer CLIs on PATH; wall time and Linux{" "}
+                <code>ru_maxrss</code> published above.
               </p>
             </div>
             <strong>Measured</strong>
@@ -506,17 +519,174 @@ const scoreboardMetrics = [
     </div>
   </section>
 
-  <section class="band-canvas bench-band-pad">
+  <section class="band-alt bench-band-pad">
+    <div class="wrap-wide bench-evidence-grid">
+      <section class="bench-evidence" aria-labelledby="footprint-title">
+        <div class="bench-section-head">
+          <div>
+            <p class="bench-label">6-DIMENSION SEPARATION · VULPI PROVENANCE</p>
+            <h2 id="footprint-title">
+              Minimal, full app, installers, and disk
+            </h2>
+          </div>
+          <span class="bench-tag">
+            VULPI {m.vulpiPinTag} @ {m.vulpiPinCommit}
+          </span>
+        </div>
+        <p class="bench-copy">
+          We never conflate minimal shell references with full-app installers or
+          GUI WebView memory. Desktop CI currently pins{" "}
+          <code>vulpi-apps/vulpi</code> at <code>{m.vulpiPinCommit}</code> (
+          <code>{m.vulpiPinTag}</code>; <code>desktop/v.mod</code>{" "}
+          <code>{footprintReport.vulpi_provenance.desktop_v_mod_version}</code>;
+          local <code>vmodules</code>{" "}
+          <code>
+            {footprintReport.vulpi_provenance.local_vmodules_vulpi_version}
+          </code>
+          ) with static <code>libghostty-vt</code> and{" "}
+          <code>
+            {footprintReport.vulpi_provenance.embedded_renderer_assets_count}
+          </code>{" "}
+          embedded renderer assets.
+        </p>
+        <dl class="bench-meta">
+          <div>
+            <dt>1. Minimal CLI &amp; Vulpi ref</dt>
+            <dd>
+              <code>{dim1.veasel_cli_stripped_mib} MiB</code> stripped V CLI (
+              <code>{dim1.veasel_cli_unstripped_mib} MiB</code> unstripped);
+              upstream <code>vulpi-headless-minimal</code> ref:{" "}
+              <code>
+                {toMiB(dim1.vulpi_minimal_reference.stripped_bytes)} MiB
+              </code>
+            </dd>
+          </div>
+          <div>
+            <dt>2. Full veasel-desktop binary</dt>
+            <dd>
+              <code>{dim2.veasel_desktop_unstripped_mib} MiB</code> unstripped (
+              <code>{dim2.veasel_desktop_stripped_mib} MiB</code> stripped);{" "}
+              <code>veasel-tui</code>:{" "}
+              <code>{dim2.veasel_tui_binary_mib} MiB</code>
+            </dd>
+          </div>
+          <div>
+            <dt>3. Release installer &amp; archive sizes</dt>
+            <dd>
+              AppImage{" "}
+              <code>{toMiB(dim3.veasel_desktop_linux_AppImage_bytes)} MiB</code>{" "}
+              · deb{" "}
+              <code>{toMiB(dim3.veasel_desktop_linux_deb_bytes)} MiB</code> ·
+              dmg{" "}
+              <code>{toMiB(dim3.veasel_desktop_mac_arm64_dmg_bytes)} MiB</code>{" "}
+              · exe{" "}
+              <code>{toMiB(dim3.veasel_desktop_win_x64_exe_bytes)} MiB</code> ·
+              Linux tar.gz{" "}
+              <code>{toMiB(dim3.veasel_Linux_tar_gz_bytes)} MiB</code>
+            </dd>
+          </div>
+          <div>
+            <dt>4. Installed disk footprint</dt>
+            <dd>
+              CLI + Desktop:{" "}
+              <code>{dim4.desktop_plus_cli_backend_mib} MiB</code> · Self-Hosted
+              + web dist:{" "}
+              <code>{dim4.self_hosted_server_plus_web_dist_mib} MiB</code> ·{" "}
+              <a
+                href={`${basePath}/data/benchmarks/footprint-and-6dim-linux-x64-2026-12-19.json`}
+              >
+                6-dim JSON ↗
+              </a>
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="bench-evidence" aria-labelledby="workload-title">
+        <div class="bench-section-head">
+          <div>
+            <p class="bench-label">WORKLOAD &amp; STEADY-STATE MEMORY</p>
+            <h2 id="workload-title">SQLite WAL, HTTP RTT, and triage</h2>
+          </div>
+          <span class="bench-tag">6,539 SESS/S WAL</span>
+        </div>
+        <p class="bench-copy">
+          Workloads measured directly on the compiled V 0.5.3 runtime:{" "}
+          <code>store_benchmark_test.v</code> (500 create/persist/load ops x 21
+          samples), isolated loopback HTTP <code>/v1/health</code> RTT, and{" "}
+          <code>veasel triage</code>. Full GUI WebKitGTK process-tree PSS/RSS is
+          honestly marked <code>not_measured_no_xvfb_run</code> on headless
+          colibri.
+        </p>
+        <dl class="bench-meta">
+          <div>
+            <dt>SQLite WAL round-trip (p50)</dt>
+            <dd>
+              <code>
+                {dim6.sqlite_session_roundtrip.sessions_per_second.p50.toLocaleString(
+                  "en-US",
+                )}{" "}
+                sessions/s
+              </code>{" "}
+              ({dim6.sqlite_session_roundtrip.elapsed_microseconds.p50} µs / 500
+              ops) ·{" "}
+              <a
+                href={`${basePath}/data/benchmarks/store-benchmark-linux-x64-2026-12-19.json`}
+              >
+                Store JSON ↗
+              </a>
+            </dd>
+          </div>
+          <div>
+            <dt>Loopback HTTP RTT &amp; serve idle</dt>
+            <dd>
+              <code>{dim6.health_http_loopback_rtt.p50_ms} ms</code> p50 RTT ·{" "}
+              <code>veasel serve</code> idle{" "}
+              <code>{dim5.veasel_serve_idle.median_vm_rss_mib} MiB</code> RSS (
+              <code>{dim5.veasel_serve_idle.median_pss_mib} MiB</code> PSS)
+            </dd>
+          </div>
+          <div>
+            <dt>veasel triage latency</dt>
+            <dd>
+              <code>
+                {dim6.veasel_triage_skip_cli_probes_isolated.wall.p50_ms} ms
+              </code>{" "}
+              isolated (
+              <code>
+                {dim6.veasel_triage_skip_cli_probes_default_db.wall.p50_ms} ms
+              </code>{" "}
+              default DB)
+            </dd>
+          </div>
+          <div>
+            <dt>Desktop --headless-check</dt>
+            <dd>
+              <code>{dim5.desktop_headless_check.wall.p50_ms} ms</code> p50 ·{" "}
+              <code>
+                {(dim5.desktop_headless_check.rss_kb.p50_kb / 1024).toFixed(1)}{" "}
+                MiB
+              </code>{" "}
+              RSS (manifest check only, no GUI tree)
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </section>
+
+  <section class="band-canvas bench-band-pad" id="methodology">
     <div class="wrap-wide bench-method-grid">
       <section class="bench-method" aria-labelledby="method-title">
-        <p class="bench-label">REPRODUCIBILITY</p>
-        <h2 id="method-title">Same commands, rotated order</h2>
+        <p class="bench-label">REPRODUCIBILITY &amp; METHODOLOGY</p>
+        <h2 id="method-title">Same commands, rotated order, zero conflation</h2>
         <p>
-          The runner records versions and 30 timed samples after three warmups,
-          rotating the CLI order on each round. Each sample invokes only
-          <code>--version</code> or <code>--help</code> with a local subprocess
-          timeout. Missing tools and failed commands are retained as failures;
-          there are no model requests or task outcomes in this experiment.
+          CLI startup records 30 timed samples after 3 warmups in rotated order
+          with 15 isolated <code>RUSAGE_CHILDREN.ru_maxrss</code> samples. Idle
+          server memory uses <code>/proc/&lt;pid&gt;/status</code> VmRSS and{" "}
+          <code>/proc/&lt;pid&gt;/smaps_rollup</code> PSS. Missing tools and
+          headless display limits are reported verbatim without synthetic
+          guesses.
         </p>
         <a
           class="text-link"

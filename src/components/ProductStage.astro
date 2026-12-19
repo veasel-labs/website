@@ -7,6 +7,9 @@ interface Props {
 
 const { basePath } = Astro.props;
 
+const focusObsidianShot = resolveScreenshot("desktop-focus-session", basePath);
+const focusDaylightShot = resolveScreenshot("desktop-focus-daylight", basePath);
+
 const tabs = [
   {
     id: "focus-auto",
@@ -22,15 +25,20 @@ const tabs = [
   },
   {
     id: "focus",
-    label: "Focus · Obsidian",
+    label: "Focus · Theme-Paired",
     badge: "LIVE STEER",
     badgeTone: "emerald",
-    windowTitle: "veasel-desktop · Focus (Obsidian) · Diffs & Subagents",
-    pill: "REAL CAPTURE",
-    ...resolveScreenshot("desktop-focus-session", basePath),
-    alt: "Veasel Desktop Focus workspace in Obsidian theme showing active thread, inline file edit approval, syntax-highlighted Working tree diff, and Subagents inspector",
+    windowTitle:
+      "veasel-desktop · Focus (Obsidian / Daylight) · Diffs & Subagents",
+    pill: "THEME-PAIRED",
+    ...focusObsidianShot,
+    lightSrc: focusDaylightShot.src,
+    darkSrc: focusObsidianShot.src,
+    lightTitle: "veasel-desktop · Focus (Daylight) · Diffs & Approvals",
+    darkTitle: "veasel-desktop · Focus (Obsidian) · Diffs & Subagents",
+    alt: "Veasel Desktop Focus workspace synchronized with active Obsidian or Daylight theme showing active thread, file edit approval, and Working tree diff",
     caption:
-      "Switch providers and models mid-thread via portable context handoff, steer turns with Ctrl+Enter, recall prompts with ArrowUp, cite into Side Chat, and settle threads with Ctrl+Z undo.",
+      "Automatically pairs Daylight product captures when light mode is active and Obsidian captures in dark mode. Switch providers mid-thread and settle turns with Ctrl+Z undo.",
   },
   {
     id: "focus-work-group",
@@ -384,8 +392,12 @@ const tabs = [
               alt={tab.alt}
               width={tab.width}
               height={tab.height}
+              data-theme-light-src={
+                "lightSrc" in tab ? tab.lightSrc : undefined
+              }
+              data-theme-dark-src={"darkSrc" in tab ? tab.darkSrc : undefined}
               loading={index === 0 ? "eager" : "lazy"}
-              decoding="async"
+              decoding={index === 0 ? "sync" : "async"}
             />
             <span class="shot-zoom-badge" aria-hidden="true">
               Expand ↗
@@ -413,9 +425,39 @@ const tabs = [
     const captionEl = stage.querySelector("[data-stage-caption]");
     const pillEl = stage.querySelector("[data-stage-pill]");
 
+    const syncThemePairedShots = () => {
+      const isLight = document.documentElement.dataset.theme === "light";
+      stage.querySelectorAll("img[data-theme-light-src]").forEach((img) => {
+        const nextSrc = isLight
+          ? img.getAttribute("data-theme-light-src")
+          : img.getAttribute("data-theme-dark-src");
+        if (nextSrc && img.getAttribute("src") !== nextSrc) {
+          img.setAttribute("src", nextSrc);
+        }
+        const btn = img.closest("[data-lightbox-src]");
+        if (btn && nextSrc) {
+          btn.setAttribute("data-lightbox-src", nextSrc);
+        }
+      });
+      const focusTab = tabs.find((item) => item.id === "focus");
+      if (focusTab && titleEl && titleEl.textContent?.includes("Focus (")) {
+        titleEl.textContent = isLight
+          ? focusTab.lightTitle || focusTab.windowTitle
+          : focusTab.darkTitle || focusTab.windowTitle;
+      }
+    };
+
+    syncThemePairedShots();
+    const themeObserver = new MutationObserver(syncThemePairedShots);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     const activate = (id, { focus = false } = {}) => {
       const meta = tabs.find((item) => item.id === id);
       if (!meta) return;
+      const isLight = document.documentElement.dataset.theme === "light";
       for (const button of tabButtons) {
         const active = button.getAttribute("data-stage-tab") === id;
         button.setAttribute("aria-selected", active ? "true" : "false");
@@ -426,7 +468,14 @@ const tabs = [
         const active = panel.getAttribute("data-stage-panel") === id;
         panel.hidden = !active;
       }
-      if (titleEl) titleEl.textContent = meta.windowTitle;
+      if (titleEl) {
+        titleEl.textContent =
+          id === "focus"
+            ? isLight
+              ? meta.lightTitle || meta.windowTitle
+              : meta.darkTitle || meta.windowTitle
+            : meta.windowTitle;
+      }
       if (captionEl) captionEl.textContent = meta.caption;
       if (pillEl) {
         pillEl.textContent = meta.pill;
@@ -693,9 +742,7 @@ const tabs = [
     padding: 6px 12px;
     border: 1px solid var(--line-strong);
     border-radius: 4px;
-    background: var(--header-bg);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: var(--bg-elevated);
     color: var(--ink);
     font: 600 0.66rem var(--mono);
     letter-spacing: 0.04em;

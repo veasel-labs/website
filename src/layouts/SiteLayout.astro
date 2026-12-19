@@ -75,7 +75,7 @@ const orgSchema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7faf8" />
+    <meta name="theme-color" content="#f7f8fa" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
@@ -85,7 +85,7 @@ const orgSchema = {
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Veasel: Build, create, and command with a native 4.4 MB V runtime, playable HD-2D agent worlds, and Creative Studio"
+      content="Veasel: One native V runtime across workstations, home labs, and engineering teams"
     />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
@@ -115,7 +115,7 @@ const orgSchema = {
       crossorigin="anonymous"
     />
     <style is:inline set:html={latinFontFaces}></style>
-    <title>{title} · Veasel Code</title>
+    <title>{title} · Veasel</title>
     <script
       type="application/ld+json"
       set:html={JSON.stringify(orgSchema)}
@@ -142,7 +142,7 @@ const orgSchema = {
           .querySelector('meta[name="theme-color"]')
           ?.setAttribute(
             "content",
-            resolved === "dark" ? "#090c10" : "#f7faf8",
+            resolved === "dark" ? "#090a0d" : "#f7f8fa",
           );
       })();
     </script>
@@ -154,11 +154,7 @@ const orgSchema = {
     <header class="site-header-shell">
       <div class="site-header">
         <div class="header-brand">
-          <a
-            class="wordmark"
-            href={`${basePath}/`}
-            aria-label="Veasel Code home"
-          >
+          <a class="wordmark" href={`${basePath}/`} aria-label="Veasel home">
             <span class="wordmark-mark" aria-hidden="true">
               <img
                 src={`${basePath}/v-logo.png`}
@@ -167,9 +163,7 @@ const orgSchema = {
                 height="26"
               />
             </span>
-            <span>
-              veasel<span class="wordmark-light">code</span>
-            </span>
+            <span>veasel</span>
           </a>
           <a
             class="header-release-tag"
@@ -201,7 +195,7 @@ const orgSchema = {
           <a
             class="header-github"
             href="https://github.com/veasel-labs/veasel"
-            aria-label="Veasel Code on GitHub"
+            aria-label="Veasel on GitHub"
             title="View veasel-labs/veasel on GitHub"
           >
             <svg
@@ -310,18 +304,26 @@ const orgSchema = {
                   height="16"
                 />
               </span>
-              <span>
-                veasel<span class="wordmark-light">code</span>
-              </span>
+              <span>veasel</span>
             </div>
             <p class="footer-provenance">
-              Unified V 0.5.3 agentic ecosystem: Focus Studio 3.0, Mission
+              Unified V 0.5.3 agentic platform: Focus Studio 3.0, Mission
               Control 2.0, CoW Rope Code IDE, SolidJS + OpenTUI, HD-2D World,
-              and Self-Hosted.
+              and Self-Hosted for workstations, home labs, and teams.
             </p>
             <div class="footer-spec-pill">
               <span class="release-indicator" aria-hidden="true"></span>
-              <span>{release} · loopback 127.0.0.1</span>
+              <span>{release} · 127.0.0.1 loopback</span>
+            </div>
+            <div
+              class="footer-community-links"
+              aria-label="Veasel community links"
+            >
+              <a href="https://github.com/veasel-labs/veasel">GitHub</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://discord.gg/bR5VyATgka">Discord</a>
+              <span aria-hidden="true">·</span>
+              <a href="https://github.com/sponsors/ulises-jeremias">Sponsors</a>
             </div>
           </div>
 
@@ -384,6 +386,14 @@ const orgSchema = {
               </li>
               <li>
                 <a href="https://github.com/veasel-labs/veasel">GitHub</a>
+              </li>
+              <li>
+                <a href="https://discord.gg/bR5VyATgka">Discord</a>
+              </li>
+              <li>
+                <a href="https://github.com/sponsors/ulises-jeremias">
+                  Sponsors
+                </a>
               </li>
               <li>
                 <a href={`${basePath}/acknowledgments/`}>Acknowledgments</a>

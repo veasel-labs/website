@@ -194,6 +194,59 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
             endpoint.
           </span>
         </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">POST</b>
+          <code role="cell">
+            /v1/auth/magic-code/request · /v1/auth/magic-code/verify
+          </code>
+          <span role="cell">
+            Passwordless 6-digit email verification code login (10-min TTL,
+            SHA-256 digest).
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · POST</b>
+          <code role="cell">/v1/auth/pkce/* · /v1/auth/session</code>
+          <span role="cell">
+            PKCE S256 remote CLI pairing and HttpOnly cookie session exchange.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · POST · PATCH · DELETE</b>
+          <code role="cell">
+            /v1/autopilots · /v1/autopilots/&#123;id&#125;/replay
+          </code>
+          <span role="cell">
+            Cron, CI, and HMAC webhook automations with IANA TZ, 5-run preview,
+            and replay.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · POST</b>
+          <code role="cell">/v1/governance/* · /v1/analytics/summary</code>
+          <span role="cell">
+            Token/USD budget circuit breakers and aggregated usage/error
+            analytics.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · POST · PATCH</b>
+          <code role="cell">
+            /v1/orgs · /v1/fleets · /v1/nodes · /v1/projects
+          </code>
+          <span role="cell">
+            Self-hosted RBAC organizations, shared squads, atomic 90s-lease
+            runner nodes, and project sharing.
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GET · POST · PATCH</b>
+          <code role="cell">/v1/studios · /v1/people · /v1/intents</code>
+          <span role="cell">
+            Creative/Social Studio pipelines, Durable People role bindings, and
+            social draft queues.
+          </span>
+        </div>
       </div>
     </div>
 
@@ -248,13 +301,21 @@ curl -N -H "Authorization: Bearer $VEASEL_API_TOKEN" -H 'Last-Event-ID: 12' \
         requires <code>VEASEL_ALLOW_AUTONOMOUS_EXECUTION=1</code> and a
         fail-closed OS sandbox):
       </p>
-      <pre><code>veasel run --prompt "Explain the request flow in this repository" --workspace . --json
+      <pre><code>veasel triage --json
+veasel run --prompt "Explain the request flow in this repository" --workspace . --json
 veasel mcp list
 veasel mcp credentials list
 veasel mcp oauth authorize &lt;cred&gt; … --listen   # prints URL; no auto browser
 veasel skills list [--directory .]
 veasel worktrees list
-veasel plugins components list</code></pre>
+veasel plugins components list
+npx veasel-code --version   # npm-cli companion wrapper</code></pre>
+      <p>
+        Veasel also ships bidirectional <strong>ACP v2</strong> server and
+        client adapters (<code>acp_server.v</code> / <code>acp_client.v</code>)
+        so external ACP-compatible editors such as Zed can drive Veasel tools
+        and sessions over stdio.
+      </p>
     </div>
 
     <aside class="callout">

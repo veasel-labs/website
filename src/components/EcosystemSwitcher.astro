@@ -1,44 +1,26 @@
 ---
 import { resolveScreenshot } from "../scripts/screenshots.js";
+import { getPlatformData } from "../data/platform-data";
 
 interface Props {
   basePath: string;
+  sectionIndex?: string;
 }
 
-const { basePath } = Astro.props;
+const { basePath, sectionIndex = "01" } = Astro.props;
+const platform = getPlatformData(basePath);
+const m = platform.metricsSummary;
 
 const audiences = [
   {
     id: "builders",
     badge: "FOR INDIVIDUAL BUILDERS",
+    tabTitle: "Individual Builders",
     title: "Ship faster in a local-first native studio",
-    summary:
-      "Replace sluggish Chromium-shell wrappers with one 4.4 MB Vulpi desktop shell and 2.94 ms CLI/TUI runtime. Start in Auto context, fan out parallel models into isolated Git worktrees, review word-diffs hunk by hunk, and keep full control on your machine.",
-    highlights: [
-      {
-        label: "Focus Studio 3.0",
-        detail:
-          "Auto working context, mid-thread provider switching, ArrowUp recall, >=32 KiB paste attachments, and Shift-click multi-model worktree fan-out.",
-      },
-      {
-        label: "CoW Rope Code IDE",
-        detail:
-          "Full-repo search (Aa / ab / .*), Explorer file CRUD, ImagePreview, default-preview Markdown, LSP diagnostics, and one-click Git Push + PR.",
-      },
-      {
-        label: "5 Curated Desktop Themes",
-        detail:
-          "Meadow (Daylight), Dusk (Obsidian), Grove, Ember, and Iris, plus validated CSS token overrides synced to Terminal DEC Mode 2031.",
-      },
-      {
-        label: "HD-2D World & Studios",
-        detail:
-          "Watch durable specialist agents walk live worktree states, run 11-stage Creative media pipelines, and review draft-first Social posts.",
-      },
-    ],
+    summary: `Replace sluggish Chromium-shell wrappers with one ${m.desktopFullMiB} MiB Vulpi desktop shell and ${m.cliP50Ms} ms CLI/TUI runtime. Start in Auto context, fan out parallel models into isolated Git worktrees, review word-diffs hunk by hunk, and keep full control on your machine.`,
+    highlights: platform.audiences[0].highlights,
     commandLabel: "INDIVIDUAL QUICKSTART",
-    command:
-      "veasel\n# Inside Focus or TUI:\n/connect          # connect Claude, Codex, Gemini, or local models",
+    command: platform.audiences[0].command,
     primaryCta: {
       label: "Download Vulpi Desktop",
       href: `${basePath}/downloads/#desktop-installers`,
@@ -51,34 +33,13 @@ const audiences = [
   {
     id: "teams",
     badge: "FOR ENGINEERING TEAMS & ENTERPRISES",
+    tabTitle: "Teams & Enterprises",
     title: "Command fleets, boards, and remote nodes from one binary",
     summary:
-      "Deploy the exact same compiled V + SQLite WAL binary in multi-user self-hosted mode with zero PostgreSQL or Redis sidecars. Coordinate teams across 4 Ops Board layouts, scheduled Autopilots, RBAC, and fail-closed Runner Nodes.",
-    highlights: [
-      {
-        label: "Mission Control 2.0",
-        detail:
-          "Board, List, Table, and Timeline Ops layouts, Saved Views, QA rejection loop-backs, @mention Trigger Preview, and 4-mode active-run steering.",
-      },
-      {
-        label: "Unified Autopilots & Analytics",
-        detail:
-          "Multi-trigger cron, CI, and HMAC webhooks with IANA timezones, 5-run schedule preview, payload filters, delivery replay, and token/error analytics.",
-      },
-      {
-        label: "Passwordless Magic-Code & PKCE",
-        detail:
-          "Zero-dep 6-digit email verification code (stdout or SMTP), PKCE --remote CLI pairing, native HS256/ES256 OIDC, and Caddy proxy auth.",
-      },
-      {
-        label: "RBAC, Runner Nodes & Sealed Secrets",
-        detail:
-          "5-tier org RBAC, private project isolation, AES-256-GCM scoped secrets, and systemd/LaunchAgent runner autostart.",
-      },
-    ],
+      "Deploy the exact same compiled V + SQLite WAL binary in multi-user self-hosted mode with zero PostgreSQL or Redis sidecars. Coordinate teams across 4 Ops Board layouts, scheduled Autopilots, RBAC, Helm/GitOps/OpenTofu, and fail-closed Runner Nodes.",
+    highlights: platform.audiences[1].highlights,
     commandLabel: "TEAM SELF-HOSTED QUICKSTART",
-    command:
-      "veasel serve --self-hosted --public-url https://veasel.example.com\nveasel auth login --server https://veasel.example.com --remote\nveasel node autostart enable --server https://veasel.example.com",
+    command: platform.audiences[1].command,
     primaryCta: {
       label: "Self-Hosted Guide",
       href: `${basePath}/docs/self-hosted/`,
@@ -86,6 +47,24 @@ const audiences = [
     secondaryCta: {
       label: "Compare vs Alternatives",
       href: `${basePath}/compare/`,
+    },
+  },
+  {
+    id: "homelabs",
+    badge: "FOR HOME LABS & LOCAL GPUS",
+    tabTitle: "Home Labs",
+    title: "Low-footprint single binary for Proxmox, Raspberry Pi, and NAS",
+    summary: `Keep an always-on agent daemon running at ${m.serveIdleRssMiB} MiB idle RSS (${m.serveIdlePssMiB} MiB PSS) with zero Postgres RAM tax. Pair Ollama or llama.v endpoints over Tailscale or LAN HTTPS and bridge laptops to home GPU runner nodes.`,
+    highlights: platform.audiences[2].highlights,
+    commandLabel: "HOME LAB QUICKSTART",
+    command: platform.audiences[2].command,
+    primaryCta: {
+      label: "Explore Home Lab Topology",
+      href: "#topology-explorer",
+    },
+    secondaryCta: {
+      label: "Tailscale & CasaOS Guide",
+      href: `${basePath}/docs/self-hosted/#homelab`,
     },
   },
 ];
@@ -252,7 +231,7 @@ const pillars = [
 const enginePlanes = [
   {
     id: "clis",
-    label: "Local CLI Harnesses (11+ verified + expanded registry)",
+    label: "BYO CLI Harnesses (Verified · Experimental · Fail-Closed)",
     note: "Declarative capability checks fail closed on unverified modes. Live LimitsChip reads local 5h/weekly quota signals where supported without touching secrets.",
     items: [
       {
@@ -273,11 +252,11 @@ const enginePlanes = [
         meta: "agy-stream-json · quota",
       },
       { name: "GitHub Copilot", status: "verified", meta: "copilot-headless" },
-      { name: "Muse Code", status: "verified", meta: "muse-spark / wonder" },
+      { name: "Muse Code", status: "verified", meta: "muse CLI" },
       {
         name: "Pi / Goose / Aider / Qwen",
-        status: "verified",
-        meta: "stdio / headless",
+        status: "experimental",
+        meta: "opt-in · stdio / headless",
       },
       {
         name: "Amp / Cline / Crush / Droid",
@@ -293,13 +272,13 @@ const enginePlanes = [
   },
   {
     id: "protocols",
-    label: "4 Wire Protocols · 200+ Presets",
-    note: "All Models.dev presets compile into the V binary for offline startup, zero runtime catalog fetching, and server-side API keys.",
+    label: "4 Wire Protocols · 200+ Models.dev · Ollama / llama.v",
+    note: "All Models.dev presets compile into the V binary for offline startup, zero runtime catalog fetching, local Ollama/llama.v endpoints, and server-side API keys.",
     items: [
       {
         name: "OpenAI Chat Completions",
         status: "verified",
-        meta: "200+ OpenAI-compatible presets",
+        meta: "200+ Models.dev + Ollama/llama.v",
       },
       {
         name: "OpenAI Responses",
@@ -339,22 +318,23 @@ const enginePlanes = [
   <div class="wrap-wide section-pad">
     <div class="chapter-head ecosystem-head">
       <div>
-        <p class="kicker">00 / UNIFIED MULTI-PRODUCT ECOSYSTEM</p>
+        <p class="kicker">{sectionIndex} / THREE FIRST-CLASS AUDIENCES</p>
         <h2 id="ecosystem-heading">
           One V core runtime
           <br />
-          <span>Built for solo builders and engineering teams</span>
+          <span>Built for solo builders, home labs, and teams</span>
         </h2>
       </div>
       <p class="section-lede">
         Veasel is not a single CLI wrapper. Switch between{" "}
-        <strong>Individual Builders</strong> and{" "}
-        <strong>Engineering Teams &amp; Enterprises</strong> to see how all 8
-        product pillars run on one local-first SQLite WAL and SSE engine.
+        <strong>Individual Builders</strong>,{" "}
+        <strong>Teams &amp; Enterprises</strong>, and <strong>Home Labs</strong>{" "}
+        to see how all 8 product pillars run on one local-first SQLite WAL and
+        SSE engine.
       </p>
     </div>
 
-    <!-- Dual-Audience Switcher -->
+    <!-- 3-Audience Switcher -->
     <div class="audience-panel" data-audience-switcher>
       <div
         class="audience-tabs"
@@ -373,11 +353,7 @@ const enginePlanes = [
             data-audience-tab={item.id}
           >
             <span class="audience-tab-badge">{item.badge}</span>
-            <strong class="audience-tab-title">
-              {item.id === "builders"
-                ? "Individual Builders"
-                : "Teams & Enterprises"}
-            </strong>
+            <strong class="audience-tab-title">{item.tabTitle}</strong>
           </button>
         ))}
       </div>
@@ -516,8 +492,8 @@ const enginePlanes = [
                   alt={pillar.shotAlt}
                   width={pillar.shot.width}
                   height={pillar.shot.height}
-                  loading="lazy"
-                  decoding="async"
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding={idx === 0 ? "sync" : "async"}
                 />
                 <span class="pillar-zoom-chip" aria-hidden="true">
                   Expand ↗
@@ -574,10 +550,16 @@ const enginePlanes = [
                       "engine-status",
                       item.status === "verified"
                         ? "is-verified"
-                        : "is-registry",
+                        : item.status === "experimental"
+                          ? "is-experimental"
+                          : "is-registry",
                     ]}
                   >
-                    {item.status === "verified" ? "READY" : "REGISTRY"}
+                    {item.status === "verified"
+                      ? "VERIFIED"
+                      : item.status === "experimental"
+                        ? "EXPERIMENTAL"
+                        : "FAIL-CLOSED"}
                   </span>
                 </div>
                 <span class="engine-chip-meta">{item.meta}</span>
@@ -671,7 +653,7 @@ const enginePlanes = [
 
   .audience-tabs {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     border-bottom: 1px solid var(--line);
     background: var(--band-alt);
   }
@@ -1086,10 +1068,16 @@ const enginePlanes = [
     color: var(--green-ink);
   }
 
+  .engine-status.is-experimental {
+    background: var(--accent-amber-soft);
+    border: 1px solid var(--accent-amber-border);
+    color: var(--ink-amber);
+  }
+
   .engine-status.is-registry {
     background: var(--accent-cyan-soft);
     border: 1px solid var(--accent-cyan-border);
-    color: var(--accent-cyan);
+    color: var(--ink-cyan);
   }
 
   .engine-chip-meta {

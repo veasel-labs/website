@@ -1,9 +1,10 @@
 ---
 interface Props {
   basePath: string;
+  sectionIndex?: string;
 }
 
-const { basePath } = Astro.props;
+const { basePath, sectionIndex = "05" } = Astro.props;
 
 const profiles = [
   {
@@ -104,7 +105,7 @@ const profiles = [
   <div class="wrap-wide section-pad">
     <div class="chapter-head">
       <div>
-        <p class="kicker">FAIL-CLOSED 3-OS CONTAINMENT</p>
+        <p class="kicker">{sectionIndex} / FAIL-CLOSED 3-OS CONTAINMENT</p>
         <h2 id="sandbox-title">
           Every shell and MCP stdio server runs inside a kernel sandbox
           <br />

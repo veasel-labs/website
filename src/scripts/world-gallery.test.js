@@ -111,7 +111,7 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
     );
   });
 
-  it("promotes WorldGallery above ProductStage and BenchmarkCharts right after BigNumbersStrip in index.astro", async () => {
+  it("places dedicated HD-2D WorldGallery showcase lower on index.astro after ProductStage and BenchmarkCharts", async () => {
     const index = await readDoc("src/pages/index.astro");
     const bigNumbersPos = index.indexOf("<BigNumbersStrip");
     const worldGalleryPos = index.indexOf("<WorldGallery");
@@ -126,16 +126,16 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       "index.astro must render BenchmarkCharts",
     );
     assert.ok(
+      productStagePos < bigNumbersPos,
+      "ProductStage must render before BigNumbersStrip",
+    );
+    assert.ok(
       bigNumbersPos < worldGalleryPos,
       "WorldGallery must render after BigNumbersStrip",
     );
     assert.ok(
-      worldGalleryPos < productStagePos,
-      "WorldGallery must render before ProductStage",
-    );
-    assert.ok(
-      worldGalleryPos < benchmarkChartsPos,
-      "WorldGallery must render before BenchmarkCharts",
+      benchmarkChartsPos < worldGalleryPos,
+      "WorldGallery must render after BenchmarkCharts",
     );
   });
 

@@ -229,7 +229,7 @@ const { compact = false } = Astro.props;
     box-shadow: var(--shadow-sm);
   }
   .theme-switcher-btn:focus-visible {
-    outline: 2px solid var(--green);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
   }
   .theme-icon {
@@ -238,7 +238,7 @@ const { compact = false } = Astro.props;
   }
   .theme-switcher-btn[aria-pressed="true"] .theme-icon {
     opacity: 1;
-    color: var(--green-dark);
+    color: var(--ink-amber);
   }
   .theme-switcher-compact .theme-switcher-btn {
     min-height: 28px;
@@ -250,7 +250,7 @@ const { compact = false } = Astro.props;
   }
   :global(:root[data-theme="dark"]) .theme-switcher-btn[aria-pressed="true"] {
     background: var(--surface-elevated);
-    border-color: var(--accent-emerald-border);
+    border-color: var(--accent-amber-border);
     color: var(--ink);
   }
   @media (max-width: 1120px) {

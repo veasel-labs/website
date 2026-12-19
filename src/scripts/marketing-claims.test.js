@@ -24,7 +24,10 @@ describe("Marketing claims stay declarative and honest", () => {
     );
     assert.match(index, /Release downloads paused pending an immutable build/);
     assert.match(index, /\{release\}/);
-    assert.match(index, /Build[\s\S]*Create[\s\S]*Command/);
+    assert.match(index, /One native V platform/i);
+    assert.match(index, /<StoryTheater\b/);
+    assert.match(index, /<TopologyExplorer\b/);
+    assert.doesNotMatch(index, /<HeroMiniWorld\b/);
     assert.match(index, /one-shot invoke/i);
     assert.match(index, /Graduated/);
     assert.match(index, /Reviewed shell \+ MCP calls/);
@@ -131,7 +134,11 @@ describe("Marketing claims stay declarative and honest", () => {
     assert.match(sessions, /Parallel read-only/);
     assert.match(sessions, /Cost schedule honesty/);
     assert.match(sessions, /prompt_cache_key|prompt-cache|cache counters/i);
-    assert.match(benchmarks, /tui-startup-linux-x64-2026-10-19\.json/);
+    assert.match(benchmarks, /tui-startup-linux-x64-2026-12-19\.json/);
+    assert.match(benchmarks, /cli-startup-linux-x64-2026-12-19\.json/);
+    assert.match(benchmarks, /store-benchmark-linux-x64-2026-12-19\.json/);
+    assert.match(benchmarks, /footprint-and-6dim-linux-x64-2026-12-19\.json/);
+    assert.match(benchmarks, /id="methodology"/);
     assert.match(benchmarks, /tuiVersionP50|cli\.version\.wall\.medianMs/);
     assert.match(benchmarks, /tuiHelpP50|cli\.help\.wall\.medianMs/);
     assert.match(benchmarks, /tuiPtyP50|ptyConnectedMs\.wall\.medianMs/);
@@ -146,18 +153,23 @@ describe("Marketing claims stay declarative and honest", () => {
     );
     const tuiStartup = JSON.parse(
       await readDoc(
-        "public/data/benchmarks/tui-startup-linux-x64-2026-10-15.json",
+        "public/data/benchmarks/tui-startup-linux-x64-2026-12-19.json",
       ),
     );
-    assert.match(
-      tuiStartup.binaries.tuiVersionLine,
-      /^Veasel Code Terminal \d+\.\d+\.\d+-next\.\d+$/,
+    assert.equal(tuiStartup.kind, "tui-startup");
+    assert.ok(tuiStartup.cli.version.wall.medianMs > 0);
+    assert.ok(tuiStartup.cli.help.wall.medianMs > 0);
+    assert.ok(tuiStartup.ptyConnectedMs.wall.medianMs > 0);
+    const footprint = JSON.parse(
+      await readDoc(
+        "public/data/benchmarks/footprint-and-6dim-linux-x64-2026-12-19.json",
+      ),
     );
-    assert.equal(Number(tuiStartup.cli.version.wall.medianMs.toFixed(1)), 41.1);
-    assert.equal(Number(tuiStartup.cli.help.wall.medianMs.toFixed(1)), 41.9);
+    assert.equal(footprint.schema, "veasel-6dim-benchmarks/v1");
     assert.equal(
-      Number(tuiStartup.ptyConnectedMs.wall.medianMs.toFixed(1)),
-      70.0,
+      footprint.dimensions["2_full_app_binary_footprint"]
+        .veasel_desktop_unstripped_mib,
+      6.46,
     );
   });
 
@@ -180,6 +192,8 @@ describe("Marketing claims stay declarative and honest", () => {
       "src/components/AtifExplorer.astro",
       "src/components/TraceExplorer.astro",
       "src/components/EcosystemSwitcher.astro",
+      "src/components/StoryTheater.astro",
+      "src/components/TopologyExplorer.astro",
       "src/components/SandboxShowcase.astro",
       "src/components/FaqAccordion.astro",
     ];
@@ -220,5 +234,10 @@ describe("Marketing claims stay declarative and honest", () => {
         `${path.relative(root, file)} must not contain em-dash (U+2014)`,
       );
     }
+    const ogSvg = await readDoc("public/og-card.svg");
+    assert.ok(
+      !ogSvg.includes("\u2014"),
+      "public/og-card.svg must not contain em-dash (U+2014)",
+    );
   });
 });

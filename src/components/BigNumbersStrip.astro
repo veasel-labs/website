@@ -1,45 +1,49 @@
 ---
+import { getPlatformData } from "../data/platform-data";
+
 interface Props {
   basePath: string;
+  sectionIndex?: string;
 }
 
-const { basePath } = Astro.props;
+const { basePath, sectionIndex = "06" } = Astro.props;
+const { metricsSummary: m } = getPlatformData(basePath);
 
 const metrics = [
   {
     index: "01",
-    value: "2.94",
+    value: String(m.cliP50Ms),
     unit: "ms",
     accent: "emerald",
     label: "Native V CLI startup (p50)",
-    detail: "14.3 MB (14.2 MiB) peak launch RSS on Linux x64 · 30 samples",
-    href: `${basePath}/benchmarks/`,
+    detail: `${m.cliRssMiB} MiB peak launch RSS on Linux x64 · 30 samples`,
+    href: `${basePath}/benchmarks/#startup-title`,
   },
   {
     index: "02",
-    value: "4.4",
-    unit: "MB",
+    value: String(m.desktopFullMiB),
+    unit: "MiB",
     accent: "amber",
-    label: "Native Vulpi desktop binary",
-    detail: "vs 187.2 MB Chromium-shell IDE baseline, 42× smaller footprint",
-    href: `${basePath}/docs/architecture/`,
+    label: "Full veasel-desktop binary",
+    detail: `${m.desktopStrippedMiB} MiB stripped (Vulpi ${m.vulpiPinTag} + libghostty-vt) vs 187.2 MB Chromium IDE`,
+    href: `${basePath}/benchmarks/#footprint-title`,
   },
   {
     index: "03",
-    value: "95.9",
-    unit: "µs",
+    value: m.sqliteSessionsSec.toLocaleString("en-US"),
+    unit: "sess/s",
     accent: "cyan",
-    label: "Local IPC latency (p50)",
-    detail: "~4 GiB/s BinaryStore throughput on loopback daemon",
-    href: `${basePath}/docs/architecture/`,
+    label: "SQLite WAL store throughput",
+    detail: `${m.loopbackRttMs} ms HTTP loopback RTT · ${m.serveIdleRssMiB} MiB server idle RSS`,
+    href: `${basePath}/benchmarks/#workload-title`,
   },
   {
     index: "04",
     value: "0",
     unit: "",
     accent: "emerald",
-    label: "Bundled Chromium runtimes",
-    detail: "Local-first loopback daemon · fail-closed OS sandbox (3 OSes)",
+    label: "Bundled Chromium or DB sidecars",
+    detail: "Single V binary + SQLite WAL · fail-closed 3-OS sandbox",
     href: `${basePath}/docs/security/`,
   },
 ];
@@ -48,12 +52,17 @@ const metrics = [
 <section class="impact-strip-shell" aria-labelledby="impact-strip-heading">
   <div class="wrap-wide impact-strip-inner">
     <div class="impact-strip-header">
-      <p class="kicker">01 / MEASURED TELEMETRY · ZERO FABRICATED STATS</p>
+      <p class="kicker">
+        {sectionIndex} / MEASURED TELEMETRY · ZERO FABRICATED STATS
+      </p>
       <h2 id="impact-strip-heading" class="sr-only">
         Verified Veasel runtime performance metrics
       </h2>
-      <a class="impact-method-link" href={`${basePath}/benchmarks/`}>
-        Inspect raw benchmark JSON <span aria-hidden="true">↗</span>
+      <a
+        class="impact-method-link"
+        href={`${basePath}/benchmarks/#methodology`}
+      >
+        Full Benchmark Methodology <span aria-hidden="true">↗</span>
       </a>
     </div>
 
@@ -82,11 +91,13 @@ const metrics = [
     </div>
 
     <p class="impact-footnote">
-      <strong>Methodology:</strong> CLI startup and RSS measured on Linux x64
-      (30 samples, <code>RUSAGE_CHILDREN.ru_maxrss</code>). Desktop footprint
-      compares minimal native Vulpi binary against a Chromium-shell IDE
-      reference; local IPC measured on loopback BinaryStore. Process latency
-      does not measure coding accuracy, see{" "}
+      <strong>Methodology:</strong> Measured on Linux x64 (`v0.150.0-next.0`, 30
+      samples, <code>RUSAGE_CHILDREN.ru_maxrss</code>,{" "}
+      <code>/proc/&lt;pid&gt;/smaps_rollup</code>, and{" "}
+      <code>store_benchmark_test.v</code>). Binary footprint distinguishes
+      minimal CLI, full <code>veasel-desktop</code> ({m.desktopFullMiB} MiB),
+      installers, and installed footprint separately. Process latency does not
+      measure coding accuracy, see{" "}
       <a href={`${basePath}/evals/`}>ATIF-v1.8 Evals</a>.
     </p>
   </div>
@@ -132,7 +143,7 @@ const metrics = [
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    color: var(--accent-cyan);
+    color: var(--ink-cyan);
     font: 600 0.72rem var(--mono);
     text-decoration: none;
     letter-spacing: 0.02em;
@@ -142,7 +153,7 @@ const metrics = [
   }
 
   .impact-method-link:hover {
-    color: var(--green-ink);
+    color: var(--ink-amber);
     transform: translateX(2px);
     text-decoration: underline;
     text-underline-offset: 4px;
@@ -241,7 +252,7 @@ const metrics = [
   }
 
   .impact-cell:focus-visible {
-    outline: 2px solid var(--green);
+    outline: 2px solid var(--focus-ring);
     outline-offset: -2px;
     z-index: 2;
   }
@@ -267,15 +278,15 @@ const metrics = [
   }
 
   .impact-accent-emerald .impact-number {
-    color: var(--green-ink);
+    color: var(--ink-emerald);
   }
 
   .impact-accent-amber .impact-number {
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
 
   .impact-accent-cyan .impact-number {
-    color: var(--accent-cyan);
+    color: var(--ink-cyan);
   }
 
   .impact-unit {
@@ -316,7 +327,7 @@ const metrics = [
   }
 
   .impact-footnote a {
-    color: var(--green-ink);
+    color: var(--ink-emerald);
     font-weight: 600;
     text-underline-offset: 3px;
   }

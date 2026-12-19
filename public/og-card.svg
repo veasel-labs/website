@@ -1,19 +1,46 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
-  <!-- Social share card. Regenerate og-card.png with:
-       rsvg-convert -w 1200 -h 630 public/og-card.svg -o public/og-card.png -->
-  <rect width="1200" height="630" fill="#fbfaf6"/>
-  <rect x="0" y="566" width="1200" height="64" fill="#176344"/>
-  <text x="600" y="608" text-anchor="middle" font-family="'DM Mono', 'Noto Sans Mono', monospace" font-size="24" letter-spacing="6" fill="#ffffff">LOCAL · APPROVAL-GATED · V-NATIVE</text>
+  <defs>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#222633" stroke-width="1"/>
+    </pattern>
+  </defs>
 
-  <g transform="translate(84 108)">
-    <rect width="112" height="112" rx="35" fill="#24996b"/>
-    <path d="M21 24.5h17.5L56 72l17.5-47.5H91L63 91H49z" fill="#fff"/>
-    <circle cx="87.5" cy="85.75" r="8.75" fill="#ffe180"/>
+  <rect width="1200" height="630" fill="#090A0D"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.75"/>
+
+  <!-- Top Telemetry Ruler -->
+  <rect x="0" y="0" width="1200" height="54" fill="#101218"/>
+  <line x1="0" y1="54" x2="1200" y2="54" stroke="#222633" stroke-width="1"/>
+  <circle cx="56" cy="27" r="5" fill="#10B981"/>
+  <text x="74" y="32" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#A5AEBF">V 0.5.3 CORE · 6.46 MIB VULPI · 3.93 MS CLI · 100% MIT</text>
+  <text x="1144" y="32" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" letter-spacing="1.4" fill="#F59E0B">SANDBOX: FAIL-CLOSED</text>
+
+  <!-- Brand Mark + Title -->
+  <g transform="translate(64 104)">
+    <rect width="72" height="72" rx="14" fill="#101218" stroke="#5F6A85" stroke-width="1.5"/>
+    <image xlink:href="v-logo.png" x="12" y="12" width="48" height="48"/>
+    <text x="92" y="49" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="44" font-weight="700" letter-spacing="-1.5" fill="#F1F3F7">veasel</text>
+    <rect x="248" y="18" width="184" height="34" rx="6" fill="#171A22" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="340" y="40" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="#F59E0B">v0.150.0-next.0</text>
   </g>
-  <image xlink:href="veasel-companion-v8.png" x="876" y="120" width="240" height="240"/>
 
-  <text x="84" y="332" font-family="Fredoka, 'Trebuchet MS', 'Noto Sans', sans-serif" font-size="104" font-weight="700" fill="#202238">Veasel Code</text>
-  <text x="88" y="408" font-family="'DM Sans', 'Noto Sans', sans-serif" font-size="37" fill="#60637a">The V-native coding agent — universal skills,</text>
-  <text x="88" y="458" font-family="'DM Sans', 'Noto Sans', sans-serif" font-size="37" fill="#60637a">graduated sandboxes, MCP with OAuth, and a</text>
-  <text x="88" y="508" font-family="'DM Sans', 'Noto Sans', sans-serif" font-size="37" fill="#60637a">keyboard-first TUI, under your approval.</text>
+  <!-- Main Headline & Copy (ZERO em-dashes) -->
+  <text x="64" y="276" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2" fill="#F1F3F7">One native V platform for</text>
+  <text x="64" y="348" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2" fill="#F59E0B">agents, diffs, and fleets</text>
+
+  <text x="64" y="416" font-family="'Inter', sans-serif" font-size="28" fill="#A5AEBF">Focus 3.0 · CoW Code IDE · Mission Control · OpenTUI · Self-Hosted</text>
+  <text x="64" y="458" font-family="'Inter', sans-serif" font-size="28" fill="#A5AEBF">Workstations, Teams &amp; Home Labs on SQLite WAL · Zero Telemetry</text>
+
+  <!-- Right Mascot Frame -->
+  <rect x="876" y="114" width="260" height="278" rx="12" fill="#101218" stroke="#5F6A85" stroke-width="1.5"/>
+  <rect x="876" y="114" width="260" height="38" rx="12" fill="#171A22"/>
+  <line x1="876" y1="152" x2="1136" y2="152" stroke="#222633" stroke-width="1"/>
+  <text x="896" y="139" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#38BDF8">VEASEL COMPANION</text>
+  <image xlink:href="veasel-companion-v8.png" x="916" y="168" width="180" height="180" style="image-rendering:pixelated"/>
+  <text x="1006" y="376" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#10B981">BWRAP · SEATBELT · APPCONTAINER</text>
+
+  <!-- Bottom Signal Amber Strip (Dark Ink on Signal Amber) -->
+  <rect x="0" y="558" width="1200" height="72" fill="#F59E0B"/>
+  <text x="64" y="603" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" letter-spacing="2.2" fill="#090A0D">HTTPS://WWW.VEASEL.DEV</text>
+  <text x="1136" y="603" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" letter-spacing="1.6" fill="#090A0D">INDIVIDUALS · TEAMS · HOME LABS</text>
 </svg>

@@ -2,44 +2,96 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import InstallTabs from "../components/InstallTabs.astro";
 import EcosystemSwitcher from "../components/EcosystemSwitcher.astro";
+import StoryTheater from "../components/StoryTheater.astro";
 import ProductStage from "../components/ProductStage.astro";
+import TopologyExplorer from "../components/TopologyExplorer.astro";
+import SandboxShowcase from "../components/SandboxShowcase.astro";
 import BigNumbersStrip from "../components/BigNumbersStrip.astro";
 import BenchmarkCharts from "../components/BenchmarkCharts.astro";
-import SandboxShowcase from "../components/SandboxShowcase.astro";
-import FaqAccordion, { type FaqItem } from "../components/FaqAccordion.astro";
 import WorldGallery from "../components/WorldGallery.astro";
-import HeroMiniWorld from "../components/HeroMiniWorld.astro";
+import FaqAccordion, { type FaqItem } from "../components/FaqAccordion.astro";
 import verifiedRelease from "../data/verified-release.json";
-import { resolveScreenshot } from "../scripts/screenshots.js";
+import { getPlatformData } from "../data/platform-data";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
-const focusDaylightShot = resolveScreenshot("desktop-focus-daylight", basePath);
-const tuiShot = resolveScreenshot("tui-obsidian", basePath);
 const release = verifiedRelease.tag;
 const immutableRelease = verifiedRelease.immutable === true;
 const assets = verifiedRelease.assets as Record<string, string>;
 const linuxArchiveUrl = assets["veasel-Linux.tar.gz"];
 const windowsArchiveUrl = assets["veasel-Windows.zip"];
-const desktopFallbackUrl = `${basePath}/downloads/#desktop-installers`;
-const desktopPlatforms = (verifiedRelease.desktop ?? {}) as Record<
-  string,
-  { assets?: string[] } | undefined
->;
-const linuxDesktopAsset = desktopPlatforms.linux?.assets?.[0];
-const macosDesktopAsset = desktopPlatforms.macos?.assets?.[0];
-const windowsDesktopAsset = desktopPlatforms.windows?.assets?.[0];
-const linuxDesktopUrl =
-  immutableRelease && linuxDesktopAsset && assets[linuxDesktopAsset]
-    ? assets[linuxDesktopAsset]
-    : desktopFallbackUrl;
-const macosDesktopUrl =
-  immutableRelease && macosDesktopAsset && assets[macosDesktopAsset]
-    ? assets[macosDesktopAsset]
-    : desktopFallbackUrl;
-const windowsDesktopUrl =
-  immutableRelease && windowsDesktopAsset && assets[windowsDesktopAsset]
-    ? assets[windowsDesktopAsset]
-    : desktopFallbackUrl;
+
+const platform = getPlatformData(basePath);
+const m = platform.metricsSummary;
+
+const workbenchModes = [
+  {
+    id: "diff",
+    hotkey: "y / n",
+    label: "Diff Gate",
+    panelTitle: "veasel-desktop · Focus 3.0 · Split Word-Diff",
+    badge: "BWRAP REQUIRE",
+    badgeTone: "amber",
+    type: "diff-gate",
+    metrics: [
+      { k: "CLI p50", v: `${m.cliP50Ms} ms` },
+      { k: "Launch RSS", v: `${m.cliRssMiB} MiB` },
+      { k: "Desktop", v: `${m.desktopFullMiB} MiB` },
+      { k: "WAL Store", v: `${m.sqliteSessionsSec.toLocaleString("en-US")}/s` },
+    ],
+  },
+  {
+    id: "focus",
+    hotkey: "Alt+2",
+    label: "Focus 3.0",
+    panelTitle: "veasel-desktop · Focus (Theme-Paired) · Live Thread",
+    badge: "THEME-PAIRED",
+    badgeTone: "cyan",
+    type: "shot",
+    shot: platform.shots.focusSession,
+    lightShot: platform.shots.focusDaylight,
+    alt: "Veasel Desktop Focus workspace showing active coding thread, inline approvals, and working tree diff",
+    metrics: [
+      { k: "Context", v: "Auto + Git" },
+      { k: "Fan-out", v: "Worktree" },
+      { k: "Evals", v: "ATIF-v1.8" },
+      { k: "Themes", v: "5 Built-in" },
+    ],
+  },
+  {
+    id: "fleet",
+    hotkey: "Alt+3",
+    label: "Ops Fleet",
+    panelTitle: "veasel-desktop · Mission Control · 5-Column Ops Board",
+    badge: "4 LAYOUTS",
+    badgeTone: "emerald",
+    type: "shot",
+    shot: platform.shots.opsBoard,
+    alt: "Veasel Desktop Mission Control Ops Board with 5 Kanban columns and specialist agent triggers",
+    metrics: [
+      { k: "Views", v: "Board/Table" },
+      { k: "Auth", v: "Magic-Code" },
+      { k: "RBAC", v: "5-Tier" },
+      { k: "Sidecars", v: "0" },
+    ],
+  },
+  {
+    id: "tui",
+    hotkey: "Ctrl+K",
+    label: "OpenTUI",
+    panelTitle: "veasel-tui · SolidJS + OpenTUI Obsidian Cockpit",
+    badge: `${m.tuiVersionMs} MS TUI`,
+    badgeTone: "cyan",
+    type: "shot",
+    shot: platform.shots.tuiObsidian,
+    alt: "Veasel OpenTUI terminal interface in Obsidian palette with session tree and diff rendering",
+    metrics: [
+      { k: "TUI p50", v: `${m.tuiVersionMs} ms` },
+      { k: "PTY Conn", v: `${m.tuiPtyMs} ms` },
+      { k: "TUI RSS", v: `${m.tuiRssMiB} MiB` },
+      { k: "License", v: "100% MIT" },
+    ],
+  },
+];
 
 const capabilities = [
   {
@@ -80,7 +132,7 @@ const capabilities = [
     index: "05",
     label: "V-NATIVE RUNTIME",
     title: "Builder · SSE · json2 without invented numbers",
-    body: "One compiled V 0.5.3 core drives the 4.4 MB Vulpi Desktop, 2.94 ms CLI, OpenTUI client, and Self-Hosted server over SQLite WAL and resumable SSE. We publish measured startup logs. No Harbor Index or synthetic scores.",
+    body: `One compiled V 0.5.3 core drives the ${m.desktopFullMiB} MiB Vulpi Desktop, ${m.cliP50Ms} ms CLI, OpenTUI client, and Self-Hosted server over SQLite WAL (${m.sqliteSessionsSec.toLocaleString("en-US")} sess/s) and resumable SSE. No Harbor Index or synthetic scores.`,
     href: `${basePath}/docs/architecture/`,
     linkText: "Runtime architecture",
   },
@@ -97,7 +149,7 @@ const capabilities = [
     label: "MISSION CONTROL 2.0 · SELF-HOSTED",
     title:
       "4-layout Ops Board, Unified Autopilots, Magic-Code, and Runner Nodes",
-    body: "Track issues across Board, List, Table, and Timeline views with Saved Views, QA rejection loops, @mention Trigger Preview, and 4-mode active-run steering. Run unified Autopilots with IANA timezones, 5-run previews, payload filters, and delivery replay, plus passwordless 6-digit email magic-code, PKCE --remote CLI, RBAC, and AES-256-GCM sealed secrets.",
+    body: "Track issues across Board, List, Table, and Timeline views with Saved Views, QA rejection loops, @mention Trigger Preview, and 4-mode active-run steering. Run unified Autopilots, passwordless 6-digit email magic-code, PKCE --remote CLI, OpenTofu/Helm/GitOps, and AES-256-GCM sealed secrets.",
     href: `${basePath}/docs/self-hosted/`,
     linkText: "Self-hosted & sharing",
   },
@@ -119,18 +171,17 @@ const faqItems: FaqItem[] = [
       "Veasel is a unified multi-product ecosystem powered by one compiled V 0.5.3 daemon and SQLite WAL store. It includes Focus Studio 3.0, Mission Control 2.0 (Ops Kanban, Autopilots, Governance, Analytics, Sharing & Nodes), a native V CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Creative/Social Studios, native ATIF-v1.8 evals, Enterprise Self-Hosted, and the agent-toolkit catalog.",
   },
   {
-    category: "BUILDERS",
+    category: "BUILDERS & HOME LABS",
     question:
-      "Can individual builders use Veasel locally without Docker or cloud accounts?",
-    answer:
-      "Yes. On a workstation, Vulpi Desktop (4.4 MB minimal native shell) and Veasel Terminal (2.94 ms CLI startup) run directly on 127.0.0.1 loopback with zero Docker containers, zero Postgres/Redis sidecars, and zero Veasel cloud accounts required. Bring your own API keys or existing local CLIs such as Claude Code, Codex, OpenCode, Cursor, or Gemini.",
+      "Can individual builders and home labs use Veasel without Docker or cloud accounts?",
+    answer: `Yes. On a workstation, Vulpi Desktop (${m.desktopFullMiB} MiB full native shell) and Veasel Terminal (${m.cliP50Ms} ms CLI startup) run directly on 127.0.0.1 loopback with zero Docker containers, zero Postgres/Redis sidecars, and zero cloud accounts required. Home labs can run veasel serve --self-hosted at ${m.serveIdleRssMiB} MiB idle RSS on Proxmox, Raspberry Pi, or CasaOS behind Tailscale Serve with local Ollama or llama.v endpoints.`,
   },
   {
     category: "TEAMS & ENTERPRISE",
     question:
       "How does Veasel scale to engineering teams and self-hosted infrastructure?",
     answer:
-      "Run the exact same binary with veasel serve --self-hosted (or deploy via veasel-labs/veasel-self-hosted using Docker Compose, Caddy TLS, or Kubernetes Helm). Teams get 5-tier RBAC, private project isolation, passwordless 6-digit email magic-code login, PKCE --remote CLI pairing, OIDC, AES-256-GCM sealed secrets, 4-layout Ops Kanban boards, unified Autopilots, and Remote Runner Nodes.",
+      "Run the exact same binary with veasel serve --self-hosted (or deploy via veasel-labs/veasel-self-hosted using Docker Compose, Caddy TLS, Kubernetes Helm, ArgoCD/Flux GitOps, or OpenTofu AWS). Teams get 5-tier RBAC, private project isolation, passwordless 6-digit email magic-code login, PKCE --remote CLI pairing, OIDC, AES-256-GCM sealed secrets, 4-layout Ops Kanban boards, unified Autopilots, OTel/Grafana observability, and Remote Runner Nodes.",
   },
   {
     category: "SECURITY",
@@ -157,15 +208,14 @@ const faqItems: FaqItem[] = [
 const softwareSchema = {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  name: "Veasel Code",
+  name: "Veasel",
   applicationCategory: "DeveloperApplication",
   operatingSystem: "Linux, macOS, Windows",
   softwareVersion: release,
   license: "https://opensource.org/licenses/MIT",
   url: "https://www.veasel.dev",
   downloadUrl: "https://www.veasel.dev/downloads/",
-  description:
-    "Unified multi-product agentic engineering ecosystem powered by a single compiled V 0.5.3 runtime, featuring Focus Studio 3.0, Mission Control 2.0, Native CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Self-Hosted Enterprise Runner Nodes.",
+  description: `Unified multi-product agentic engineering platform powered by a single compiled V 0.5.3 runtime (${m.desktopFullMiB} MiB Vulpi Desktop, ${m.cliP50Ms} ms CLI), featuring Focus Studio 3.0, Mission Control 2.0, Native CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Self-Hosted Runner Nodes for Individuals, Home Labs, and Teams.`,
   offers: {
     "@type": "Offer",
     price: "0",
@@ -188,8 +238,8 @@ const faqSchema = {
 ---
 
 <SiteLayout
-  title="Veasel: Unified Multi-Product Agentic Ecosystem"
-  description="One 4.4 MB native V core powering Focus Studio 3.0, Mission Control 2.0, CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Enterprise Self-Hosted for both solo builders and engineering teams."
+  title="Veasel: One Native V Platform for Agents, Diffs, and Fleets"
+  description={`One ${m.desktopFullMiB} MiB Vulpi Desktop and ${m.cliP50Ms} ms V core powering Focus Studio 3.0, Mission Control 2.0, CoW Rope Code IDE, SolidJS + OpenTUI, ATIF-v1.8 Evals, and Self-Hosted Runner Nodes for Individuals, Teams, and Home Labs.`}
 >
   <Fragment slot="head">
     <script
@@ -201,369 +251,285 @@ const faqSchema = {
       set:html={JSON.stringify(faqSchema)}
     ></script>
   </Fragment>
-  <!-- Chapter 1: Editorial Hero + Playable 2-NPC Isometric Mini-World -->
-  <div class="hero-flagship hero-studio-stage" data-hero-stage>
-    <div class="hero-grid-fallback" aria-hidden="true"></div>
-    <div class="hero-radial-glow" aria-hidden="true"></div>
 
-    <div class="hero-hud-top wrap-wide">
-      <div class="hero-hud-tag">
-        <span class="hero-live-dot" aria-hidden="true"></span>
-        <span>
-          {release} · UNIFIED AGENTIC ECOSYSTEM · SOLO &amp; ENTERPRISE
+  <!-- 00 / Hero: Multi-Plane Control Deck (Concept C) + Focus 3.0 Split Diff Proof (Concept A) -->
+  <section class="vx-hero" aria-labelledby="hero-title">
+    <div class="vx-hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap-wide vx-hero-inner">
+      <div class="vx-ruler tabular-nums" aria-label="Runtime status strip">
+        <span class="vx-ruler-item">
+          <span class="vx-dot vx-dot-emerald" aria-hidden="true"></span>V 0.5.3
+          CORE · {release}
         </span>
-      </div>
-      <div class="hero-hud-tag hero-hud-telemetry tabular-nums">
-        <span>8 PILLARS · 1 V CORE</span>
-        <span aria-hidden="true">·</span>
-        <span>4.4 MB VULPI DESKTOP</span>
-        <span aria-hidden="true">·</span>
-        <span>MIT OPEN SOURCE</span>
-      </div>
-    </div>
-
-    <section class="hero-split wrap-wide" aria-labelledby="hero-title">
-      <div class="hero-editorial">
-        <div class="hero-audience-cues" aria-label="Target audiences">
-          <a href="#ecosystem" class="hero-audience-pill">
-            Individual Builders
-          </a>
-          <a href="#ecosystem" class="hero-audience-pill">
-            Engineering Teams &amp; Enterprises
-          </a>
-        </div>
-        <h1 id="hero-title" class="hero-display">
-          Build
-          <br />
-          Create
-          <br />
-          <span class="hero-accent">Command</span>
-        </h1>
-
-        <p class="hero-lead-cinematic">
-          The unified multi-product agentic ecosystem for{" "}
-          <strong>individual builders</strong> and{" "}
-          <strong>engineering teams</strong>. Focus Studio 3.0, Mission Control
-          2.0, Native CoW Code IDE, OpenTUI Terminal, HD-2D World &amp; Studios,
-          ATIF-v1.8 Evals, and Self-Hosted Runner Nodes on one{" "}
-          <strong>4.4 MB</strong> V runtime.
-        </p>
-
-        <div
-          class="hero-download-row"
-          role="group"
-          aria-label="Download Veasel Desktop for Linux, macOS, or Windows"
-        >
-          <a
-            class="button button-primary hero-os-btn"
-            href={linuxDesktopUrl}
-            data-os-btn="linux"
-          >
-            <svg
-              class="os-icon"
-              viewBox="0 0 16 16"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              aria-hidden="true"
-            >
-              <rect x="2" y="2.5" width="12" height="11" rx="2" />
-              <path
-                d="M5 6.5l2 1.8-2 1.8M8.5 10.1h2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </svg>
-            <span>Linux</span>
-            <span class="os-ext">.AppImage</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a
-            class="button button-secondary hero-os-btn"
-            href={macosDesktopUrl}
-            data-os-btn="macos"
-          >
-            <svg
-              class="os-icon"
-              viewBox="0 0 16 16"
-              width="15"
-              height="15"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M11.6 8.4c0-1.5 1.2-2.2 1.3-2.3-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.5 1.9 1.5.8 0 1.1-.5 2-.5.9 0 1.2.5 2 .5.8 0 1.4-.7 1.9-1.5.6-.9.8-1.7.9-1.8 0 0-1.8-.7-1.8-2.4zM10 3.7c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.5-.7 1.2-.6 1.9.7.1 1.4-.3 1.8-.9z" />
-            </svg>
-            <span>macOS</span>
-            <span class="os-ext">.dmg</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-          <a
-            class="button button-secondary hero-os-btn"
-            href={windowsDesktopUrl}
-            data-os-btn="windows"
-          >
-            <svg
-              class="os-icon"
-              viewBox="0 0 16 16"
-              width="14"
-              height="14"
-              fill="currentColor"
-              aria-hidden="true"
-            >
-              <path d="M1.5 3.1l5.6-.8v5.3H1.5V3.1zm6.4-.9l6.6-1v6.4H7.9V2.2zM1.5 8.4h5.6v5.3l-5.6-.8V8.4zm6.4 0h6.6v6.4l-6.6-1V8.4z" />
-            </svg>
-            <span>Windows</span>
-            <span class="os-ext">.exe</span>
-            <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-
-        <div class="hero-os-strip" aria-label="Explore Veasel">
-          <a class="hero-world-link" href="#ecosystem">
-            Explore 8 pillars <span aria-hidden="true">→</span>
-          </a>
-          <span class="hero-os-sep" aria-hidden="true">
-            /
-          </span>
-          <a href={`${basePath}/compare/`}>
-            Compare vs t3code, munder &amp; multica
-          </a>
-          <span class="hero-os-sep" aria-hidden="true">
-            /
-          </span>
-          <a href={basePath + "/downloads/"}>All installers &amp; SHA256</a>
-          <span class="hero-os-sep" aria-hidden="true">
-            /
-          </span>
-          <a
-            class="hero-github-link"
-            href="https://github.com/veasel-labs/veasel"
-          >
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-        </div>
+        <span class="vx-ruler-item">
+          VULPI {m.desktopFullMiB} MIB · CLI {m.cliP50Ms} MS · {m.cliRssMiB} MIB
+          RSS
+        </span>
+        <span class="vx-ruler-item">
+          SQLITE WAL · ZERO TELEMETRY · 100% MIT
+        </span>
+        <span class="vx-ruler-item vx-ruler-amber">SANDBOX: FAIL-CLOSED</span>
       </div>
 
-      <div class="hero-miniworld-col">
-        <HeroMiniWorld basePath={basePath} />
-      </div>
-    </section>
-  </div>
+      <div class="vx-hero-split">
+        <!-- Left Column: Identity, H1, Downloads & Concept C Multi-Plane Control Deck -->
+        <div class="vx-hero-left">
+          <div class="vx-identity-row">
+            <img
+              src={`${basePath}/v-logo.png`}
+              alt="Native V core logo"
+              width="22"
+              height="22"
+            />
+            <img
+              src={`${basePath}/veasel-companion-v8.png`}
+              alt="Veasel pixel companion"
+              width="24"
+              height="24"
+              class="vx-mascot-pixel"
+            />
+            <span class="kicker">
+              AGENTIC ENGINEERING &amp; OPERATIONS PLATFORM
+            </span>
+          </div>
 
-  <!-- Chapter 1B: Command Deck, Verified Telemetry & Live Approval Gate -->
-  <section
-    class="command-deck-band"
-    aria-label="Install and interactive workbench preview"
-  >
-    <div class="wrap-wide">
-      <div
-        class="hero-proof-strip tabular-nums"
-        aria-label="Verified runtime and eval facts"
-      >
-        <a href={`${basePath}/benchmarks/`} class="proof-cell">
-          <strong>2.9 ms</strong>
-          <span>CLI --version p50</span>
-        </a>
-        <a href={`${basePath}/benchmarks/`} class="proof-cell">
-          <strong>14.2 MiB</strong>
-          <span>Peak launch RSS</span>
-        </a>
-        <a href={`${basePath}/docs/providers/`} class="proof-cell">
-          <strong>11+ CLIs · 200+ APIs</strong>
-          <span>Registry &amp; live quotas</span>
-        </a>
-        <a href={`${basePath}/evals/`} class="proof-cell">
-          <strong>ATIF-v1.8</strong>
-          <span>Native veasel eval</span>
-        </a>
-      </div>
+          <h1 id="hero-title" class="vx-h1">
+            One native V platform for{" "}
+            <span class="vx-h1-accent">agents, diffs, and fleets</span>
+          </h1>
 
-      <div class="hero-split command-deck-grid">
-        <div class="hero-left">
-          <p class="kicker">INSTALL · INSPECT · APPROVE</p>
-          <h2 class="command-deck-title">
-            Every edit, shell call, and social draft waits at your gate
-          </h2>
-          <p class="hero-lead">
-            Install the native <strong>Vulpi</strong> Desktop or{" "}
-            <strong>SolidJS + OpenTUI</strong> terminal client in seconds, then
-            test the live <strong>Diff Gate</strong>,{" "}
-            <strong>Focus Composer</strong>, and <strong>Obsidian TUI</strong>{" "}
-            on the right.
+          <p class="vx-lead">
+            Supervise parallel coding agents, inspect split word-diffs, and run
+            self-hosted runner nodes across <strong>Individuals</strong>,{" "}
+            <strong>Teams &amp; Enterprises</strong>, and{" "}
+            <strong>Home Labs</strong>. Zero Chromium tax, zero Postgres
+            sidecars, and fail-closed 3-OS containment.
           </p>
 
-          <InstallTabs
-            basePath={basePath}
-            release={release}
-            immutableRelease={immutableRelease}
-            linuxArchiveUrl={linuxArchiveUrl}
-            windowsArchiveUrl={windowsArchiveUrl}
-          />
-
-          <p class="hero-meta">
-            <span class="hero-meta-dot" aria-hidden="true"></span>
-            {immutableRelease
-              ? `Verified immutable prerelease · ${release}`
-              : "Release downloads paused pending an immutable build"}{" "}
-            · MIT Open Source · Built in V
-          </p>
-        </div>
-
-        <div class="hero-right">
           <div
-            class="vulpi-workbench-3d"
-            data-workbench-stage
-            aria-label="Interactive Vulpi desktop workbench preview showing split V diff, Focus Composer, and Obsidian TUI"
+            class="vx-download-row"
+            role="group"
+            aria-label="Download Veasel Desktop for Linux, macOS, or Windows"
           >
-            <div class="vulpi-glare" aria-hidden="true"></div>
-            <div class="vulpi-window">
-              <div class="studio-frame-bar vulpi-topbar">
-                <div class="vulpi-topbar-left">
-                  <span class="vulpi-led" aria-hidden="true"></span>
-                  <span class="vulpi-cmd-title">
-                    veasel-desktop · veasel-core
-                  </span>
-                  <kbd>Ctrl+P</kbd>
-                </div>
-                <div class="vulpi-topbar-tags">
-                  <span class="vulpi-tag-amber">ASK POLICY</span>
-                  <span class="vulpi-tag-emerald">vls · 0 errors</span>
-                </div>
-              </div>
+            <a
+              class="vx-btn vx-btn-primary"
+              href={platform.downloads.linux}
+              data-os-btn="linux"
+            >
+              <span>Linux .AppImage</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="vx-btn vx-btn-secondary"
+              href={platform.downloads.macos}
+              data-os-btn="macos"
+            >
+              <span>macOS .dmg</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a
+              class="vx-btn vx-btn-secondary"
+              href={platform.downloads.windows}
+              data-os-btn="windows"
+            >
+              <span>Windows .exe</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+            <a class="vx-btn vx-btn-ghost" href={platform.downloads.all}>
+              All installers &amp; SHA256 <span aria-hidden="true">→</span>
+            </a>
+          </div>
 
+          <!-- Concept C Multi-Plane Control Deck (3-Audience Mode Switcher) -->
+          <div class="vx-deck" data-hero-control-deck>
+            <div class="vx-deck-bar">
               <div
-                class="vulpi-roster-strip"
-                aria-label="Live hero agent roster"
-              >
-                <div class="vulpi-roster-chip">
-                  <span class="vulpi-roster-avatar">
-                    <img
-                      src={`${basePath}/world-art/portrait-architect.webp`}
-                      alt="Architect agent portrait"
-                      width="24"
-                      height="24"
-                      decoding="async"
-                    />
-                    <span class="vulpi-roster-dot" aria-hidden="true"></span>
-                  </span>
-                  <span class="vulpi-roster-meta">
-                    <span class="vulpi-roster-name">Architect</span>
-                    <span class="vulpi-roster-state">spec ok</span>
-                  </span>
-                </div>
-                <div class="vulpi-roster-chip is-active">
-                  <span class="vulpi-roster-avatar">
-                    <img
-                      src={`${basePath}/world-art/portrait-implementer.webp`}
-                      alt="Implementer agent portrait"
-                      width="24"
-                      height="24"
-                      decoding="async"
-                    />
-                    <span
-                      class="vulpi-roster-dot is-waiting"
-                      aria-hidden="true"
-                    ></span>
-                  </span>
-                  <span class="vulpi-roster-meta">
-                    <span class="vulpi-roster-name">Implementer</span>
-                    <span class="vulpi-roster-state">diff +4 -1</span>
-                  </span>
-                </div>
-                <div class="vulpi-roster-chip">
-                  <span class="vulpi-roster-avatar">
-                    <img
-                      src={`${basePath}/world-art/portrait-reviewer.webp`}
-                      alt="Reviewer agent portrait"
-                      width="24"
-                      height="24"
-                      decoding="async"
-                    />
-                    <span
-                      class="vulpi-roster-dot is-waiting"
-                      aria-hidden="true"
-                    ></span>
-                  </span>
-                  <span class="vulpi-roster-meta">
-                    <span class="vulpi-roster-name">Reviewer</span>
-                    <span class="vulpi-roster-state">ask gate</span>
-                  </span>
-                </div>
-                <div class="vulpi-roster-chip">
-                  <span class="vulpi-roster-avatar">
-                    <img
-                      src={`${basePath}/world-art/portrait-security.webp`}
-                      alt="Security agent portrait"
-                      width="24"
-                      height="24"
-                      decoding="async"
-                    />
-                    <span class="vulpi-roster-dot" aria-hidden="true"></span>
-                  </span>
-                  <span class="vulpi-roster-meta">
-                    <span class="vulpi-roster-name">Security</span>
-                    <span class="vulpi-roster-state">sandbox</span>
-                  </span>
-                </div>
-              </div>
-
-              <div
-                class="vulpi-mode-tabs"
+                class="vx-mode-tabs"
                 role="tablist"
-                aria-label="Hero workbench inspection views"
+                aria-label="Select deployment audience"
               >
-                <button
-                  type="button"
-                  role="tab"
-                  id="hero-wb-tab-diff"
-                  class="vulpi-mode-tab"
-                  aria-selected="true"
-                  aria-controls="hero-wb-panel-diff"
-                  tabindex={0}
-                  data-wb-tab="diff"
-                >
-                  Diff Gate
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  id="hero-wb-tab-focus"
-                  class="vulpi-mode-tab"
-                  aria-selected="false"
-                  aria-controls="hero-wb-panel-focus"
-                  tabindex={-1}
-                  data-wb-tab="focus"
-                >
-                  Focus Composer
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  id="hero-wb-tab-tui"
-                  class="vulpi-mode-tab"
-                  aria-selected="false"
-                  aria-controls="hero-wb-panel-tui"
-                  tabindex={-1}
-                  data-wb-tab="tui"
-                >
-                  Terminal TUI
-                </button>
-                <span class="vulpi-mode-hint">sandbox_policy.v · +4 -1</span>
+                {platform.audiences.map((aud, idx) => (
+                  <button
+                    type="button"
+                    role="tab"
+                    id={`hero-mode-tab-${aud.id}`}
+                    class="vx-mode-btn"
+                    aria-selected={idx === 0 ? "true" : "false"}
+                    aria-controls={`hero-mode-panel-${aud.id}`}
+                    tabindex={idx === 0 ? 0 : -1}
+                    data-hero-mode-btn={aud.id}
+                  >
+                    <span class="vx-mode-num tabular-nums">0{idx + 1}</span>
+                    <span>{aud.shortLabel}</span>
+                  </button>
+                ))}
               </div>
+              <span class="vx-deck-hint tabular-nums">
+                {immutableRelease
+                  ? `IMMUTABLE · ${release}`
+                  : "Release downloads paused pending an immutable build"}
+              </span>
+            </div>
 
-              <!-- Panel 1: Live Diff & Interactive Approval Gate Preview -->
+            {platform.audiences.map((aud, idx) => (
               <div
-                id="hero-wb-panel-diff"
+                id={`hero-mode-panel-${aud.id}`}
                 role="tabpanel"
-                aria-labelledby="hero-wb-tab-diff"
-                class="vulpi-mode-panel"
-                data-wb-panel="diff"
+                aria-labelledby={`hero-mode-tab-${aud.id}`}
+                class="vx-mode-panel"
+                data-hero-mode-panel={aud.id}
+                hidden={idx !== 0}
               >
-                <div class="vulpi-split-panes">
-                  <div class="vulpi-code-pane">
-                    <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
+                <div class="vx-mode-top">
+                  <span class:list={["vx-pill", `vx-pill-${aud.tone}`]}>
+                    {aud.badge}
+                  </span>
+                  <span class="vx-mode-tagline tabular-nums">
+                    {aud.installHint}
+                  </span>
+                </div>
+
+                <pre class="vx-cmd-chip tabular-nums"><code>{aud.command}</code></pre>
+
+                <div class="vx-planes-grid" aria-label="Execution planes">
+                  {aud.planes.map((pl) => (
+                    <div class="vx-plane-cell">
+                      <div class="vx-plane-head">
+                        <span class="vx-plane-k tabular-nums">{pl.plane}</span>
+                        <span class:list={["vx-plane-st", `vx-st-${aud.tone}`]}>
+                          {pl.status}
+                        </span>
+                      </div>
+                      <strong class="vx-plane-title">{pl.title}</strong>
+                      <span class="vx-plane-meta">{pl.meta}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Right Column: Concept A Live Focus 3.0 Split Diff + y/n Gate + Hotkey Strip -->
+        <div class="vx-hero-right">
+          <div class="vx-workbench" data-workbench-stage>
+            <div class="vx-wb-topbar">
+              <div class="vx-wb-title-row">
+                <span class="vx-dot vx-dot-emerald" aria-hidden="true"></span>
+                <span class="vx-wb-title" data-wb-active-title>
+                  {workbenchModes[0].panelTitle}
+                </span>
+                <kbd>Ctrl+P</kbd>
+              </div>
+              <span class="vx-pill vx-pill-amber" data-wb-active-badge>
+                {workbenchModes[0].badge}
+              </span>
+            </div>
+
+            <!-- Agent Roster Strip (4 Archetypes) -->
+            <div class="vulpi-roster-strip" aria-label="Live hero agent roster">
+              <div class="vulpi-roster-chip">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-architect.webp`}
+                    alt="Architect agent portrait"
+                    width="22"
+                    height="22"
+                    decoding="async"
+                  />
+                </span>
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Architect</span>
+                  <span class="vulpi-roster-state">spec ok</span>
+                </span>
+              </div>
+              <div class="vulpi-roster-chip is-active">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-implementer.webp`}
+                    alt="Implementer agent portrait"
+                    width="22"
+                    height="22"
+                    decoding="async"
+                  />
+                </span>
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Implementer</span>
+                  <span class="vulpi-roster-state">diff +4 -1</span>
+                </span>
+              </div>
+              <div class="vulpi-roster-chip">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-reviewer.webp`}
+                    alt="Reviewer agent portrait"
+                    width="22"
+                    height="22"
+                    decoding="async"
+                  />
+                </span>
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Reviewer</span>
+                  <span class="vulpi-roster-state">y/n gate</span>
+                </span>
+              </div>
+              <div class="vulpi-roster-chip">
+                <span class="vulpi-roster-avatar">
+                  <img
+                    src={`${basePath}/world-art/portrait-security.webp`}
+                    alt="Security agent portrait"
+                    width="22"
+                    height="22"
+                    decoding="async"
+                  />
+                </span>
+                <span class="vulpi-roster-meta">
+                  <span class="vulpi-roster-name">Security</span>
+                  <span class="vulpi-roster-state">bwrap</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Raycast-Style Hotkey Strip -->
+            <div
+              class="vx-hotkey-bar"
+              role="tablist"
+              aria-label="Inspect Focus workbench and product surfaces"
+            >
+              {workbenchModes.map((mode, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`wb-tab-${mode.id}`}
+                  class="vx-hotkey-btn"
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  aria-controls={`wb-panel-${mode.id}`}
+                  tabindex={idx === 0 ? 0 : -1}
+                  data-wb-tab={mode.id}
+                  data-wb-title={mode.panelTitle}
+                  data-wb-badge={mode.badge}
+                >
+                  <kbd>{mode.hotkey}</kbd>
+                  <span>{mode.label}</span>
+                </button>
+              ))}
+            </div>
+
+            <!-- Panel 1: Focus 3.0 Split Diff + y/n Approval Gate -->
+            <div
+              id="wb-panel-diff"
+              role="tabpanel"
+              aria-labelledby="wb-tab-diff"
+              class="vx-wb-panel"
+              data-wb-panel="diff"
+            >
+              <div class="vx-split-panes">
+                <div class="vx-code-pane">
+                  <div class="vx-code-head">
+                    <span>sandbox_policy.v</span>
+                    <span class="vx-diff-stat tabular-nums">+2 -1</span>
+                  </div>
+                  <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
 <span class="ln">42</span>   <span class="cm">// Fail-closed default on 3 OSes</span>
 <span class="ln">43</span> <span class="d-del">- if mode == '' &#123; return .auto &#125;</span>
 <span class="ln">44</span> <span class="d-add">+ if mode == '' &#123; return .require &#125;</span>
@@ -574,153 +540,147 @@ const faqSchema = {
 <span class="ln">49</span>     <span class="kw">else</span>      &#123; <span class="kw">error</span>(<span class="str">'invalid mode'</span>) &#125;
 <span class="ln">50</span>   &#125;
 <span class="ln">51</span> &#125;</code></pre>
-                  </div>
+                </div>
 
-                  <div class="vulpi-agent-pane">
-                    <div class="vulpi-agent-head">
-                      <span>AGENT STREAM</span>
-                      <b>Claude Code</b>
-                    </div>
-                    <div class="vulpi-stream-card">
-                      <strong>Fail-closed MCP stdio containment</strong>
-                      Parallel repo map and policy check finished. Patch queued
-                      for review.
-                    </div>
-                    <div class="vulpi-tool-chip">
-                      <span>read · search · /map</span>
-                      <b>done</b>
-                    </div>
-                    <div
-                      class="vulpi-gate-box"
-                      data-gate-box
-                      data-gate-state="waiting"
-                      aria-live="polite"
-                    >
-                      <small data-gate-status>PREVIEW · ASK GATE WAITING</small>
-                      <p data-gate-prompt>
-                        Apply 1 patch to <code>sandbox_policy.v</code> in
-                        isolated CoW worktree?
-                      </p>
-                      <div class="vulpi-gate-btns">
-                        <button
-                          type="button"
-                          class="vulpi-btn-ok"
-                          data-gate-action="approve"
-                        >
-                          Approve [a]
-                        </button>
-                        <button
-                          type="button"
-                          class="vulpi-btn-no"
-                          data-gate-action="reject"
-                        >
-                          Reject [x]
-                        </button>
-                        <button
-                          type="button"
-                          class="vulpi-btn-reset"
-                          data-gate-action="reset"
-                          hidden
-                        >
-                          Reset
-                        </button>
-                      </div>
+                <div class="vx-agent-pane">
+                  <div class="vx-agent-head">
+                    <span>AGENT STREAM</span>
+                    <b>Claude Code</b>
+                  </div>
+                  <div class="vx-stream-card">
+                    <strong>Fail-closed MCP stdio containment</strong>
+                    <p>
+                      Repo map and policy audit passed. Patch staged in isolated
+                      CoW worktree.
+                    </p>
+                  </div>
+                  <div
+                    class="vx-gate-box"
+                    data-gate-box
+                    data-gate-state="waiting"
+                    aria-live="polite"
+                  >
+                    <small data-gate-status>ASK GATE · Y / N READY</small>
+                    <p data-gate-prompt>
+                      Apply 1 patch to <code>sandbox_policy.v</code> in isolated
+                      CoW worktree?
+                    </p>
+                    <div class="vx-gate-btns">
+                      <button
+                        type="button"
+                        class="vx-gate-ok"
+                        data-gate-action="approve"
+                      >
+                        Approve [y]
+                      </button>
+                      <button
+                        type="button"
+                        class="vx-gate-no"
+                        data-gate-action="reject"
+                      >
+                        Reject [n]
+                      </button>
+                      <button
+                        type="button"
+                        class="vx-gate-reset"
+                        data-gate-action="reset"
+                        hidden
+                      >
+                        Reset [r]
+                      </button>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <!-- Panel 2: Focus Composer (Daylight authentic capture) -->
-              <div
-                id="hero-wb-panel-focus"
-                role="tabpanel"
-                aria-labelledby="hero-wb-tab-focus"
-                class="vulpi-mode-panel"
-                data-wb-panel="focus"
-                hidden
-              >
-                <button
-                  type="button"
-                  class="vulpi-shot-trigger"
-                  data-lightbox-src={focusDaylightShot.src}
-                  data-lightbox-alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
-                  data-lightbox-title="Focus · Daylight Composer"
-                  data-lightbox-caption="Authentic Vulpi Desktop Focus view in Drafting Vellum light theme."
-                  data-lightbox-group="hero-workbench"
-                  aria-label="Expand Focus Composer screenshot"
-                >
-                  <img
-                    src={focusDaylightShot.src}
-                    alt="Veasel Desktop Focus workspace in Light Daylight theme showing session composer, repository selector, permission policy, and active thread list"
-                    width={focusDaylightShot.width}
-                    height={focusDaylightShot.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="vulpi-shot-caption">
-                    Focus Composer · Daylight theme · Expand ↗
-                  </span>
-                </button>
-              </div>
-
-              <!-- Panel 3: Obsidian Terminal TUI -->
-              <div
-                id="hero-wb-panel-tui"
-                role="tabpanel"
-                aria-labelledby="hero-wb-tab-tui"
-                class="vulpi-mode-panel"
-                data-wb-panel="tui"
-                hidden
-              >
-                <button
-                  type="button"
-                  class="vulpi-shot-trigger"
-                  data-lightbox-src={tuiShot.src}
-                  data-lightbox-alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
-                  data-lightbox-title="Obsidian TUI · SolidJS + OpenTUI"
-                  data-lightbox-caption="Keyboard-first SolidJS + OpenTUI terminal client sharing the same local V daemon."
-                  data-lightbox-group="hero-workbench"
-                  aria-label="Expand Terminal TUI screenshot"
-                >
-                  <img
-                    src={tuiShot.src}
-                    alt="Veasel Obsidian TUI running in a terminal showing session tabs, pending review indicator, Compose bar, and Ctrl+R / Ctrl+P shortcuts"
-                    width={tuiShot.width}
-                    height={tuiShot.height}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="vulpi-shot-caption">
-                    Obsidian TUI · SolidJS + OpenTUI · Expand ↗
-                  </span>
-                </button>
-              </div>
-
-              <div class="vulpi-statusbar tabular-nums">
-                <span>
-                  <b aria-hidden="true">■</b> loopback · 95.9 µs IPC
-                </span>
-                <span>4.4 MB Vulpi</span>
-                <span>2.94 ms CLI</span>
+              <div class="vx-telemetry-strip tabular-nums">
+                {workbenchModes[0].metrics.map((cell) => (
+                  <div class="vx-telemetry-cell">
+                    <span class="vx-tel-k">{cell.k}</span>
+                    <strong class="vx-tel-v">{cell.v}</strong>
+                  </div>
+                ))}
               </div>
             </div>
+
+            <!-- Panels 2-4: Real Theme-Paired Product Captures -->
+            {workbenchModes.slice(1).map((mode) => (
+              <div
+                id={`wb-panel-${mode.id}`}
+                role="tabpanel"
+                aria-labelledby={`wb-tab-${mode.id}`}
+                class="vx-wb-panel"
+                data-wb-panel={mode.id}
+                hidden
+              >
+                <button
+                  type="button"
+                  class="vx-shot-trigger"
+                  data-lightbox-src={mode.shot!.src}
+                  data-lightbox-alt={mode.alt}
+                  data-lightbox-title={mode.label}
+                  data-lightbox-caption={mode.panelTitle}
+                  data-lightbox-group="hero-workbench"
+                  aria-label={`Expand ${mode.label} screenshot`}
+                >
+                  <img
+                    src={mode.shot!.src}
+                    alt={mode.alt!}
+                    width={mode.shot!.width}
+                    height={mode.shot!.height}
+                    data-hero-light-src={
+                      "lightShot" in mode && mode.lightShot
+                        ? mode.lightShot.src
+                        : undefined
+                    }
+                    data-hero-dark-src={mode.shot!.src}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <span class="vx-shot-badge">Expand ↗</span>
+                </button>
+                <div class="vx-telemetry-strip tabular-nums">
+                  {mode.metrics.map((cell) => (
+                    <div class="vx-telemetry-cell">
+                      <span class="vx-tel-k">{cell.k}</span>
+                      <strong class="vx-tel-v">{cell.v}</strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="vx-hero-quicklinks">
+            <a href="#ecosystem">
+              Explore 8 pillars <span aria-hidden="true">→</span>
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={`${basePath}/compare/`}>
+              Compare vs T3 Code, Munder &amp; Multica
+            </a>
+            <span aria-hidden="true">·</span>
+            <a href={`${basePath}/benchmarks/#methodology`}>
+              6-Dim Benchmarks ↗
+            </a>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Chapter 1C: Dual-Audience Ecosystem Switcher & All 8 Pillars -->
-  <EcosystemSwitcher basePath={basePath} />
+  <!-- 01 / Three First-Class Audiences, 8 Pillars & BYO AI Plane -->
+  <EcosystemSwitcher basePath={basePath} sectionIndex="01" />
 
-  <!-- Chapter 2: Measured Impact Ledger -->
-  <BigNumbersStrip basePath={basePath} />
+  <!-- 02 / Archipelago Behavioral Storytelling Band (Concept B upgraded) -->
+  <StoryTheater basePath={basePath} sectionIndex="02" />
 
-  <!-- Chapter 3: Flagship HD-2D World Diorama Stage -->
-  <WorldGallery basePath={basePath} />
-
-  <!-- Chapter 4: Interactive Workbench Surface Switcher -->
-  <section class="band-canvas" aria-labelledby="workbench-stage-title">
+  <!-- 03 / Real Product Captures & Theme-Paired Proof -->
+  <section
+    class="band-canvas"
+    id="workbench-surfaces"
+    aria-labelledby="workbench-stage-title"
+  >
     <div class="wrap-wide section-pad">
       <div class="chapter-head">
         <div>
@@ -732,8 +692,8 @@ const faqSchema = {
           </h2>
         </div>
         <p class="section-lede">
-          Switch across <strong>Projects</strong>, <strong>Focus</strong>{" "}
-          (Obsidian and Daylight), <strong>Code IDE</strong>,{" "}
+          Switch across <strong>Focus</strong> (theme-paired Daylight &amp;
+          Obsidian), <strong>Projects</strong>, <strong>Code IDE</strong>,{" "}
           <strong>Mission Control</strong>,{" "}
           <strong>Creative &amp; Social Studios</strong>,{" "}
           <strong>People</strong>, <strong>World</strong>,{" "}
@@ -746,18 +706,29 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- Chapter 5: Architecture & Telemetry -->
-  <BenchmarkCharts basePath={basePath} />
+  <!-- 04 / Interactive Deployment Topology Explorer (Concept C) -->
+  <TopologyExplorer basePath={basePath} sectionIndex="04" />
 
-  <!-- Chapter 5B: Fail-Closed 3-OS Sandbox Showcase -->
-  <SandboxShowcase basePath={basePath} />
+  <!-- 05 / Fail-Closed 3-OS Containment Showcase -->
+  <SandboxShowcase basePath={basePath} sectionIndex="05" />
 
-  <!-- Chapter 6: Shipped Capabilities Matrix, Readiness Ledger & Get Started -->
-  <section class="band-canvas" aria-labelledby="capabilities-title">
+  <!-- 06 / Regenerated 6-Dimension Telemetry & Architecture Charts -->
+  <BigNumbersStrip basePath={basePath} sectionIndex="06" />
+  <BenchmarkCharts basePath={basePath} sectionIndex="07" />
+
+  <!-- 08 / Dedicated HD-2D Veasel World Showcase (Lower on page, NOT in hero) -->
+  <WorldGallery basePath={basePath} sectionIndex="08" />
+
+  <!-- 09 / Shipped Capabilities Matrix -->
+  <section
+    class="band-canvas"
+    id="capabilities"
+    aria-labelledby="capabilities-title"
+  >
     <div class="wrap-wide section-pad">
       <div class="chapter-head">
         <div>
-          <p class="kicker">05 / SHIPPED CAPABILITIES</p>
+          <p class="kicker">09 / SHIPPED CAPABILITIES</p>
           <h2 id="capabilities-title">
             Built for local control
             <br />
@@ -789,10 +760,11 @@ const faqSchema = {
     </div>
   </section>
 
-  <section class="band-alt" aria-labelledby="readiness-title">
+  <!-- 10 / Readiness Ledger -->
+  <section class="band-alt" id="readiness" aria-labelledby="readiness-title">
     <div class="wrap-wide section-pad readiness-split">
       <div class="readiness-intro">
-        <p class="kicker">06 / READINESS LEDGER</p>
+        <p class="kicker">10 / READINESS LEDGER</p>
         <h2 id="readiness-title">
           The board
           <br />
@@ -885,7 +857,7 @@ const faqSchema = {
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
-          <b>Agent Plugins (local)</b>
+          <b>Agent Plugins (local) + SHA-pinned URL import</b>
           <small>READY</small>
         </div>
         <div class="studio-ledger-row readiness-row">
@@ -965,33 +937,41 @@ const faqSchema = {
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
-          <b>
-            Durable People collaborators, role bindings &amp; World Creative
-            room
-          </b>
+          <b>veasel triage diagnostic &amp; 6-dim Linux x64 benchmarks</b>
           <small>READY</small>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Chapter 6C: Competitive Comparison Funnel -->
+  <!-- 11 / Compare & Community -->
   <section
     class="band-canvas compare-funnel-band"
+    id="community"
     aria-labelledby="compare-funnel-title"
   >
     <div class="wrap-wide section-pad compare-funnel-grid">
       <div>
-        <p class="kicker">WHY VEASEL SURPASSES SINGLE-SURFACE TOOLS</p>
+        <p class="kicker">11 / COMPARE &amp; OPEN COMMUNITY</p>
         <h2 id="compare-funnel-title">
-          Compare Veasel against t3code, munder-difflin, and multica
+          Compare Veasel against T3 Code, Munder Difflin, and Multica
         </h2>
         <p class="section-lede">
-          See an honest, source-verified breakdown across 3-OS fail-closed
-          sandboxing, 4.4 MB binary footprint, Ops Kanban + Autopilots, Code IDE
-          search &amp; CRUD, self-hosted SQLite zero-ceremony onboarding, and
-          MIT licensing.
+          Inspect our source-verified comparison ledger across 100% MIT
+          licensing, zero telemetry, single-binary SQLite WAL, 3-OS fail-closed
+          sandboxing, Creative/Social Studios, and ATIF-v1.8 evals.
         </p>
+        <div class="vx-community-row">
+          <a class="vx-community-link" href={platform.community.github}>
+            GitHub Stars &amp; Source ↗
+          </a>
+          <a class="vx-community-link" href={platform.community.discord}>
+            Join Discord ↗
+          </a>
+          <a class="vx-community-link" href={platform.community.sponsors}>
+            Sponsor Veasel Labs ↗
+          </a>
+        </div>
       </div>
       <div class="compare-funnel-actions">
         <a class="button button-primary" href={`${basePath}/compare/`}>
@@ -1007,23 +987,33 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- Chapter 6D: Frequently Asked Questions -->
-  <FaqAccordion basePath={basePath} items={faqItems} />
+  <!-- 12 / Frequently Asked Questions -->
+  <FaqAccordion basePath={basePath} items={faqItems} sectionIndex="12" />
 
+  <!-- 13 / Get Started & Install Tabs -->
   <section class="band-canvas" id="get-started" aria-labelledby="finale-title">
     <div class="wrap-wide section-pad finale-grid">
       <div class="finale-copy">
-        <p class="kicker">OPEN SOURCE · MIT</p>
+        <p class="kicker">13 / INSTALL &amp; TRIAGE · MIT</p>
         <h2 id="finale-title">
           Install Veasel
           <br />
-          <span>Connect a model</span>
+          <span>Verify your machine in 3 ms</span>
         </h2>
         <p class="lede">
           {immutableRelease
-            ? "Download the verified prerelease, run /connect, and inspect every edit, command, and MCP call before it touches disk."
+            ? "Install the verified prerelease, run veasel triage to verify sandboxes and harnesses, and connect your models."
             : "Explore the product and security guides. Download links return after an immutable release is verified."}
         </p>
+
+        <InstallTabs
+          basePath={basePath}
+          release={release}
+          immutableRelease={immutableRelease}
+          linuxArchiveUrl={linuxArchiveUrl}
+          windowsArchiveUrl={windowsArchiveUrl}
+        />
+
         <div class="finale-actions">
           <a
             class="button button-primary"
@@ -1062,8 +1052,8 @@ const faqSchema = {
         {immutableRelease ? (
           <div class="quickstart-steps">
             <div class="quickstart-step">
-              <small>01 · INSTALL BINARY</small>
-              <code>veasel</code>
+              <small>01 · VERIFY SANDBOXES &amp; HARNESSES</small>
+              <code>veasel triage</code>
             </div>
             <div class="quickstart-step">
               <small>02 · CONNECT PROVIDER</small>
@@ -1088,7 +1078,7 @@ const faqSchema = {
   </section>
 
   <script>
-    // Highlight the visitor's detected OS button in the 3-OS download row
+    // 1. OS Auto-Highlight for Hero Download Buttons
     const osButtons = Array.from(
       document.querySelectorAll<HTMLAnchorElement>("[data-os-btn]"),
     );
@@ -1101,40 +1091,119 @@ const faqSchema = {
           : "linux";
       for (const btn of osButtons) {
         const isCurrent = btn.getAttribute("data-os-btn") === detected;
-        btn.classList.toggle("button-primary", isCurrent);
-        btn.classList.toggle("button-secondary", !isCurrent);
+        btn.classList.toggle("vx-btn-primary", isCurrent);
+        btn.classList.toggle("vx-btn-secondary", !isCurrent);
       }
     }
 
-    // Hero Workbench Tabs + Interactive Approval Gate Preview
+    // 2. Hero Multi-Plane Control Deck (3-Audience Mode Switcher)
+    const heroDeck = document.querySelector("[data-hero-control-deck]");
+    if (heroDeck) {
+      const modeBtns = Array.from(
+        heroDeck.querySelectorAll<HTMLButtonElement>("[data-hero-mode-btn]"),
+      );
+      const modePanels = Array.from(
+        heroDeck.querySelectorAll<HTMLElement>("[data-hero-mode-panel]"),
+      );
+
+      const selectHeroMode = (id: string, { focus = false } = {}) => {
+        for (const btn of modeBtns) {
+          const active = btn.dataset.heroModeBtn === id;
+          btn.setAttribute("aria-selected", active ? "true" : "false");
+          btn.setAttribute("tabindex", active ? "0" : "-1");
+          if (active && focus) btn.focus();
+        }
+        for (const panel of modePanels) {
+          panel.hidden = panel.dataset.heroModePanel !== id;
+        }
+      };
+
+      for (const btn of modeBtns) {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.heroModeBtn;
+          if (id) selectHeroMode(id);
+        });
+        btn.addEventListener("keydown", (event) => {
+          const idx = modeBtns.indexOf(btn);
+          if (idx < 0) return;
+          let next = -1;
+          if (event.key === "ArrowRight") next = (idx + 1) % modeBtns.length;
+          else if (event.key === "ArrowLeft")
+            next = (idx - 1 + modeBtns.length) % modeBtns.length;
+          else if (event.key === "Home") next = 0;
+          else if (event.key === "End") next = modeBtns.length - 1;
+          if (next >= 0) {
+            event.preventDefault();
+            const targetId = modeBtns[next].dataset.heroModeBtn;
+            if (targetId) selectHeroMode(targetId, { focus: true });
+          }
+        });
+      }
+    }
+
+    // 3. Hero Workbench Tabs + Interactive y/n Approval Gate + Theme-Paired Captures
     const workbench = document.querySelector("[data-workbench-stage]");
     if (workbench) {
-      const wbTabs = Array.from(workbench.querySelectorAll("[data-wb-tab]"));
+      const wbTabs = Array.from(
+        workbench.querySelectorAll<HTMLButtonElement>("[data-wb-tab]"),
+      );
       const wbPanels = Array.from(
-        workbench.querySelectorAll("[data-wb-panel]"),
+        workbench.querySelectorAll<HTMLElement>("[data-wb-panel]"),
+      );
+      const titleEl = workbench.querySelector("[data-wb-active-title]");
+      const badgeEl = workbench.querySelector("[data-wb-active-badge]");
+
+      const syncHeroThemeShots = () => {
+        const isLight = document.documentElement.dataset.theme === "light";
+        workbench
+          .querySelectorAll<HTMLImageElement>("img[data-hero-light-src]")
+          .forEach((img) => {
+            const nextSrc = isLight
+              ? img.getAttribute("data-hero-light-src")
+              : img.getAttribute("data-hero-dark-src");
+            if (nextSrc && img.getAttribute("src") !== nextSrc) {
+              img.setAttribute("src", nextSrc);
+            }
+            const btn = img.closest("[data-lightbox-src]");
+            if (btn && nextSrc) {
+              btn.setAttribute("data-lightbox-src", nextSrc);
+            }
+          });
+      };
+
+      syncHeroThemeShots();
+      new MutationObserver(syncHeroThemeShots).observe(
+        document.documentElement,
+        {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        },
       );
 
       const selectWbTab = (id: string, { focus = false } = {}) => {
         for (const btn of wbTabs) {
-          const active = btn.getAttribute("data-wb-tab") === id;
+          const active = btn.dataset.wbTab === id;
           btn.setAttribute("aria-selected", active ? "true" : "false");
           btn.setAttribute("tabindex", active ? "0" : "-1");
-          if (active && focus && btn instanceof HTMLElement) btn.focus();
+          if (active) {
+            if (titleEl && btn.dataset.wbTitle)
+              titleEl.textContent = btn.dataset.wbTitle;
+            if (badgeEl && btn.dataset.wbBadge)
+              badgeEl.textContent = btn.dataset.wbBadge;
+            if (focus) btn.focus();
+          }
         }
         for (const panel of wbPanels) {
-          if (panel instanceof HTMLElement) {
-            panel.hidden = panel.getAttribute("data-wb-panel") !== id;
-          }
+          panel.hidden = panel.dataset.wbPanel !== id;
         }
       };
 
       for (const btn of wbTabs) {
         btn.addEventListener("click", () => {
-          const id = btn.getAttribute("data-wb-tab");
+          const id = btn.dataset.wbTab;
           if (id) selectWbTab(id);
         });
         btn.addEventListener("keydown", (event) => {
-          if (!(event instanceof KeyboardEvent)) return;
           const current = wbTabs.indexOf(btn);
           if (current < 0) return;
           let next = -1;
@@ -1145,21 +1214,25 @@ const faqSchema = {
           else if (event.key === "End") next = wbTabs.length - 1;
           if (next >= 0) {
             event.preventDefault();
-            const nextId = wbTabs[next].getAttribute("data-wb-tab");
+            const nextId = wbTabs[next].dataset.wbTab;
             if (nextId) selectWbTab(nextId, { focus: true });
           }
         });
       }
 
-      // Interactive Ask Gate preview buttons
+      // Interactive y/n Ask Gate buttons
       const gateBox = workbench.querySelector("[data-gate-box]");
       const gateStatus = workbench.querySelector("[data-gate-status]");
       const gatePrompt = workbench.querySelector("[data-gate-prompt]");
-      const approveBtn = workbench.querySelector(
+      const approveBtn = workbench.querySelector<HTMLElement>(
         '[data-gate-action="approve"]',
       );
-      const rejectBtn = workbench.querySelector('[data-gate-action="reject"]');
-      const resetBtn = workbench.querySelector('[data-gate-action="reset"]');
+      const rejectBtn = workbench.querySelector<HTMLElement>(
+        '[data-gate-action="reject"]',
+      );
+      const resetBtn = workbench.querySelector<HTMLElement>(
+        '[data-gate-action="reset"]',
+      );
 
       const setGateState = (
         state: "waiting" | "approved" | "rejected",
@@ -1171,31 +1244,25 @@ const faqSchema = {
           gateBox.contains(document.activeElement);
         gateBox.setAttribute("data-gate-state", state);
         if (state === "approved") {
-          gateStatus.textContent = "PREVIEW · APPROVED IN WORKTREE";
+          gateStatus.textContent = "APPROVED · PATCH APPLIED IN WORKTREE";
           gatePrompt.textContent =
             "Patch applied inside wt-sandbox-audit. Main branch untouched.";
         } else if (state === "rejected") {
-          gateStatus.textContent = "PREVIEW · REJECTED BY HUMAN";
+          gateStatus.textContent = "REJECTED · ZERO WRITES TO DISK";
           gatePrompt.textContent =
             "Diff discarded cleanly. Zero changes written to sandbox_policy.v.";
         } else {
-          gateStatus.textContent = "PREVIEW · ASK GATE WAITING";
+          gateStatus.textContent = "ASK GATE · Y / N READY";
           gatePrompt.innerHTML =
             "Apply 1 patch to <code>sandbox_policy.v</code> in isolated CoW worktree?";
         }
-        if (approveBtn instanceof HTMLElement)
-          approveBtn.hidden = state !== "waiting";
-        if (rejectBtn instanceof HTMLElement)
-          rejectBtn.hidden = state !== "waiting";
-        if (resetBtn instanceof HTMLElement)
-          resetBtn.hidden = state === "waiting";
+        if (approveBtn) approveBtn.hidden = state !== "waiting";
+        if (rejectBtn) rejectBtn.hidden = state !== "waiting";
+        if (resetBtn) resetBtn.hidden = state === "waiting";
 
         if (moveFocus || activeInsideGate) {
-          if (state === "waiting" && approveBtn instanceof HTMLElement) {
-            approveBtn.focus();
-          } else if (state !== "waiting" && resetBtn instanceof HTMLElement) {
-            resetBtn.focus();
-          }
+          if (state === "waiting" && approveBtn) approveBtn.focus();
+          else if (state !== "waiting" && resetBtn) resetBtn.focus();
         }
       };
 
@@ -1222,8 +1289,8 @@ const faqSchema = {
           return;
         }
         const key = event.key.toLowerCase();
-        if (key === "a") setGateState("approved");
-        else if (key === "x") setGateState("rejected");
+        if (key === "y" || key === "a") setGateState("approved");
+        else if (key === "n" || key === "x") setGateState("rejected");
         else if (
           key === "r" &&
           gateBox?.getAttribute("data-gate-state") !== "waiting"
@@ -1232,676 +1299,392 @@ const faqSchema = {
         }
       });
     }
-
-    // Lazy boot for Hero 3D / WebGL2 Isometric Stage
-    const heroStage = document.querySelector("[data-hero-stage]");
-    if (heroStage instanceof HTMLElement) {
-      let stageLoaded = false;
-      const bootStage = () => {
-        if (stageLoaded) return;
-        stageLoaded = true;
-        const schedule =
-          typeof window.requestIdleCallback === "function"
-            ? (cb: () => void) =>
-                window.requestIdleCallback(cb, { timeout: 600 })
-            : (cb: () => void) => window.setTimeout(cb, 60);
-        schedule(() => {
-          import("../scripts/studio-stage.js").then(
-            ({ initStudioStage, initKineticReveals }) => {
-              initStudioStage(heroStage);
-              initKineticReveals();
-            },
-          );
-        });
-      };
-
-      if ("IntersectionObserver" in window) {
-        const io = new IntersectionObserver(
-          (entries) => {
-            if (entries.some((entry) => entry.isIntersecting)) {
-              io.disconnect();
-              bootStage();
-            }
-          },
-          { rootMargin: "120px" },
-        );
-        io.observe(heroStage);
-      } else {
-        bootStage();
-      }
-    }
   </script>
 </SiteLayout>
 
 <style>
-  /* ── Chapter 1: Full-Viewport 100svh Three.js 3D Foundry Hero ─────── */
-
-  .hero-flagship {
+  .vx-hero {
     position: relative;
-    overflow: hidden;
-    background: var(--paper);
-    border-bottom: 1px solid var(--line);
+    background: var(--bg-canvas);
+    border-bottom: 1px solid var(--border-hairline);
+    padding: 0 0 clamp(2.25rem, 4vw, 3.5rem);
+    overflow-x: clip;
   }
 
-  .hero-studio-stage {
-    padding-bottom: clamp(2.8rem, 5vw, 4.5rem);
-  }
-
-  .hero-radial-glow {
+  .vx-hero-grid-bg {
     position: absolute;
     inset: 0;
-    pointer-events: none;
-    z-index: 0;
-    background:
-      radial-gradient(
-        ellipse 52% 62% at 76% 52%,
-        var(--accent-emerald-soft) 0%,
-        transparent 72%
-      ),
-      radial-gradient(
-        ellipse 42% 48% at 22% 44%,
-        var(--accent-amber-soft) 0%,
-        transparent 70%
-      );
-  }
-
-  .hero-hud-top {
-    position: relative;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding-top: 1.25rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-hud-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font: 600 0.72rem/1 var(--mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--muted);
-  }
-
-  .hero-live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--accent-emerald);
-    box-shadow: 0 0 10px var(--accent-emerald);
-  }
-
-  .hero-split {
-    position: relative;
-    z-index: 2;
-    display: grid;
-    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
-    gap: clamp(2rem, 4.5vw, 4rem);
-    align-items: center;
-    padding-top: clamp(2rem, 4.5vh, 3.6rem);
-  }
-
-  .hero-miniworld-col {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .hero-editorial {
-    max-width: 540px;
-  }
-
-  .hero-audience-cues {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .hero-audience-pill {
-    display: inline-flex;
-    align-items: center;
-    padding: 4px 10px;
-    border-radius: 999px;
-    border: 1px solid var(--accent-emerald-border);
-    background: var(--accent-emerald-soft);
-    color: var(--green-ink);
-    font: 600 0.68rem var(--mono);
-    letter-spacing: 0.04em;
-    text-decoration: none;
-    transition:
-      border-color 0.16s var(--ease-studio),
-      transform 0.16s var(--ease-studio);
-  }
-
-  .hero-audience-pill:hover {
-    border-color: var(--green-dark);
-    transform: translateY(-1px);
-  }
-
-  .compare-funnel-grid {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px 32px;
-  }
-
-  .compare-funnel-grid h2 {
-    margin: 10px 0 10px;
-    font: 700 clamp(1.5rem, 2.7vw, 2.2rem) / 1.1 var(--display);
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  .compare-funnel-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px 12px;
-  }
-
-  .compare-funnel-actions .button + .button {
-    margin-inline-start: 0;
-  }
-
-  .hero-download-row {
-    margin-top: 1.55rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.65rem;
-  }
-
-  .hero-download-row .button + .button {
-    margin-inline-start: 0;
-  }
-
-  .hero-os-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.68rem 1rem;
-    font-size: 0.88rem;
-  }
-
-  .hero-os-btn .os-icon {
-    flex-shrink: 0;
-  }
-
-  .hero-os-btn .os-ext {
-    font: 500 0.7rem/1 var(--mono);
-    opacity: 0.72;
-  }
-
-  .hero-world-link {
-    color: var(--accent-emerald);
-    font-weight: 600;
-  }
-
-  .hero-os-strip {
-    margin-top: 1rem;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 0.65rem;
-    font: 500 0.78rem/1.4 var(--mono);
-    letter-spacing: 0.03em;
-    color: var(--muted);
-  }
-
-  .hero-os-strip a {
-    color: var(--muted);
-    text-decoration: none;
-    transition: color 0.16s var(--ease-studio);
-  }
-
-  .hero-os-strip a:hover {
-    color: var(--ink);
-  }
-
-  .hero-os-sep {
-    opacity: 0.45;
-  }
-
-  @media (max-width: 1020px) {
-    .hero-split {
-      grid-template-columns: 1fr;
-      gap: 2rem;
-    }
-    .hero-editorial {
-      max-width: 680px;
-    }
-  }
-
-  .hero-display {
-    margin: 0;
-    font-family: var(--display);
-    font-size: clamp(3.3rem, 7.1vw, 6.2rem);
-    font-weight: 700;
-    line-height: 0.92;
-    letter-spacing: -0.045em;
-    color: var(--ink);
-  }
-
-  .hero-lead-cinematic {
-    margin: 1.35rem 0 0;
-    max-width: 44ch;
-    font-size: clamp(1.05rem, 1.35vw, 1.22rem);
-    line-height: 1.5;
-    color: var(--muted);
-  }
-
-  .hero-lead-cinematic strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .hero-3d-dock {
-    pointer-events: auto;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: end;
-    gap: 1.25rem 2rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent);
-  }
-
-  .hero-pillar-controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .hero-pillar-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    padding: 8px 13px;
-    border-radius: 6px;
-    border: 1px solid var(--line);
-    background: color-mix(in srgb, var(--surface) 78%, transparent);
-    backdrop-filter: blur(8px);
-    color: var(--muted);
-    font: 600 0.76rem/1 var(--mono);
-    letter-spacing: 0.03em;
-    cursor: pointer;
-    transition:
-      border-color 140ms ease,
-      color 140ms ease,
-      background-color 140ms ease,
-      transform 140ms ease;
-  }
-
-  .hero-pillar-btn b {
-    color: var(--gold);
-  }
-
-  .hero-pillar-btn:hover,
-  .hero-pillar-btn.is-active {
-    border-color: var(--gold);
-    color: var(--ink);
-    background: color-mix(in srgb, var(--gold) 14%, var(--surface));
-    transform: translateY(-1px);
-  }
-
-  .hero-pillar-readout {
-    min-width: 0;
-    justify-self: end;
-    max-width: 520px;
-    text-align: right;
-  }
-
-  .hero-pillar-readout-head {
-    display: flex;
-    align-items: baseline;
-    justify-content: flex-end;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-
-  .hero-pillar-readout-head strong {
-    font: 700 0.82rem/1.2 var(--mono);
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .hero-pillar-readout-head span {
-    font: 600 0.78rem/1.2 var(--mono);
-    color: var(--ink);
-  }
-
-  .hero-pillar-readout p {
-    margin: 4px 0 0;
-    font-size: 0.86rem;
-    line-height: 1.45;
-    color: var(--muted);
-  }
-
-  .command-deck-band {
-    background: var(--paper-2, var(--paper));
-    border-bottom: 1px solid var(--line);
-    padding-top: clamp(2rem, 3.6vw, 3rem);
-    padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
-  }
-
-  .command-deck-band .hero-proof-strip {
-    margin-top: 0;
-    margin-bottom: clamp(2rem, 3.5vw, 3rem);
-  }
-
-  .command-deck-grid {
-    padding-top: 0;
-    padding-bottom: 0;
-  }
-
-  .command-deck-title {
-    margin: 10px 0 0;
-    font-family: var(--display);
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
-    line-height: 1.08;
-    letter-spacing: -0.03em;
-    color: var(--ink);
-  }
-
-  @media (max-width: 980px) {
-    .hero-3d-theatre {
-      min-height: 760px;
-    }
-    .hero-3d-dock {
-      grid-template-columns: 1fr;
-    }
-    .hero-pillar-readout {
-      justify-self: start;
-      text-align: left;
-    }
-    .hero-pillar-readout-head {
-      justify-content: flex-start;
-    }
-  }
-
-  .hero-grid-fallback {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 0;
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 48px 48px;
-    mask-image: radial-gradient(
-      ellipse 78% 72% at 68% 42%,
-      #000 30%,
-      transparent 100%
-    );
+    pointer-events: none;
   }
 
-  .hero-split {
+  .vx-hero-inner {
     position: relative;
     z-index: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    gap: clamp(2rem, 4vw, 3.75rem);
-    align-items: center;
-    padding-top: clamp(2.25rem, 4.5vw, 3.75rem);
-    padding-bottom: clamp(2.75rem, 5vw, 4.25rem);
   }
 
-  .hero-left {
-    min-width: 0;
-  }
-
-  .hero-headline {
-    margin: 14px 0 0;
-    font-family: var(--display);
-    font-size: clamp(2.5rem, 4.6vw, 4.2rem);
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: -0.035em;
-    color: var(--ink);
-  }
-
-  .hero-eyebrow-line {
-    display: block;
-    margin-bottom: 10px;
-    color: var(--muted);
-    font: 600 clamp(0.84rem, 1.15vw, 1rem) var(--mono);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-
-  .hero-accent {
-    color: var(--green-ink);
-  }
-
-  .hero-lead {
-    margin: 16px 0 0;
-    max-width: 58ch;
-    color: var(--muted);
-    font-size: clamp(0.95rem, 1.1vw, 1.04rem);
-    line-height: 1.65;
-  }
-
-  .hero-lead strong {
-    color: var(--ink);
-    font-weight: 600;
-  }
-
-  .hero-actions {
-    margin-top: 22px;
+  .vx-ruler {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 12px;
+    justify-content: space-between;
+    gap: 8px 20px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border-hairline);
+    font: 500 0.6875rem / 1.4 var(--mono);
+    color: var(--ink-muted);
+    letter-spacing: 0.04em;
   }
 
-  .hero-actions .button + .button {
-    margin-inline-start: 0;
-  }
-
-  .hero-github-link {
+  .vx-ruler-item {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: 0 8px;
-    min-height: 44px;
-    color: var(--muted);
-    font: 600 0.82rem var(--body);
-    text-decoration: none;
-    text-underline-offset: 4px;
-    transition: color 0.14s var(--ease-studio);
-  }
-
-  .hero-github-link:hover {
-    color: var(--green-ink);
-    text-decoration: underline;
-  }
-
-  .hero-proof-strip {
-    margin-top: 16px;
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    overflow: hidden;
-  }
-
-  .proof-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 10px 12px;
-    border-right: 1px solid var(--line);
-    text-decoration: none;
-    transition: background-color 0.14s var(--ease-studio);
-  }
-
-  .proof-cell:last-child {
-    border-right: 0;
-  }
-
-  .proof-cell:hover {
-    background: var(--card-elevated);
-  }
-
-  .proof-cell strong {
-    color: var(--green-ink);
-    font: 700 0.88rem var(--mono);
-    letter-spacing: -0.02em;
-  }
-
-  .proof-cell span {
-    color: var(--muted);
-    font: 500 0.66rem var(--body);
-  }
-
-  .hero-meta {
-    margin: 14px 0 0;
-    display: flex;
-    align-items: center;
     gap: 8px;
-    color: var(--ink-subtle);
-    font: 500 0.72rem var(--mono);
-    font-variant-numeric: tabular-nums;
   }
 
-  .hero-meta-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 1px;
-    background: var(--green);
+  .vx-ruler-amber {
+    color: var(--ink-amber);
+    font-weight: 700;
+  }
+
+  .vx-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
     flex: 0 0 auto;
   }
 
-  /* ── Interactive 3D Vulpi Workbench Stage ────────────────────────── */
+  .vx-dot-emerald {
+    background: var(--accent-emerald);
+  }
 
-  .hero-right {
+  .vx-hero-split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    padding-top: clamp(1.5rem, 3vw, 2.4rem);
+    align-items: start;
+  }
+
+  .vx-hero-left,
+  .vx-hero-right {
     min-width: 0;
-    perspective: 1400px;
+    max-width: 100%;
   }
 
-  .vulpi-workbench-3d {
-    --tilt-x: 0deg;
-    --tilt-y: 0deg;
-    --glare-x: 50%;
-    --glare-y: 25%;
-    position: relative;
-    border-radius: var(--radius-md);
-    transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-    transform-style: preserve-3d;
-    transition: transform 0.14s ease-out;
-    will-change: transform;
+  .vx-identity-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
   }
 
-  .vulpi-glare {
-    position: absolute;
-    inset: 0;
-    border-radius: var(--radius-md);
-    pointer-events: none;
-    z-index: 3;
-    background: radial-gradient(
-      circle 280px at var(--glare-x) var(--glare-y),
-      rgba(237, 241, 238, 0.09),
-      transparent 72%
-    );
-    mix-blend-mode: screen;
+  .vx-mascot-pixel {
+    image-rendering: pixelated;
   }
 
-  .vulpi-window {
-    position: relative;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    background: #0c1014;
-    color: #edf1ee;
+  .vx-h1 {
+    margin: 10px 0 12px;
+    font: 700 clamp(2.1rem, 3.85vw, 3.35rem) / 1.05 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--ink-primary);
+    max-width: 17ch;
+  }
+
+  .vx-h1-accent {
+    color: var(--ink-amber);
+  }
+
+  .vx-lead {
+    margin: 0 0 18px;
+    max-width: 58ch;
+    color: var(--ink-secondary);
+    font: 400 0.96rem / 1.6 var(--body);
+  }
+
+  .vx-lead strong {
+    color: var(--ink-primary);
+    font-weight: 600;
+  }
+
+  .vx-download-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .vx-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 14px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    font: 600 0.8rem / 1 var(--body);
+    letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 140ms var(--ease-studio),
+      border-color 140ms var(--ease-studio),
+      color 140ms var(--ease-studio);
+  }
+
+  .vx-btn-primary {
+    border-color: var(--accent-amber);
+    background: var(--accent-amber);
+    color: #090a0d;
+    font-weight: 700;
+  }
+
+  .vx-btn-primary:hover {
+    background: var(--accent-amber-hover);
+    border-color: var(--accent-amber-hover);
+  }
+
+  .vx-btn-secondary {
+    border-color: var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-primary);
+  }
+
+  .vx-btn-secondary:hover {
+    background: var(--bg-overlay);
+  }
+
+  .vx-btn-ghost {
+    border-color: transparent;
+    background: transparent;
+    color: var(--ink-secondary);
+    padding: 0 10px;
+  }
+
+  .vx-btn-ghost:hover {
+    background: var(--bg-elevated);
+    color: var(--ink-primary);
+  }
+
+  /* Concept C Multi-Plane Control Deck */
+  .vx-deck {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .vx-deck-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+    flex-wrap: wrap;
+  }
+
+  .vx-mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .vx-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 4px 10px;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: 600 0.76rem / 1.2 var(--body);
+    cursor: pointer;
+  }
+
+  .vx-mode-btn[aria-selected="true"] {
+    border-color: var(--accent-amber);
+    background: var(--accent-amber);
+    color: #090a0d;
+  }
+
+  .vx-mode-num {
+    font: 700 0.66rem / 1 var(--mono);
+    opacity: 0.78;
+  }
+
+  .vx-deck-hint {
+    font: 600 0.65rem / 1.3 var(--mono);
+    color: var(--ink-muted);
+  }
+
+  .vx-mode-panel[hidden] {
+    display: none;
+  }
+
+  .vx-mode-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 12px 14px 8px;
+    flex-wrap: wrap;
+  }
+
+  .vx-mode-tagline {
+    font: 500 0.72rem / 1.3 var(--mono);
+    color: var(--ink-secondary);
+  }
+
+  .vx-cmd-chip {
+    margin: 0 14px 12px;
+    padding: 10px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
+    color: var(--ink-cyan);
+    font: 500 0.72rem / 1.55 var(--mono);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    overflow-x: auto;
+  }
+
+  .vx-cmd-chip code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .vx-planes-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
+  }
+
+  .vx-plane-cell {
+    min-width: 0;
+    padding: 11px 14px;
+    border-right: 1px solid var(--border-hairline);
+    border-bottom: 1px solid var(--border-hairline);
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .vx-plane-cell:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .vx-plane-cell:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .vx-plane-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .vx-plane-k {
+    font: 600 0.62rem / 1.2 var(--mono);
+    color: var(--ink-muted);
+  }
+
+  .vx-plane-st {
+    font: 700 0.6rem / 1.2 var(--mono);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+
+  .vx-st-emerald {
+    background: var(--tint-emerald);
+    color: var(--ink-emerald);
+  }
+
+  .vx-st-amber {
+    background: var(--tint-amber);
+    color: var(--ink-amber);
+  }
+
+  .vx-st-cyan {
+    background: var(--tint-cyan);
+    color: var(--ink-cyan);
+  }
+
+  .vx-plane-title {
+    font: 700 0.84rem / 1.25 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .vx-plane-meta {
+    font: 500 0.68rem / 1.35 var(--mono);
+    color: var(--ink-secondary);
+  }
+
+  /* Concept A Right Instrument: Focus 3.0 Split Diff + y/n Gate */
+  .vx-workbench {
+    min-width: 0;
+    max-width: 100%;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-surface);
     overflow: hidden;
     box-shadow: var(--shadow-stage);
   }
 
-  :global(:root[data-theme="dark"]) .vulpi-window {
-    border-color: var(--hearth-hairline-strong);
+  .vx-wb-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
   }
 
-  .vulpi-topbar {
-    background: #11161c;
-    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
-    color: #98a49e;
-    text-transform: none;
-    letter-spacing: 0;
-  }
-
-  .vulpi-topbar-left {
+  .vx-wb-title-row {
     display: flex;
     align-items: center;
     gap: 8px;
     min-width: 0;
   }
 
-  .vulpi-led {
-    width: 7px;
-    height: 7px;
-    border-radius: 1px;
-    background: #3ef0a8;
-    flex: 0 0 auto;
-  }
-
-  .vulpi-cmd-title {
-    color: #edf1ee;
-    font: 600 0.68rem var(--mono);
+  .vx-wb-title {
+    font: 600 0.72rem / 1.3 var(--mono);
+    color: var(--ink-secondary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .vulpi-topbar-left kbd {
-    background: #171d25;
-    border-color: rgba(237, 241, 238, 0.18);
-    color: #98a49e;
-    font-size: 0.6rem;
-  }
-
-  .vulpi-topbar-tags {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-  }
-
-  .vulpi-tag-amber,
-  .vulpi-tag-emerald {
-    padding: 2px 6px;
-    border-radius: 3px;
-    font: 600 0.56rem var(--mono);
-    letter-spacing: 0.06em;
-  }
-
-  .vulpi-tag-amber {
-    background: rgba(229, 154, 60, 0.14);
-    border: 1px solid rgba(229, 154, 60, 0.36);
-    color: #f0b454;
-  }
-
-  .vulpi-tag-emerald {
-    background: rgba(62, 240, 168, 0.12);
-    border: 1px solid rgba(62, 240, 168, 0.32);
-    color: #7ee8b7;
-  }
-
   .vulpi-roster-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    border-bottom: 1px solid rgba(237, 241, 238, 0.08);
-    background: #10151b;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
   }
 
   .vulpi-roster-chip {
     display: flex;
     align-items: center;
-    gap: 8px;
-    padding: 8px 10px;
-    border-right: 1px solid rgba(237, 241, 238, 0.07);
+    gap: 7px;
+    padding: 7px 10px;
+    border-right: 1px solid var(--border-hairline);
     min-width: 0;
   }
 
@@ -1910,41 +1693,13 @@ const faqSchema = {
   }
 
   .vulpi-roster-chip.is-active {
-    background: rgba(62, 240, 168, 0.06);
-    box-shadow: inset 0 -2px 0 #3ef0a8;
-  }
-
-  .vulpi-roster-avatar {
-    position: relative;
-    width: 24px;
-    height: 24px;
-    flex: 0 0 auto;
-    border-radius: 4px;
-    overflow: hidden;
-    border: 1px solid rgba(237, 241, 238, 0.2);
-    background: #171d25;
+    background: var(--tint-amber);
   }
 
   .vulpi-roster-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     display: block;
-  }
-
-  .vulpi-roster-dot {
-    position: absolute;
-    right: 1px;
-    bottom: 1px;
-    width: 6px;
-    height: 6px;
-    border-radius: 1px;
-    background: #3ef0a8;
-    border: 1px solid #0c1014;
-  }
-
-  .vulpi-roster-dot.is-waiting {
-    background: #e59a3c;
+    border-radius: 4px;
+    image-rendering: pixelated;
   }
 
   .vulpi-roster-meta {
@@ -1954,339 +1709,390 @@ const faqSchema = {
   }
 
   .vulpi-roster-name {
-    color: #edf1ee;
-    font: 600 0.66rem var(--body);
+    font: 700 0.7rem / 1.2 var(--display);
+    color: var(--ink-primary);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .vulpi-roster-state {
-    color: #98a49e;
-    font: 500 0.58rem var(--mono);
-    white-space: nowrap;
+    font: 500 0.6rem / 1.2 var(--mono);
+    color: var(--ink-muted);
   }
 
-  .vulpi-mode-tabs {
+  .vx-hotkey-bar {
     display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+  }
+
+  .vx-hotkey-btn {
+    display: inline-flex;
     align-items: center;
-    gap: 2px;
-    padding: 6px 10px;
-    border-bottom: 1px solid rgba(237, 241, 238, 0.08);
-    background: #0e1318;
-    overflow-x: auto;
-  }
-
-  .vulpi-mode-tab {
-    padding: 5px 10px;
-    border: 1px solid transparent;
-    border-radius: 4px;
-    background: transparent;
-    color: #98a49e;
+    gap: 6px;
+    min-height: 30px;
+    padding: 3px 9px;
+    border: 1px solid var(--border-strong);
+    border-radius: 5px;
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: 600 0.72rem / 1.2 var(--body);
     cursor: pointer;
-    font: 600 0.66rem var(--mono);
-    white-space: nowrap;
-    transition:
-      color 0.14s var(--ease-studio),
-      background-color 0.14s var(--ease-studio),
-      border-color 0.14s var(--ease-studio);
   }
 
-  .vulpi-mode-tab:hover {
-    color: #edf1ee;
-    background: rgba(237, 241, 238, 0.06);
+  .vx-hotkey-btn kbd {
+    font-size: 0.64rem;
+    padding: 1px 4px;
   }
 
-  .vulpi-mode-tab[aria-selected="true"] {
-    background: #171d25;
-    border-color: rgba(229, 154, 60, 0.42);
-    color: #f0b454;
+  .vx-hotkey-btn[aria-selected="true"] {
+    border-color: var(--accent-amber);
+    background: var(--tint-amber);
+    color: var(--ink-primary);
   }
 
-  .vulpi-mode-tab:focus-visible {
-    outline: 2px solid #3ef0a8;
-    outline-offset: 2px;
+  .vx-hotkey-btn[aria-selected="true"] kbd {
+    border-color: var(--accent-amber-border);
+    color: var(--ink-amber);
   }
 
-  .vulpi-mode-hint {
-    margin-left: auto;
-    color: #8d9993;
-    font: 500 0.6rem var(--mono);
-    white-space: nowrap;
-  }
-
-  .vulpi-mode-panel[hidden] {
+  .vx-wb-panel[hidden] {
     display: none;
   }
 
-  .vulpi-split-panes {
+  .vx-split-panes {
     display: grid;
-    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
-    min-height: 290px;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    background: #090a0d;
+    color: #f1f3f7;
+    border-bottom: 1px solid var(--border-hairline);
   }
 
-  .vulpi-code-pane {
-    padding: 12px;
-    border-right: 1px solid rgba(237, 241, 238, 0.08);
-    background: #090c10;
-    overflow-x: auto;
+  .vx-code-pane {
+    border-right: 1px solid #222633;
+    min-width: 0;
   }
 
-  .vulpi-code-pane pre {
+  .vx-code-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 10px;
+    padding: 7px 12px;
+    border-bottom: 1px solid #222633;
+    background: #101218;
+    font: 600 0.66rem / 1.2 var(--mono);
+    color: #a5aebf;
+  }
+
+  .vx-diff-stat {
+    color: #10b981;
+  }
+
+  .vx-code-pane pre {
     margin: 0;
-    font: 500 0.665rem / 1.65 var(--mono);
-    color: #cbd5d0;
+    padding: 12px;
+    max-width: 100%;
+    font: 500 0.69rem / 1.65 var(--mono);
+    overflow-x: auto;
+    color: #f1f3f7;
   }
 
-  .vulpi-code-pane .ln {
-    display: inline-block;
-    width: 18px;
-    color: #8d9993;
+  .vx-code-pane .ln {
+    color: #828b9e;
+    margin-right: 6px;
     user-select: none;
   }
 
-  .vulpi-code-pane .kw {
-    color: #6cb8cf;
+  .vx-code-pane .kw {
+    color: #38bdf8;
   }
-
-  .vulpi-code-pane .fn {
-    color: #f0b454;
+  .vx-code-pane .fn {
+    color: #f59e0b;
   }
-
-  .vulpi-code-pane .ty {
-    color: #7ee8b7;
+  .vx-code-pane .ty {
+    color: #10b981;
   }
-
-  .vulpi-code-pane .cm {
-    color: #7f8c85;
+  .vx-code-pane .cm {
+    color: #828b9e;
   }
-
-  .vulpi-code-pane .str {
-    color: #f0d399;
+  .vx-code-pane .str {
+    color: #fbbf24;
   }
-
-  .vulpi-code-pane .d-del {
+  .vx-code-pane .d-del {
     display: inline-block;
-    background: rgba(242, 116, 116, 0.14);
-    color: #f7a6a6;
+    width: 100%;
+    background: rgba(244, 63, 94, 0.16);
+    color: #fb7185;
   }
-
-  .vulpi-code-pane .d-add {
+  .vx-code-pane .d-add {
     display: inline-block;
-    background: rgba(62, 240, 168, 0.14);
-    color: #7ee8b7;
+    width: 100%;
+    background: rgba(16, 185, 129, 0.16);
+    color: #34d399;
   }
 
-  .vulpi-agent-pane {
-    padding: 14px;
-    background: #0e1318;
+  .vx-agent-pane {
+    min-width: 0;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     gap: 10px;
+    background: #101218;
   }
 
-  .vulpi-agent-head {
+  .vx-agent-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font: 600 0.6rem var(--mono);
-    color: #8d9993;
-    letter-spacing: 0.08em;
+    font: 600 0.65rem / 1.2 var(--mono);
+    color: #828b9e;
   }
 
-  .vulpi-agent-head b {
-    color: #7ee8b7;
+  .vx-agent-head b {
+    color: #38bdf8;
   }
 
-  .vulpi-stream-card {
+  .vx-stream-card {
     padding: 10px;
-    border: 1px solid rgba(237, 241, 238, 0.09);
-    border-radius: 4px;
-    background: #141a22;
-    font-size: 0.72rem;
-    line-height: 1.5;
-    color: #b7c2bc;
+    border: 1px solid #222633;
+    border-radius: 6px;
+    background: #171a22;
   }
 
-  .vulpi-stream-card strong {
+  .vx-stream-card strong {
     display: block;
-    margin-bottom: 3px;
-    color: #edf1ee;
-    font-size: 0.75rem;
+    font: 700 0.78rem / 1.3 var(--display);
+    color: #f1f3f7;
+    margin-bottom: 4px;
   }
 
-  .vulpi-tool-chip {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 6px 10px;
-    border-radius: 4px;
-    border: 1px solid rgba(108, 184, 207, 0.28);
-    background: rgba(108, 184, 207, 0.09);
-    color: #9dd4e4;
-    font: 500 0.64rem var(--mono);
-  }
-
-  .vulpi-tool-chip b {
-    color: #7ee8b7;
-  }
-
-  .vulpi-gate-box {
-    margin-top: auto;
-    padding: 10px;
-    border-radius: 4px;
-    border: 1px solid rgba(229, 154, 60, 0.36);
-    background: rgba(229, 154, 60, 0.09);
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-  }
-
-  .vulpi-gate-box[data-gate-state="approved"] {
-    border-color: rgba(62, 240, 168, 0.42);
-    background: rgba(62, 240, 168, 0.11);
-  }
-
-  .vulpi-gate-box[data-gate-state="rejected"] {
-    border-color: rgba(242, 116, 116, 0.4);
-    background: rgba(242, 116, 116, 0.1);
-  }
-
-  .vulpi-gate-box small {
-    color: #f0b454;
-    font: 700 0.56rem var(--mono);
-    letter-spacing: 0.08em;
-  }
-
-  .vulpi-gate-box[data-gate-state="approved"] small {
-    color: #7ee8b7;
-  }
-
-  .vulpi-gate-box[data-gate-state="rejected"] small {
-    color: #f7a6a6;
-  }
-
-  .vulpi-gate-box p {
+  .vx-stream-card p {
     margin: 0;
-    color: #edf1ee;
-    font-size: 0.72rem;
+    font: 400 0.72rem / 1.45 var(--body);
+    color: #a5aebf;
+  }
+
+  .vx-gate-box {
+    padding: 10px;
+    border: 1px solid rgba(245, 158, 11, 0.44);
+    border-radius: 6px;
+    background: rgba(245, 158, 11, 0.1);
+  }
+
+  .vx-gate-box[data-gate-state="approved"] {
+    border-color: rgba(16, 185, 129, 0.44);
+    background: rgba(16, 185, 129, 0.12);
+  }
+
+  .vx-gate-box[data-gate-state="rejected"] {
+    border-color: rgba(244, 63, 94, 0.44);
+    background: rgba(244, 63, 94, 0.12);
+  }
+
+  .vx-gate-box small {
+    display: block;
+    font: 700 0.62rem / 1.3 var(--mono);
+    color: #f59e0b;
+    margin-bottom: 4px;
+  }
+
+  .vx-gate-box[data-gate-state="approved"] small {
+    color: #10b981;
+  }
+
+  .vx-gate-box[data-gate-state="rejected"] small {
+    color: #fb7185;
+  }
+
+  .vx-gate-box p {
+    margin: 0 0 10px;
+    font-size: 0.74rem;
     line-height: 1.45;
+    color: #f1f3f7;
   }
 
-  .vulpi-gate-box code {
-    background: rgba(237, 241, 238, 0.08);
-    border-color: rgba(237, 241, 238, 0.16);
-    color: #7ee8b7;
+  .vx-gate-box code {
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    padding: 1px 4px;
+    border-radius: 3px;
   }
 
-  .vulpi-gate-btns {
+  .vx-gate-btns {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    margin-top: 2px;
   }
 
-  .vulpi-btn-ok,
-  .vulpi-btn-no,
-  .vulpi-btn-reset {
-    padding: 5px 10px;
+  .vx-gate-ok,
+  .vx-gate-no,
+  .vx-gate-reset {
+    min-height: 28px;
+    padding: 4px 10px;
     border-radius: 4px;
-    font: 700 0.64rem var(--mono);
+    font: 700 0.7rem / 1 var(--mono);
     cursor: pointer;
     border: 1px solid transparent;
   }
 
-  .vulpi-btn-ok {
-    background: #3ef0a8;
-    color: #071610;
+  .vx-gate-ok {
+    background: #f59e0b;
+    color: #090a0d;
   }
 
-  .vulpi-btn-no {
-    background: transparent;
-    border-color: rgba(237, 241, 238, 0.24);
-    color: #edf1ee;
+  .vx-gate-no {
+    background: #be123c;
+    color: #ffffff;
   }
 
-  .vulpi-btn-reset {
-    background: rgba(237, 241, 238, 0.08);
-    border-color: rgba(237, 241, 238, 0.22);
-    color: #edf1ee;
+  .vx-gate-reset {
+    background: #1e222d;
+    border-color: #5f6a85;
+    color: #f1f3f7;
   }
 
-  .vulpi-shot-trigger {
+  .vx-shot-trigger {
     position: relative;
     display: block;
     width: 100%;
     padding: 0;
     border: 0;
-    background: #090c10;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
     cursor: zoom-in;
-    text-align: left;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
   }
 
-  .vulpi-shot-trigger img {
+  .vx-shot-trigger img {
     display: block;
     width: 100%;
-    height: 290px;
+    height: 100%;
     object-fit: cover;
-    object-position: top center;
+    object-position: top left;
   }
 
-  .vulpi-shot-caption {
+  .vx-shot-badge {
     position: absolute;
-    right: 12px;
-    bottom: 12px;
-    padding: 5px 10px;
-    border: 1px solid rgba(237, 241, 238, 0.24);
+    right: 10px;
+    bottom: 10px;
+    padding: 4px 9px;
     border-radius: 4px;
-    background: rgba(12, 16, 20, 0.88);
-    color: #edf1ee;
-    font: 600 0.62rem var(--mono);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-primary);
+    font: 600 0.64rem / 1.2 var(--mono);
   }
 
-  .vulpi-statusbar {
+  .vx-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    background: var(--bg-surface);
+  }
+
+  .vx-telemetry-cell {
+    min-width: 0;
+    padding: 9px 11px;
+    border-right: 1px solid var(--border-hairline);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .vx-telemetry-cell:last-child {
+    border-right: 0;
+  }
+
+  .vx-tel-k {
+    font: 500 0.62rem / 1.2 var(--mono);
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  .vx-tel-v {
+    font: 700 0.8rem / 1.3 var(--mono);
+    color: var(--ink-primary);
+  }
+
+  .vx-hero-quicklinks {
+    margin-top: 12px;
+    display: flex;
     flex-wrap: wrap;
-    padding: 8px 14px;
-    border-top: 1px solid rgba(237, 241, 238, 0.08);
-    background: #11161c;
-    color: #98a49e;
-    font: 500 0.62rem var(--mono);
+    align-items: center;
+    gap: 8px 10px;
+    font: 600 0.74rem / 1.4 var(--mono);
+    color: var(--ink-muted);
   }
 
-  .vulpi-statusbar b {
-    color: #3ef0a8;
-    margin-right: 4px;
+  .vx-hero-quicklinks a {
+    color: var(--ink-amber);
+    text-decoration: none;
   }
 
-  /* ── Shared Chapter Headers ─────────────────────────────────────── */
+  .vx-hero-quicklinks a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
 
+  .vx-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 22px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    font: 600 0.66rem / 1.2 var(--mono);
+    white-space: nowrap;
+  }
+
+  .vx-pill-emerald {
+    background: var(--tint-emerald);
+    color: var(--ink-emerald);
+    border-color: var(--accent-emerald-border);
+  }
+
+  .vx-pill-amber {
+    background: var(--tint-amber);
+    color: var(--ink-amber);
+    border-color: var(--accent-amber-border);
+  }
+
+  .vx-pill-cyan {
+    background: var(--tint-cyan);
+    color: var(--ink-cyan);
+    border-color: var(--accent-cyan-border);
+  }
+
+  /* Shared Chapter & Matrix Styles */
   .chapter-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 24px;
-    flex-wrap: wrap;
-    margin-bottom: 28px;
+    gap: 16px 32px;
+    margin-bottom: clamp(1.75rem, 3.2vw, 2.5rem);
   }
 
   .chapter-head h2 {
-    margin: 12px 0 0;
-    font: 700 clamp(1.8rem, 3.2vw, 2.75rem) / 1.05 var(--display);
+    margin: 10px 0 0;
+    font: 700 clamp(1.75rem, 3.1vw, 2.75rem) / 1.06 var(--display);
     letter-spacing: -0.03em;
     color: var(--ink);
   }
 
   .chapter-head h2 span {
-    color: var(--green-ink);
+    color: var(--ink-amber);
   }
 
-  /* ── Chapter 6A: Hairline Capabilities Matrix ───────────────────── */
-
   .capabilities-matrix {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .cap-cell {
@@ -2295,52 +2101,44 @@ const faqSchema = {
     gap: 10px;
   }
 
-  .cap-cell:last-child {
-    grid-column: span 3;
-  }
-
   .cap-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
   }
 
   .cap-index {
-    color: var(--accent-amber);
-    font: 700 0.68rem var(--mono);
-    letter-spacing: 0.08em;
+    color: var(--ink-amber);
+    font: 700 0.72rem var(--mono);
   }
 
   .cap-label {
     color: var(--ink-subtle);
     font: 600 0.6rem var(--mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    text-align: right;
   }
 
   .cap-cell h3 {
     margin: 0;
-    font: 700 1.08rem/1.25 var(--display);
-    letter-spacing: -0.02em;
+    font: 700 1.02rem / 1.28 var(--display);
     color: var(--ink);
   }
 
   .cap-cell p {
     margin: 0;
     color: var(--muted);
-    font-size: 0.86rem;
-    line-height: 1.62;
+    font-size: 0.84rem;
+    line-height: 1.6;
   }
 
   .cap-cell .text-link {
     margin-top: auto;
     padding-top: 6px;
-    font-size: 0.78rem;
   }
 
-  /* ── Chapter 6B: Readiness Ledger ───────────────────────────────── */
-
+  /* Readiness Ledger */
   .readiness-split {
     display: grid;
     grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
@@ -2349,21 +2147,21 @@ const faqSchema = {
   }
 
   .readiness-intro h2 {
-    margin: 12px 0 14px;
-    font: 700 clamp(1.75rem, 3vw, 2.5rem) / 1.06 var(--display);
+    margin: 12px 0 12px;
+    font: 700 clamp(1.75rem, 3vw, 2.55rem) / 1.06 var(--display);
     letter-spacing: -0.03em;
     color: var(--ink);
   }
 
   .readiness-intro h2 span {
-    color: var(--green-ink);
+    color: var(--ink-emerald);
   }
 
   .readiness-links {
-    margin-top: 18px;
     display: flex;
     flex-wrap: wrap;
     gap: 10px 20px;
+    margin-top: 16px;
   }
 
   .readiness-links .text-link {
@@ -2371,71 +2169,119 @@ const faqSchema = {
   }
 
   .readiness-ledger {
-    background: var(--canvas);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    overflow: hidden;
   }
 
   .readiness-head {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    padding: 10px 14px;
+    padding: 11px 16px;
     border-bottom: 1px solid var(--line-strong);
     background: var(--band-tint);
+    font: 700 0.66rem var(--mono);
+    letter-spacing: 0.08em;
     color: var(--ink-subtle);
-    font: 600 0.62rem var(--mono);
-    letter-spacing: 0.1em;
   }
 
   .readiness-row {
-    grid-template-columns: 20px 1fr auto;
-    padding: 11px 14px;
+    padding: 11px 16px;
+    grid-template-columns: 20px minmax(0, 1fr) auto;
     gap: 10px 14px;
-  }
-
-  .readiness-mark {
-    color: var(--green-ink);
-    font: 700 0.78rem var(--mono);
-  }
-
-  .readiness-row b {
-    color: var(--ink);
-    font-size: 0.84rem;
-    font-weight: 600;
-  }
-
-  .readiness-row small {
-    padding: 2px 7px;
-    border-radius: 3px;
-    border: 1px solid var(--accent-emerald-border);
-    background: var(--accent-emerald-soft);
-    color: var(--green-ink);
-    font: 600 0.58rem var(--mono);
-    letter-spacing: 0.06em;
-    white-space: nowrap;
-  }
-
-  /* ── Chapter 6C: Finale & Quickstart Card ───────────────────────── */
-
-  .finale-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
     align-items: center;
   }
 
+  .readiness-mark {
+    color: var(--ink-emerald);
+    font: 700 0.86rem var(--mono);
+  }
+
+  .readiness-row b {
+    font: 600 0.84rem/1.4 var(--body);
+    color: var(--ink);
+  }
+
+  .readiness-row small {
+    color: var(--ink-emerald);
+    font: 700 0.64rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  /* Compare & Community Funnel */
+  .compare-funnel-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px 36px;
+  }
+
+  .compare-funnel-grid h2 {
+    margin: 10px 0 10px;
+    font: 700 clamp(1.65rem, 2.8vw, 2.35rem) / 1.1 var(--display);
+    letter-spacing: -0.025em;
+    color: var(--ink);
+  }
+
+  .vx-community-row {
+    margin-top: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .vx-community-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-primary);
+    font: 600 0.78rem / 1 var(--mono);
+    text-decoration: none;
+  }
+
+  .vx-community-link:hover {
+    border-color: var(--accent-amber);
+    color: var(--ink-amber);
+  }
+
+  .compare-funnel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .compare-funnel-actions .button + .button {
+    margin-inline-start: 0;
+  }
+
+  /* Finale Quickstart */
+  .finale-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
   .finale-copy h2 {
-    margin: 12px 0 14px;
-    font: 700 clamp(1.9rem, 3.4vw, 2.9rem) / 1.04 var(--display);
+    margin: 10px 0 12px;
+    font: 700 clamp(1.9rem, 3.2vw, 2.8rem) / 1.06 var(--display);
     letter-spacing: -0.03em;
     color: var(--ink);
   }
 
   .finale-copy h2 span {
-    color: var(--green-ink);
+    color: var(--ink-amber);
   }
 
   .finale-actions {
-    margin-top: 22px;
+    margin-top: 20px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -2443,46 +2289,47 @@ const faqSchema = {
   }
 
   .finale-actions .button + .button,
-  .finale-actions .button + .text-link,
-  .finale-actions .text-link + .text-link {
+  .finale-actions .button + .text-link {
     margin-inline-start: 0;
   }
 
   .finale-note {
-    margin: 16px 0 0;
+    margin: 14px 0 0;
     color: var(--ink-subtle);
-    font: 500 0.74rem var(--mono);
+    font: 500 0.74rem/1.5 var(--mono);
   }
 
   .quickstart-steps {
-    padding: 18px;
-    background: #0c1014;
-    color: #edf1ee;
+    padding: 16px;
     display: grid;
-    gap: 14px;
+    gap: 12px;
   }
 
   .quickstart-step {
-    padding-bottom: 12px;
-    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--band-alt);
+    display: grid;
+    gap: 5px;
   }
 
   .quickstart-step small {
-    display: block;
-    margin-bottom: 4px;
-    color: #f0b454;
-    font: 600 0.6rem var(--mono);
+    color: var(--ink-amber);
+    font: 700 0.62rem var(--mono);
     letter-spacing: 0.08em;
   }
 
   .quickstart-step code {
-    color: #7ee8b7;
-    font: 500 0.82rem var(--mono);
+    font: 600 0.8rem/1.5 var(--mono);
+    color: var(--ink);
+    overflow-wrap: anywhere;
   }
 
   .quickstart-foot {
-    color: #98a49e;
-    font: 500 0.7rem var(--mono);
+    padding-top: 6px;
+    color: var(--ink-subtle);
+    font: 500 0.68rem var(--mono);
   }
 
   .quickstart-paused {
@@ -2492,75 +2339,45 @@ const faqSchema = {
     font-size: 0.86rem;
   }
 
-  /* ── Responsive Breakpoints ─────────────────────────────────────── */
-
-  @media (max-width: 1120px) {
-    .hero-split {
-      grid-template-columns: 1fr;
+  @media (max-width: 1100px) {
+    .vx-hero-split {
+      grid-template-columns: minmax(0, 1fr);
     }
     .capabilities-matrix {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .cap-cell:last-child {
-      grid-column: span 2;
-    }
     .readiness-split,
     .finale-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
   @media (max-width: 720px) {
-    .hero-proof-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .proof-cell:nth-child(2n) {
-      border-right: 0;
-    }
-    .proof-cell:nth-child(-n + 2) {
-      border-bottom: 1px solid var(--line);
-    }
-    .vulpi-roster-strip {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .vulpi-roster-chip:nth-child(2n) {
-      border-right: 0;
-    }
-    .vulpi-roster-chip:nth-child(-n + 2) {
-      border-bottom: 1px solid rgba(237, 241, 238, 0.07);
-    }
-    .vulpi-split-panes {
-      grid-template-columns: 1fr;
-    }
-    .vulpi-code-pane {
-      border-right: 0;
-      border-bottom: 1px solid rgba(237, 241, 238, 0.08);
-    }
-    .vulpi-mode-hint {
-      display: none;
-    }
+    .vx-split-panes,
+    .vx-planes-grid,
+    .vulpi-roster-strip,
+    .vx-telemetry-strip,
     .capabilities-matrix {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
-    .cap-cell:last-child {
-      grid-column: auto;
+    .vx-code-pane pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
-    .readiness-row {
-      grid-template-columns: 18px 1fr;
+    .vx-code-pane {
+      border-right: 0;
+      border-bottom: 1px solid #222633;
     }
-    .readiness-row small {
-      grid-column: 2;
-      justify-self: start;
+    .vx-plane-cell,
+    .vx-telemetry-cell,
+    .vulpi-roster-chip {
+      border-right: 0;
+      border-bottom: 1px solid var(--border-hairline);
     }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .vulpi-workbench-3d {
-      transform: none !important;
-      transition: none;
-    }
-    .vulpi-glare {
-      display: none;
+    .vx-plane-cell:last-child,
+    .vx-telemetry-cell:last-child,
+    .vulpi-roster-chip:last-child {
+      border-bottom: 0;
     }
   }
 </style>

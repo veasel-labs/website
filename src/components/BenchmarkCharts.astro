@@ -1,31 +1,51 @@
 ---
-import startupReport from "../../public/data/benchmarks/cli-startup-linux-x64-2026-10-18.json";
-import tuiStartupReport from "../../public/data/benchmarks/tui-startup-linux-x64-2026-10-19.json";
+import startupReport from "../../public/data/benchmarks/cli-startup-linux-x64-2026-12-19.json";
+import tuiStartupReport from "../../public/data/benchmarks/tui-startup-linux-x64-2026-12-19.json";
+import storeReport from "../../public/data/benchmarks/store-benchmark-linux-x64-2026-12-19.json";
+import footprintReport from "../../public/data/benchmarks/footprint-and-6dim-linux-x64-2026-12-19.json";
 
 interface Props {
   basePath: string;
+  sectionIndex?: string;
 }
 
-const { basePath } = Astro.props;
+const { basePath, sectionIndex = "06" } = Astro.props;
+
+const vulpiMinMb = Number(
+  (
+    footprintReport.dimensions["1_minimal_binary_footprint"]
+      .vulpi_minimal_reference.unstripped_bytes / 1_000_000
+  ).toFixed(1),
+);
+const desktopFullMiB =
+  footprintReport.dimensions["2_full_app_binary_footprint"]
+    .veasel_desktop_unstripped_mib;
+const desktopStrippedMiB =
+  footprintReport.dimensions["2_full_app_binary_footprint"]
+    .veasel_desktop_stripped_mib;
+const sqliteSessionsSec = storeReport.sessions_per_second.p50;
+const loopbackRttMs =
+  footprintReport.dimensions["6_workload_performance"].health_http_loopback_rtt
+    .p50_ms;
 
 const footprintBars = [
   {
     id: "vulpi-min",
-    label: "Veasel Vulpi (minimal)",
-    value: 4.4,
-    display: "4.4 MB",
-    badge: "42× smaller",
+    label: "Vulpi minimal (ref v0.15)",
+    value: vulpiMinMb,
+    display: `${vulpiMinMb} MB`,
+    badge: "headless ref",
     color: "var(--green-dark)",
-    widthPct: (4.4 / 187.2) * 100,
+    widthPct: (vulpiMinMb / 187.2) * 100,
   },
   {
     id: "vulpi-app",
-    label: "Veasel Vulpi (full app)",
-    value: 6.0,
-    display: "6.0 MB",
-    badge: "31× smaller",
+    label: "veasel-desktop (full app)",
+    value: desktopFullMiB,
+    display: `${desktopFullMiB} MiB`,
+    badge: `${desktopStrippedMiB} stripped`,
     color: "var(--accent-cyan)",
-    widthPct: (6.0 / 187.2) * 100,
+    widthPct: (desktopFullMiB / 187.2) * 100,
   },
   {
     id: "tauri",
@@ -103,9 +123,9 @@ const archNodes = [
   {
     id: "vulpi",
     title: "Vulpi Desktop (veasel-desktop)",
-    tag: "4.4 MB NATIVE · VULPI + V",
-    bus: "IPC BINARYSTORE · 95.9 µs P50 · ~4 GIB/S",
-    desc: "Native OS windowing over local IPC BinaryStore powering Focus threads, Code IDE, Mission Control, Studios, People, and optional HD-2D World.",
+    tag: `${desktopFullMiB} MIB FULL · VULPI + LIBGHOSTTY`,
+    bus: `LOOPBACK HTTP · ${loopbackRttMs} MS RTT · ${sqliteSessionsSec.toLocaleString("en-US")} SESS/S`,
+    desc: `Native OS windowing (${footprintReport.vulpi_provenance.ci_pinned_tag} @ ${footprintReport.vulpi_provenance.ci_pinned_commit.slice(0, 8)}) + static libghostty-vt + 311 Vite/React assets powering Focus, Code IDE, Mission Control, and World.`,
   },
   {
     id: "tui",
@@ -135,11 +155,11 @@ const archNodes = [
   <div class="wrap-wide charts-section-inner">
     <div class="charts-head">
       <div>
-        <p class="kicker">04 / ARCHITECTURE &amp; TELEMETRY</p>
+        <p class="kicker">{sectionIndex} / ARCHITECTURE &amp; TELEMETRY</p>
         <h2 id="charts-section-title">
           Native V speed
           <br />
-          <span>42× smaller than Chromium-shell IDEs</span>
+          <span>29× smaller desktop binary than Chromium-shell IDEs</span>
         </h2>
       </div>
       <p class="charts-lede">
@@ -151,14 +171,14 @@ const archNodes = [
     <div class="charts-duo">
       <figure
         class="chart-panel-box"
-        aria-label="Horizontal bar chart comparing desktop binary footprint: Veasel Vulpi 4.4 MB, Vulpi full app 6.0 MB, Tauri 16.7 MB, and Chromium-shell IDE 187.2 MB"
+        aria-label={`Horizontal bar chart comparing desktop binary footprint: Vulpi minimal reference ${vulpiMinMb} MB, veasel-desktop full app ${desktopFullMiB} MiB, Tauri 16.7 MB, and Chromium-shell IDE 187.2 MB`}
       >
         <div class="chart-card-head">
           <div>
             <span class="chart-eyebrow">CHART 01 · DESKTOP FOOTPRINT</span>
             <h3>Binary Footprint Comparison</h3>
           </div>
-          <span class="chart-tag chart-tag-amber">42× SMALLER</span>
+          <span class="chart-tag chart-tag-amber">29× SMALLER</span>
         </div>
 
         <svg
@@ -171,8 +191,9 @@ const archNodes = [
             Desktop binary footprint comparison in megabytes
           </title>
           <desc id="chart1-svg-desc">
-            Veasel Vulpi minimal is 4.4 MB (42x smaller), Vulpi full app is 6.0
-            MB (31x smaller), Tauri reference is 16.7 MB, and Chromium-shell IDE
+            Vulpi headless minimal reference is {vulpiMinMb} MB, full
+            veasel-desktop binary is {desktopFullMiB} MiB ({desktopStrippedMiB}{" "}
+            MiB stripped), Tauri reference is 16.7 MB, and Chromium-shell IDE
             baseline is 187.2 MB.
           </desc>
 
@@ -259,9 +280,10 @@ const archNodes = [
         </svg>
 
         <figcaption class="chart-caption">
-          Linear scale (0–187.2 MB). Native Vulpi eliminates bundled browser and
-          JavaScript runtimes, cutting desktop binary weight by{" "}
-          <strong>42×</strong> compared to Chromium-shell IDEs.
+          Linear scale (0–187.2 MB). Native Vulpi eliminates bundled browser
+          runtimes; full <code>veasel-desktop</code> ships at{" "}
+          <strong>{desktopFullMiB} MiB</strong> ({desktopStrippedMiB} MiB
+          stripped), <strong>29×</strong> smaller than Chromium-shell IDEs.
         </figcaption>
       </figure>
 
@@ -662,7 +684,7 @@ const archNodes = [
             class="chart-svg"
             viewBox="0 0 560 220"
             role="img"
-            aria-label="Measured Linux x64 CLI --version p50 startup latency from cli-startup-linux-x64-2026-10-18.json"
+            aria-label="Measured Linux x64 CLI --version p50 startup latency from cli-startup-linux-x64-2026-12-19.json"
           >
             {cliRows.map((row, idx) => {
               const y = 18 + idx * 38;
@@ -731,8 +753,10 @@ const archNodes = [
         </div>
 
         <figcaption class="chart-caption">
-          Log scale for startup latency; linear for memory. OpenTUI metrics read
-          directly from <code>tui-startup-linux-x64-2026-10-19.json</code>. See
+          Log scale for startup latency; linear for memory. Metrics read
+          directly from <code>tui-startup-linux-x64-2026-12-19.json</code> and{" "}
+          <code>cli-startup-linux-x64-2026-12-19.json</code>. See{" "}
+          <a href={`${basePath}/benchmarks/#methodology`}>Methodology</a> and
           the{" "}
           <a href={`${basePath}/benchmarks/#trace-explorer`}>
             OTLP / ATIF Trace Explorer
@@ -857,7 +881,7 @@ const archNodes = [
               stroke="var(--accent-amber-border)"
             ></rect>
             <text x="536" y="75" fill="var(--accent-amber)">
-              IPC · 95.9 µs
+              HTTP · {loopbackRttMs} ms
             </text>
 
             <rect
@@ -1086,7 +1110,7 @@ const archNodes = [
               font-family="var(--mono)"
               font-size="10.5"
             >
-              Focus · Mission Control · World · 4.4 MB
+              Focus · Mission Control · World · {desktopFullMiB} MiB
             </text>
           </g>
 
