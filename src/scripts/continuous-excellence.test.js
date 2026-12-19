@@ -13,6 +13,27 @@ async function readDoc(relativePath) {
 describe("Continuous Excellence invariants", () => {
   it("competitor comparisons cite direct upstream GitHub URLs and pinned versions/tags", async () => {
     const compare = await readDoc("src/pages/compare.astro");
+    const enterprise = await readDoc("src/pages/enterprise.astro");
+
+    assert.match(
+      compare,
+      /https:\/\/github\.com\/stablyai\/orca\/tree\/96ed773b/,
+    );
+    assert.match(compare, /v1\.4\.315/);
+    assert.match(compare, /96ed773b/);
+
+    assert.match(
+      compare,
+      /https:\/\/github\.com\/paperclipai\/paperclip\/tree\/7433fcca/,
+    );
+    assert.match(compare, /v2026\.1214\.0/);
+    assert.match(compare, /7433fcca/);
+
+    assert.match(
+      compare,
+      /https:\/\/github\.com\/paperclipai\/companies\/tree\/514503bf/,
+    );
+    assert.match(compare, /514503bf/);
 
     assert.match(compare, /https:\/\/github\.com\/pingdotgg\/t3code/);
     assert.match(compare, /v0\.1\.17/);
@@ -23,6 +44,12 @@ describe("Continuous Excellence invariants", () => {
 
     assert.match(compare, /https:\/\/github\.com\/multica-ai\/multica/);
     assert.match(compare, /v0\.17\.0/);
+
+    assert.match(enterprise, /veasel\.company\.json/);
+    assert.match(enterprise, /reports_to/);
+    assert.match(enterprise, /Governance circuit breakers/i);
+    assert.match(enterprise, /HMAC webhooks/i);
+    assert.match(enterprise, /Ask<\/code> mode|locked to Ask mode/i);
   });
 
   it("keeps TraceExplorer, studio-stage, and platform-data synchronized to 2026-12-19 benchmarks", async () => {

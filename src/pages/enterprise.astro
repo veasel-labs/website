@@ -42,27 +42,27 @@ const missionShots = [
     shot: platform.shots.missionControl,
     alt: "Veasel Desktop Mission Control Live Fleet showing active sessions, goals, git worktrees, and Governance tabs",
     caption:
-      "Coordinate Live Fleet sessions, Git worktrees, Goals, LimitsChip quotas, and Usage & Error Analytics (/v1/analytics/summary) alongside graduated Governance circuit breakers.",
+      "Coordinate 24-agent swarm scaling with crash recovery, DAG subtree holds, org/team/person monthly and 24h budget windows with soft alerts, and live Governance circuit breakers.",
   },
   {
     id: "autopilots",
-    badge: "CRON · CI · HMAC",
+    badge: "CRON · WEBHOOKS · BOTS",
     tone: "amber",
-    title: "Unified Autopilots & Delivery Replay",
+    title: "Unified Autopilots, Scheduler & Local Bot Gateways",
     shot: platform.shots.autopilots,
     alt: "Veasel Desktop Autopilots tab showing cron schedules, CI triggers, webhook rules, and run history",
     caption:
-      "Combine cron, CI, and HMAC webhook triggers with IANA timezones, Next 5 scheduled runs preview, payload filters, 1-click Replay, and automatic failure-rate circuit breaking.",
+      "Run an in-process scheduler daemon with cron idempotency fencing, expired lease reclamation, native GitHub/Linear/Slack HMAC webhooks, and local Telegram/Discord/Slack gateways locked to Ask mode.",
   },
   {
     id: "sharing-nodes",
-    badge: "RBAC · RUNNERS · AUDIT",
+    badge: "ORG CHARTS · BLUEPRINTS",
     tone: "amber",
-    title: "Organizations, Shared Fleets, Runner Nodes & Audit Log",
+    title: "Person Org Charts, Company Blueprints & Runner Nodes",
     shot: platform.shots.sharingNodes,
     alt: "Veasel Desktop Mission Control Sharing and Nodes tab displaying Organizations, Teams, Shared Fleets, Runner Nodes, and Audit Log",
     caption:
-      "Administer 5-tier RBAC, invite links, portable veasel.fleet.json squads, Remote Runner Nodes, and append-only audit logs from one unified workspace view.",
+      "Administer 5-tier RBAC, unified Person org charts (reports_to escalation chains), secret-scrubbed portable veasel.company.json blueprints, Remote Runner Nodes, and append-only audit logs.",
   },
 ];
 
@@ -106,13 +106,13 @@ const securityPillars = [
   },
   {
     code: "03 · RUNNER NODES",
-    title: "Stateless outbound worker leases",
-    body: "Remote Runner Nodes poll via scoped vs_node_... bearer tokens, claim jobs atomically with 90-second lease TTLs, execute confined inside --workspace-root, and drain gracefully with veasel node drain.",
+    title: "24-agent swarms & outbound leases",
+    body: "Remote Runner Nodes poll via scoped vs_node_... bearer tokens, dispatch 24-agent DAG tasks with subtree holds and crash recovery, claim jobs atomically, and drain cleanly via veasel node drain.",
   },
   {
-    code: "04 · AUDIT & BOUNDARIES",
-    title: "Least-privilege & append-only audit",
-    body: "Private projects stay hidden even from org admins unless shared. Fleet launches enforce effective_role = min(caller, share) and log org, fleet, secret, and node events in /v1/audit.",
+    code: "04 · AUDIT & BLUEPRINTS",
+    title: "Org charts, blueprints & Ask gates",
+    body: "Model Person reports_to escalation chains, export secret-scrubbed veasel.company.json blueprints, keep local bot gateways locked to Ask mode, and trace every event in /v1/audit.",
   },
 ];
 
@@ -189,7 +189,7 @@ const supportChannels = [
 
 <SiteLayout
   title="Veasel for Teams & Enterprise"
-  description="Self-hosted multi-user agentic engineering platform: Mission Control 2.0, 5-tier RBAC, OIDC and Magic-Code auth, AES-256-GCM secrets, Remote Runner Nodes, OpenTofu AWS, Helm, and GitOps."
+  description="Self-hosted multi-user agentic engineering platform: Mission Control 2.0, Person org charts, portable veasel.company.json blueprints, live governance circuit breakers, native HMAC webhooks, 5-tier RBAC, OIDC, Remote Runner Nodes, and GitOps."
 >
   <section class="band-canvas section-pad ent-hero-band">
     <div class="wrap-wide ent-hero-grid">
@@ -206,9 +206,11 @@ const supportChannels = [
         <p class="lede">
           Flip the exact same V 0.5.3 + SQLite WAL runtime into multi-user mode
           with <code>veasel serve --self-hosted</code>. Coordinate teams using
-          4-layout Mission Control 2.0, unified Autopilots, 5-tier RBAC, OIDC
-          and Magic-Code auth, AES-256-GCM sealed secrets, and confined Remote
-          Runner Nodes without deploying PostgreSQL or Redis.
+          4-layout Mission Control 2.0, unified <code>Person</code> org charts,
+          portable <code>veasel.company.json</code> blueprints, live governance
+          circuit breakers, native GitHub/Linear/Slack HMAC webhooks, local bot
+          gateways locked to <code>Ask</code> mode, and confined Remote Runner
+          Nodes without deploying PostgreSQL or Redis.
         </p>
 
         <div class="ent-hero-actions">
@@ -259,7 +261,7 @@ const supportChannels = [
               <strong class="ent-val">
                 1x SQLite WAL writer + N Runner Nodes
               </strong>
-              <span class="ent-note">90s atomic lease</span>
+              <span class="ent-note">24-agent DAG + leases</span>
             </div>
           </div>
 

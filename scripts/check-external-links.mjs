@@ -115,6 +115,18 @@ const EXTERNAL_LINKS = [
 
   // Upstream competitor repos cited on /compare/
   {
+    label: "Orca upstream pinned tree",
+    url: "https://github.com/stablyai/orca/tree/96ed773b",
+  },
+  {
+    label: "Paperclip upstream pinned tree",
+    url: "https://github.com/paperclipai/paperclip/tree/7433fcca",
+  },
+  {
+    label: "Paperclip Companies upstream pinned tree",
+    url: "https://github.com/paperclipai/companies/tree/514503bf",
+  },
+  {
     label: "T3 Code upstream repo",
     url: "https://github.com/pingdotgg/t3code",
   },
