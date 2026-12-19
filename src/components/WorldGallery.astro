@@ -69,7 +69,7 @@ const scenePeople: Record<string, ScenePerson[]> = {
       id: "security",
       name: "Atelier Sentinel",
       role: "CREATIVE ATELIER",
-      capability: "SQLite WAL + Fail-Closed ACL",
+      capability: "SQLite WAL + Strict ACL",
       summary:
         "Guards broadcast approvals, private-repo allowlists, and sandboxed tools across the Creative Atelier and Garden.",
     },
@@ -103,7 +103,7 @@ const scenePeople: Record<string, ScenePerson[]> = {
       id: "security",
       name: "Security",
       role: "CONTAINMENT",
-      capability: "Fail-Closed OS Sandbox",
+      capability: "Strict OS Sandbox",
       summary:
         "Enforces Bubblewrap, Seatbelt, and Windows AppContainer+Job on shell commands and trusted MCP stdio servers.",
     },
@@ -207,7 +207,7 @@ const scenePeople: Record<string, ScenePerson[]> = {
       role: "VERIFICATION",
       capability: "LUFS + Public Allowlist Gate",
       summary:
-        "Audits loudness (-14 LUFS), visual frames, zero-hype brand rules, and fail-closed private-repo exclusion.",
+        "Audits loudness (-14 LUFS), visual frames, zero-hype brand rules, and strict private-repo exclusion.",
     },
   ],
 };
@@ -365,7 +365,7 @@ const scenes = [
         activity: "Broadcast gate · armed",
         location: "Creative Atelier Garden",
         workflow:
-          "Checking fail-closed allowlists, SQLite WAL provenance, and human approval gates at the Creative Atelier.",
+          "Checking strict allowlists, SQLite WAL provenance, and human approval gates at the Creative Atelier.",
         x: "68%",
         y: "66%",
         state: "idle",
@@ -546,7 +546,7 @@ const scenes = [
         activity: "Bubblewrap sandbox · OK",
         location: "Archive Cottage Bridge",
         workflow:
-          "Confirming fail-closed Bubblewrap OS containment on shell commands and trusted MCP stdio servers.",
+          "Confirming strict Bubblewrap OS sandboxing on shell commands and trusted MCP stdio servers.",
         x: "68%",
         y: "81%",
         state: "idle",
@@ -602,7 +602,7 @@ const scenes = [
         label: "Alchemist Lab",
         system: "Sandboxed Test & Eval Bench",
         detail:
-          "Runs test suites and native veasel eval (ATIF-v1.8) inside fail-closed OS containment with credential redaction.",
+          "Runs test suites and native veasel eval (ATIF-v1.8) inside strict OS sandboxing with credential redaction.",
         x: "29%",
         y: "55%",
       },

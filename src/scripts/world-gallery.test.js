@@ -39,7 +39,7 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
     assert.match(worldGallery, /ModelRoleRouter/);
     assert.match(worldGallery, /batch_read_tools \+ CoW Rope/);
     assert.match(worldGallery, /Two-Stage Spec → Quality Gate/);
-    assert.match(worldGallery, /Fail-Closed OS Sandbox/);
+    assert.match(worldGallery, /Strict OS Sandbox/);
 
     for (const portrait of [
       "portrait-architect.webp",
