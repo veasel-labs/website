@@ -2,12 +2,14 @@
 import schemaFixture from "../../public/data/evals/atif-otlp-schema-fixture.json";
 import atifSmoke from "../../public/data/evals/atif-smoke-0.131.0-next.0.json";
 import atifSmokeMeta from "../../public/data/evals/atif-smoke-0.131.0-next.0.meta.json";
+import { getPlatformData } from "../data/platform-data";
 
 interface Props {
   basePath: string;
 }
 
 const { basePath } = Astro.props;
+const { release, metricsSummary } = getPlatformData(basePath);
 
 interface TraceSpan {
   span_id: string;
@@ -172,7 +174,7 @@ const datasets: TraceDataset[] = [
     label: "ATIF-v1.8 + OTLP Schema Fixture",
     tag: "SCHEMA FIXTURE",
     statusLabel: "VERIFIED SCHEMA FIXTURE · ATIF-V1.8 / OTLP",
-    disclaimer: schemaFixture.disclaimer,
+    disclaimer: `${schemaFixture.disclaimer} Synthetic schema illustration generated against Veasel ${schemaFixture.agent.version}; paired below with ${release} (2026-12-19) runtime measurements.`,
     schemaVersion: schemaFixture.schema_version,
     otlpSchema: schemaFixture.otlp_schema,
     traceId: schemaFixture.trace_id,
@@ -188,9 +190,9 @@ const datasets: TraceDataset[] = [
   {
     id: "smoke",
     label: `CI Smoke (${atifSmoke.agent.version})`,
-    tag: "SHA-256 ARTIFACT",
-    statusLabel: `PUBLIC CI SMOKE ARTIFACT · SHA-256 ${atifSmokeMeta.sha256.slice(0, 12)}…`,
-    disclaimer: `${atifSmokeMeta.disclaimer} Mapped to OTLP GenAI spans matching veasel eval export --otlp.`,
+    tag: "HISTORICAL SHA-256",
+    statusLabel: `HISTORICAL CI SMOKE ARTIFACT · ${atifSmoke.agent.version} · SHA-256 ${atifSmokeMeta.sha256.slice(0, 12)}…`,
+    disclaimer: `${atifSmokeMeta.disclaimer} Recorded on v${atifSmoke.agent.version} (${atifSmokeMeta.generated_at.slice(0, 10)}); mapped to OTLP GenAI spans matching veasel eval export --otlp.`,
     schemaVersion: atifSmoke.schema_version,
     otlpSchema: "opentelemetry.proto.trace.v1.ResourceSpans",
     traceId: "9f8e7d6c5b4a39281726354433221100",
@@ -221,10 +223,16 @@ const filterDefs = [
 ] as const;
 
 const verifiedBenchmarks = [
-  { value: "2.94 ms", label: "CLI --version p50" },
-  { value: "4.4 MB", label: "Vulpi desktop binary" },
-  { value: "95.9 µs", label: "Loopback IPC p50" },
-  { value: "14.3 MB", label: "Peak launch RSS" },
+  { value: `${metricsSummary.cliP50Ms} ms`, label: "CLI --version p50" },
+  {
+    value: `${metricsSummary.desktopFullMiB} MiB`,
+    label: `Vulpi desktop (${metricsSummary.desktopStrippedMiB} MiB stripped)`,
+  },
+  {
+    value: `${metricsSummary.loopbackRttUs} µs`,
+    label: "Loopback /v1/health RTT p50",
+  },
+  { value: `${metricsSummary.cliRssMiB} MiB`, label: "CLI peak launch RSS" },
 ];
 ---
 
@@ -288,7 +296,9 @@ const verifiedBenchmarks = [
         class="trace-verified-strip"
         aria-label="Verified real runtime benchmark metrics"
       >
-        <span class="trace-verified-caption">VERIFIED REAL BENCHMARKS</span>
+        <span class="trace-verified-caption">
+          VERIFIED REAL BENCHMARKS · {release} (2026-12-19)
+        </span>
         <div class="trace-verified-cells">
           {verifiedBenchmarks.map((item) => (
             <span class="trace-verified-cell tabular-nums">

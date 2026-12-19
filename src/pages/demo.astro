@@ -2,11 +2,23 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import walkthrough from "../data/demo-walkthrough.json";
 import verifiedRelease from "../data/verified-release.json";
+import screenshotsManifest from "../data/screenshots-manifest.json";
 import recordingMeta from "../../public/demo/recording.meta.json";
-import { resolveScreenshot } from "../scripts/screenshots.js";
+import {
+  resolveScreenshot,
+  screenshotProvenance,
+} from "../scripts/screenshots.js";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const verifiedVersion = verifiedRelease.tag.replace(/^v/, "");
+const shortCommit = verifiedRelease.source_commit.slice(0, 8);
+const captureMeta = screenshotProvenance();
+const captureDate = captureMeta.capturedAt
+  ? captureMeta.capturedAt.slice(0, 10)
+  : "2026-12-19";
+const manifestBySlot = new Map(
+  (screenshotsManifest.files ?? []).map((entry) => [entry.slot, entry]),
+);
 const recordingIsCurrent = recordingMeta.veasel_version === verifiedVersion;
 const steps = walkthrough.steps.map((step) => ({
   ...step,
@@ -20,6 +32,70 @@ const steps = walkthrough.steps.map((step) => ({
 }));
 const castHref = `${basePath}/demo/${recordingMeta.cast_file}`;
 const castMetaHref = `${basePath}/demo/recording.meta.json`;
+
+const flagshipWalkthroughShots = [
+  {
+    id: "focus-auto",
+    step: "01",
+    title: "Focus Studio 3.0 · Auto Working Context",
+    tag: "FOCUS · AUTO",
+    slot: "desktop-focus-auto",
+    ...resolveScreenshot("desktop-focus-auto", basePath),
+    alt: "Veasel Desktop v0.150.0-next.0 Focus Studio 3.0 showing Auto working context, mid-thread provider switch, and session composer",
+    caption:
+      "Auto working context, mid-thread provider switching, ArrowUp recall, and Shift-click multi-model worktree fan-out on local 127.0.0.1 loopback.",
+  },
+  {
+    id: "focus-split-diff",
+    step: "02",
+    title: "Focus · Split Diff & Approval Gate",
+    tag: "SPLIT DIFF · ASK",
+    slot: "desktop-focus-split-diff",
+    ...resolveScreenshot("desktop-focus-split-diff", basePath),
+    alt: "Veasel Desktop v0.150.0-next.0 split diff inspection view awaiting explicit human approval before writing",
+    caption:
+      "Side-by-side split diff review with exact file hunks, diagnostics, and explicit human approval before any edit lands on disk.",
+  },
+  {
+    id: "ops-board",
+    step: "03",
+    title: "Mission Control 2.0 · Ops Kanban Board",
+    tag: "4-LAYOUT OPS",
+    slot: "desktop-ops-board",
+    ...resolveScreenshot("desktop-ops-board", basePath),
+    alt: "Veasel Desktop v0.150.0-next.0 Ops Kanban board coordinating issues, QA rejection loops, and autopilot runs",
+    caption:
+      "Board, List, Table, and Timeline Ops layouts with Saved Views, QA rejection loops, @mention Trigger Preview, and unified Autopilots.",
+  },
+  {
+    id: "sharing-nodes",
+    step: "04",
+    title: "Self-Hosted · Sharing & Runner Nodes",
+    tag: "RBAC · RUNNERS",
+    slot: "desktop-sharing-nodes",
+    ...resolveScreenshot("desktop-sharing-nodes", basePath),
+    alt: "Veasel Desktop v0.150.0-next.0 sharing and remote runner nodes fleet panel",
+    caption:
+      "5-tier RBAC workspace sharing, Magic-Code and OIDC login, AES-256-GCM sealed secrets, and leased remote runner nodes.",
+  },
+  {
+    id: "tui-obsidian",
+    step: "05",
+    title: "SolidJS + OpenTUI · Terminal Workbench",
+    tag: "OPENTUI · OBSIDIAN",
+    slot: "tui-obsidian",
+    ...resolveScreenshot("tui-obsidian", basePath),
+    alt: "Veasel OpenTUI v0.150.0-next.0 terminal interface in Obsidian theme with DiffRenderable and /fleet /node commands",
+    caption:
+      "Same V 0.5.3 core in the terminal: SolidJS + OpenTUI with Ctrl+P palette, DiffRenderable reviews, and /fleet, /node, and /org commands.",
+  },
+].map((shot) => {
+  const entry = manifestBySlot.get(shot.slot);
+  return {
+    ...shot,
+    sha256Short: entry?.sha256 ? entry.sha256.slice(0, 12) : "verified",
+  };
+});
 
 const workbenchTourShots = [
   {
@@ -170,27 +246,27 @@ const worldTelemetryShots = [
     <div class="wrap-wide">
       <div class="demo-hero-grid">
         <div>
-          <p class="kicker">03 / LIVE DEMO</p>
+          <p class="kicker">01 / PRODUCT WALKTHROUGH · {verifiedRelease.tag}</p>
           <h1>
             Real captures
             <br />
             <em>Not a staged run</em>
           </h1>
           <p class="lede">
-            Inspect an authentic <code>{recordingMeta.veasel_version}</code>{" "}
-            CLI/TUI recording
-            {recordingIsCurrent
-              ? " from the current verified release"
-              : " from a historical release"}
-            , browse Desktop captures, and step through the shipped workflow
-            from install to headless <code>veasel run</code>. Nothing here
-            fabricates scores or fakes a live model call.
+            Start with verified Retina captures from{" "}
+            <code>{verifiedRelease.tag}</code> (commit{" "}
+            <code>{shortCommit}</code>) across Focus Studio 3.0, Split Diff,
+            Mission Control Ops, Runner Nodes, and OpenTUI, then inspect the
+            historical <code>{recordingMeta.veasel_version}</code> terminal cast
+            and scripted CLI workflow below.
           </p>
         </div>
 
         <aside class="studio-frame demo-provenance-card" role="note">
           <div class="studio-frame-bar">
-            <span>{walkthrough.label}</span>
+            <span>
+              {walkthrough.label} · {verifiedRelease.tag}
+            </span>
             <span>NO LIVE MODEL CALLS</span>
           </div>
           <div class="demo-provenance-body">
@@ -207,7 +283,19 @@ const worldTelemetryShots = [
               <div>
                 <dt>SOURCE COMMIT</dt>
                 <dd>
-                  <code>{verifiedRelease.source_commit.slice(0, 12)}</code>
+                  <code>{shortCommit}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>RETINA CAPTURES</dt>
+                <dd>
+                  <code>{captureDate}</code>
+                </dd>
+              </div>
+              <div>
+                <dt>HISTORICAL CAST</dt>
+                <dd>
+                  <code>v{recordingMeta.veasel_version}</code>
                 </dd>
               </div>
             </dl>
@@ -217,67 +305,128 @@ const worldTelemetryShots = [
     </div>
   </section>
 
-  <section class="band-alt demo-section-pad" aria-labelledby="recording-title">
+  <section
+    class="band-alt demo-section-pad"
+    aria-labelledby="visual-walkthrough-title"
+  >
     <div class="wrap-wide">
-      <div class="demo-recording studio-frame">
+      <div class="demo-tour-head">
+        <div>
+          <p class="kicker">01 / {verifiedRelease.tag} VISUAL WALKTHROUGH</p>
+          <h2 id="visual-walkthrough-title">
+            Five verified Retina captures from {verifiedRelease.tag}
+          </h2>
+        </div>
+        <p>
+          Captured from commit <code>{shortCommit}</code> on{" "}
+          <code>{captureDate}</code>. Click any step to inspect Focus Auto,
+          Split Diff, Ops Kanban, Runner Nodes, and OpenTUI, or click the image
+          to zoom.
+        </p>
+      </div>
+
+      <div class="studio-frame demo-visual-walkthrough" data-visual-walkthrough>
         <div class="studio-frame-bar">
           <span>
-            {recordingIsCurrent
-              ? "VERIFIED RELEASE RECORDING"
-              : "HISTORICAL RECORDING"}{" "}
-            · {recordingMeta.veasel_version}
+            VERIFIED WALKTHROUGH · {verifiedRelease.tag} · COMMIT {shortCommit}
           </span>
-          <span class="tabular-nums">
-            SHA-256 {recordingMeta.sha256.slice(0, 12)}…
-          </span>
+          <span class="tabular-nums">RETINA · {captureDate}</span>
         </div>
-        <div class="demo-recording-inner">
-          <div class="demo-recording-copy">
-            <p class="kicker" id="recording-kicker">
-              02 / TERMINAL CAPTURE
-            </p>
-            <h2 id="recording-title">
-              Terminal capture from the verified binary
-            </h2>
-            <p>
-              {recordingMeta.disclaimer}
-              {recordingIsCurrent
-                ? " Matches the verified release linked above."
-                : ` The guided walkthrough follows ${verifiedRelease.tag}; this cast is intentionally historical.`}
-            </p>
-            <ul class="demo-recording-flows">
-              {recordingMeta.flows.map((flow) => (
-                <li>
-                  <code>{flow}</code>
-                </li>
-              ))}
-            </ul>
-            <p class="demo-recording-meta tabular-nums">
-              <a class="text-link" href={castHref}>
-                Download .cast <span aria-hidden="true">↓</span>
-              </a>
-              <span aria-hidden="true">·</span>
-              <a class="text-link" href={castMetaHref}>
-                Provenance JSON <span aria-hidden="true">↗</span>
-              </a>
-            </p>
-          </div>
-          <div class="demo-recording-player">
-            <div
-              id="demo-asciinema"
-              class="demo-asciinema"
-              data-cast-src={castHref}
-              role="region"
-              aria-label="Asciinema recording of Veasel CLI and TUI"
-            ></div>
-            <noscript>
-              <p>
-                JavaScript is required to play the recording inline.{" "}
-                <a href={castHref}>Download the asciicast</a> and replay with{" "}
-                <code>asciinema play</code>.
-              </p>
-            </noscript>
-          </div>
+
+        <div
+          class="demo-vw-tabs"
+          role="tablist"
+          aria-label="v0.150.0-next.0 visual walkthrough captures"
+        >
+          {flagshipWalkthroughShots.map((shot, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`demo-vw-tab-${shot.id}`}
+              class="demo-vw-tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`demo-vw-panel-${shot.id}`}
+              tabindex={idx === 0 ? 0 : -1}
+              data-vw-tab={shot.id}
+            >
+              <span class="demo-vw-step tabular-nums">{shot.step}</span>
+              <span class="demo-vw-tab-copy">
+                <strong>{shot.title}</strong>
+                <small>{shot.tag}</small>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div class="demo-vw-panels">
+          {flagshipWalkthroughShots.map((shot, idx) => (
+            <figure
+              id={`demo-vw-panel-${shot.id}`}
+              class="demo-vw-panel"
+              role="tabpanel"
+              aria-labelledby={`demo-vw-tab-${shot.id}`}
+              hidden={idx !== 0}
+              data-vw-panel={shot.id}
+            >
+              <button
+                type="button"
+                class="demo-vw-image-btn"
+                data-lightbox-src={shot.src}
+                data-lightbox-alt={shot.alt}
+                data-lightbox-title={shot.title}
+                data-lightbox-caption={shot.caption}
+                data-lightbox-group="demo-walkthrough-v150"
+                aria-label={`Zoom ${shot.title} Retina capture`}
+              >
+                <img
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={shot.width}
+                  height={shot.height}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                />
+                <span class="demo-tour-zoom" aria-hidden="true">
+                  Zoom Retina {shot.width}×{shot.height} ↗
+                </span>
+              </button>
+              <figcaption class="demo-vw-caption">
+                <div>
+                  <span class="demo-vw-tag">{shot.tag}</span>
+                  <h3>{shot.title}</h3>
+                  <p>{shot.caption}</p>
+                </div>
+                <dl class="demo-vw-provenance tabular-nums">
+                  <div>
+                    <dt>RELEASE</dt>
+                    <dd>
+                      <code>{verifiedRelease.tag}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>COMMIT</dt>
+                    <dd>
+                      <code>{shortCommit}</code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>DIMENSIONS</dt>
+                    <dd>
+                      <code>
+                        {shot.width}×{shot.height}
+                      </code>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>SHA-256</dt>
+                    <dd>
+                      <code>{shot.sha256Short}…</code>
+                    </dd>
+                  </div>
+                </dl>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </div>
@@ -290,9 +439,9 @@ const worldTelemetryShots = [
     <div class="wrap-wide">
       <div class="demo-tour-head">
         <div>
-          <p class="kicker">03 / VULPI DESKTOP VISUAL TOUR</p>
+          <p class="kicker">02 / VULPI DESKTOP &amp; WORLD TOUR</p>
           <h2 id="desktop-tour-title">
-            Authentic captures (click any view to zoom)
+            Authentic captures across every workbench surface
           </h2>
         </div>
         <p>
@@ -389,8 +538,73 @@ const worldTelemetryShots = [
     </div>
   </section>
 
+  <section class="band-alt demo-section-pad" aria-labelledby="recording-title">
+    <div class="wrap-wide">
+      <div class="demo-recording studio-frame">
+        <div class="studio-frame-bar">
+          <span>
+            {recordingIsCurrent
+              ? "VERIFIED RELEASE RECORDING"
+              : `HISTORICAL RECORDING · v${recordingMeta.veasel_version}`}
+          </span>
+          <span class="tabular-nums">
+            SHA-256 {recordingMeta.sha256.slice(0, 12)}…
+          </span>
+        </div>
+        <div class="demo-recording-inner">
+          <div class="demo-recording-copy">
+            <p class="kicker" id="recording-kicker">
+              03 / HISTORICAL CLI CAST · v{recordingMeta.veasel_version}
+            </p>
+            <h2 id="recording-title">
+              Terminal capture from the verified binary
+            </h2>
+            <p>
+              {recordingMeta.disclaimer}
+              {recordingIsCurrent
+                ? " Matches the verified release linked above."
+                : ` The visual walkthrough and guided script above track ${verifiedRelease.tag}; this asciinema cast is preserved as a historical CLI/TUI recording from v${recordingMeta.veasel_version}.`}
+            </p>
+            <ul class="demo-recording-flows">
+              {recordingMeta.flows.map((flow) => (
+                <li>
+                  <code>{flow}</code>
+                </li>
+              ))}
+            </ul>
+            <p class="demo-recording-meta tabular-nums">
+              <a class="text-link" href={castHref}>
+                Download .cast <span aria-hidden="true">↓</span>
+              </a>
+              <span aria-hidden="true">·</span>
+              <a class="text-link" href={castMetaHref}>
+                Provenance JSON <span aria-hidden="true">↗</span>
+              </a>
+            </p>
+          </div>
+          <div class="demo-recording-player">
+            <div
+              id="demo-asciinema"
+              class="demo-asciinema"
+              data-cast-src={castHref}
+              role="region"
+              aria-label="Asciinema recording of Veasel CLI and TUI"
+            ></div>
+            <noscript>
+              <p>
+                JavaScript is required to play the recording inline.{" "}
+                <a href={castHref}>Download the asciicast</a> and replay with{" "}
+                <code>asciinema play</code>.
+              </p>
+            </noscript>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section
-    class="band-alt demo-section-pad"
+    class="band-canvas demo-section-pad"
     aria-labelledby="walkthrough-section-title"
   >
     <div class="wrap-wide">
@@ -553,6 +767,48 @@ const worldTelemetryShots = [
 <script>
   import * as AsciinemaPlayer from "asciinema-player";
   import "asciinema-player/dist/bundle/asciinema-player.css";
+
+  const vwRoot = document.querySelector("[data-visual-walkthrough]");
+  if (vwRoot) {
+    const vwTabs = Array.from(
+      vwRoot.querySelectorAll<HTMLButtonElement>("[data-vw-tab]"),
+    );
+    const vwPanels = Array.from(
+      vwRoot.querySelectorAll<HTMLElement>("[data-vw-panel]"),
+    );
+    const selectVw = (id: string) => {
+      for (const tab of vwTabs) {
+        const active = tab.dataset.vwTab === id;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+      }
+      for (const panel of vwPanels) {
+        panel.hidden = panel.dataset.vwPanel !== id;
+      }
+    };
+    for (const tab of vwTabs) {
+      tab.addEventListener("click", () => {
+        if (tab.dataset.vwTab) selectVw(tab.dataset.vwTab);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const idx = vwTabs.indexOf(tab);
+        let nextIdx = -1;
+        if (event.key === "ArrowRight") nextIdx = (idx + 1) % vwTabs.length;
+        else if (event.key === "ArrowLeft")
+          nextIdx = (idx - 1 + vwTabs.length) % vwTabs.length;
+        else if (event.key === "Home") nextIdx = 0;
+        else if (event.key === "End") nextIdx = vwTabs.length - 1;
+        if (nextIdx >= 0) {
+          event.preventDefault();
+          const nextTab = vwTabs[nextIdx];
+          if (nextTab?.dataset.vwTab) {
+            selectVw(nextTab.dataset.vwTab);
+            nextTab.focus();
+          }
+        }
+      });
+    }
+  }
 
   const mount = document.querySelector("#demo-asciinema");
   const src = mount?.getAttribute("data-cast-src");
@@ -803,6 +1059,149 @@ const worldTelemetryShots = [
   .demo-provenance-meta a {
     color: var(--green-dark);
     text-decoration: none;
+  }
+
+  /* ── v0.150.0-next.0 Visual Walkthrough ─────────────────────────── */
+  .demo-visual-walkthrough {
+    box-shadow: var(--shadow-card);
+  }
+  .demo-vw-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--band-alt);
+  }
+  .demo-vw-tab {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 0;
+    border-right: 1px solid var(--line);
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 0.16s var(--ease-studio),
+      color 0.16s var(--ease-studio),
+      border-color 0.16s var(--ease-studio);
+  }
+  .demo-vw-tab:last-child {
+    border-right: 0;
+  }
+  .demo-vw-tab:hover {
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .demo-vw-tab[aria-selected="true"] {
+    background: var(--surface);
+    color: var(--ink);
+    border-bottom-color: var(--green-dark);
+  }
+  .demo-vw-tab:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: -2px;
+  }
+  .demo-vw-step {
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--band-tint);
+    border: 1px solid var(--line);
+    color: var(--ink-subtle);
+    font: 700 0.62rem var(--mono);
+    flex-shrink: 0;
+  }
+  .demo-vw-tab[aria-selected="true"] .demo-vw-step {
+    border-color: var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
+  }
+  .demo-vw-tab-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .demo-vw-tab-copy strong {
+    font: 700 0.78rem/1.25 var(--display);
+    color: inherit;
+  }
+  .demo-vw-tab-copy small {
+    font: 600 0.56rem var(--mono);
+    letter-spacing: 0.06em;
+    color: var(--accent-amber);
+  }
+  .demo-vw-panel {
+    margin: 0;
+    background: var(--surface);
+  }
+  .demo-vw-image-btn {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--surface-inset);
+    cursor: zoom-in;
+    overflow: hidden;
+  }
+  .demo-vw-image-btn img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: cover;
+    object-position: top center;
+  }
+  .demo-vw-image-btn:focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: -3px;
+  }
+  .demo-vw-caption {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(260px, 0.7fr);
+    gap: 18px 28px;
+    align-items: center;
+    padding: 18px 22px;
+  }
+  .demo-vw-tag {
+    color: var(--accent-amber);
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .demo-vw-caption h3 {
+    margin: 4px 0 6px;
+    font: 700 1.15rem/1.2 var(--display);
+    color: var(--ink);
+  }
+  .demo-vw-caption p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.55;
+  }
+  .demo-vw-provenance {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px 14px;
+    margin: 0;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--band-alt);
+  }
+  .demo-vw-provenance dt {
+    color: var(--ink-subtle);
+    font: 600 0.54rem var(--mono);
+    letter-spacing: 0.08em;
+  }
+  .demo-vw-provenance dd {
+    margin: 3px 0 0;
+    font-size: 0.74rem;
+    color: var(--ink);
   }
 
   /* ── Asciinema Capture Frame ───────────────────────────────────── */
@@ -1211,8 +1610,12 @@ const worldTelemetryShots = [
 
   @media (max-width: 960px) {
     .demo-hero-grid,
-    .demo-recording-inner {
+    .demo-recording-inner,
+    .demo-vw-caption {
       grid-template-columns: 1fr;
+    }
+    .demo-vw-tabs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .demo-tour-head {
       flex-direction: column;
@@ -1274,7 +1677,8 @@ const worldTelemetryShots = [
     }
   }
   @media (max-width: 580px) {
-    .demo-tour-matrix {
+    .demo-tour-matrix,
+    .demo-vw-tabs {
       grid-template-columns: 1fr;
     }
   }

@@ -93,73 +93,100 @@ const workbenchModes = [
   },
 ];
 
+const audienceGateways = [
+  {
+    index: "01",
+    label: "INDIVIDUALS",
+    title: "Local-first studio",
+    detail: `Vulpi ${m.desktopFullMiB} MiB, Focus 3.0, CoW IDE, and OpenTUI on 127.0.0.1.`,
+    href: `${basePath}/individuals/`,
+    cta: "Individuals guide",
+    tone: "emerald",
+  },
+  {
+    index: "02",
+    label: "TEAMS & ENTERPRISE",
+    title: "Self-hosted fleet",
+    detail:
+      "5-tier RBAC, Ops Kanban, Autopilots, Magic-Code, and Runner Nodes.",
+    href: `${basePath}/enterprise/`,
+    cta: "Enterprise guide",
+    tone: "amber",
+  },
+  {
+    index: "03",
+    label: "HOME LABS",
+    title: "Proxmox, NAS & Ollama",
+    detail: `${m.serveIdleRssMiB} MiB idle RSS behind Tailscale Serve with local GPUs.`,
+    href: `${basePath}/homelab/`,
+    cta: "Home Lab guide",
+    tone: "cyan",
+  },
+];
+
 const capabilities = [
   {
     index: "01",
-    label: "SKILLS · CATALOG · TRUST",
+    label: "SKILLS",
     title:
       "Universal SKILL.md discovery, SHA-pinned URL import, and one-shot invoke",
-    body: "Load standalone skills from Claude, Codex, Cursor, OpenCode, and Gemini roots, or import SHA-pinned skills from URLs via agent-toolkit with script_execution denied by default. Enable per session or run one-shot POST .../skills/invoke.",
     href: `${basePath}/docs/skills/`,
     linkText: "Skills & plugins",
   },
   {
     index: "02",
-    label: "EXECUTION BOUNDARY",
-    title: "Graduated policies and strict three-OS sandboxing",
-    body: "Run ask, auto-edit, or sandbox-auto with scoped once, session, or project approvals. Shell and trusted MCP stdio default to Bubblewrap, Seatbelt, and AppContainer+Job via VEASEL_MCP_STDIO_SANDBOX=require.",
+    label: "SANDBOX",
+    title:
+      "Graduated policies + strict 3-OS sandboxing (VEASEL_MCP_STDIO_SANDBOX=require)",
     href: `${basePath}/docs/security/`,
     linkText: "Security model",
   },
   {
     index: "03",
-    label: "FOCUS STUDIO 3.0 · WORKTREES",
-    title: "Focus Studio 3.0, mid-thread switching, and CoW worktrees",
-    body: "Auto - Veasel decides context, mid-thread provider and model switching, ArrowUp recall, >=32 KiB paste attachments, Shift-click multi-model worktree fan-out, Ctrl+F Split/Unified word-diffs, 2-dot/3-dot ref compare, and 5 curated Desktop themes with pinned USD cost schedule honesty.",
-    href: `${basePath}/docs/sessions/`,
-    linkText: "Sessions & worktrees",
+    label: "FOCUS 3.0",
+    title:
+      "Worktree fan-out, split word-diffs, 5 themes, and cost schedule honesty",
+    href: `${basePath}/individuals/`,
+    linkText: "Individuals",
   },
   {
     index: "04",
-    label: "TERMINAL UI",
+    label: "OPENTUI",
     title:
-      "SolidJS + OpenTUI with /board, /fleet, /node, /org, and DiffRenderable",
-    body: "Keyboard-first terminal shell with mint and Obsidian palettes, pixel splash, Compose drafts, Ctrl+P palette, DEC Mode 2031 theme sync, Shift+Enter multiline input, hostile-output path safety, / @ $skill autocomplete, MarkdownRenderable replies, and DiffRenderable washes.",
+      "SolidJS + OpenTUI with mint palette, pixel splash, Compose, Ctrl+P, / @ $skill autocomplete, DiffRenderable, and MarkdownRenderable",
     href: `${basePath}/docs/tui/`,
     linkText: "Terminal guide",
   },
   {
     index: "05",
-    label: "V-NATIVE RUNTIME",
-    title: "Builder · SSE · json2 without invented numbers",
-    body: `One compiled V 0.5.3 core drives the ${m.desktopFullMiB} MiB Vulpi Desktop, ${m.cliP50Ms} ms CLI, OpenTUI client, and Self-Hosted server over SQLite WAL (${m.sqliteSessionsSec.toLocaleString("en-US")} sess/s) and resumable SSE. No Harbor Index or synthetic scores.`,
+    label: "V CORE",
+    title: `Builder · SSE · json2 runtime (${m.desktopFullMiB} MiB Vulpi, ${m.cliP50Ms} ms CLI, ${m.sqliteSessionsSec.toLocaleString("en-US")} sess/s)`,
     href: `${basePath}/docs/architecture/`,
-    linkText: "Runtime architecture",
+    linkText: "Architecture",
   },
   {
     index: "06",
-    label: "NATIVE EVALS",
-    title: "veasel eval with ATIF-v1.8, pass@k, and pass^k",
-    body: "Record turns via veasel run --trace-file and inspect, grade, or score sanitized ATIF-v1.8 trajectories directly inside the V binary with credential redaction and OTLP trace export.",
+    label: "EVALS",
+    title:
+      "veasel eval with ATIF-v1.8 trajectories, pass@k, pass^k, and OTLP export",
     href: `${basePath}/evals/`,
-    linkText: "ATIF trace explorer",
+    linkText: "Eval Explorer",
   },
   {
     index: "07",
-    label: "MISSION CONTROL 2.0 · SELF-HOSTED",
+    label: "FLEETS",
     title:
-      "4-layout Ops Board, Unified Autopilots, Magic-Code, and Runner Nodes",
-    body: "Track issues across Board, List, Table, and Timeline views with Saved Views, QA rejection loops, @mention Trigger Preview, and 4-mode active-run steering. Run unified Autopilots, passwordless 6-digit email magic-code, PKCE --remote CLI, OpenTofu/Helm/GitOps, and AES-256-GCM sealed secrets.",
-    href: `${basePath}/docs/self-hosted/`,
-    linkText: "Self-hosted & sharing",
+      "Mission Control 2.0 Ops Kanban, Autopilots, Magic-Code, and Runner Nodes",
+    href: `${basePath}/enterprise/`,
+    linkText: "Enterprise",
   },
   {
     index: "08",
-    label: "ASSISTANT · CODE IDE · STUDIOS",
-    title: "Global Assistant, full-repo Code IDE, Studios, and HD-2D World",
-    body: "Summon Global Veasel Assistant with Ctrl+Shift+A, search full repos and manage files in CoW Rope Code IDE (with ImagePreview and multi-lane SVG Commit Graph + Push/PR), inspect MemoryGraphPanel, and run Creative/Social Studios with Durable People in HD-2D World.",
-    href: `${basePath}/docs/desktop/`,
-    linkText: "Vulpi Desktop",
+    label: "DEPLOY",
+    title:
+      "Docker, Caddy TLS, Helm, ArgoCD/Flux, OpenTofu AWS, and Tailscale Home Lab stacks",
+    href: `${basePath}/deploy/`,
+    linkText: "Deploy Hub",
   },
 ];
 
@@ -168,40 +195,40 @@ const faqItems: FaqItem[] = [
     category: "ECOSYSTEM",
     question: "Is Veasel just a CLI, or a complete multi-product workspace?",
     answer:
-      "Veasel is a unified multi-product ecosystem powered by one compiled V 0.5.3 daemon and SQLite WAL store. It includes Focus Studio 3.0, Mission Control 2.0 (Ops Kanban, Autopilots, Governance, Analytics, Sharing & Nodes), a native V CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Creative/Social Studios, native ATIF-v1.8 evals, Enterprise Self-Hosted, and the agent-toolkit catalog.",
+      "One compiled V 0.5.3 daemon and SQLite WAL store power Focus Studio 3.0, Mission Control 2.0, CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 evals, and Self-Hosted Runner Nodes.",
   },
   {
     category: "BUILDERS & HOME LABS",
     question:
       "Can individual builders and home labs use Veasel without Docker or cloud accounts?",
-    answer: `Yes. On a workstation, Vulpi Desktop (${m.desktopFullMiB} MiB full native shell) and Veasel Terminal (${m.cliP50Ms} ms CLI startup) run directly on 127.0.0.1 loopback with zero Docker containers, zero Postgres/Redis sidecars, and zero cloud accounts required. Home labs can run veasel serve --self-hosted at ${m.serveIdleRssMiB} MiB idle RSS on Proxmox, Raspberry Pi, or CasaOS behind Tailscale Serve with local Ollama or llama.v endpoints.`,
+    answer: `Yes. Vulpi Desktop (${m.desktopFullMiB} MiB) and Veasel Terminal (${m.cliP50Ms} ms CLI) run on 127.0.0.1 loopback with zero Docker or database sidecars. Home labs run at ${m.serveIdleRssMiB} MiB idle RSS behind Tailscale Serve with local Ollama.`,
   },
   {
     category: "TEAMS & ENTERPRISE",
     question:
       "How does Veasel scale to engineering teams and self-hosted infrastructure?",
     answer:
-      "Run the exact same binary with veasel serve --self-hosted (or deploy via veasel-labs/veasel-self-hosted using Docker Compose, Caddy TLS, Kubernetes Helm, ArgoCD/Flux GitOps, or OpenTofu AWS). Teams get 5-tier RBAC, private project isolation, passwordless 6-digit email magic-code login, PKCE --remote CLI pairing, OIDC, AES-256-GCM sealed secrets, 4-layout Ops Kanban boards, unified Autopilots, OTel/Grafana observability, and Remote Runner Nodes.",
+      "Run the same binary with veasel serve --self-hosted behind Docker Compose, Caddy TLS, Helm, ArgoCD/Flux, or OpenTofu AWS. Teams get 5-tier RBAC, 6-digit magic-code, PKCE --remote CLI, OIDC, AES-256-GCM secrets, and Runner Nodes.",
   },
   {
     category: "SECURITY",
     question:
       "What makes Veasel's 3-OS sandbox different from other coding runners?",
     answer:
-      "Veasel enforces strict OS sandboxing by default via VEASEL_SHELL_SANDBOX=require and VEASEL_MCP_STDIO_SANDBOX=require using Linux Bubblewrap, macOS Seatbelt (/usr/bin/sandbox-exec), and Windows AppContainer + Job Objects. If a sandbox backend is missing, Veasel refuses execution instead of silently running bare on your host, and composer secret paste guard intercepts leaked keys before they reach prompts.",
+      "Veasel enforces Bubblewrap, macOS Seatbelt, and Windows AppContainer + Job Objects via VEASEL_SHELL_SANDBOX=require and VEASEL_MCP_STDIO_SANDBOX=require, refusing uncontained execution and intercepting leaked keys before prompts.",
   },
   {
     category: "SKILLS & INTEGRATIONS",
     question:
       "How does Veasel handle SKILL.md skills, URL imports, and MCP servers safely?",
     answer:
-      "Veasel discovers standalone SKILL.md directories across 9+ agent roots, supports one-shot per-turn invocation, and imports URL-hosted skills pinned to 40-char Git SHAs and SHA-256 digests with script_execution denied by default. Configured MCP servers require per-session trust, per-call argument approval, and Bubblewrap/Seatbelt/AppContainer containment for stdio transports.",
+      "Veasel loads SKILL.md roots, supports one-shot per-turn invoke, pins URL imports to Git SHAs and SHA-256 digests with script_execution denied by default, and sandboxes MCP stdio behind per-call approval.",
   },
   {
     category: "LICENSE & TELEMETRY",
     question: "Is Veasel open source and does it phone home?",
     answer:
-      "Veasel code and original brand artwork are 100% MIT licensed with zero telemetry and zero phone-home behavior. Prompts and approved file/tool context travel only to the model provider or self-hosted server you explicitly configure.",
+      "100% MIT licensed (code and original brand art) with zero telemetry. Prompts travel only to the model provider or self-hosted server you configure.",
   },
 ];
 
@@ -299,45 +326,96 @@ const faqSchema = {
           </h1>
 
           <p class="vx-lead">
-            Supervise parallel coding agents, inspect split word-diffs, and run
-            self-hosted runner nodes across <strong>Individuals</strong>,{" "}
+            Supervise coding agents, inspect split word-diffs, and run
+            self-hosted fleets across <strong>Individuals</strong>,{" "}
             <strong>Teams &amp; Enterprises</strong>, and{" "}
-            <strong>Home Labs</strong>. Zero Chromium tax, zero Postgres
-            sidecars, and strict 3-OS sandboxing.
+            <strong>Home Labs</strong> with zero Chromium tax and strict 3-OS
+            sandboxing.
           </p>
 
-          <div
-            class="vx-download-row"
-            role="group"
-            aria-label="Download Veasel Desktop for Linux, macOS, or Windows"
-          >
-            <a
-              class="vx-btn vx-btn-primary"
-              href={platform.downloads.linux}
-              data-os-btn="linux"
+          <div class="vx-hero-ctas" data-hero-cta-region>
+            <div
+              class="vx-download-row"
+              role="group"
+              aria-label="Individuals downloads and guide"
+              data-hero-cta-group="individuals"
             >
-              <span>Linux .AppImage</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              class="vx-btn vx-btn-secondary"
-              href={platform.downloads.macos}
-              data-os-btn="macos"
+              <a
+                class="vx-btn vx-btn-primary"
+                href={platform.downloads.linux}
+                data-os-btn="linux"
+              >
+                <span>Linux .AppImage</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                class="vx-btn vx-btn-secondary"
+                href={platform.downloads.macos}
+                data-os-btn="macos"
+              >
+                <span>macOS .dmg</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a
+                class="vx-btn vx-btn-secondary"
+                href={platform.downloads.windows}
+                data-os-btn="windows"
+              >
+                <span>Windows .exe</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+              <a class="vx-btn vx-btn-ghost" href={`${basePath}/individuals/`}>
+                Individuals guide <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div
+              class="vx-download-row"
+              role="group"
+              aria-label="Teams and Enterprise actions"
+              data-hero-cta-group="teams"
+              hidden
             >
-              <span>macOS .dmg</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              class="vx-btn vx-btn-secondary"
-              href={platform.downloads.windows}
-              data-os-btn="windows"
+              <a class="vx-btn vx-btn-primary" href={`${basePath}/deploy/`}>
+                <span>Deploy Self-Hosted</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                class="vx-btn vx-btn-secondary"
+                href={platform.community.enterpriseAdoption}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>Enterprise Adoption Support</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <a class="vx-btn vx-btn-ghost" href={`${basePath}/enterprise/`}>
+                Enterprise guide <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <div
+              class="vx-download-row"
+              role="group"
+              aria-label="Home Labs actions"
+              data-hero-cta-group="homelabs"
+              hidden
             >
-              <span>Windows .exe</span>
-              <span aria-hidden="true">↓</span>
-            </a>
-            <a class="vx-btn vx-btn-ghost" href={platform.downloads.all}>
-              All installers &amp; SHA256 <span aria-hidden="true">→</span>
-            </a>
+              <a class="vx-btn vx-btn-primary" href={`${basePath}/homelab/`}>
+                <span>Home Lab Guide</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                class="vx-btn vx-btn-secondary"
+                href={`${basePath}/deploy/#homelab`}
+              >
+                <span>Docker &amp; Tailscale Stack</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="vx-btn vx-btn-ghost" href={`${basePath}/downloads/`}>
+                Downloads <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
 
           <!-- Concept C Multi-Plane Control Deck (3-Audience Mode Switcher) -->
@@ -653,18 +731,41 @@ const faqSchema = {
 
           <div class="vx-hero-quicklinks">
             <a href="#ecosystem">
-              Explore 8 pillars <span aria-hidden="true">→</span>
+              8 pillars <span aria-hidden="true">→</span>
             </a>
             <span aria-hidden="true">·</span>
             <a href={`${basePath}/compare/`}>
               Compare vs T3 Code, Munder &amp; Multica
             </a>
             <span aria-hidden="true">·</span>
-            <a href={`${basePath}/benchmarks/#methodology`}>
-              6-Dim Benchmarks ↗
-            </a>
+            <a href={`${basePath}/benchmarks/#methodology`}>Benchmarks ↗</a>
           </div>
         </div>
+      </div>
+
+      <!-- Three First-Class Audience Entry Banners -->
+      <div
+        class="vx-audience-strip"
+        aria-label="Choose your Veasel solution path"
+      >
+        {audienceGateways.map((gw) => (
+          <a
+            href={gw.href}
+            class:list={["vx-audience-card", `vx-aud-${gw.tone}`]}
+          >
+            <div class="vx-aud-head">
+              <span class="vx-aud-kicker tabular-nums">
+                {gw.index} / {gw.label}
+              </span>
+              <span class="vx-aud-arrow" aria-hidden="true">
+                →
+              </span>
+            </div>
+            <strong class="vx-aud-title">{gw.title}</strong>
+            <span class="vx-aud-detail">{gw.detail}</span>
+            <span class="vx-aud-cta">{gw.cta}</span>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -692,13 +793,8 @@ const faqSchema = {
           </h2>
         </div>
         <p class="section-lede">
-          Switch across <strong>Focus</strong> (theme-paired Daylight &amp;
-          Obsidian), <strong>Projects</strong>, <strong>Code IDE</strong>,{" "}
-          <strong>Mission Control</strong>,{" "}
-          <strong>Creative &amp; Social Studios</strong>,{" "}
-          <strong>People</strong>, <strong>World</strong>,{" "}
-          <strong>Providers</strong>, and <strong>Obsidian TUI</strong>, all
-          backed by one daemon and one approval queue.
+          Focus, Code IDE, Mission Control, Creative &amp; Social Studios,
+          World, Providers, and Obsidian TUI over one local daemon.
         </p>
       </div>
 
@@ -719,7 +815,7 @@ const faqSchema = {
   <!-- 08 / Dedicated HD-2D Veasel World Showcase (Lower on page, NOT in hero) -->
   <WorldGallery basePath={basePath} sectionIndex="08" />
 
-  <!-- 09 / Shipped Capabilities Matrix -->
+  <!-- 09 / Shipped Capabilities -->
   <section
     class="band-canvas"
     id="capabilities"
@@ -730,214 +826,96 @@ const faqSchema = {
         <div>
           <p class="kicker">09 / SHIPPED CAPABILITIES</p>
           <h2 id="capabilities-title">
-            Built for local control
-            <br />
-            <span>Verified in the codebase</span>
+            Local control, <span>verified in source</span>
           </h2>
         </div>
         <p class="section-lede">
-          Every layer below maps directly to source and release metadata for{" "}
-          <code>{release}</code>, with honest footnotes wherever platforms
-          differ.
+          Eight shipped layers in <code>{release}</code>, linked straight to
+          each reference guide.
         </p>
       </div>
 
-      <div class="studio-matrix capabilities-matrix">
+      <div class="studio-frame cap-list" role="list">
         {capabilities.map((item) => (
-          <article class="cap-cell">
-            <div class="cap-top">
-              <span class="cap-index tabular-nums">{item.index}</span>
-              <span class="cap-label">{item.label}</span>
-            </div>
-            <h3>{item.title}</h3>
-            <p>{item.body}</p>
+          <div class="cap-row" role="listitem">
+            <span class="cap-index tabular-nums">{item.index}</span>
+            <span class="cap-label">{item.label}</span>
+            <strong class="cap-row-title">{item.title}</strong>
             <a href={item.href} class="text-link">
               {item.linkText} <span aria-hidden="true">→</span>
             </a>
-          </article>
+          </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- 10 / Readiness Ledger -->
+  <!-- 10 / Readiness Summary -->
   <section class="band-alt" id="readiness" aria-labelledby="readiness-title">
-    <div class="wrap-wide section-pad readiness-split">
-      <div class="readiness-intro">
-        <p class="kicker">10 / READINESS LEDGER</p>
-        <h2 id="readiness-title">
-          The board
-          <br />
-          <span>is green where it counts</span>
-        </h2>
-        <p class="lede">
-          {immutableRelease
-            ? `Verified immutable prerelease ${release}. Packages and docs track this tag.`
-            : `Release ${release} has matching checksums but is not immutable. Downloads stay paused until a new immutable release is published.`}
-        </p>
+    <div class="wrap-wide section-pad readiness-summary-wrap">
+      <div class="readiness-summary-head">
+        <div>
+          <p class="kicker">10 / READINESS LEDGER · {release}</p>
+          <h2 id="readiness-title">
+            Release board <span>status</span>
+          </h2>
+          <p class="section-lede">
+            {immutableRelease
+              ? `Verified immutable prerelease ${release}.`
+              : `Release ${release} is not immutable; downloads pause until verified.`}
+          </p>
+        </div>
         <div class="readiness-links">
-          <a href={`${basePath}/docs/`} class="text-link">
-            Open the field guide <span aria-hidden="true">↗</span>
+          <a href={`${basePath}/docs/roadmap/`} class="button button-secondary">
+            Full roadmap <span aria-hidden="true">→</span>
           </a>
-          <a href={`${basePath}/docs/roadmap/`} class="text-link">
-            View roadmap <span aria-hidden="true">→</span>
+          <a href={`${basePath}/docs/`} class="text-link">
+            Field guide <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
 
-      <div class="studio-ledger readiness-ledger">
-        <div class="readiness-head">
-          <span>SHIPPED CAPABILITY</span>
-          <span>RELEASE {release}</span>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Universal skills + one-shot invoke</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Model catalog + /connect trust</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Graduated execution policy</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
+      <div class="readiness-summary-grid" role="list">
+        <div class="readiness-chip" role="listitem">
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
           <b>Reviewed shell + MCP calls</b>
           <small>READY</small>
         </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Shell + MCP stdio sandboxes (3 OS)</b>
-          <small>DEFAULT · STRICT SANDBOX</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Compaction · repo map · prompt cache</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Parallel reads · durable jobs</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Cost schedule honesty · OAuth refresh</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
+        <div class="readiness-chip" role="listitem">
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
           <b>SolidJS + OpenTUI session client</b>
           <small>READY</small>
         </div>
-        <div class="studio-ledger-row readiness-row">
+        <div class="readiness-chip" role="listitem">
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
-          <b>Agent Plugins (local) + SHA-pinned URL import</b>
+          <b>3-OS shell &amp; MCP stdio sandboxes</b>
           <small>READY</small>
         </div>
-        <div class="studio-ledger-row readiness-row">
+        <div class="readiness-chip" role="listitem">
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
-          <b>Veasel Desktop (native Vulpi shell · Focus + World + Library)</b>
+          <b>Focus 3.0, CoW IDE &amp; HD-2D World</b>
           <small>READY</small>
         </div>
-        <div class="studio-ledger-row readiness-row">
+        <div class="readiness-chip" role="listitem">
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
-          <b>Native veasel eval (ATIF-v1.8 + pass@k / pass^k)</b>
+          <b>Self-hosted RBAC, Autopilots &amp; Runner Nodes</b>
           <small>READY</small>
         </div>
-        <div class="studio-ledger-row readiness-row">
+        <div class="readiness-chip" role="listitem">
           <span class="readiness-mark" aria-hidden="true">
             ✓
           </span>
-          <b>Code surface · native CoW rope editor &amp; LSP diagnostics</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>
-            Universal Projects hub · Git + non-git Goals &amp; Feedback triage
-          </b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Unified Mission Control Attention inbox &amp; SSE telemetry</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>Studios · 11-stage Creative pipeline + HorneroOS Studio Doctor</b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>
-            Social Studio · draft-first YouTube/X, brand lint &amp; kill-switch
-          </b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>
-            Focus Studio 3.0 · Work Groups, Cite/Side Chat, Secret guard &amp;
-            Split word-diffs
-          </b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>
-            Enterprise Self-Hosted · Orgs/RBAC, Shared Squads, Runner Nodes
-            &amp; AES-256-GCM
-          </b>
-          <small>READY</small>
-        </div>
-        <div class="studio-ledger-row readiness-row">
-          <span class="readiness-mark" aria-hidden="true">
-            ✓
-          </span>
-          <b>veasel triage diagnostic &amp; 6-dim Linux x64 benchmarks</b>
+          <b>veasel eval (ATIF-v1.8) &amp; veasel triage</b>
           <small>READY</small>
         </div>
       </div>
@@ -952,36 +930,35 @@ const faqSchema = {
   >
     <div class="wrap-wide section-pad compare-funnel-grid">
       <div>
-        <p class="kicker">11 / COMPARE &amp; OPEN COMMUNITY</p>
+        <p class="kicker">11 / COMPARE &amp; COMMUNITY</p>
         <h2 id="compare-funnel-title">
-          Compare Veasel against T3 Code, Munder Difflin, and Multica
+          Compare Veasel vs T3 Code, Munder Difflin, and Multica
         </h2>
         <p class="section-lede">
-          Inspect our source-verified comparison ledger across 100% MIT
-          licensing, zero telemetry, single-binary SQLite WAL, strict 3-OS
-          sandboxing, Creative/Social Studios, and ATIF-v1.8 evals.
+          100% MIT, zero telemetry, SQLite WAL, strict 3-OS sandboxing, and
+          native ATIF-v1.8 evals.
         </p>
         <div class="vx-community-row">
           <a class="vx-community-link" href={platform.community.github}>
-            GitHub Stars &amp; Source ↗
+            GitHub ↗
+          </a>
+          <a class="vx-community-link" href={platform.community.discussions}>
+            Discussions ↗
           </a>
           <a class="vx-community-link" href={platform.community.discord}>
-            Join Discord ↗
+            Discord ↗
           </a>
           <a class="vx-community-link" href={platform.community.sponsors}>
-            Sponsor Veasel Labs ↗
+            Sponsors ↗
           </a>
         </div>
       </div>
       <div class="compare-funnel-actions">
         <a class="button button-primary" href={`${basePath}/compare/`}>
-          Open full comparison <span aria-hidden="true">→</span>
+          Open comparison <span aria-hidden="true">→</span>
         </a>
-        <a
-          class="button button-secondary"
-          href={`${basePath}/docs/self-hosted/`}
-        >
-          Deploy Self-Hosted
+        <a class="button button-secondary" href={`${basePath}/deploy/`}>
+          Deploy Hub
         </a>
       </div>
     </div>
@@ -998,12 +975,12 @@ const faqSchema = {
         <h2 id="finale-title">
           Install Veasel
           <br />
-          <span>Verify your machine in 3 ms</span>
+          <span>Verify your machine with veasel triage</span>
         </h2>
         <p class="lede">
           {immutableRelease
-            ? "Install the verified prerelease, run veasel triage to verify sandboxes and harnesses, and connect your models."
-            : "Explore the product and security guides. Download links return after an immutable release is verified."}
+            ? `Install ${release}, run veasel triage (${m.triageIsolatedMs} ms isolated DB; ${m.triageLiveProbesS} s live CLI probes), and connect your models.`
+            : "Explore the guides. Download links return after an immutable release is verified."}
         </p>
 
         <InstallTabs
@@ -1096,7 +1073,7 @@ const faqSchema = {
       }
     }
 
-    // 2. Hero Multi-Plane Control Deck (3-Audience Mode Switcher)
+    // 2. Hero Multi-Plane Control Deck (3-Audience Mode Switcher + Dynamic Hero CTAs)
     const heroDeck = document.querySelector("[data-hero-control-deck]");
     if (heroDeck) {
       const modeBtns = Array.from(
@@ -1104,6 +1081,9 @@ const faqSchema = {
       );
       const modePanels = Array.from(
         heroDeck.querySelectorAll<HTMLElement>("[data-hero-mode-panel]"),
+      );
+      const ctaGroups = Array.from(
+        document.querySelectorAll<HTMLElement>("[data-hero-cta-group]"),
       );
 
       const selectHeroMode = (id: string, { focus = false } = {}) => {
@@ -1115,6 +1095,9 @@ const faqSchema = {
         }
         for (const panel of modePanels) {
           panel.hidden = panel.dataset.heroModePanel !== id;
+        }
+        for (const group of ctaGroups) {
+          group.hidden = group.dataset.heroCtaGroup !== id;
         }
       };
 
@@ -1410,12 +1393,102 @@ const faqSchema = {
     font-weight: 600;
   }
 
+  .vx-hero-ctas {
+    margin-bottom: 18px;
+  }
+
   .vx-download-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-    margin-bottom: 18px;
+  }
+
+  .vx-download-row[hidden] {
+    display: none;
+  }
+
+  .vx-audience-strip {
+    margin-top: clamp(1.4rem, 2.6vw, 2rem);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .vx-audience-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-surface);
+    text-decoration: none;
+    transition:
+      border-color 0.16s var(--ease-studio),
+      transform 0.16s var(--ease-studio);
+  }
+
+  .vx-audience-card:hover {
+    transform: translateY(-1px);
+  }
+
+  .vx-aud-emerald:hover {
+    border-color: var(--accent-emerald);
+  }
+
+  .vx-aud-amber:hover {
+    border-color: var(--accent-amber);
+  }
+
+  .vx-aud-cyan:hover {
+    border-color: var(--accent-cyan);
+  }
+
+  .vx-aud-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .vx-aud-kicker {
+    font: 700 0.64rem / 1.2 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .vx-aud-emerald .vx-aud-kicker {
+    color: var(--ink-emerald);
+  }
+
+  .vx-aud-amber .vx-aud-kicker {
+    color: var(--ink-amber);
+  }
+
+  .vx-aud-cyan .vx-aud-kicker {
+    color: var(--ink-cyan);
+  }
+
+  .vx-aud-arrow {
+    color: var(--ink-muted);
+    font: 600 0.85rem / 1 var(--mono);
+  }
+
+  .vx-aud-title {
+    font: 700 1.02rem / 1.25 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .vx-aud-detail {
+    color: var(--ink-secondary);
+    font: 400 0.8rem / 1.45 var(--body);
+  }
+
+  .vx-aud-cta {
+    margin-top: 2px;
+    color: var(--ink-amber);
+    font: 600 0.74rem / 1.2 var(--mono);
   }
 
   .vx-btn {
@@ -2091,121 +2164,111 @@ const faqSchema = {
     color: var(--ink-amber);
   }
 
-  .capabilities-matrix {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .cap-list {
+    display: grid;
+    overflow: hidden;
   }
 
-  .cap-cell {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .cap-top {
-    display: flex;
+  .cap-row {
+    display: grid;
+    grid-template-columns: 36px 96px minmax(0, 1fr) auto;
+    gap: 10px 16px;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px;
+    padding: 13px 16px;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .cap-row:last-child {
+    border-bottom: 0;
   }
 
   .cap-index {
     color: var(--ink-amber);
-    font: 700 0.72rem var(--mono);
+    font: 700 0.74rem var(--mono);
   }
 
   .cap-label {
     color: var(--ink-subtle);
-    font: 600 0.6rem var(--mono);
+    font: 600 0.62rem var(--mono);
     letter-spacing: 0.08em;
-    text-align: right;
   }
 
-  .cap-cell h3 {
+  .cap-row-title {
     margin: 0;
-    font: 700 1.02rem / 1.28 var(--display);
+    font: 600 0.88rem / 1.4 var(--body);
     color: var(--ink);
   }
 
-  .cap-cell p {
-    margin: 0;
-    color: var(--muted);
-    font-size: 0.84rem;
-    line-height: 1.6;
+  .cap-row .text-link {
+    white-space: nowrap;
   }
 
-  .cap-cell .text-link {
-    margin-top: auto;
-    padding-top: 6px;
-  }
-
-  /* Readiness Ledger */
-  .readiness-split {
+  /* Readiness Summary Strip */
+  .readiness-summary-wrap {
     display: grid;
-    grid-template-columns: minmax(260px, 0.42fr) minmax(0, 1fr);
-    gap: clamp(2rem, 4vw, 3.5rem);
-    align-items: start;
+    gap: 20px;
   }
 
-  .readiness-intro h2 {
-    margin: 12px 0 12px;
-    font: 700 clamp(1.75rem, 3vw, 2.55rem) / 1.06 var(--display);
+  .readiness-summary-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 28px;
+  }
+
+  .readiness-summary-head h2 {
+    margin: 8px 0 6px;
+    font: 700 clamp(1.6rem, 2.8vw, 2.3rem) / 1.06 var(--display);
     letter-spacing: -0.03em;
     color: var(--ink);
   }
 
-  .readiness-intro h2 span {
+  .readiness-summary-head h2 span {
     color: var(--ink-emerald);
   }
 
   .readiness-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px 20px;
-    margin-top: 16px;
+    align-items: center;
+    gap: 10px 16px;
   }
 
   .readiness-links .text-link {
     margin-inline-start: 0;
   }
 
-  .readiness-ledger {
-    background: var(--surface);
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-md);
-    overflow: hidden;
+  .readiness-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
   }
 
-  .readiness-head {
-    display: flex;
-    justify-content: space-between;
-    padding: 11px 16px;
-    border-bottom: 1px solid var(--line-strong);
-    background: var(--band-tint);
-    font: 700 0.66rem var(--mono);
-    letter-spacing: 0.08em;
-    color: var(--ink-subtle);
-  }
-
-  .readiness-row {
-    padding: 11px 16px;
-    grid-template-columns: 20px minmax(0, 1fr) auto;
-    gap: 10px 14px;
+  .readiness-chip {
+    display: grid;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+    gap: 8px 10px;
     align-items: center;
+    padding: 12px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
   }
 
   .readiness-mark {
     color: var(--ink-emerald);
-    font: 700 0.86rem var(--mono);
+    font: 700 0.84rem var(--mono);
   }
 
-  .readiness-row b {
-    font: 600 0.84rem/1.4 var(--body);
+  .readiness-chip b {
+    font: 600 0.82rem / 1.35 var(--body);
     color: var(--ink);
   }
 
-  .readiness-row small {
+  .readiness-chip small {
     color: var(--ink-emerald);
-    font: 700 0.64rem var(--mono);
+    font: 700 0.62rem var(--mono);
     letter-spacing: 0.06em;
   }
 
@@ -2343,10 +2406,10 @@ const faqSchema = {
     .vx-hero-split {
       grid-template-columns: minmax(0, 1fr);
     }
-    .capabilities-matrix {
+    .vx-audience-strip,
+    .readiness-summary-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
-    .readiness-split,
     .finale-grid {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -2357,8 +2420,17 @@ const faqSchema = {
     .vx-planes-grid,
     .vulpi-roster-strip,
     .vx-telemetry-strip,
-    .capabilities-matrix {
+    .vx-audience-strip,
+    .readiness-summary-grid {
       grid-template-columns: minmax(0, 1fr);
+    }
+    .cap-row {
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: 4px 10px;
+    }
+    .cap-row-title,
+    .cap-row .text-link {
+      grid-column: 2;
     }
     .vx-code-pane pre {
       white-space: pre-wrap;
