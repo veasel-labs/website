@@ -786,7 +786,6 @@ const archNodes = [
         <svg
           class="arch-svg"
           viewBox="0 0 980 340"
-          role="img"
           aria-labelledby="arch-svg-title arch-svg-desc"
         >
           <title id="arch-svg-title">
@@ -880,7 +879,7 @@ const archNodes = [
               fill="var(--arch-pill-bg)"
               stroke="var(--accent-amber-border)"
             ></rect>
-            <text x="536" y="75" fill="var(--accent-amber)">
+            <text x="536" y="75" fill="var(--ink-amber)">
               HTTP · {loopbackRttMs} ms
             </text>
 
@@ -893,7 +892,7 @@ const archNodes = [
               fill="var(--arch-pill-bg)"
               stroke="var(--accent-cyan-border)"
             ></rect>
-            <text x="536" y="169" fill="var(--accent-cyan)">
+            <text x="536" y="169" fill="var(--ink-cyan)">
               SSE · json2
             </text>
           </g>
@@ -904,7 +903,6 @@ const archNodes = [
             tabindex="0"
             role="button"
             aria-pressed="true"
-            aria-label="Inspect V Core Runtime"
           >
             <rect
               x="24"
@@ -969,7 +967,7 @@ const archNodes = [
                 fill="var(--accent-cyan-soft)"
                 stroke="var(--accent-cyan-border)"
               ></rect>
-              <text x="262" y="124" fill="var(--accent-cyan)" font-weight="600">
+              <text x="262" y="124" fill="var(--ink-cyan)" font-weight="600">
                 SQLite WAL + EventBus
               </text>
               <text
@@ -990,7 +988,7 @@ const archNodes = [
                 fill="var(--accent-amber-soft)"
                 stroke="var(--accent-amber-border)"
               ></rect>
-              <text x="60" y="188" fill="var(--accent-amber)" font-weight="600">
+              <text x="60" y="188" fill="var(--ink-amber)" font-weight="600">
                 Fail-Closed Sandbox
               </text>
               <text
@@ -1073,7 +1071,6 @@ const archNodes = [
             tabindex="0"
             role="button"
             aria-pressed="false"
-            aria-label="Inspect Vulpi Desktop surface"
           >
             <rect
               x="610"
@@ -1120,7 +1117,6 @@ const archNodes = [
             tabindex="0"
             role="button"
             aria-pressed="false"
-            aria-label="Inspect Obsidian TUI surface"
           >
             <rect
               x="610"
@@ -1168,7 +1164,6 @@ const archNodes = [
             tabindex="0"
             role="button"
             aria-pressed="false"
-            aria-label="Inspect Headless CLI surface"
           >
             <rect
               x="610"
@@ -1215,7 +1210,6 @@ const archNodes = [
             tabindex="0"
             role="button"
             aria-pressed="false"
-            aria-label="Inspect Headless and Remote API Clients"
           >
             <rect
               x="610"
@@ -1510,13 +1504,13 @@ const archNodes = [
   .chart-tag-amber {
     background: var(--accent-amber-soft);
     border: 1px solid var(--accent-amber-border);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
 
   .chart-tag-cyan {
     background: var(--accent-cyan-soft);
     border: 1px solid var(--accent-cyan-border);
-    color: var(--accent-cyan);
+    color: var(--ink-cyan);
   }
 
   .chart-toggle-group {
@@ -1547,7 +1541,7 @@ const archNodes = [
 
   .chart-toggle-btn[aria-selected="true"] {
     background: var(--surface);
-    color: var(--accent-cyan);
+    color: var(--ink-cyan);
     box-shadow: var(--shadow-sm);
   }
 
@@ -1577,7 +1571,7 @@ const archNodes = [
   }
 
   .chart-caption strong {
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
 
   .chart-caption a {
@@ -1702,7 +1696,7 @@ const archNodes = [
     border-radius: 3px;
     background: var(--accent-amber-soft);
     border: 1px solid var(--accent-amber-border);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
     font: 600 0.6rem var(--mono);
     letter-spacing: 0.06em;
     white-space: nowrap;

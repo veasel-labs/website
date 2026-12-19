@@ -397,7 +397,10 @@ const enginePlanes = [
                 <span>{item.commandLabel}</span>
                 <span>MIT · ZERO TELEMETRY</span>
               </div>
-              <pre class="audience-cmd-pre"><code>{item.command}</code></pre>
+              <pre
+                class="audience-cmd-pre"
+                tabindex="0"
+              ><code>{item.command}</code></pre>
               <div class="audience-cmd-foot">
                 <span>SQLite WAL single source of truth</span>
                 <span>Strict 3-OS sandboxes</span>
@@ -692,7 +695,7 @@ const enginePlanes = [
   }
 
   .audience-tab-badge {
-    color: var(--accent-amber);
+    color: var(--ink-amber);
     font: 600 0.62rem var(--mono);
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -867,7 +870,7 @@ const enginePlanes = [
   }
 
   .pillar-pill-idx {
-    color: var(--accent-amber);
+    color: var(--ink-amber);
     font: 700 0.66rem var(--mono);
   }
 
@@ -899,7 +902,7 @@ const enginePlanes = [
     border-radius: 3px;
     border: 1px solid var(--accent-amber-border);
     background: var(--accent-amber-soft);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
     font: 600 0.6rem var(--mono);
     letter-spacing: 0.08em;
   }

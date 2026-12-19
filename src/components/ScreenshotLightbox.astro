@@ -48,7 +48,7 @@
       </div>
     </header>
     <div class="lightbox-stage">
-      <img id="lightbox-image" src="" alt="" />
+      <img id="lightbox-image" alt="" />
     </div>
     <footer class="lightbox-footer">
       <p id="lightbox-caption" class="lightbox-caption"></p>
@@ -146,6 +146,10 @@
     });
 
     dialog.addEventListener("close", () => {
+      if (image instanceof HTMLImageElement) {
+        image.removeAttribute("src");
+        image.alt = "";
+      }
       if (lastTrigger instanceof HTMLElement) {
         lastTrigger.focus({ preventScroll: true });
       }

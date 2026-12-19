@@ -385,11 +385,10 @@ const tabs = [
             data-lightbox-title={tab.label}
             data-lightbox-caption={tab.caption}
             data-lightbox-group="hero-stage"
-            aria-label={`Zoom ${tab.label} screenshot`}
           >
             <img
               src={tab.src}
-              alt={tab.alt}
+              alt={`Expand ${tab.label} screenshot: ${tab.alt}`}
               width={tab.width}
               height={tab.height}
               data-theme-light-src={
@@ -614,13 +613,13 @@ const tabs = [
   .badge-amber {
     background: var(--accent-amber-soft);
     border-color: var(--accent-amber-border);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
 
   .badge-cyan {
     background: var(--accent-cyan-soft);
     border-color: var(--accent-cyan-border);
-    color: var(--accent-cyan);
+    color: var(--ink-cyan);
   }
 
   .stage-window {
@@ -679,7 +678,7 @@ const tabs = [
   .stage-dpi-tag.is-amber {
     border-color: var(--accent-amber-border);
     background: var(--accent-amber-soft);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
 
   .stage-panels {
