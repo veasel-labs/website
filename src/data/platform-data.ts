@@ -277,7 +277,7 @@ export function getPlatformData(basePath: string) {
       tagline: "5-tier RBAC · Magic-Code · OIDC",
       headline: "Coordinate fleets, boards, and runner nodes from one binary",
       summary:
-        "Flip the exact same V + SQLite WAL binary into multi-user mode with veasel serve --self-hosted. Zero PostgreSQL or Redis sidecars, plus 4-layout Ops Kanban, Autopilots, PKCE CLI pairing, OpenTofu/Helm/GitOps, and AES-256-GCM sealed secrets.",
+        "Flip the exact same V + SQLite WAL binary into multi-user mode with veasel serve --self-hosted. Zero PostgreSQL or Redis sidecars, plus 4-layout Ops Kanban, Person org charts, portable veasel.company.json blueprints, live governance circuit breakers, and native HMAC webhooks.",
       command:
         "veasel triage --json\nveasel serve --self-hosted --public-url https://veasel.example.com\nveasel node register --name build-01 && veasel node autostart enable",
       installHint: "Zero Postgres/Redis · Caddy SSE + Helm + ArgoCD",
@@ -287,26 +287,29 @@ export function getPlatformData(basePath: string) {
           val: "6-digit Magic-Code, HS256/ES256 OIDC, AES-256-GCM",
         },
         {
-          key: "Orchestration",
-          val: "4-layout Ops Board + Unified /v1/autopilots",
+          key: "Governance & Org",
+          val: "Person org chart + veasel.company.json + live breakers",
         },
-        { key: "Execution", val: "Remote Runner Nodes (veasel node run)" },
+        {
+          key: "Execution",
+          val: "24-agent DAG swarms + Remote Runner Nodes",
+        },
       ],
       highlights: [
         {
-          label: "Mission Control 2.0",
+          label: "Mission Control 2.0 & 24-Agent Swarms",
           detail:
-            "Board, List, Table, and Timeline Ops layouts, Saved Views, QA rejection loops, @mention Trigger Preview, and 4-mode active-run steering.",
+            "Board, List, Table, and Timeline Ops layouts, Saved Views, QA rejection loops, crash recovery, DAG subtree holds, and 4-mode active-run steering.",
         },
         {
-          label: "Unified Autopilots & Analytics",
+          label: "Live Breakers, Webhooks & Bot Gateways",
           detail:
-            "Multi-trigger cron, CI, and HMAC webhooks with IANA timezones, 5-run schedule preview, payload filters, delivery replay, and token/error analytics.",
+            "Org/team/person monthly and 24h budget breakers, in-process cron scheduler with lease reclamation, GitHub/Linear/Slack HMAC webhooks, and Ask-gated local bot gateways.",
         },
         {
-          label: "Passwordless Magic-Code & PKCE",
+          label: "Org Charts & Portable Company Blueprints",
           detail:
-            "Zero-dep 6-digit email verification code (stdout or SMTP), PKCE --remote CLI pairing, native HS256/ES256 OIDC, and Caddy proxy auth.",
+            "Unified Person reporting tree (reports_to escalation chains), secret-scrubbed veasel.company.json blueprints, 6-digit Magic-Code, and HS256/ES256 OIDC.",
         },
         {
           label: "Helm, GitOps & OpenTofu AWS",

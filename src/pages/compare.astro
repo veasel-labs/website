@@ -11,6 +11,9 @@ const comparisonRows = [
   {
     dimension: "Core Runtime & Desktop Footprint",
     veasel: `Compiled V 0.5.3 single binary + native ${m.desktopFullMiB} MiB (${m.desktopStrippedMiB} MiB stripped) Vulpi shell (${m.cliP50Ms} ms CLI p50, ${m.cliRssMiB} MiB launch RSS, ${m.serveIdleRssMiB} MiB idle server, zero bundled Chromium)`,
+    orca: "Chromium 45 desktop shell (~190 MB package) + Rust PTY host + Expo RN mobile (v1.4.315, commit 96ed773b)",
+    paperclip:
+      "Node 24 + Express + PostgreSQL (377 tables) + Rust runner (v2026.1214.0, commit 7433fcca)",
     t3code:
       "Node/TypeScript server + Chromium-backed desktop/web shell + native Rust/Swift helpers (v0.1.17)",
     munder:
@@ -22,6 +25,9 @@ const comparisonRows = [
     dimension: "3-OS Fail-Closed Sandboxing",
     veasel:
       "Linux Bubblewrap, macOS Seatbelt, Windows AppContainer+Job enabled by default (VEASEL_SHELL_SANDBOX=require, VEASEL_MCP_STDIO_SANDBOX=require; refuses to run bare if missing)",
+    orca: "Defaults to --yolo permission bypass for local agent sessions",
+    paperclip:
+      "Container / host runner isolation without fail-closed 3-OS Seatbelt/AppContainer kernel defaults",
     t3code:
       "Approval prompts & workspace checks without fail-closed 3-OS kernel wrapper around stdio MCP/shell",
     munder:
@@ -30,9 +36,12 @@ const comparisonRows = [
       "Container / host runner isolation without native 3-OS Seatbelt/AppContainer kernel defaults",
   },
   {
-    dimension: "Remote Control, Mobile & Cross-Machine",
+    dimension: "Remote Control, Mobile PWA & Bot Gateways",
     veasel:
-      "Self-hosted HTTP/SSE, PKCE --remote CLI pairing, Remote Runner Nodes (veasel node run), and zero-app P-256 ECDH browser PWA triage (no native app-store binary or live thread-migration bundle yet)",
+      "Self-hosted HTTP/SSE, PKCE --remote CLI pairing, Remote Runner Nodes (veasel node run), E2EE P-256 Mobile Companion PWA with offline queue (#980), native GitHub/Linear/Slack HMAC webhooks, and local-first Telegram/Discord/Slack bot gateways locked to Ask mode (#985)",
+    orca: "Expo RN mobile companion + OTA bundles + local Telegram/Lark/iMessage connectors; Slack, Discord, GitHub, Linear, and push relay run through private stablyai/orca-cloud",
+    paperclip:
+      "Web console + @chat-adapter/{slack,discord,telegram,teams,github} connectors without E2EE P-256 mobile PWA offline queue",
     t3code:
       "T3 Connect cloud relay, Desktop-managed SSH, Tailscale HTTPS, native iOS/Android apps, and 50 MiB cross-machine thread handoff",
     munder:
@@ -41,9 +50,12 @@ const comparisonRows = [
       "Web workspace + bidirectional Slack, Feishu/Lark, DingTalk, WeCom, Telegram, and WeChat channels",
   },
   {
-    dimension: "Focus Studio, Voice & Code IDE",
+    dimension: "Focus Studio, Code IDE & Browser Grab",
     veasel:
-      "Focus 3.0 (Auto context, mid-thread switch, Shift-click worktree fan-out, Split/Unified word-diffs), Native V CoW Rope + MultiBuffer IDE, ImagePreview, multi-lane SVG Commit Graph + gh PR (no composer voice dictation or Window SnapShots yet)",
+      "Focus 3.0 (Auto context, mid-thread switch, Shift-click worktree fan-out, Split/Unified word-diffs), inline diff annotations (#980), Browser Preview element grab (#983), Native V CoW Rope + MultiBuffer IDE, ImagePreview, multi-lane SVG Commit Graph + gh PR (no composer voice dictation or Window SnapShots yet)",
+    orca: "Inline line/hunk diff annotations (DiffCommentSchema -> agent prompt), built-in browser Design Mode element grab, and multi-worktree task folders",
+    paperclip:
+      "CodeMirror + diff viewer in web UI without native desktop Rope IDE or DOM element grab",
     t3code:
       "libghostty-vt terminal, AppleSpeech/local STT voice dictation, OS Window SnapShots, built-in Chromium agent browser, 1Password, 8 Git hosts + PR Watch + Linear/Jira",
     munder:
@@ -52,20 +64,40 @@ const comparisonRows = [
       "Issue-linked agent runs, repository workspace checkout, and Yjs real-time collaborative Docs (apps/collab)",
   },
   {
-    dimension: "Ops Kanban, Autopilots & Team Orchestration",
+    dimension: "Swarm Scaling, Scheduler & Ops Board",
     veasel:
-      "4-layout Ops Board (Board/List/Table/Timeline), Saved Views, QA rejection loops, @mention Trigger Preview, 4-mode active-run steering, Unified /v1/autopilots, Governance breakers, Usage Analytics",
+      "4-layout Ops Board (Board/List/Table/Timeline), Saved Views, QA rejection loops, @mention Trigger Preview, configurable 24-agent swarm scaling + crash recovery + DAG subtree holds + remote runner-node dispatch (#984), and in-process background scheduler daemon with cron idempotency fencing + expired lease reclamation (#981)",
+    orca: "Multi-worktree task folders + cron/RRULE scheduling with catch-up (no 24-agent DAG subtree holds or atomic task-lease reclamation)",
+    paperclip:
+      "Atomic task leases (UPDATE ... WHERE + claimEpoch), issue_tree_holds subtree pauses, and agent_wakeup_requests + routines heartbeat daemon",
     t3code:
-      "Single-user focus threads + PR/issue tracker integration (no multi-user Ops Kanban or RBAC)",
+      "Single-user focus threads + PR/issue tracker integration (no multi-user Ops Kanban or swarm scheduler)",
     munder:
       "Local Kanban command center (command-center.png), schedule/webhook Triggers, and Hive plain-file Git coordination",
     multica:
       "Kanban/List/Table/Gantt views, Squads, Autopilots, @mention steering, Usage Analytics, and 31 CLI drivers",
   },
   {
+    dimension: "Org Charts, Blueprints & Live Governance",
+    veasel:
+      "Live governance circuit breakers + org/team/person monthly and rolling 24h budget windows with soft alerts (#981), unified Person org chart (reports_to, escalation chain) + secret-scrubbed portable veasel.company.json blueprints (#982)",
+    orca: "Bot templates (SOUL.md) and account hot-swap without hierarchical org charts, company blueprints, or monthly org/team budget breakers",
+    paperclip:
+      "agents.reportsTo org chart, budget_reservations soft/hard monthly budget stops, automatic_run_brakes, and portable agentcompanies/v1 + .paperclip.yaml blueprints (paperclipai/companies @ 514503bf)",
+    t3code:
+      "Single-user focus threads without org charts, company blueprints, or multi-tenant budget circuit breakers",
+    munder:
+      "Local graduated circuit breaker (breaker.ts) and Hive plain-file coordination without org hierarchy or company blueprints",
+    multica:
+      "Squads and usage analytics without reportsTo escalation chains or secret-scrubbed company blueprint bundles",
+  },
+  {
     dimension: "Self-Hosting, Home Labs & IaC",
     veasel:
       "Single binary SQLite WAL (6,539 sess/s, zero Postgres/Redis), 6-digit Magic-Code, HS256/ES256 OIDC, 5-tier RBAC, AES-256-GCM secrets, Tailscale/CasaOS Home Lab presets, OpenTofu AWS, Helm + ArgoCD/Flux GitOps, OTel/Grafana",
+    orca: "Local desktop workstation app + private stablyai/orca-cloud backend for relay, push, and hosted integrations",
+    paperclip:
+      "Node 24 + Express + PostgreSQL (377 tables) server + Rust runner",
     t3code:
       "Local daemon + T3 Connect / SSH / Tailscale personal remote access",
     munder: "Local single-user workstation + optional paid Teams tier",
@@ -75,6 +107,8 @@ const comparisonRows = [
   {
     dimension: "Terminal Client & Diagnostics",
     veasel: `SolidJS + OpenTUI (${m.tuiVersionMs} ms startup, ${m.tuiPtyMs} ms PTY, Ctrl+P, /board, /fleet, /node, /org, DEC 2031, hostile-path safety, 4.5:1 min contrast) + veasel triage (${m.cliP50Ms} ms CLI)`,
+    orca: "Rust PTY host embedded in desktop shell (no standalone OpenTUI client)",
+    paperclip: "Rust runner CLI + web console (no standalone OpenTUI client)",
     t3code: "CLI launcher + Desktop libghostty-vt terminal",
     munder: "xterm.js pane + external CLI hook ingest (cth-hook)",
     multica: "CLI + daemon without native OpenTUI workspace",
@@ -83,6 +117,9 @@ const comparisonRows = [
     dimension: "Native Evals, Creative Studios & HD-2D World",
     veasel:
       "Built-in veasel eval (ATIF-v1.8, pass@k, pass^k, OTLP), 11-stage Creative Studio (Kdenlive/Blender/FFmpeg), draft-first Social Studio, Durable People, Memory Knowledge Graph, and original HD-2D Floating Island World",
+    orca: "Coding-focused desktop workspace (no native ATIF evals, Creative/Social Studios, or 2D world)",
+    paperclip:
+      "Org ops and issue/agent control plane (no native ATIF evals, Creative/Social Studios, or 2D world)",
     t3code: "Not included",
     munder:
       "2D PixiJS office world (LimeZu RPG tilesets with attribution) + MemPalace CLI semantic memory graph (no ATIF evals or Creative Studios)",
@@ -93,6 +130,9 @@ const comparisonRows = [
     dimension: "License & Telemetry",
     veasel:
       "100% MIT open source (code and original art), zero telemetry, zero phone-home",
+    orca: "MIT desktop repo (stablyai/orca @ 96ed773b); relay, push, and Slack/Discord/GitHub/Linear connectors depend on private stablyai/orca-cloud",
+    paperclip:
+      "MIT (paperclipai/paperclip @ 7433fcca and paperclipai/companies @ 514503bf)",
     t3code:
       "MIT code (TRADEMARK.md reserves brand); default opt-out telemetry to ingest.t3.codes & Axiom (DO_NOT_TRACK=1 disables)",
     munder:
@@ -158,12 +198,12 @@ const intentionalScopeChoices = [
   {
     title: "Single-binary SQLite WAL vs Postgres/Redis sidecars",
     detail:
-      "Veasel intentionally avoids PostgreSQL and Redis clustering so solo developers, home labs, and engineering teams can boot veasel serve --self-hosted in seconds with hot SQLite .backup snapshots.",
+      "Veasel intentionally avoids 377-table PostgreSQL schemas and Redis clustering so solo developers, home labs, and engineering teams can boot veasel serve --self-hosted in seconds with hot SQLite .backup snapshots.",
   },
   {
-    title: "Zero-app P-256 mobile triage vs native app-store binaries",
+    title: "Zero-app E2EE PWA & Ask-gated local bots vs cloud relays",
     detail:
-      "Instead of maintaining separate iOS/Android app-store builds, Veasel ships zero-app P-256 ECDH E2E encrypted mobile triage directly from any browser alongside Tailscale/LAN HTTPS support.",
+      "Instead of maintaining app-store binaries or private relay clouds, Veasel ships an installable P-256 ECDH Mobile Companion PWA with offline queue (#980), native HMAC webhooks, and local-first Telegram/Discord/Slack gateways locked to Ask mode (#985).",
   },
   {
     title: "100% MIT + zero telemetry vs source-available / opt-out trackers",
@@ -175,7 +215,7 @@ const intentionalScopeChoices = [
 
 <SiteLayout
   title="Compare Veasel Ecosystem"
-  description="Source-verified architecture and capability comparison of Veasel against T3 Code, Munder Difflin, Multica, and peer tools across MIT licensing, telemetry, sandboxing, footprint, and self-hosting."
+  description="Source-verified architecture and capability comparison of Veasel against Orca, Paperclip, T3 Code, Munder Difflin, Multica, and peer tools across MIT licensing, telemetry, sandboxing, footprint, and self-hosting."
 >
   <section class="band-canvas section-pad compare-hero">
     <div class="wrap-wide">
@@ -183,10 +223,34 @@ const intentionalScopeChoices = [
       <h1>
         Honest tradeoffs against
         <br />
-        <em>T3 Code, Munder Difflin, and Multica</em>
+        <em>Orca, Paperclip, T3 Code, Munder, and Multica</em>
       </h1>
       <p class="lede">
         Every cell below is verified against upstream source repositories (
+        <a
+          href="https://github.com/stablyai/orca/tree/96ed773b"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>stablyai/orca</code>
+        </a>{" "}
+        <code>v1.4.315</code> @ <code>96ed773b</code>,{" "}
+        <a
+          href="https://github.com/paperclipai/paperclip/tree/7433fcca"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>paperclipai/paperclip</code>
+        </a>{" "}
+        <code>v2026.1214.0</code> @ <code>7433fcca</code> with{" "}
+        <a
+          href="https://github.com/paperclipai/companies/tree/514503bf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>paperclipai/companies</code>
+        </a>{" "}
+        @ <code>514503bf</code>,{" "}
         <a
           href="https://github.com/pingdotgg/t3code"
           target="_blank"
@@ -211,7 +275,8 @@ const intentionalScopeChoices = [
           <code>multica-ai/multica</code>
         </a>{" "}
         <code>v0.17.0</code> as of 2026-12-19). We credit every real competitor
-        feature accurately alongside Veasel's verified leads and open gaps.
+        feature accurately alongside Veasel's verified leads and deliberate
+        tradeoffs.
       </p>
 
       <div class="compare-actions">
@@ -251,6 +316,8 @@ const intentionalScopeChoices = [
               <th scope="col" class="is-veasel-col">
                 Veasel ({release})
               </th>
+              <th scope="col">Orca (v1.4.315)</th>
+              <th scope="col">Paperclip (v2026.1214.0)</th>
               <th scope="col">t3code (v0.1.17)</th>
               <th scope="col">munder-difflin (0.6.0)</th>
               <th scope="col">multica (v0.17.0)</th>
@@ -263,6 +330,8 @@ const intentionalScopeChoices = [
                 <td class="is-veasel-col">
                   <strong>{row.veasel}</strong>
                 </td>
+                <td>{row.orca}</td>
+                <td>{row.paperclip}</td>
                 <td>{row.t3code}</td>
                 <td>{row.munder}</td>
                 <td>{row.multica}</td>
@@ -386,16 +455,16 @@ const intentionalScopeChoices = [
 
   .compare-table {
     width: 100%;
-    min-width: 920px;
+    min-width: 1220px;
     border-collapse: collapse;
     text-align: left;
-    font-size: 0.84rem;
-    line-height: 1.55;
+    font-size: 0.8rem;
+    line-height: 1.52;
   }
 
   .compare-table th,
   .compare-table td {
-    padding: 14px 16px;
+    padding: 12px 13px;
     vertical-align: top;
     border-bottom: 1px solid var(--line);
     border-right: 1px solid var(--line);
@@ -422,8 +491,8 @@ const intentionalScopeChoices = [
 
   .compare-table tbody th {
     color: var(--ink);
-    font: 700 0.84rem/1.4 var(--display);
-    width: 210px;
+    font: 700 0.82rem/1.38 var(--display);
+    width: 185px;
   }
 
   .compare-table td {
