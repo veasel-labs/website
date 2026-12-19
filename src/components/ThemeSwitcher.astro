@@ -97,7 +97,9 @@ const { compact = false } = Astro.props;
 
   const syncButtons = (mode: "system" | "light" | "dark") => {
     document
-      .querySelectorAll<HTMLButtonElement>("[data-theme-mode]")
+      .querySelectorAll<HTMLButtonElement>(
+        "[data-theme-switcher] [data-theme-mode]",
+      )
       .forEach((button) => {
         const active = button.dataset.themeMode === mode;
         button.setAttribute("aria-pressed", active ? "true" : "false");

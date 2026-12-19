@@ -142,7 +142,10 @@ const tabs = [
             <span class="install-prompt" aria-hidden="true">
               $
             </span>
-            <pre class="install-cmd-pre"><code>{tab.command}</code></pre>
+            <pre
+              class="install-cmd-pre"
+              tabindex="0"
+            ><code>{tab.command}</code></pre>
             <CopyButton
               text={tab.command}
               label={`Copy ${tab.label} install command`}
@@ -271,7 +274,7 @@ const tabs = [
   .install-tab-btn[aria-selected="true"] small {
     border-color: var(--accent-amber-border);
     background: var(--accent-amber-soft);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
   .install-tab-panel {
     padding: 12px 14px 11px;
@@ -312,7 +315,7 @@ const tabs = [
     border-radius: var(--radius-sm);
     border: 1px solid var(--accent-amber-border);
     background: var(--accent-amber-soft);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
     font: 500 0.76rem / 1.5 var(--body);
   }
   .install-tab-foot {

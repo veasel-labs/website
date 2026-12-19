@@ -607,7 +607,7 @@ const faqSchema = {
                     <span>sandbox_policy.v</span>
                     <span class="vx-diff-stat tabular-nums">+2 -1</span>
                   </div>
-                  <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
+                  <pre tabindex="0"><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
 <span class="ln">42</span>   <span class="cm">// Strict sandbox default on 3 OSes</span>
 <span class="ln">43</span> <span class="d-del">- if mode == '' &#123; return .auto &#125;</span>
 <span class="ln">44</span> <span class="d-add">+ if mode == '' &#123; return .require &#125;</span>

@@ -187,9 +187,29 @@ const intentionalScopeChoices = [
       </h1>
       <p class="lede">
         Every cell below is verified against upstream source repositories (
-        <code>pingdotgg/t3code</code> <code>v0.1.17</code>,{" "}
-        <code>HarnessMD/munder-difflin</code> <code>0.6.0</code> /{" "}
-        <code>v0.5.5</code>, and <code>multica-ai/multica</code>{" "}
+        <a
+          href="https://github.com/pingdotgg/t3code"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>pingdotgg/t3code</code>
+        </a>{" "}
+        <code>v0.1.17</code>,{" "}
+        <a
+          href="https://github.com/HarnessMD/munder-difflin"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>HarnessMD/munder-difflin</code>
+        </a>{" "}
+        <code>0.6.0</code> / <code>v0.5.5</code>, and{" "}
+        <a
+          href="https://github.com/multica-ai/multica"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <code>multica-ai/multica</code>
+        </a>{" "}
         <code>v0.17.0</code> as of 2026-12-19). We credit every real competitor
         feature accurately alongside Veasel's verified leads and open gaps.
       </p>
@@ -270,7 +290,13 @@ const intentionalScopeChoices = [
           <article class="peer-row">
             <div class="peer-meta">
               <strong>{peer.name}</strong>
-              <code>{peer.repo}</code>
+              <a
+                href={`https://github.com/${peer.repo}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <code>{peer.repo}</code>
+              </a>
               <span>
                 {peer.version} · {peer.license}
               </span>

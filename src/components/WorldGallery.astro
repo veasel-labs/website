@@ -1251,9 +1251,9 @@ const scenes = [
               data-lightbox-title={`Veasel World · ${scene.name}`}
               data-lightbox-caption={scene.summary}
               data-lightbox-group="world-dioramas"
-              aria-label={`Open full-size ${scene.name} diorama`}
+              aria-label={`Inspect full view of ${scene.name} diorama`}
             >
-              Inspect full view ↗
+              Inspect full view <span aria-hidden="true">↗</span>
             </button>
           </div>
 
@@ -1307,7 +1307,6 @@ const scenes = [
                     ]}
                     style={`left: ${placement.x}; top: ${placement.y}; --bob-delay: ${placement.bobDelay};`}
                     aria-pressed="false"
-                    aria-label={`${hero.name} at ${placement.location}: ${placement.activity}`}
                     data-agent-token={hero.id}
                     data-agent-name={hero.name}
                     data-agent-role={hero.role}
@@ -1319,10 +1318,15 @@ const scenes = [
                     data-facing={placement.facing}
                     data-waypoints={JSON.stringify(placement.waypoints)}
                   >
-                    <span class="world-agent-bubble" aria-hidden="true">
-                      <span class="world-agent-bubble-dot"></span>
+                    <span class="world-agent-bubble">
+                      <span
+                        class="world-agent-bubble-dot"
+                        aria-hidden="true"
+                      ></span>
                       <span class="world-agent-bubble-name">{hero.name}</span>
-                      <span class="world-agent-bubble-sep">·</span>
+                      <span class="world-agent-bubble-sep" aria-hidden="true">
+                        ·
+                      </span>
                       <span class="world-agent-bubble-text">
                         {placement.activity}
                       </span>
@@ -2521,10 +2525,8 @@ const scenes = [
       location: string,
       activity: string,
     ) => {
-      const name = token.getAttribute("data-agent-name") ?? "";
       token.setAttribute("data-agent-location", location);
       token.setAttribute("data-agent-activity", activity);
-      token.setAttribute("aria-label", `${name} at ${location}: ${activity}`);
       if (bubbleText) {
         bubbleText.textContent = activity;
       }
@@ -2604,7 +2606,7 @@ const scenes = [
     color: var(--ink);
   }
   .world-header h2 span {
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
   .world-summary p {
     margin: 0 0 18px;
@@ -2665,7 +2667,7 @@ const scenes = [
     color: var(--ink);
   }
   .world-pill[aria-selected="true"] small {
-    color: var(--accent-amber);
+    color: var(--ink-amber);
   }
 
   /* ── Agent Archetype Roster Strip (Hairline Matrix) ─────────────── */
@@ -2762,7 +2764,7 @@ const scenes = [
     border: 1px solid var(--accent-amber-border);
     border-radius: 3px;
     background: var(--accent-amber-soft);
-    color: var(--accent-amber);
+    color: var(--ink-amber);
     font: 600 0.54rem var(--mono);
     letter-spacing: 0.07em;
     white-space: nowrap;

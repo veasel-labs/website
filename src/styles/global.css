@@ -25,7 +25,7 @@
   --tint-cyan: rgba(56, 189, 248, 0.12);
 
   --accent-emerald: #10b981;
-  --ink-emerald: #047857;
+  --ink-emerald: #036647;
   --tint-emerald: rgba(16, 185, 129, 0.12);
 
   --accent-crimson: #f43f5e;
@@ -56,7 +56,7 @@
   /* Brand & semantic accents */
   --green: #047857;
   --green-dark: #047857;
-  --green-ink: #047857;
+  --green-ink: #036647;
   --mint: rgba(16, 185, 129, 0.12);
   --accent-emerald-soft: rgba(16, 185, 129, 0.12);
   --accent-emerald-border: rgba(4, 120, 87, 0.28);
@@ -910,6 +910,11 @@ kbd {
 .footer-bottom a:hover {
   color: var(--green-ink);
   text-decoration: underline;
+}
+
+.footer-bottom .footer-colophon a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ── Editorial Index Labels, Typography & Buttons ────────────────── */
