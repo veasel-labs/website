@@ -18,9 +18,13 @@ const assets = verifiedRelease.assets as Record<string, string>;
 const linuxArchiveUrl = assets["veasel-Linux.tar.gz"];
 const windowsArchiveUrl = assets["veasel-Windows.zip"];
 const desktopFallbackUrl = `${basePath}/downloads/#desktop-installers`;
-const linuxDesktopAsset = verifiedRelease.desktop?.linux?.assets?.[0];
-const macosDesktopAsset = verifiedRelease.desktop?.macos?.assets?.[0];
-const windowsDesktopAsset = verifiedRelease.desktop?.windows?.assets?.[0];
+const desktopPlatforms = (verifiedRelease.desktop ?? {}) as Record<
+  string,
+  { assets?: string[] } | undefined
+>;
+const linuxDesktopAsset = desktopPlatforms.linux?.assets?.[0];
+const macosDesktopAsset = desktopPlatforms.macos?.assets?.[0];
+const windowsDesktopAsset = desktopPlatforms.windows?.assets?.[0];
 const linuxDesktopUrl =
   immutableRelease && linuxDesktopAsset && assets[linuxDesktopAsset]
     ? assets[linuxDesktopAsset]
