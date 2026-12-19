@@ -13,7 +13,7 @@ const profiles = [
     backend: "Bubblewrap (bwrap)",
     envVar: "VEASEL_SHELL_SANDBOX=require",
     mcpVar: "VEASEL_MCP_STDIO_SANDBOX=require",
-    status: "FAIL-CLOSED DEFAULT",
+    status: "STRICT BY DEFAULT",
     summary:
       "Mounts host OS binaries read-only, restricts write access to the active session workspace or CoW Git worktree, covers sensitive home paths with tmpfs, and disables network namespaces by default.",
     boundaries: [
@@ -43,7 +43,7 @@ const profiles = [
     backend: "Seatbelt (/usr/bin/sandbox-exec)",
     envVar: "VEASEL_SHELL_SANDBOX=require",
     mcpVar: "VEASEL_MCP_STDIO_SANDBOX=require",
-    status: "FAIL-CLOSED DEFAULT",
+    status: "STRICT BY DEFAULT",
     summary:
       "Applies a dedicated Seatbelt profile via /usr/bin/sandbox-exec scoping file writes to the session root and temporary directory, denying network egress by default, and requiring explicit VEASEL_SHELL_ALLOW_UNSANDBOXED for bypass.",
     boundaries: [
@@ -61,7 +61,7 @@ const profiles = [
       },
       {
         key: "Missing Backend",
-        val: "Fails closed unless explicit VEASEL_SHELL_ALLOW_UNSANDBOXED=1",
+        val: "Refuses execution unless explicit VEASEL_SHELL_ALLOW_UNSANDBOXED=1",
       },
     ],
     commandPreview:
@@ -73,7 +73,7 @@ const profiles = [
     backend: "AppContainer + Job Object",
     envVar: "VEASEL_SHELL_SANDBOX=require",
     mcpVar: "VEASEL_MCP_STDIO_SANDBOX=require",
-    status: "FAIL-CLOSED DEFAULT",
+    status: "STRICT BY DEFAULT",
     summary:
       "Creates an AppContainer SID scoped by workspace ACL, binds child processes to a Job Object enforcing memory and process limits, and denies network access by default without requiring Docker or WSL.",
     boundaries: [
@@ -105,7 +105,7 @@ const profiles = [
   <div class="wrap-wide section-pad">
     <div class="chapter-head">
       <div>
-        <p class="kicker">{sectionIndex} / FAIL-CLOSED 3-OS CONTAINMENT</p>
+        <p class="kicker">{sectionIndex} / STRICT 3-OS SANDBOXING</p>
         <h2 id="sandbox-title">
           Every shell and MCP stdio server runs inside a kernel sandbox
           <br />
@@ -205,7 +205,7 @@ const profiles = [
               <div class="studio-frame sandbox-sim-frame" data-sim-box>
                 <div class="studio-frame-bar">
                   <span>CONTAINMENT PROBE · {profile.os.toUpperCase()}</span>
-                  <span data-sim-badge>FAIL-CLOSED ACTIVE</span>
+                  <span data-sim-badge>SANDBOX ACTIVE</span>
                 </div>
                 <div class="sandbox-sim-body">
                   <pre class="sandbox-cmd"><code>{profile.commandPreview}</code></pre>
@@ -222,7 +222,7 @@ const profiles = [
                       </li>
                       <li>
                         Missing sandbox binary ->{" "}
-                        <code>Refused (fail-closed)</code>
+                        <code>Refused safely (never runs bare)</code>
                       </li>
                       <li>
                         Symlink escape on worktree teardown ->{" "}
@@ -329,7 +329,7 @@ const profiles = [
       }
       for (const badge of showcase.querySelectorAll("[data-sim-badge]")) {
         badge.textContent =
-          mode === "require" ? "FAIL-CLOSED ACTIVE" : "UNSANDBOXED RISK";
+          mode === "require" ? "SANDBOX ACTIVE" : "UNSANDBOXED RISK";
       }
       for (const box of showcase.querySelectorAll("[data-sim-outcome]")) {
         if (box instanceof HTMLElement) {

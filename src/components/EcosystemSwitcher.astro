@@ -36,7 +36,7 @@ const audiences = [
     tabTitle: "Teams & Enterprises",
     title: "Command fleets, boards, and remote nodes from one binary",
     summary:
-      "Deploy the exact same compiled V + SQLite WAL binary in multi-user self-hosted mode with zero PostgreSQL or Redis sidecars. Coordinate teams across 4 Ops Board layouts, scheduled Autopilots, RBAC, Helm/GitOps/OpenTofu, and fail-closed Runner Nodes.",
+      "Deploy the exact same compiled V + SQLite WAL binary in multi-user self-hosted mode with zero PostgreSQL or Redis sidecars. Coordinate teams across 4 Ops Board layouts, scheduled Autopilots, RBAC, Helm/GitOps/OpenTofu, and sandboxed Runner Nodes.",
     highlights: platform.audiences[1].highlights,
     commandLabel: "TEAM SELF-HOSTED QUICKSTART",
     command: platform.audiences[1].command,
@@ -218,7 +218,7 @@ const pillars = [
       "Strict skill-import-manifest schema",
       "script_execution: denied by default",
       "Per-component plugin enable/disable",
-      "Fail-closed MCP stdio containment",
+      "Strict MCP stdio sandboxing",
     ],
     shot: resolveScreenshot("desktop-assistant", basePath),
     shotAlt:
@@ -231,8 +231,8 @@ const pillars = [
 const enginePlanes = [
   {
     id: "clis",
-    label: "BYO CLI Harnesses (Verified · Experimental · Fail-Closed)",
-    note: "Declarative capability checks fail closed on unverified modes. Live LimitsChip reads local 5h/weekly quota signals where supported without touching secrets.",
+    label: "BYO CLI Harnesses (Verified · Experimental · Cataloged)",
+    note: "Declarative capability checks refuse unverified modes instead of guessing. Live LimitsChip reads local 5h/weekly quota signals where supported without touching secrets.",
     items: [
       {
         name: "Claude Code",
@@ -261,12 +261,12 @@ const enginePlanes = [
       {
         name: "Amp / Cline / Crush / Droid",
         status: "registry",
-        meta: "fail-closed contract",
+        meta: "detected · guarded contract",
       },
       {
         name: "Kiro / Vibe / Warp / Windsurf / ZCode",
         status: "registry",
-        meta: "fail-closed contract",
+        meta: "detected · guarded contract",
       },
     ],
   },
@@ -400,7 +400,7 @@ const enginePlanes = [
               <pre class="audience-cmd-pre"><code>{item.command}</code></pre>
               <div class="audience-cmd-foot">
                 <span>SQLite WAL single source of truth</span>
-                <span>Fail-closed 3-OS sandboxes</span>
+                <span>Strict 3-OS sandboxes</span>
               </div>
             </div>
           </div>
@@ -559,7 +559,7 @@ const enginePlanes = [
                       ? "VERIFIED"
                       : item.status === "experimental"
                         ? "EXPERIMENTAL"
-                        : "FAIL-CLOSED"}
+                        : "CATALOGED"}
                   </span>
                 </div>
                 <span class="engine-chip-meta">{item.meta}</span>

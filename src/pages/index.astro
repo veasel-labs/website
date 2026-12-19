@@ -106,7 +106,7 @@ const capabilities = [
   {
     index: "02",
     label: "EXECUTION BOUNDARY",
-    title: "Graduated policies and three-OS fail-closed containment",
+    title: "Graduated policies and strict three-OS sandboxing",
     body: "Run ask, auto-edit, or sandbox-auto with scoped once, session, or project approvals. Shell and trusted MCP stdio default to Bubblewrap, Seatbelt, and AppContainer+Job via VEASEL_MCP_STDIO_SANDBOX=require.",
     href: `${basePath}/docs/security/`,
     linkText: "Security model",
@@ -188,7 +188,7 @@ const faqItems: FaqItem[] = [
     question:
       "What makes Veasel's 3-OS sandbox different from other coding runners?",
     answer:
-      "Veasel defaults to fail-closed containment via VEASEL_SHELL_SANDBOX=require and VEASEL_MCP_STDIO_SANDBOX=require using Linux Bubblewrap, macOS Seatbelt (/usr/bin/sandbox-exec), and Windows AppContainer + Job Objects. If a sandbox backend is missing, Veasel refuses execution instead of silently running bare on your host, and composer secret paste guard intercepts leaked keys before they reach prompts.",
+      "Veasel enforces strict OS sandboxing by default via VEASEL_SHELL_SANDBOX=require and VEASEL_MCP_STDIO_SANDBOX=require using Linux Bubblewrap, macOS Seatbelt (/usr/bin/sandbox-exec), and Windows AppContainer + Job Objects. If a sandbox backend is missing, Veasel refuses execution instead of silently running bare on your host, and composer secret paste guard intercepts leaked keys before they reach prompts.",
   },
   {
     category: "SKILLS & INTEGRATIONS",
@@ -268,7 +268,7 @@ const faqSchema = {
         <span class="vx-ruler-item">
           SQLITE WAL · ZERO TELEMETRY · 100% MIT
         </span>
-        <span class="vx-ruler-item vx-ruler-amber">SANDBOX: FAIL-CLOSED</span>
+        <span class="vx-ruler-item vx-ruler-amber">SANDBOX: STRICT 3-OS</span>
       </div>
 
       <div class="vx-hero-split">
@@ -303,7 +303,7 @@ const faqSchema = {
             self-hosted runner nodes across <strong>Individuals</strong>,{" "}
             <strong>Teams &amp; Enterprises</strong>, and{" "}
             <strong>Home Labs</strong>. Zero Chromium tax, zero Postgres
-            sidecars, and fail-closed 3-OS containment.
+            sidecars, and strict 3-OS sandboxing.
           </p>
 
           <div
@@ -530,7 +530,7 @@ const faqSchema = {
                     <span class="vx-diff-stat tabular-nums">+2 -1</span>
                   </div>
                   <pre><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
-<span class="ln">42</span>   <span class="cm">// Fail-closed default on 3 OSes</span>
+<span class="ln">42</span>   <span class="cm">// Strict sandbox default on 3 OSes</span>
 <span class="ln">43</span> <span class="d-del">- if mode == '' &#123; return .auto &#125;</span>
 <span class="ln">44</span> <span class="d-add">+ if mode == '' &#123; return .require &#125;</span>
 <span class="ln">45</span>   <span class="kw">return match</span> mode &#123;
@@ -548,7 +548,7 @@ const faqSchema = {
                     <b>Claude Code</b>
                   </div>
                   <div class="vx-stream-card">
-                    <strong>Fail-closed MCP stdio containment</strong>
+                    <strong>Strict MCP stdio sandboxing</strong>
                     <p>
                       Repo map and policy audit passed. Patch staged in isolated
                       CoW worktree.
@@ -823,7 +823,7 @@ const faqSchema = {
             ✓
           </span>
           <b>Shell + MCP stdio sandboxes (3 OS)</b>
-          <small>DEFAULT · FAIL-CLOSED</small>
+          <small>DEFAULT · STRICT SANDBOX</small>
         </div>
         <div class="studio-ledger-row readiness-row">
           <span class="readiness-mark" aria-hidden="true">
@@ -958,7 +958,7 @@ const faqSchema = {
         </h2>
         <p class="section-lede">
           Inspect our source-verified comparison ledger across 100% MIT
-          licensing, zero telemetry, single-binary SQLite WAL, 3-OS fail-closed
+          licensing, zero telemetry, single-binary SQLite WAL, strict 3-OS
           sandboxing, Creative/Social Studios, and ATIF-v1.8 evals.
         </p>
         <div class="vx-community-row">
