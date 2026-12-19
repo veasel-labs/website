@@ -32,5 +32,5 @@ export function resolveTheme(mode, prefersDark) {
  * @returns {string}
  */
 export function getThemeColor(resolvedTheme) {
-  return resolvedTheme === "dark" ? "#090c10" : "#f7faf8";
+  return resolvedTheme === "dark" ? "#090a0d" : "#f7f8fa";
 }

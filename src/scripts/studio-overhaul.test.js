@@ -20,14 +20,12 @@ describe("Studio overhaul invariants (M1-M4)", () => {
     assert.doesNotMatch(css, /@import\s+url\([^)]*fonts\.googleapis\.com/i);
   });
 
-  it("index.astro lazy-loads studio-stage.js via a bundled script and excludes bento/quad card soup", async () => {
+  it("index.astro uses Control Deck + Focus Split Diff hero and excludes bento/quad card soup", async () => {
     const index = await readDoc("src/pages/index.astro");
-    assert.match(index, /import\(["']\.\.\/scripts\/studio-stage\.js["']\)/);
-    assert.doesNotMatch(
-      index,
-      /<script\b[^>]*\bis:inline\b[^>]*>[\s\S]*?studio-stage\.js[\s\S]*?<\/script>/,
-    );
+    assert.match(index, /data-hero-control-deck/);
+    assert.match(index, /data-workbench-stage/);
     assert.doesNotMatch(index, /\bbento-grid\b|\bvalue-grid-quad\b/);
+    assert.doesNotMatch(index, /<HeroMiniWorld\b/);
   });
 
   it("WorldGallery.astro mounts world-atmosphere-canvas with pointer-events: none and bundled lazy import", async () => {
@@ -44,21 +42,25 @@ describe("Studio overhaul invariants (M1-M4)", () => {
     );
   });
 
-  it("BenchmarkCharts.astro reads tui-startup-linux-x64-2026-10-19.json instead of hardcoding 35.3 ms", async () => {
+  it("BenchmarkCharts.astro reads 2026-12-19 benchmark JSONs instead of hardcoding 35.3 ms", async () => {
     const charts = await readDoc("src/components/BenchmarkCharts.astro");
     assert.match(
       charts,
-      /import\s+tuiStartupReport\s+from\s+["']\.\.\/\.\.\/public\/data\/benchmarks\/tui-startup-linux-x64-2026-10-19\.json["']/,
+      /import\s+tuiStartupReport\s+from\s+["']\.\.\/\.\.\/public\/data\/benchmarks\/tui-startup-linux-x64-2026-12-19\.json["']/,
+    );
+    assert.match(
+      charts,
+      /import\s+footprintReport\s+from\s+["']\.\.\/\.\.\/public\/data\/benchmarks\/footprint-and-6dim-linux-x64-2026-12-19\.json["']/,
     );
     assert.doesNotMatch(charts, /35\.3\s*ms/i);
   });
 
-  it("wires desktop-focus-daylight across ProductStage, demo, docs/desktop, and index", async () => {
+  it("wires desktop-focus-daylight across ProductStage, demo, docs/desktop, and platform-data/index", async () => {
     const files = [
       "src/components/ProductStage.astro",
       "src/pages/demo.astro",
       "src/pages/docs/desktop.astro",
-      "src/pages/index.astro",
+      "src/data/platform-data.ts",
     ];
     for (const file of files) {
       const content = await readDoc(file);
@@ -68,6 +70,8 @@ describe("Studio overhaul invariants (M1-M4)", () => {
         `${file} should reference desktop-focus-daylight`,
       );
     }
+    const index = await readDoc("src/pages/index.astro");
+    assert.match(index, /focusDaylight/);
   });
 
   it("fixes loopback auth, MCP stdio sandbox default, V 0.5.3 pin, and HD-2D room names", async () => {

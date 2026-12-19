@@ -46,8 +46,8 @@ describe("Theme resolution helpers", () => {
   });
 
   it("returns matching theme-color values for light and dark themes", () => {
-    assert.equal(getThemeColor("light"), "#f7faf8");
-    assert.equal(getThemeColor("dark"), "#090c10");
+    assert.equal(getThemeColor("light"), "#f7f8fa");
+    assert.equal(getThemeColor("dark"), "#090a0d");
   });
 });
 
@@ -81,20 +81,21 @@ describe("Zero-flash boot script, ThemeSwitcher component, and CSS tokens", () =
     assert.match(themeSwitcher, /localStorage\.setItem/);
   });
 
-  it("defines both light and dark design token palettes in global.css", () => {
-    assert.match(globalCss, /:root\s*\{[\s\S]*?--paper:\s*#f7faf8;/);
-    assert.match(globalCss, /:root\s*\{[\s\S]*?--green-dark:\s*#057a55;/);
+  it("defines both light (Daylight) and dark (Obsidian) DESIGN_SYSTEM.md token palettes in global.css", () => {
+    assert.match(globalCss, /:root\s*\{[\s\S]*?--paper:\s*#f7f8fa;/);
+    assert.match(globalCss, /:root\s*\{[\s\S]*?--green-dark:\s*#047857;/);
+    assert.match(globalCss, /:root\s*\{[\s\S]*?--accent-amber:\s*#f59e0b;/);
     assert.match(
       globalCss,
-      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--paper:\s*#090c10;/,
+      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--paper:\s*#090a0d;/,
     );
     assert.match(
       globalCss,
-      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green:\s*#3ef0a8;/,
+      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green:\s*#10b981;/,
     );
     assert.match(
       globalCss,
-      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green-dark:\s*#7ee8b7;/,
+      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green-dark:\s*#10b981;/,
     );
   });
 });

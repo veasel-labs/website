@@ -38,12 +38,13 @@ function assertNoTrailingPeriodInHeadings(content, label) {
 }
 
 describe("Ecosystem-First Overhaul (M4)", () => {
-  it("positions all 8 product pillars and dual-audience switcher in EcosystemSwitcher and index", async () => {
+  it("positions all 8 product pillars and 3-audience switcher in EcosystemSwitcher and index", async () => {
     const switcher = await readDoc("src/components/EcosystemSwitcher.astro");
     const index = await readDoc("src/pages/index.astro");
 
     assert.match(switcher, /Individual Builders/);
     assert.match(switcher, /Teams &amp; Enterprises|Teams & Enterprises/);
+    assert.match(switcher, /Home Labs/);
     assert.match(switcher, /data-audience-switcher/);
     assert.match(switcher, /data-pillar-explorer/);
     assert.match(switcher, /data-engine-switcher/);
@@ -66,8 +67,11 @@ describe("Ecosystem-First Overhaul (M4)", () => {
     }
 
     assert.match(index, /<EcosystemSwitcher\b/);
+    assert.match(index, /<StoryTheater\b/);
+    assert.match(index, /<TopologyExplorer\b/);
     assert.match(index, /<SandboxShowcase\b/);
     assert.match(index, /<FaqAccordion\b/);
+    assert.doesNotMatch(index, /<HeroMiniWorld\b/);
   });
 
   it("renders interactive 3-OS fail-closed SandboxShowcase and accessible FAQ accordion", async () => {
@@ -117,6 +121,10 @@ describe("Ecosystem-First Overhaul (M4)", () => {
     assert.match(selfHosted, /--remote/);
     assert.match(selfHosted, /veasel node autostart/);
     assert.match(selfHosted, /\/v1\/autopilots/);
+    assert.match(selfHosted, /Tailscale/i);
+    assert.match(selfHosted, /OpenTofu/i);
+    assert.match(selfHosted, /ArgoCD/i);
+    assert.match(selfHosted, /veasel triage/);
 
     assert.match(desktop, /grove/);
     assert.match(desktop, /ember/);

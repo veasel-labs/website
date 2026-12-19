@@ -307,6 +307,7 @@ cd veasel-self-hosted
 
 # Generate 0600 .env with random VEASEL_API_TOKEN + VEASEL_MASTER_KEY and boot
 ./scripts/quickstart.sh
+veasel triage --json
 curl -fsS http://127.0.0.1:4097/v1/readyz
 
 # Optional: enable Caddy automatic HTTPS with unbuffered SSE (flush_interval -1)
@@ -321,11 +322,65 @@ docker compose --profile runner up -d veasel-runner</code></pre>
           veasel-labs/veasel-self-hosted
         </a>{" "}
         also include a Kubernetes Helm chart (<code>deploy/helm/veasel/</code>),
-        hardened <code>systemd</code> services for server and runner nodes, and{" "}
+        ArgoCD and Flux GitOps manifests, an OpenTofu AWS single-writer module,
+        Home Lab presets, an OpenTelemetry + Prometheus + Grafana stack,
+        hardened <code>systemd</code> services, and{" "}
         <code>scripts/backup-restore.sh</code> using hot SQLite{" "}
         <code>.backup</code> snapshots verified with{" "}
         <code>PRAGMA integrity_check</code>.
       </p>
+    </div>
+
+    <div class="doc-panel" id="homelab">
+      <h2>Home Lab mode (Tailscale, Proxmox, CasaOS &amp; local GPUs)</h2>
+      <p>
+        Run Veasel continuously on a spare mini-PC, Raspberry Pi, Proxmox LXC,
+        Unraid, TrueNAS, or CasaOS node at ~14.9 MiB idle RSS (11.3 MiB PSS)
+        with zero PostgreSQL or Redis memory overhead.
+      </p>
+      <div class="code-chrome">
+        <div class="code-chrome-bar">
+          <span>HOME LAB · TAILSCALE SERVE &amp; OLLAMA NODE</span>
+          <span>deploy/homelab/</span>
+        </div>
+        <pre><code># 1. Run with Tailscale Serve sidecar (zero inbound firewall ports)
+docker compose -f docker-compose.yml -f deploy/homelab/docker-compose.tailscale.yml up -d
+
+# 2. Pair your laptop CLI over Tailscale via PKCE
+veasel auth login --server https://veasel.tailnet.ts.net --remote
+
+# 3. Connect your home GPU workstation for Ollama / llama.cpp runner leases
+veasel node run --server https://veasel.tailnet.ts.net --token vs_node_... --labels gpu,ollama</code></pre>
+      </div>
+    </div>
+
+    <div class="doc-panel" id="cloud-gitops">
+      <h2>Kubernetes Helm, GitOps (ArgoCD / Flux), and OpenTofu AWS</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>SQLite WAL single-writer invariant:</strong> Helm charts (
+          <code>deploy/helm/veasel/</code>) and GitOps manifests (
+          <code>deploy/gitops/argocd/</code> and{" "}
+          <code>deploy/gitops/flux/</code>) strictly enforce{" "}
+          <code>replicas: 1</code>, <code>strategy.type: Recreate</code>, and a{" "}
+          <code>ReadWriteOnce</code> PVC for the control server, while{" "}
+          <code>veasel-runner</code> workers scale independently.
+        </li>
+        <li>
+          <strong>OpenTofu / Terraform AWS module:</strong>{" "}
+          <code>deploy/opentofu/aws/</code> provisions a lean single-server EBS
+          instance with TLS, S3 WAL backup buckets, and optional runner node
+          pools without speculative multi-writer database clusters.
+        </li>
+        <li>
+          <strong>Observability &amp; scheduled backups:</strong>{" "}
+          <code>deploy/observability/</code> ships an OpenTelemetry Collector
+          sidecar, Prometheus <code>/v1/health</code> scrape configs, and a
+          Grafana dashboard JSON tracking server/runner health, Autopilots, and
+          token budgets alongside a Helm <code>CronJob</code> and systemd timer
+          for automated WAL backups.
+        </li>
+      </ul>
     </div>
 
     <div class="doc-panel">

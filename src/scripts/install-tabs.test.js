@@ -40,9 +40,9 @@ describe("InstallTabs component", () => {
       indexSource,
       /<InstallTabs[\s\S]*linuxArchiveUrl=\{linuxArchiveUrl\}/,
     );
-    assert.match(indexSource, /hero-proof-strip/);
-    assert.match(indexSource, /2\.9 ms/);
-    assert.match(indexSource, /14\.2 MiB/);
+    assert.match(indexSource, /vx-ruler/);
+    assert.match(indexSource, /m\.cliP50Ms/);
+    assert.match(indexSource, /m\.cliRssMiB/);
     assert.match(indexSource, /ATIF-v1\.8/);
     assert.match(indexSource, /veasel eval/);
   });

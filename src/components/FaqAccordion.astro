@@ -8,6 +8,7 @@ export interface FaqItem {
 interface Props {
   basePath: string;
   items?: FaqItem[];
+  sectionIndex?: string;
 }
 
 const defaultItems: FaqItem[] = [
@@ -18,11 +19,11 @@ const defaultItems: FaqItem[] = [
       "Veasel is a unified multi-product ecosystem powered by one compiled V 0.5.3 daemon and SQLite WAL store. It includes Focus Studio 3.0, Mission Control 2.0 (Ops Kanban, Autopilots, Governance, Analytics, Sharing & Nodes), a native V CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Creative/Social Studios, native ATIF-v1.8 evals, Enterprise Self-Hosted, and the agent-toolkit catalog.",
   },
   {
-    category: "BUILDERS",
+    category: "BUILDERS & HOME LABS",
     question:
-      "Can individual builders use Veasel locally without Docker or cloud accounts?",
+      "Can individual builders and home labs use Veasel without Docker or cloud accounts?",
     answer:
-      "Yes. On a workstation, Vulpi Desktop (4.4 MB minimal native shell) and Veasel Terminal (2.94 ms CLI startup) run directly on 127.0.0.1 loopback with zero Docker containers, zero Postgres/Redis sidecars, and zero Veasel cloud accounts required. Bring your own API keys or existing local CLIs such as Claude Code, Codex, OpenCode, Cursor, or Gemini.",
+      "Yes. On a workstation, Vulpi Desktop (6.46 MiB full native shell) and Veasel Terminal (3.93 ms CLI startup) run directly on 127.0.0.1 loopback with zero Docker containers, zero Postgres/Redis sidecars, and zero cloud accounts required. Home labs can run veasel serve --self-hosted at 14.93 MiB idle RSS on Proxmox, Raspberry Pi, or CasaOS behind Tailscale Serve with local Ollama or llama.v endpoints.",
   },
   {
     category: "TEAMS & ENTERPRISE",
@@ -53,14 +54,14 @@ const defaultItems: FaqItem[] = [
   },
 ];
 
-const { basePath, items = defaultItems } = Astro.props;
+const { basePath, items = defaultItems, sectionIndex = "11" } = Astro.props;
 ---
 
 <section class="faq-band band-alt" id="faq" aria-labelledby="faq-section-title">
   <div class="wrap-wide section-pad">
     <div class="faq-layout">
       <div class="faq-intro">
-        <p class="kicker">FREQUENTLY ASKED QUESTIONS</p>
+        <p class="kicker">{sectionIndex} / FREQUENTLY ASKED QUESTIONS</p>
         <h2 id="faq-section-title">
           Architecture, security,
           <br />

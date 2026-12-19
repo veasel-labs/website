@@ -1,95 +1,156 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import verifiedRelease from "../data/verified-release.json";
+import { getPlatformData } from "../data/platform-data";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const release = verifiedRelease.tag;
+const { metricsSummary: m } = getPlatformData(basePath);
 
 const comparisonRows = [
   {
     dimension: "Core Runtime & Desktop Footprint",
-    veasel:
-      "Compiled V 0.5.3 single binary + native 4.4 MB Vulpi desktop shell (2.94 ms CLI p50, 14.2 MiB RSS, zero bundled Chromium)",
-    t3code: "Node/TypeScript server + web desktop shell",
-    munder: "Node/TypeScript + Chromium desktop shell",
-    multica: "TypeScript + Go/Postgres/Redis multi-service stack",
+    veasel: `Compiled V 0.5.3 single binary + native ${m.desktopFullMiB} MiB (${m.desktopStrippedMiB} MiB stripped) Vulpi shell (${m.cliP50Ms} ms CLI p50, ${m.cliRssMiB} MiB launch RSS, ${m.serveIdleRssMiB} MiB idle server, zero bundled Chromium)`,
+    t3code:
+      "Node/TypeScript server + Chromium-backed desktop/web shell + native Rust/Swift helpers (v0.1.17)",
+    munder:
+      "Node/TypeScript + Chromium desktop shell + node-pty (0.6.0 source-only Classic; latest binary v0.5.5)",
+    multica:
+      "TypeScript + Go + Next.js + PostgreSQL 17 + Redis (+ optional Node Hocuspocus collab) stack (v0.17.0)",
   },
   {
     dimension: "3-OS Fail-Closed Sandboxing",
     veasel:
-      "Linux Bubblewrap, macOS Seatbelt, Windows AppContainer+Job enabled by default (VEASEL_MCP_STDIO_SANDBOX=require, refuses to run bare if missing)",
-    t3code: "Approval prompts without fail-closed 3-OS kernel wrapper",
-    munder: "Host execution with workspace path checks",
-    multica:
-      "Container / host runner isolation without native 3-OS Seatbelt/AppContainer",
-  },
-  {
-    dimension: "Focus Studio & Composer Ergonomics",
-    veasel:
-      "Auto working context, mid-thread provider + model switch, scoped once/session/project approvals, ArrowUp recall, >=32 KiB paste attachment, Shift-click multi-model worktree fan-out",
+      "Linux Bubblewrap, macOS Seatbelt, Windows AppContainer+Job enabled by default (VEASEL_SHELL_SANDBOX=require, VEASEL_MCP_STDIO_SANDBOX=require; refuses to run bare if missing)",
     t3code:
-      "Mid-thread model/provider switch, session/project approvals, worktree fan-out",
-    munder: "Session workspace threads and terminal integration",
-    multica: "Issue-linked agent runs and task steering",
+      "Approval prompts & workspace checks without fail-closed 3-OS kernel wrapper around stdio MCP/shell",
+    munder:
+      "Host execution with graduated circuit breaker (breaker.ts: healthy -> steering -> constrained -> stopped)",
+    multica:
+      "Container / host runner isolation without native 3-OS Seatbelt/AppContainer kernel defaults",
   },
   {
-    dimension: "Code IDE, Diffs & Git Workflows",
+    dimension: "Remote Control, Mobile & Cross-Machine",
     veasel:
-      "Native V CoW AVL Rope + MultiBuffer IDE, full-repo regex/case/word search, Explorer CRUD, ImagePreview, Split/Unified word-diffs, Ctrl+F diff search, Hide test files, 2-dot/3-dot compare, multi-lane SVG commit DAG, Git Push + one-click gh PR",
-    t3code: "Diff search, Hide test files, Commit -> Push -> PR",
+      "Self-hosted HTTP/SSE, PKCE --remote CLI pairing, Remote Runner Nodes (veasel node run), and zero-app P-256 ECDH browser PWA triage (no native app-store binary or live thread-migration bundle yet)",
+    t3code:
+      "T3 Connect cloud relay, Desktop-managed SSH, Tailscale HTTPS, native iOS/Android apps, and 50 MiB cross-machine thread handoff",
     munder:
-      "Multi-lane commit graph, 2-dot/3-dot ref compare, Explorer CRUD, ImagePreview",
-    multica: "Issue diff view and repository workspace checkout",
+      "Built-in tunnelmole/localtunnel webhook exposure + paid Pro/Teams cloud relay & The Stapler floating overlay",
+    multica:
+      "Web workspace + bidirectional Slack, Feishu/Lark, DingTalk, WeCom, Telegram, and WeChat channels",
+  },
+  {
+    dimension: "Focus Studio, Voice & Code IDE",
+    veasel:
+      "Focus 3.0 (Auto context, mid-thread switch, Shift-click worktree fan-out, Split/Unified word-diffs), Native V CoW Rope + MultiBuffer IDE, ImagePreview, multi-lane SVG Commit Graph + gh PR (no composer voice dictation or Window SnapShots yet)",
+    t3code:
+      "libghostty-vt terminal, AppleSpeech/local STT voice dictation, OS Window SnapShots, built-in Chromium agent browser, 1Password, 8 Git hosts + PR Watch + Linear/Jira",
+    munder:
+      "Embedded xterm terminal with DEC 2031, multi-lane commit graph, 2-dot/3-dot ref compare, Explorer CRUD, ImagePreview, and cth-hook external CLI attach",
+    multica:
+      "Issue-linked agent runs, repository workspace checkout, and Yjs real-time collaborative Docs (apps/collab)",
   },
   {
     dimension: "Ops Kanban, Autopilots & Team Orchestration",
     veasel:
-      "4-layout Ops Board (Board/List/Table/Timeline), Saved Views, QA rejection loops, @mention Trigger Preview, 4-mode active-run steering, Unified Autopilots (IANA TZ, 5-run preview, payload filters, replay, auto-pause), Governance breakers, Usage Analytics",
-    t3code: "Single-user focus threads (no Ops Kanban or Autopilots)",
-    munder: "Single-user workspace (no multi-user Ops Board or Autopilots)",
+      "4-layout Ops Board (Board/List/Table/Timeline), Saved Views, QA rejection loops, @mention Trigger Preview, 4-mode active-run steering, Unified /v1/autopilots, Governance breakers, Usage Analytics",
+    t3code:
+      "Single-user focus threads + PR/issue tracker integration (no multi-user Ops Kanban or RBAC)",
+    munder:
+      "Local Kanban command center (command-center.png), schedule/webhook Triggers, and Hive plain-file Git coordination",
     multica:
-      "Kanban Board/List/Table/Gantt, Autopilots, @mention steering, Usage Analytics",
+      "Kanban/List/Table/Gantt views, Squads, Autopilots, @mention steering, Usage Analytics, and 31 CLI drivers",
   },
   {
-    dimension: "Self-Hosting & Zero-Ceremony Onboarding",
+    dimension: "Self-Hosting, Home Labs & IaC",
     veasel:
-      "Single binary SQLite WAL (zero Postgres/Redis sidecars), 6-digit passwordless email magic-code (stdout/SMTP), PKCE --remote CLI pairing, OIDC/Caddy, 5-tier RBAC, AES-256-GCM sealed secrets, Remote Runner Nodes",
-    t3code: "Local single-user daemon",
-    munder: "Local single-user workspace",
-    multica: "Requires PostgreSQL + Redis + multi-container deployment",
+      "Single binary SQLite WAL (6,539 sess/s, zero Postgres/Redis), 6-digit Magic-Code, HS256/ES256 OIDC, 5-tier RBAC, AES-256-GCM secrets, Tailscale/CasaOS Home Lab presets, OpenTofu AWS, Helm + ArgoCD/Flux GitOps, OTel/Grafana",
+    t3code:
+      "Local daemon + T3 Connect / SSH / Tailscale personal remote access",
+    munder: "Local single-user workstation + optional paid Teams tier",
+    multica:
+      "Docker Compose self-hosting requiring PostgreSQL 17 + Redis + Go + Next.js containers",
   },
   {
-    dimension: "Terminal Client & Security",
-    veasel:
-      "SolidJS + OpenTUI (Ctrl+P, /board, /fleet, /node, /org, DEC Mode 2031 theme sync, Shift+Enter, wrapped-line links, hostile-output path classification, 4.5:1 min contrast)",
-    t3code: "CLI launcher without full OpenTUI workspace",
-    munder: "Embedded xterm terminal with DEC 2031 and hostile-path safety",
+    dimension: "Terminal Client & Diagnostics",
+    veasel: `SolidJS + OpenTUI (${m.tuiVersionMs} ms startup, ${m.tuiPtyMs} ms PTY, Ctrl+P, /board, /fleet, /node, /org, DEC 2031, hostile-path safety, 4.5:1 min contrast) + veasel triage (${m.cliP50Ms} ms CLI)`,
+    t3code: "CLI launcher + Desktop libghostty-vt terminal",
+    munder: "xterm.js pane + external CLI hook ingest (cth-hook)",
     multica: "CLI + daemon without native OpenTUI workspace",
   },
   {
     dimension: "Native Evals, Creative Studios & HD-2D World",
     veasel:
-      "Built-in veasel eval (ATIF-v1.8, pass@k, pass^k, OTLP), 11-stage Creative Studio, draft-first Social Studio, Durable People, Memory Knowledge Graph, Cozy Open-World MMO HD-2D World, zero-app P-256 mobile triage",
+      "Built-in veasel eval (ATIF-v1.8, pass@k, pass^k, OTLP), 11-stage Creative Studio (Kdenlive/Blender/FFmpeg), draft-first Social Studio, Durable People, Memory Knowledge Graph, and original HD-2D Floating Island World",
     t3code: "Not included",
-    munder: "Memory topic graph only (no evals, studios, or HD-2D world)",
-    multica: "Not included",
-  },
-  {
-    dimension: "Skills & Catalog Safety",
-    veasel:
-      "Universal SKILL.md discovery across 9+ roots, one-shot invoke, SHA-pinned URL skill import + refresh with script_execution: denied by default",
-    t3code: "Local project skills",
-    munder: "Workspace prompts and skills",
+    munder:
+      "2D PixiJS office world (LimeZu RPG tilesets with attribution) + MemPalace CLI semantic memory graph (no ATIF evals or Creative Studios)",
     multica:
-      "URL skill import without 40-char SHA + script_execution: denied manifest schema",
+      "Community Theme Store (multica-themes) (no evals, studios, or 2D world)",
   },
   {
     dimension: "License & Telemetry",
-    veasel: "100% MIT open source (code and original art), zero telemetry",
-    t3code: "Open source",
-    munder: "Open source",
+    veasel:
+      "100% MIT open source (code and original art), zero telemetry, zero phone-home",
+    t3code:
+      "MIT code (TRADEMARK.md reserves brand); default opt-out telemetry to ingest.t3.codes & Axiom (DO_NOT_TRACK=1 disables)",
+    munder:
+      "MIT Classic code (LimeZu art carve-out); Pro tier closed-source; marketing site uses PostHog + Google Ads",
     multica:
-      "Apache-2.0 with Additional Conditions (commercial restriction) + cloud SaaS tiers",
+      "Multica License (Apache-2.0 + Part I restriction against hosted SaaS/brand removal) + proprietary ee/ + daily telemetry unless DO_NOT_TRACK=1",
+  },
+];
+
+const secondaryPeers = [
+  {
+    name: "OpenCode",
+    repo: "anomalyco/opencode",
+    version: "v2.6.4",
+    license: "MIT",
+    note: "75-200+ providers via AI SDK + Models.dev, mature multi-language LSP, codemode script batching, OpenTUI. Veasel matches OpenTUI + LSP + batch reads and adds fail-closed 3-OS sandboxing and self-hosted Ops/Studios.",
+  },
+  {
+    name: "Claude Code",
+    repo: "anthropics/claude-code",
+    version: "v2.1.353",
+    license: "Proprietary",
+    note: "Canonical SKILL.md, hooks, /remote-control, Seatbelt/Bwrap sandboxing. Veasel interoperates with .claude/skills and wraps claude CLI directly while adding multi-provider routing, MIT code, and Windows AppContainer.",
+  },
+  {
+    name: "OpenAI Codex",
+    repo: "openai/codex",
+    version: "rust-v0.179.0",
+    license: "Apache-2.0",
+    note: "Rust CLI + typed app-server, Seatbelt/Landlock + Windows WFP/LPAC network egress. Veasel wraps codex app-server and matches Bubblewrap/Seatbelt/AppContainer+Job (explicitly documenting the Windows WFP/LPAC bound).",
+  },
+  {
+    name: "Gemini CLI",
+    repo: "google-gemini/gemini-cli",
+    version: "v0.74.1",
+    license: "Apache-2.0",
+    note: "Folder-trust sandbox, 1M context, Google Search & MCP. Veasel integrates Gemini via direct HTTP adapter with prompt caching plus agy CLI.",
+  },
+  {
+    name: "Goose",
+    repo: "aaif-goose/goose",
+    version: "v1.64.0",
+    license: "Apache-2.0",
+    note: "Linux Foundation AAIF modular Rust oi-kit + ACP server/client. Veasel integrates goose CLI as an experimental opt-in harness alongside native ACP server/client.",
+  },
+  {
+    name: "Zed",
+    repo: "zed-industries/zed",
+    version: "v1.33.0",
+    license: "GPL-3.0 / AGPL-3.0",
+    note: "Native Rust GPUI 120 FPS editor, Rope/SumTree, ACP pioneer. Veasel implements acp_server.v + acp_client.v so Zed can drive Veasel over ACP while staying 100% MIT.",
+  },
+  {
+    name: "OpenHands",
+    repo: "OpenHands/OpenHands",
+    version: "v1.57.0",
+    license: "MIT",
+    note: "Agent Canvas self-hosted control center across Docker/VM cloud sandboxes and Slack. Veasel targets lightweight single-binary V + SQLite WAL self-hosting and home labs.",
   },
 ];
 
@@ -97,39 +158,40 @@ const intentionalScopeChoices = [
   {
     title: "Single-binary SQLite WAL vs Postgres/Redis sidecars",
     detail:
-      "Veasel intentionally avoids PostgreSQL and Redis clustering so solo developers and engineering teams can boot veasel serve --self-hosted in seconds with hot SQLite .backup snapshots.",
+      "Veasel intentionally avoids PostgreSQL and Redis clustering so solo developers, home labs, and engineering teams can boot veasel serve --self-hosted in seconds with hot SQLite .backup snapshots.",
   },
   {
     title: "Zero-app P-256 mobile triage vs native app-store binaries",
     detail:
-      "Instead of maintaining separate iOS/Android app-store builds or device emulators, Veasel ships zero-app P-256 E2E encrypted mobile triage directly from any mobile browser.",
+      "Instead of maintaining separate iOS/Android app-store builds, Veasel ships zero-app P-256 ECDH E2E encrypted mobile triage directly from any browser alongside Tailscale/LAN HTTPS support.",
   },
   {
-    title: "Local Git Push + one-click PR vs external issue sync bloat",
+    title: "100% MIT + zero telemetry vs source-available / opt-out trackers",
     detail:
-      "Veasel focuses on your repository and built-in 4-layout Ops Kanban with fail-closed gh CLI PR creation rather than duplicating Linear/Jira sync daemons or 6 bidirectional chat bots.",
+      "Veasel keeps every server, desktop, TUI, and self-hosted capability under pure MIT with zero phone-home telemetry, avoiding proprietary ee/ gates or default analytics beacons.",
   },
 ];
 ---
 
 <SiteLayout
   title="Compare Veasel Ecosystem"
-  description="Factual architecture and capability comparison of the Veasel Ecosystem against t3code, munder-difflin, and multica across solo builders, teams, sandboxing, and native performance."
+  description="Source-verified architecture and capability comparison of Veasel against T3 Code, Munder Difflin, Multica, and peer tools across MIT licensing, telemetry, sandboxing, footprint, and self-hosting."
 >
   <section class="band-canvas section-pad compare-hero">
     <div class="wrap-wide">
-      <p class="kicker">ECOSYSTEM COMPARISON · RELEASE {release}</p>
+      <p class="kicker">SOURCE-BACKED COMPARISON · RELEASE {release}</p>
       <h1>
-        Why teams and solo builders
+        Honest tradeoffs against
         <br />
-        <em>choose Veasel</em>
+        <em>T3 Code, Munder Difflin, and Multica</em>
       </h1>
       <p class="lede">
-        Every row below compares verified capabilities shipped across{" "}
-        <code>veasel</code>, <code>veasel-self-hosted</code>, and{" "}
-        <code>agent-toolkit</code> against single-surface tools (
-        <strong>t3code</strong>, <strong>munder-difflin</strong>, and{" "}
-        <strong>multica</strong>).
+        Every cell below is verified against upstream source repositories (
+        <code>pingdotgg/t3code</code> <code>v0.1.17</code>,{" "}
+        <code>HarnessMD/munder-difflin</code> <code>0.6.0</code> /{" "}
+        <code>v0.5.5</code>, and <code>multica-ai/multica</code>{" "}
+        <code>v0.17.0</code> as of 2026-12-19). We credit every real competitor
+        feature accurately alongside Veasel's verified leads and open gaps.
       </p>
 
       <div class="compare-actions">
@@ -142,8 +204,8 @@ const intentionalScopeChoices = [
         >
           Deploy Self-Hosted
         </a>
-        <a class="text-link" href={`${basePath}/benchmarks/`}>
-          Inspect raw benchmark JSON <span aria-hidden="true">↗</span>
+        <a class="text-link" href={`${basePath}/benchmarks/#methodology`}>
+          Inspect 6-dim benchmarks <span aria-hidden="true">↗</span>
         </a>
       </div>
     </div>
@@ -152,10 +214,8 @@ const intentionalScopeChoices = [
   <section class="band-alt section-pad" aria-labelledby="matrix-heading">
     <div class="wrap-wide">
       <div class="compare-head">
-        <p class="kicker">FACTUAL CAPABILITY MATRIX</p>
-        <h2 id="matrix-heading">
-          One unified ecosystem vs fragmented single-surface runners
-        </h2>
+        <p class="kicker">01 / PRIMARY COMPETITOR MATRIX</p>
+        <h2 id="matrix-heading">Source-verified capability comparison</h2>
       </div>
 
       <div
@@ -169,11 +229,11 @@ const intentionalScopeChoices = [
             <tr>
               <th scope="col">Capability Dimension</th>
               <th scope="col" class="is-veasel-col">
-                Veasel Ecosystem
+                Veasel ({release})
               </th>
-              <th scope="col">t3code</th>
-              <th scope="col">munder-difflin</th>
-              <th scope="col">multica</th>
+              <th scope="col">t3code (v0.1.17)</th>
+              <th scope="col">munder-difflin (0.6.0)</th>
+              <th scope="col">multica (v0.17.0)</th>
             </tr>
           </thead>
           <tbody>
@@ -194,10 +254,38 @@ const intentionalScopeChoices = [
     </div>
   </section>
 
-  <section class="band-canvas section-pad" aria-labelledby="scope-heading">
+  <section class="band-canvas section-pad" aria-labelledby="peers-heading">
     <div class="wrap-wide">
       <div class="compare-head">
-        <p class="kicker">ARCHITECTURAL HONESTY</p>
+        <p class="kicker">02 / SECONDARY PEER CONTEXT</p>
+        <h2 id="peers-heading">Interoperable CLI harnesses and editor peers</h2>
+        <p class="section-lede">
+          Veasel wraps installed CLIs via a fail-closed registry and speaks ACP
+          rather than locking teams into one model vendor.
+        </p>
+      </div>
+
+      <div class="peers-ledger">
+        {secondaryPeers.map((peer) => (
+          <article class="peer-row">
+            <div class="peer-meta">
+              <strong>{peer.name}</strong>
+              <code>{peer.repo}</code>
+              <span>
+                {peer.version} · {peer.license}
+              </span>
+            </div>
+            <p>{peer.note}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="scope-heading">
+    <div class="wrap-wide">
+      <div class="compare-head">
+        <p class="kicker">03 / ARCHITECTURAL HONESTY</p>
         <h2 id="scope-heading">Deliberate engineering tradeoffs</h2>
         <p class="section-lede">
           We keep the Veasel core lean, auditable, and memory-safe by saying no
@@ -221,17 +309,9 @@ const intentionalScopeChoices = [
   .compare-hero {
     background-color: var(--paper);
     background-image:
-      radial-gradient(
-        circle at 16% 0%,
-        var(--accent-emerald-soft) 0%,
-        transparent 50%
-      ),
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-    background-size:
-      100% 100%,
-      48px 48px,
-      48px 48px;
+    background-size: 48px 48px;
   }
 
   .compare-hero h1 {
@@ -242,7 +322,7 @@ const intentionalScopeChoices = [
   }
 
   .compare-hero h1 em {
-    color: var(--green-ink);
+    color: var(--ink-amber);
     font-style: normal;
   }
 
@@ -280,7 +360,7 @@ const intentionalScopeChoices = [
 
   .compare-table {
     width: 100%;
-    min-width: 880px;
+    min-width: 920px;
     border-collapse: collapse;
     text-align: left;
     font-size: 0.84rem;
@@ -338,6 +418,55 @@ const intentionalScopeChoices = [
     color: var(--ink);
   }
 
+  .peers-ledger {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    overflow: hidden;
+  }
+
+  .peer-row {
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
+    gap: 14px 24px;
+    padding: 16px 18px;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .peer-row:last-child {
+    border-bottom: 0;
+  }
+
+  .peer-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .peer-meta strong {
+    font: 700 0.94rem var(--display);
+    color: var(--ink);
+  }
+
+  .peer-meta code {
+    font: 600 0.72rem var(--mono);
+    color: var(--ink-cyan);
+    width: fit-content;
+  }
+
+  .peer-meta span {
+    font: 500 0.7rem var(--mono);
+    color: var(--ink-subtle);
+  }
+
+  .peer-row p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.86rem;
+    line-height: 1.6;
+  }
+
   .scope-matrix {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -356,7 +485,8 @@ const intentionalScopeChoices = [
   }
 
   @media (max-width: 900px) {
-    .scope-matrix {
+    .scope-matrix,
+    .peer-row {
       grid-template-columns: 1fr;
     }
   }

@@ -1,9 +1,10 @@
 ---
 interface Props {
   basePath: string;
+  sectionIndex?: string;
 }
 
-const { basePath } = Astro.props;
+const { basePath, sectionIndex = "07" } = Astro.props;
 
 const portraitBySlot = {
   architect: {
@@ -1129,7 +1130,9 @@ const scenes = [
   <div class="world-gallery wrap-wide section-pad">
     <div class="world-header">
       <div>
-        <p class="kicker">02 / VEASEL WORLD · SPATIAL AGENT COMMAND</p>
+        <p class="kicker">
+          {sectionIndex} / VEASEL WORLD · SPATIAL AGENT COMMAND
+        </p>
         <h2 id="world-gallery-title">
           Enter Veasel World
           <br />
@@ -2904,12 +2907,11 @@ const scenes = [
     padding: 5px 10px 5px 7px;
     border-radius: 4px;
     border: 1px solid rgba(229, 154, 60, 0.44);
-    background: rgba(12, 16, 20, 0.88);
-    color: #edf1ee;
+    background: #101218;
+    color: #f1f3f7;
     font: 600 0.66rem var(--mono);
     letter-spacing: 0.02em;
     cursor: pointer;
-    backdrop-filter: blur(8px);
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
     transition:
       transform 0.16s var(--ease-studio),
@@ -3022,7 +3024,6 @@ const scenes = [
     font: 600 0.6rem var(--mono);
     letter-spacing: 0.01em;
     white-space: nowrap;
-    backdrop-filter: blur(8px);
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.58);
     transition:
       border-color 0.16s var(--ease-studio),
