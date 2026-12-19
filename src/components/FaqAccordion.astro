@@ -1,0 +1,226 @@
+---
+export interface FaqItem {
+  question: string;
+  answer: string;
+  category: string;
+}
+
+interface Props {
+  basePath: string;
+  items?: FaqItem[];
+}
+
+const defaultItems: FaqItem[] = [
+  {
+    category: "ECOSYSTEM",
+    question: "Is Veasel just a CLI, or a complete multi-product workspace?",
+    answer:
+      "Veasel is a unified multi-product ecosystem powered by one compiled V 0.5.3 daemon and SQLite WAL store. It includes Focus Studio 3.0, Mission Control 2.0 (Ops Kanban, Autopilots, Governance, Analytics, Sharing & Nodes), a native V CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Creative/Social Studios, native ATIF-v1.8 evals, Enterprise Self-Hosted, and the agent-toolkit catalog.",
+  },
+  {
+    category: "BUILDERS",
+    question:
+      "Can individual builders use Veasel locally without Docker or cloud accounts?",
+    answer:
+      "Yes. On a workstation, Vulpi Desktop (4.4 MB minimal native shell) and Veasel Terminal (2.94 ms CLI startup) run directly on 127.0.0.1 loopback with zero Docker containers, zero Postgres/Redis sidecars, and zero Veasel cloud accounts required. Bring your own API keys or existing local CLIs such as Claude Code, Codex, OpenCode, Cursor, or Gemini.",
+  },
+  {
+    category: "TEAMS & ENTERPRISE",
+    question:
+      "How does Veasel scale to engineering teams and self-hosted infrastructure?",
+    answer:
+      "Run the exact same binary with veasel serve --self-hosted (or deploy via veasel-labs/veasel-self-hosted using Docker Compose, Caddy TLS, or Kubernetes Helm). Teams get 5-tier RBAC, private project isolation, passwordless 6-digit email magic-code login, PKCE --remote CLI pairing, OIDC, AES-256-GCM sealed secrets, 4-layout Ops Kanban boards, unified Autopilots, and Remote Runner Nodes.",
+  },
+  {
+    category: "SECURITY",
+    question:
+      "What makes Veasel's 3-OS sandbox different from other coding runners?",
+    answer:
+      "Veasel defaults to fail-closed containment via VEASEL_SHELL_SANDBOX=require and VEASEL_MCP_STDIO_SANDBOX=require using Linux Bubblewrap, macOS Seatbelt (/usr/bin/sandbox-exec), and Windows AppContainer + Job Objects. If a sandbox backend is missing, Veasel refuses execution instead of silently running bare on your host, and composer secret paste guard intercepts leaked keys before they reach prompts.",
+  },
+  {
+    category: "SKILLS & INTEGRATIONS",
+    question:
+      "How does Veasel handle SKILL.md skills, URL imports, and MCP servers safely?",
+    answer:
+      "Veasel discovers standalone SKILL.md directories across 9+ agent roots, supports one-shot per-turn invocation, and imports URL-hosted skills pinned to 40-char Git SHAs and SHA-256 digests with script_execution denied by default. Configured MCP servers require per-session trust, per-call argument approval, and Bubblewrap/Seatbelt/AppContainer containment for stdio transports.",
+  },
+  {
+    category: "LICENSE & TELEMETRY",
+    question: "Is Veasel open source and does it phone home?",
+    answer:
+      "Veasel code and original brand artwork are 100% MIT licensed with zero telemetry and zero phone-home behavior. Prompts and approved file/tool context travel only to the model provider or self-hosted server you explicitly configure.",
+  },
+];
+
+const { basePath, items = defaultItems } = Astro.props;
+---
+
+<section class="faq-band band-alt" id="faq" aria-labelledby="faq-section-title">
+  <div class="wrap-wide section-pad">
+    <div class="faq-layout">
+      <div class="faq-intro">
+        <p class="kicker">FREQUENTLY ASKED QUESTIONS</p>
+        <h2 id="faq-section-title">
+          Architecture, security,
+          <br />
+          <span>and deployment answers</span>
+        </h2>
+        <p class="section-lede">
+          Clear answers on local-first ownership, self-hosted teams, fail-closed
+          sandboxes, and open-source MIT licensing.
+        </p>
+        <div class="faq-links">
+          <a class="text-link" href={`${basePath}/docs/faq/`}>
+            Full Technical FAQ <span aria-hidden="true">→</span>
+          </a>
+          <a class="text-link" href={`${basePath}/compare/`}>
+            Compare vs t3code, munder-difflin &amp; multica{" "}
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="faq-accordion">
+        {items.map((item, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary class="faq-summary">
+              <span class="faq-cat">{item.category}</span>
+              <span class="faq-q">{item.question}</span>
+              <span class="faq-chevron" aria-hidden="true">
+                +
+              </span>
+            </summary>
+            <div class="faq-answer">
+              <p>{item.answer}</p>
+            </div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-layout {
+    display: grid;
+    grid-template-columns: minmax(260px, 0.4fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 3.5rem);
+    align-items: start;
+  }
+
+  .faq-intro h2 {
+    margin: 12px 0 14px;
+    font: 700 clamp(1.75rem, 3vw, 2.5rem) / 1.06 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .faq-intro h2 span {
+    color: var(--green-ink);
+  }
+
+  .faq-links {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .faq-links .text-link {
+    margin-inline-start: 0;
+  }
+
+  .faq-accordion {
+    border-top: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    background: var(--surface);
+    border-radius: var(--radius-md);
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    overflow: hidden;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .faq-item:last-child {
+    border-bottom: 0;
+  }
+
+  .faq-summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 10px 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    list-style: none;
+    color: var(--ink);
+    transition: background-color 0.16s var(--ease-studio);
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-summary:hover {
+    background: var(--card-elevated);
+  }
+
+  .faq-cat {
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--accent-amber-border);
+    background: var(--accent-amber-soft);
+    color: var(--accent-amber);
+    font: 600 0.58rem var(--mono);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .faq-q {
+    font: 600 0.94rem/1.35 var(--display);
+    color: var(--ink);
+  }
+
+  .faq-chevron {
+    color: var(--green-ink);
+    font: 700 1.05rem var(--mono);
+    transition: transform 0.18s var(--ease-studio);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(45deg);
+  }
+
+  .faq-answer {
+    padding: 0 18px 18px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .faq-answer p {
+    margin: 0;
+    max-width: 72ch;
+  }
+
+  @media (max-width: 960px) {
+    .faq-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .faq-summary {
+      grid-template-columns: 1fr auto;
+    }
+    .faq-cat {
+      grid-column: 1 / -1;
+      justify-self: start;
+    }
+  }
+</style>

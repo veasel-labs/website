@@ -89,6 +89,18 @@ const tabs = [
     linkLabel: "Install guide",
     linkHref: `${basePath}/docs/install/`,
   },
+  {
+    id: "selfhosted",
+    label: "Self-Hosted (Docker)",
+    badge: "TEAM",
+    command:
+      "git clone https://github.com/veasel-labs/veasel-self-hosted.git && cd veasel-self-hosted && ./scripts/quickstart.sh",
+    pausedText: "",
+    footnote:
+      "Single binary SQLite WAL + Caddy TLS + passwordless magic-code auth ·",
+    linkLabel: "Self-hosted guide",
+    linkHref: `${basePath}/docs/self-hosted/`,
+  },
 ];
 ---
 

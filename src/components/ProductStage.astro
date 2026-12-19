@@ -18,7 +18,7 @@ const tabs = [
     ...resolveScreenshot("desktop-focus-auto", basePath),
     alt: "Veasel Desktop Focus start screen defaulting to Auto working context where Veasel decides the right repository automatically alongside detected local CLIs",
     caption:
-      "Start with Auto working context so Veasel routes your task to the right repository or multi-repo project automatically, with Pin folder available as an optional override.",
+      "Start with Auto - Veasel decides so tasks route to the right repository or multi-repo project automatically, with Pin folder and Shift-click multi-model worktree fan-out ready.",
   },
   {
     id: "focus",
@@ -30,7 +30,7 @@ const tabs = [
     ...resolveScreenshot("desktop-focus-session", basePath),
     alt: "Veasel Desktop Focus workspace in Obsidian theme showing active thread, inline file edit approval, syntax-highlighted Working tree diff, and Subagents inspector",
     caption:
-      "Inspect syntax-highlighted word-diffs, steer running turns live with Ctrl+Enter (or Alt+ArrowUp to edit queued directives), cite or open Side Chat, and settle threads with Ctrl+Z undo.",
+      "Switch providers and models mid-thread via portable context handoff, steer turns with Ctrl+Enter, recall prompts with ArrowUp, cite into Side Chat, and settle threads with Ctrl+Z undo.",
   },
   {
     id: "focus-work-group",
@@ -54,7 +54,7 @@ const tabs = [
     ...resolveScreenshot("desktop-focus-split-diff", basePath),
     alt: "Veasel Desktop Focus workspace displaying Split side-by-side intra-line word-diffs, Merge base selector, Wrap lines, Hide whitespace, and Stage or Discard hunk controls",
     caption:
-      "Review Split or Unified intra-line word-diffs with Wrap lines, Hide whitespace, Merge base compare, Markdown preview outline, and direct hunk Stage or Discard controls.",
+      "Review Split or Unified word-diffs with Ctrl+F diff search, Hide test files, Turn changes, arbitrary 2-dot/3-dot ref compare, and direct hunk Stage or Discard controls.",
   },
   {
     id: "focus-daylight",
@@ -66,7 +66,7 @@ const tabs = [
     ...resolveScreenshot("desktop-focus-daylight", basePath),
     alt: "Veasel Desktop Focus workspace in Daylight theme showing active thread, file edit approval, syntax-highlighted Working tree diff, and reading width controls",
     caption:
-      "Daylight Focus theme matching Drafting Vellum contrast with configurable reading width, colorblind-safe diff palettes, and shared local daemon approvals.",
+      "Meadow (Daylight), Dusk (Obsidian), Grove, Ember, and Iris themes plus validated CSS token overrides synced to Terminal DEC Mode 2031.",
   },
   {
     id: "ops-board",
@@ -78,7 +78,7 @@ const tabs = [
     ...resolveScreenshot("desktop-ops-board", basePath),
     alt: "Veasel Desktop Mission Control 5-column Ops Kanban Board showing Backlog, Todo, In Progress, In Review, and Done cards assigned to specialist agents with Wakeup triggers",
     caption:
-      "Five-column Ops Kanban Board and list view with @mention agent assignment, priority badges, Wakeup scheduling, and one-click Focus session launch per issue.",
+      "Ops Kanban across Board (drag-and-drop), List, Table, and Timeline layouts with Saved Views, QA rejection loops, @mention Trigger Preview, and 4-mode active-run steering.",
   },
   {
     id: "mission-control",
@@ -90,7 +90,7 @@ const tabs = [
     ...resolveScreenshot("desktop-mission-control", basePath),
     alt: "Veasel Desktop Mission Control Live Fleet showing active multi-provider sessions, goals, git worktrees, token usage, and Ops Board, Autopilots, and Governance tabs",
     caption:
-      "Unified fleet telemetry uniting Live Fleet sessions, Ops Board Kanban, scheduled Autopilots, Governance circuit breakers, Git worktrees, and token usage.",
+      "Unified fleet telemetry uniting Live Fleet sessions, 4-layout Ops Board, Autopilots, Governance circuit breakers, Usage/Error Analytics, Git worktrees, and LimitsChip quotas.",
   },
   {
     id: "sharing-nodes",
@@ -102,7 +102,7 @@ const tabs = [
     ...resolveScreenshot("desktop-sharing-nodes", basePath),
     alt: "Veasel Desktop Mission Control Sharing and Nodes tab showing Organizations, Teams, Shared Agent Fleets and Squads, Remote Runner Nodes, and Enterprise Audit Log",
     caption:
-      "Manage Organizations, Teams, RBAC, Shared Agent Fleets and Squads (with portable veasel.fleet.json export), and Remote Runner Nodes from one self-hosted tab.",
+      "Manage Organizations, Teams, 5-tier RBAC, passwordless magic-code & PKCE --remote auth, Shared Fleets, and systemd/LaunchAgent Remote Runner Nodes.",
   },
   {
     id: "autopilots",
@@ -114,7 +114,7 @@ const tabs = [
     ...resolveScreenshot("desktop-autopilots", basePath),
     alt: "Veasel Desktop Autopilots tab displaying scheduled cron, CI pull-request, and HMAC webhook automations with Run Now, Pause, and verified Run History",
     caption:
-      "Schedule cron, CI pull-request, and HMAC webhook automations with single-writer SQLite leases, Run Now triggers, pause controls, and verifiable run history.",
+      "Unified cron, CI, and HMAC webhook Autopilots with IANA timezones, 5-run schedule preview, payload condition filters, delivery replay, and auto-pause protection.",
   },
   {
     id: "assistant",
@@ -138,7 +138,7 @@ const tabs = [
     ...resolveScreenshot("desktop-project-workbench", basePath),
     alt: "Veasel Desktop multi-repo Project Workbench showing Repository Selector, staged and unstaged Git changes, commit controls, and syntax-highlighted Diff Inspector",
     caption:
-      "Eight-tab multi-repo Project Workbench linking repository Git staging and diff inspection with goals, engineering sessions, creative pipelines, social ops, and board activity.",
+      "Eight-tab multi-repo Project Workbench with multi-lane SVG Commit Graph, Git Push with pre-push hook guard, one-click gh PR creation, creative pipelines, and social ops.",
   },
   {
     id: "projects",
@@ -162,7 +162,7 @@ const tabs = [
     ...resolveScreenshot("desktop-code", basePath),
     alt: "Veasel Desktop Obsidian Code IDE showing workspace file tree, V syntax highlighting, git branch badge, LSP connected status, and diagnostics drawer",
     caption:
-      "Native V CoW rope editor and LSP workspace surface with Split/Unified word-diffs, Markdown outline preview, clickable terminal file links, and unified Ctrl+P Quick-Open.",
+      "Native V CoW rope IDE with full-repo search (Aa / ab / .*), Explorer file/folder CRUD, ImagePreview (Fit/1:1 + SVG source), default-preview Markdown, and LSP diagnostics.",
   },
   {
     id: "command-palette",
@@ -303,7 +303,7 @@ const tabs = [
     ...resolveScreenshot("desktop-providers", basePath),
     alt: "Veasel Desktop Providers screen reporting live CLI detection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent",
     caption:
-      "Live local CLI inspection for Claude Code, OpenAI Codex, OpenCode, Muse Code, and Cursor Agent.",
+      "Live local CLI inspection for Claude Code, OpenAI Codex, OpenCode, Muse Code, Cursor Agent, Antigravity, Copilot, and expanded registry entries with LimitsChip 5h/weekly quota HUD.",
   },
   {
     id: "terminal",

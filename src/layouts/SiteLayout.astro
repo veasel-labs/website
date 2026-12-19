@@ -32,6 +32,7 @@ const latinFontFaces = `@font-face{font-family:'Space Grotesk Variable';font-sty
 
 const links = [
   { href: "/", label: "Overview" },
+  { href: "/compare/", label: "Compare" },
   { href: "/demo/", label: "Demo" },
   { href: "/docs/", label: "Docs" },
   { href: "/benchmarks/", label: "Benchmarks" },
@@ -49,8 +50,23 @@ function navCurrent(href: string, path: string) {
   if (href === "/evals/") {
     return path === "/evals/" || path.startsWith("/evals/");
   }
+  if (href === "/compare/") {
+    return path === "/compare/" || path.startsWith("/compare/");
+  }
   return path === href;
 }
+
+const orgSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "Veasel Labs",
+  url: "https://www.veasel.dev",
+  sameAs: [
+    "https://github.com/veasel-labs/veasel",
+    "https://github.com/veasel-labs/veasel-self-hosted",
+    "https://github.com/veasel-labs/agent-toolkit",
+  ],
+};
 ---
 
 <!doctype html>
@@ -100,6 +116,10 @@ function navCurrent(href: string, path: string) {
     />
     <style is:inline set:html={latinFontFaces}></style>
     <title>{title} · Veasel Code</title>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(orgSchema)}
+    ></script>
     <slot name="head" />
     <script is:inline>
       (() => {
@@ -295,8 +315,9 @@ function navCurrent(href: string, path: string) {
               </span>
             </div>
             <p class="footer-provenance">
-              Local-first V coding runtime, Vulpi Desktop, SolidJS + OpenTUI
-              terminal, and 4-room HD-2D World.
+              Unified V 0.5.3 agentic ecosystem: Focus Studio 3.0, Mission
+              Control 2.0, CoW Rope Code IDE, SolidJS + OpenTUI, HD-2D World,
+              and Self-Hosted.
             </p>
             <div class="footer-spec-pill">
               <span class="release-indicator" aria-hidden="true"></span>
@@ -311,6 +332,9 @@ function navCurrent(href: string, path: string) {
                 <a href={`${basePath}/`}>Overview</a>
               </li>
               <li>
+                <a href={`${basePath}/compare/`}>Compare</a>
+              </li>
+              <li>
                 <a href={`${basePath}/demo/`}>Interactive Demo</a>
               </li>
               <li>
@@ -318,6 +342,9 @@ function navCurrent(href: string, path: string) {
               </li>
               <li>
                 <a href={`${basePath}/docs/desktop/`}>Vulpi Desktop</a>
+              </li>
+              <li>
+                <a href={`${basePath}/docs/self-hosted/`}>Self-Hosted</a>
               </li>
             </ul>
           </div>

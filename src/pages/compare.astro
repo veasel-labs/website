@@ -1,0 +1,363 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import verifiedRelease from "../data/verified-release.json";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const release = verifiedRelease.tag;
+
+const comparisonRows = [
+  {
+    dimension: "Core Runtime & Desktop Footprint",
+    veasel:
+      "Compiled V 0.5.3 single binary + native 4.4 MB Vulpi desktop shell (2.94 ms CLI p50, 14.2 MiB RSS, zero bundled Chromium)",
+    t3code: "Node/TypeScript server + web desktop shell",
+    munder: "Node/TypeScript + Chromium desktop shell",
+    multica: "TypeScript + Go/Postgres/Redis multi-service stack",
+  },
+  {
+    dimension: "3-OS Fail-Closed Sandboxing",
+    veasel:
+      "Linux Bubblewrap, macOS Seatbelt, Windows AppContainer+Job enabled by default (VEASEL_MCP_STDIO_SANDBOX=require, refuses to run bare if missing)",
+    t3code: "Approval prompts without fail-closed 3-OS kernel wrapper",
+    munder: "Host execution with workspace path checks",
+    multica:
+      "Container / host runner isolation without native 3-OS Seatbelt/AppContainer",
+  },
+  {
+    dimension: "Focus Studio & Composer Ergonomics",
+    veasel:
+      "Auto working context, mid-thread provider + model switch, scoped once/session/project approvals, ArrowUp recall, >=32 KiB paste attachment, Shift-click multi-model worktree fan-out",
+    t3code:
+      "Mid-thread model/provider switch, session/project approvals, worktree fan-out",
+    munder: "Session workspace threads and terminal integration",
+    multica: "Issue-linked agent runs and task steering",
+  },
+  {
+    dimension: "Code IDE, Diffs & Git Workflows",
+    veasel:
+      "Native V CoW AVL Rope + MultiBuffer IDE, full-repo regex/case/word search, Explorer CRUD, ImagePreview, Split/Unified word-diffs, Ctrl+F diff search, Hide test files, 2-dot/3-dot compare, multi-lane SVG commit DAG, Git Push + one-click gh PR",
+    t3code: "Diff search, Hide test files, Commit -> Push -> PR",
+    munder:
+      "Multi-lane commit graph, 2-dot/3-dot ref compare, Explorer CRUD, ImagePreview",
+    multica: "Issue diff view and repository workspace checkout",
+  },
+  {
+    dimension: "Ops Kanban, Autopilots & Team Orchestration",
+    veasel:
+      "4-layout Ops Board (Board/List/Table/Timeline), Saved Views, QA rejection loops, @mention Trigger Preview, 4-mode active-run steering, Unified Autopilots (IANA TZ, 5-run preview, payload filters, replay, auto-pause), Governance breakers, Usage Analytics",
+    t3code: "Single-user focus threads (no Ops Kanban or Autopilots)",
+    munder: "Single-user workspace (no multi-user Ops Board or Autopilots)",
+    multica:
+      "Kanban Board/List/Table/Gantt, Autopilots, @mention steering, Usage Analytics",
+  },
+  {
+    dimension: "Self-Hosting & Zero-Ceremony Onboarding",
+    veasel:
+      "Single binary SQLite WAL (zero Postgres/Redis sidecars), 6-digit passwordless email magic-code (stdout/SMTP), PKCE --remote CLI pairing, OIDC/Caddy, 5-tier RBAC, AES-256-GCM sealed secrets, Remote Runner Nodes",
+    t3code: "Local single-user daemon",
+    munder: "Local single-user workspace",
+    multica: "Requires PostgreSQL + Redis + multi-container deployment",
+  },
+  {
+    dimension: "Terminal Client & Security",
+    veasel:
+      "SolidJS + OpenTUI (Ctrl+P, /board, /fleet, /node, /org, DEC Mode 2031 theme sync, Shift+Enter, wrapped-line links, hostile-output path classification, 4.5:1 min contrast)",
+    t3code: "CLI launcher without full OpenTUI workspace",
+    munder: "Embedded xterm terminal with DEC 2031 and hostile-path safety",
+    multica: "CLI + daemon without native OpenTUI workspace",
+  },
+  {
+    dimension: "Native Evals, Creative Studios & HD-2D World",
+    veasel:
+      "Built-in veasel eval (ATIF-v1.8, pass@k, pass^k, OTLP), 11-stage Creative Studio, draft-first Social Studio, Durable People, Memory Knowledge Graph, Cozy Open-World MMO HD-2D World, zero-app P-256 mobile triage",
+    t3code: "Not included",
+    munder: "Memory topic graph only (no evals, studios, or HD-2D world)",
+    multica: "Not included",
+  },
+  {
+    dimension: "Skills & Catalog Safety",
+    veasel:
+      "Universal SKILL.md discovery across 9+ roots, one-shot invoke, SHA-pinned URL skill import + refresh with script_execution: denied by default",
+    t3code: "Local project skills",
+    munder: "Workspace prompts and skills",
+    multica:
+      "URL skill import without 40-char SHA + script_execution: denied manifest schema",
+  },
+  {
+    dimension: "License & Telemetry",
+    veasel: "100% MIT open source (code and original art), zero telemetry",
+    t3code: "Open source",
+    munder: "Open source",
+    multica:
+      "Apache-2.0 with Additional Conditions (commercial restriction) + cloud SaaS tiers",
+  },
+];
+
+const intentionalScopeChoices = [
+  {
+    title: "Single-binary SQLite WAL vs Postgres/Redis sidecars",
+    detail:
+      "Veasel intentionally avoids PostgreSQL and Redis clustering so solo developers and engineering teams can boot veasel serve --self-hosted in seconds with hot SQLite .backup snapshots.",
+  },
+  {
+    title: "Zero-app P-256 mobile triage vs native app-store binaries",
+    detail:
+      "Instead of maintaining separate iOS/Android app-store builds or device emulators, Veasel ships zero-app P-256 E2E encrypted mobile triage directly from any mobile browser.",
+  },
+  {
+    title: "Local Git Push + one-click PR vs external issue sync bloat",
+    detail:
+      "Veasel focuses on your repository and built-in 4-layout Ops Kanban with fail-closed gh CLI PR creation rather than duplicating Linear/Jira sync daemons or 6 bidirectional chat bots.",
+  },
+];
+---
+
+<SiteLayout
+  title="Compare Veasel Ecosystem"
+  description="Factual architecture and capability comparison of the Veasel Ecosystem against t3code, munder-difflin, and multica across solo builders, teams, sandboxing, and native performance."
+>
+  <section class="band-canvas section-pad compare-hero">
+    <div class="wrap-wide">
+      <p class="kicker">ECOSYSTEM COMPARISON · RELEASE {release}</p>
+      <h1>
+        Why teams and solo builders
+        <br />
+        <em>choose Veasel</em>
+      </h1>
+      <p class="lede">
+        Every row below compares verified capabilities shipped across{" "}
+        <code>veasel</code>, <code>veasel-self-hosted</code>, and{" "}
+        <code>agent-toolkit</code> against single-surface tools (
+        <strong>t3code</strong>, <strong>munder-difflin</strong>, and{" "}
+        <strong>multica</strong>).
+      </p>
+
+      <div class="compare-actions">
+        <a class="button button-primary" href={`${basePath}/downloads/`}>
+          Get Veasel <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          class="button button-secondary"
+          href={`${basePath}/docs/self-hosted/`}
+        >
+          Deploy Self-Hosted
+        </a>
+        <a class="text-link" href={`${basePath}/benchmarks/`}>
+          Inspect raw benchmark JSON <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="matrix-heading">
+    <div class="wrap-wide">
+      <div class="compare-head">
+        <p class="kicker">FACTUAL CAPABILITY MATRIX</p>
+        <h2 id="matrix-heading">
+          One unified ecosystem vs fragmented single-surface runners
+        </h2>
+      </div>
+
+      <div
+        class="compare-table-wrap"
+        role="region"
+        aria-label="Veasel comparison table"
+        tabindex="0"
+      >
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th scope="col">Capability Dimension</th>
+              <th scope="col" class="is-veasel-col">
+                Veasel Ecosystem
+              </th>
+              <th scope="col">t3code</th>
+              <th scope="col">munder-difflin</th>
+              <th scope="col">multica</th>
+            </tr>
+          </thead>
+          <tbody>
+            {comparisonRows.map((row) => (
+              <tr>
+                <th scope="row">{row.dimension}</th>
+                <td class="is-veasel-col">
+                  <strong>{row.veasel}</strong>
+                </td>
+                <td>{row.t3code}</td>
+                <td>{row.munder}</td>
+                <td>{row.multica}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band-canvas section-pad" aria-labelledby="scope-heading">
+    <div class="wrap-wide">
+      <div class="compare-head">
+        <p class="kicker">ARCHITECTURAL HONESTY</p>
+        <h2 id="scope-heading">Deliberate engineering tradeoffs</h2>
+        <p class="section-lede">
+          We keep the Veasel core lean, auditable, and memory-safe by saying no
+          to unnecessary infrastructure sprawl.
+        </p>
+      </div>
+
+      <div class="studio-matrix scope-matrix">
+        {intentionalScopeChoices.map((item) => (
+          <article class="scope-card">
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .compare-hero {
+    background-color: var(--paper);
+    background-image:
+      radial-gradient(
+        circle at 16% 0%,
+        var(--accent-emerald-soft) 0%,
+        transparent 50%
+      ),
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size:
+      100% 100%,
+      48px 48px,
+      48px 48px;
+  }
+
+  .compare-hero h1 {
+    margin: 14px 0 16px;
+    font: 700 clamp(2.3rem, 4.8vw, 3.8rem) / 1.03 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--ink);
+  }
+
+  .compare-hero h1 em {
+    color: var(--green-ink);
+    font-style: normal;
+  }
+
+  .compare-actions {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+
+  .compare-actions .button + .button,
+  .compare-actions .button + .text-link {
+    margin-inline-start: 0;
+  }
+
+  .compare-head {
+    margin-bottom: 24px;
+  }
+
+  .compare-head h2 {
+    margin: 10px 0 10px;
+    font: 700 clamp(1.6rem, 3vw, 2.3rem) / 1.1 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .compare-table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .compare-table {
+    width: 100%;
+    min-width: 880px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .compare-table th,
+  .compare-table td {
+    padding: 14px 16px;
+    vertical-align: top;
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+
+  .compare-table th:last-child,
+  .compare-table td:last-child {
+    border-right: 0;
+  }
+
+  .compare-table tbody tr:last-child th,
+  .compare-table tbody tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .compare-table thead th {
+    background: var(--band-tint);
+    color: var(--ink);
+    font: 700 0.72rem var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--line-strong);
+  }
+
+  .compare-table tbody th {
+    color: var(--ink);
+    font: 700 0.84rem/1.4 var(--display);
+    width: 210px;
+  }
+
+  .compare-table td {
+    color: var(--muted);
+  }
+
+  .compare-table .is-veasel-col {
+    background: var(--accent-emerald-soft);
+    color: var(--ink);
+  }
+
+  .compare-table thead th.is-veasel-col {
+    color: var(--green-ink);
+  }
+
+  .compare-table td.is-veasel-col strong {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .scope-matrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .scope-card h3 {
+    margin: 0 0 8px;
+    font: 700 1.06rem/1.28 var(--display);
+    color: var(--ink);
+  }
+
+  .scope-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .scope-matrix {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

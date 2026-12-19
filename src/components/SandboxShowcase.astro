@@ -1,0 +1,591 @@
+---
+interface Props {
+  basePath: string;
+}
+
+const { basePath } = Astro.props;
+
+const profiles = [
+  {
+    id: "linux",
+    os: "Linux",
+    backend: "Bubblewrap (bwrap)",
+    envVar: "VEASEL_SHELL_SANDBOX=require",
+    mcpVar: "VEASEL_MCP_STDIO_SANDBOX=require",
+    status: "FAIL-CLOSED DEFAULT",
+    summary:
+      "Mounts host OS binaries read-only, restricts write access to the active session workspace or CoW Git worktree, covers sensitive home paths with tmpfs, and disables network namespaces by default.",
+    boundaries: [
+      {
+        key: "Filesystem",
+        val: "Read-only host + writable workspace root only",
+      },
+      {
+        key: "Home / Keys",
+        val: "tmpfs mask over ~/.ssh, ~/.aws, and host secrets",
+      },
+      {
+        key: "Network",
+        val: "Isolated by default (allow via VEASEL_SHELL_SANDBOX_NETWORK=allow)",
+      },
+      {
+        key: "Missing Backend",
+        val: "Refuses execution rather than falling back unsandboxed",
+      },
+    ],
+    commandPreview:
+      "bwrap --ro-bind / / --tmpfs /home --bind $WORKTREE $WORKTREE --unshare-net --die-with-parent -- sh -c ...",
+  },
+  {
+    id: "macos",
+    os: "macOS",
+    backend: "Seatbelt (/usr/bin/sandbox-exec)",
+    envVar: "VEASEL_SHELL_SANDBOX=require",
+    mcpVar: "VEASEL_MCP_STDIO_SANDBOX=require",
+    status: "FAIL-CLOSED DEFAULT",
+    summary:
+      "Applies a dedicated Seatbelt profile via /usr/bin/sandbox-exec scoping file writes to the session root and temporary directory, denying network egress by default, and requiring explicit VEASEL_SHELL_ALLOW_UNSANDBOXED for bypass.",
+    boundaries: [
+      {
+        key: "Filesystem",
+        val: "Deny default writes; allow workspace subpath + TMPDIR",
+      },
+      {
+        key: "Process Spawn",
+        val: "Contained child hierarchy under Seatbelt profile",
+      },
+      {
+        key: "Network",
+        val: "Denied by default for shell turns unless explicitly allowed",
+      },
+      {
+        key: "Missing Backend",
+        val: "Fails closed unless explicit VEASEL_SHELL_ALLOW_UNSANDBOXED=1",
+      },
+    ],
+    commandPreview:
+      "/usr/bin/sandbox-exec -f $VEASEL_SEATBELT_PROFILE -D WORKSPACE=$WORKTREE /bin/sh -c ...",
+  },
+  {
+    id: "windows",
+    os: "Windows",
+    backend: "AppContainer + Job Object",
+    envVar: "VEASEL_SHELL_SANDBOX=require",
+    mcpVar: "VEASEL_MCP_STDIO_SANDBOX=require",
+    status: "FAIL-CLOSED DEFAULT",
+    summary:
+      "Creates an AppContainer SID scoped by workspace ACL, binds child processes to a Job Object enforcing memory and process limits, and denies network access by default without requiring Docker or WSL.",
+    boundaries: [
+      {
+        key: "Filesystem",
+        val: "AppContainer SID ACE restricted to workspace directory",
+      },
+      {
+        key: "Resource Caps",
+        val: "Windows Job Object process, memory, and kill-on-close",
+      },
+      { key: "Network", val: "No internetClient capability by default" },
+      {
+        key: "Honest Scope",
+        val: "Defense-in-depth containment (explicitly documented vs WFP/LPAC)",
+      },
+    ],
+    commandPreview:
+      "CreateAppContainerProfile + AssignProcessToJobObject(KILL_ON_JOB_CLOSE) -> confined child",
+  },
+];
+---
+
+<section
+  class="sandbox-band band-alt"
+  id="sandbox-architecture"
+  aria-labelledby="sandbox-title"
+>
+  <div class="wrap-wide section-pad">
+    <div class="chapter-head">
+      <div>
+        <p class="kicker">FAIL-CLOSED 3-OS CONTAINMENT</p>
+        <h2 id="sandbox-title">
+          Every shell and MCP stdio server runs inside a kernel sandbox
+          <br />
+          <span>Or refuses to start</span>
+        </h2>
+      </div>
+      <p class="section-lede">
+        Unlike runners that execute host shell commands bare or silently fall
+        back when a wrapper is missing, Veasel defaults to{" "}
+        <code>VEASEL_MCP_STDIO_SANDBOX=require</code> and{" "}
+        <code>VEASEL_SHELL_SANDBOX=require</code> across Linux, macOS, and
+        Windows.
+      </p>
+    </div>
+
+    <div class="sandbox-explorer" data-sandbox-showcase>
+      <div class="sandbox-topbar">
+        <div
+          class="sandbox-tabs"
+          role="tablist"
+          aria-label="Operating system sandbox backend"
+        >
+          {profiles.map((profile, idx) => (
+            <button
+              type="button"
+              role="tab"
+              id={`sandbox-tab-${profile.id}`}
+              class="sandbox-tab"
+              aria-selected={idx === 0 ? "true" : "false"}
+              aria-controls={`sandbox-panel-${profile.id}`}
+              tabindex={idx === 0 ? 0 : -1}
+              data-sandbox-tab={profile.id}
+            >
+              <strong>{profile.os}</strong>
+              <span>{profile.backend}</span>
+            </button>
+          ))}
+        </div>
+
+        <div
+          class="sandbox-mode-toggle"
+          role="group"
+          aria-label="Compare containment mode"
+        >
+          <button
+            type="button"
+            class="sandbox-mode-btn is-active"
+            data-sandbox-mode="require"
+            aria-pressed="true"
+          >
+            Veasel Default (require)
+          </button>
+          <button
+            type="button"
+            class="sandbox-mode-btn"
+            data-sandbox-mode="unsandboxed"
+            aria-pressed="false"
+          >
+            Typical Unsandboxed Runner
+          </button>
+        </div>
+      </div>
+
+      {profiles.map((profile, idx) => (
+        <div
+          id={`sandbox-panel-${profile.id}`}
+          role="tabpanel"
+          aria-labelledby={`sandbox-tab-${profile.id}`}
+          class="sandbox-panel"
+          hidden={idx !== 0}
+          data-sandbox-panel={profile.id}
+        >
+          <div class="sandbox-grid">
+            <div class="sandbox-details">
+              <div class="sandbox-badges">
+                <span class="sandbox-badge-ok">{profile.status}</span>
+                <code>{profile.envVar}</code>
+                <code>{profile.mcpVar}</code>
+              </div>
+              <h3>
+                {profile.os}: {profile.backend}
+              </h3>
+              <p class="sandbox-summary">{profile.summary}</p>
+
+              <div class="studio-ledger sandbox-ledger">
+                {profile.boundaries.map((row) => (
+                  <div class="studio-ledger-row sandbox-row">
+                    <span class="sandbox-key">{row.key}</span>
+                    <span class="sandbox-val">{row.val}</span>
+                    <span class="sandbox-guard">ENFORCED</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div class="sandbox-sim">
+              <div class="studio-frame sandbox-sim-frame" data-sim-box>
+                <div class="studio-frame-bar">
+                  <span>CONTAINMENT PROBE · {profile.os.toUpperCase()}</span>
+                  <span data-sim-badge>FAIL-CLOSED ACTIVE</span>
+                </div>
+                <div class="sandbox-sim-body">
+                  <pre class="sandbox-cmd"><code>{profile.commandPreview}</code></pre>
+                  <div class="sandbox-outcome" data-sim-outcome="require">
+                    <strong>Blocked without explicit approval:</strong>
+                    <ul>
+                      <li>
+                        Reading <code>~/.ssh/id_ed25519</code> ->{" "}
+                        <code>EACCES / Denied</code>
+                      </li>
+                      <li>
+                        Outbound exfiltration curl ->{" "}
+                        <code>Network unreachable</code>
+                      </li>
+                      <li>
+                        Missing sandbox binary ->{" "}
+                        <code>Refused (fail-closed)</code>
+                      </li>
+                      <li>
+                        Symlink escape on worktree teardown ->{" "}
+                        <code>Unlinked safely inside root</code>
+                      </li>
+                    </ul>
+                  </div>
+                  <div
+                    class="sandbox-outcome is-warn"
+                    data-sim-outcome="unsandboxed"
+                    hidden
+                  >
+                    <strong>Unconfined host execution risk:</strong>
+                    <ul>
+                      <li>
+                        Reading <code>~/.ssh/id_ed25519</code> ->{" "}
+                        <code>Readable by child process</code>
+                      </li>
+                      <li>
+                        Outbound exfiltration curl ->{" "}
+                        <code>Allowed over host network</code>
+                      </li>
+                      <li>
+                        Missing wrapper ->{" "}
+                        <code>Silently runs on bare host</code>
+                      </li>
+                      <li>
+                        Scoped approvals -> <code>Unbounded blast radius</code>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sandbox-links">
+                <a class="text-link" href={`${basePath}/docs/security/`}>
+                  Read Security Architecture <span aria-hidden="true">→</span>
+                </a>
+                <a class="text-link" href={`${basePath}/compare/`}>
+                  Compare Security Posture <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const showcase = document.querySelector("[data-sandbox-showcase]");
+  if (showcase) {
+    const tabs = Array.from(showcase.querySelectorAll("[data-sandbox-tab]"));
+    const panels = Array.from(
+      showcase.querySelectorAll("[data-sandbox-panel]"),
+    );
+    const modeBtns = Array.from(
+      showcase.querySelectorAll("[data-sandbox-mode]"),
+    );
+
+    const selectOs = (id: string, { focus = false } = {}) => {
+      for (const tab of tabs) {
+        const active = tab.getAttribute("data-sandbox-tab") === id;
+        tab.setAttribute("aria-selected", active ? "true" : "false");
+        tab.setAttribute("tabindex", active ? "0" : "-1");
+        if (active && focus && tab instanceof HTMLElement) tab.focus();
+      }
+      for (const panel of panels) {
+        if (panel instanceof HTMLElement) {
+          panel.hidden = panel.getAttribute("data-sandbox-panel") !== id;
+        }
+      }
+    };
+
+    for (const tab of tabs) {
+      tab.addEventListener("click", () => {
+        const id = tab.getAttribute("data-sandbox-tab");
+        if (id) selectOs(id);
+      });
+      tab.addEventListener("keydown", (event) => {
+        if (!(event instanceof KeyboardEvent)) return;
+        const idx = tabs.indexOf(tab);
+        if (idx < 0) return;
+        let next = -1;
+        if (event.key === "ArrowRight") next = (idx + 1) % tabs.length;
+        else if (event.key === "ArrowLeft")
+          next = (idx - 1 + tabs.length) % tabs.length;
+        else if (event.key === "Home") next = 0;
+        else if (event.key === "End") next = tabs.length - 1;
+        if (next >= 0) {
+          event.preventDefault();
+          const id = tabs[next].getAttribute("data-sandbox-tab");
+          if (id) selectOs(id, { focus: true });
+        }
+      });
+    }
+
+    const setMode = (mode: string) => {
+      for (const btn of modeBtns) {
+        const active = btn.getAttribute("data-sandbox-mode") === mode;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+      }
+      for (const badge of showcase.querySelectorAll("[data-sim-badge]")) {
+        badge.textContent =
+          mode === "require" ? "FAIL-CLOSED ACTIVE" : "UNSANDBOXED RISK";
+      }
+      for (const box of showcase.querySelectorAll("[data-sim-outcome]")) {
+        if (box instanceof HTMLElement) {
+          box.hidden = box.getAttribute("data-sim-outcome") !== mode;
+        }
+      }
+    };
+
+    for (const btn of modeBtns) {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-sandbox-mode");
+        if (mode) setMode(mode);
+      });
+    }
+  }
+</script>
+
+<style>
+  .sandbox-explorer {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .sandbox-topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 16px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--band-tint);
+  }
+
+  .sandbox-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sandbox-tab {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    padding: 8px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    text-align: left;
+  }
+
+  .sandbox-tab strong {
+    color: var(--ink);
+    font: 700 0.84rem var(--display);
+  }
+
+  .sandbox-tab span {
+    font: 500 0.64rem var(--mono);
+  }
+
+  .sandbox-tab[aria-selected="true"] {
+    border-color: var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
+  }
+
+  .sandbox-mode-toggle {
+    display: inline-flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .sandbox-mode-btn {
+    padding: 7px 11px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--muted);
+    font: 600 0.68rem var(--mono);
+    cursor: pointer;
+  }
+
+  .sandbox-mode-btn.is-active {
+    background: var(--button-bg);
+    border-color: var(--button-bg);
+    color: var(--button-fg);
+  }
+
+  .sandbox-panel[hidden] {
+    display: none;
+  }
+
+  .sandbox-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(1.25rem, 2.6vw, 2rem);
+    align-items: start;
+  }
+
+  .sandbox-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sandbox-badge-ok {
+    padding: 2px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
+    font: 700 0.6rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .sandbox-badges code {
+    font-size: 0.68rem;
+  }
+
+  .sandbox-details h3 {
+    margin: 0 0 8px;
+    font: 700 1.35rem/1.18 var(--display);
+    color: var(--ink);
+  }
+
+  .sandbox-summary {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .sandbox-ledger {
+    background: var(--band-alt);
+  }
+
+  .sandbox-row {
+    grid-template-columns: 120px minmax(0, 1fr) auto;
+    padding: 10px 12px;
+    font-size: 0.8rem;
+  }
+
+  .sandbox-key {
+    color: var(--ink);
+    font: 600 0.72rem var(--mono);
+  }
+
+  .sandbox-val {
+    color: var(--muted);
+  }
+
+  .sandbox-guard {
+    color: var(--green-ink);
+    font: 700 0.6rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .sandbox-sim-frame {
+    background: #0c1014;
+    color: #edf1ee;
+  }
+
+  .sandbox-sim-frame .studio-frame-bar {
+    background: #11161c;
+    border-bottom-color: rgba(237, 241, 238, 0.12);
+    color: #98a49e;
+  }
+
+  .sandbox-sim-body {
+    padding: 16px;
+    display: grid;
+    gap: 14px;
+  }
+
+  .sandbox-cmd {
+    margin: 0;
+    padding: 12px;
+    border-radius: var(--radius-sm);
+    background: #090c10;
+    border: 1px solid rgba(237, 241, 238, 0.12);
+    color: #7ee8b7;
+    font: 500 0.72rem/1.6 var(--mono);
+    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .sandbox-cmd code {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+  }
+
+  .sandbox-outcome {
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(62, 240, 168, 0.35);
+    background: rgba(62, 240, 168, 0.08);
+    font-size: 0.8rem;
+  }
+
+  .sandbox-outcome.is-warn {
+    border-color: rgba(242, 116, 116, 0.42);
+    background: rgba(242, 116, 116, 0.1);
+  }
+
+  .sandbox-outcome strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #edf1ee;
+  }
+
+  .sandbox-outcome ul {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 4px;
+    color: #cbd5d0;
+  }
+
+  .sandbox-outcome code {
+    background: rgba(237, 241, 238, 0.1);
+    border-color: rgba(237, 241, 238, 0.18);
+    color: #f0b454;
+  }
+
+  .sandbox-links {
+    margin-top: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+  }
+
+  .sandbox-links .text-link {
+    margin-inline-start: 0;
+  }
+
+  @media (max-width: 960px) {
+    .sandbox-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .sandbox-row {
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+  }
+</style>

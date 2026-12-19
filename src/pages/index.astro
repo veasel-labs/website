@@ -1,9 +1,12 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import InstallTabs from "../components/InstallTabs.astro";
+import EcosystemSwitcher from "../components/EcosystemSwitcher.astro";
 import ProductStage from "../components/ProductStage.astro";
 import BigNumbersStrip from "../components/BigNumbersStrip.astro";
 import BenchmarkCharts from "../components/BenchmarkCharts.astro";
+import SandboxShowcase from "../components/SandboxShowcase.astro";
+import FaqAccordion, { type FaqItem } from "../components/FaqAccordion.astro";
 import WorldGallery from "../components/WorldGallery.astro";
 import HeroMiniWorld from "../components/HeroMiniWorld.astro";
 import verifiedRelease from "../data/verified-release.json";
@@ -42,8 +45,9 @@ const capabilities = [
   {
     index: "01",
     label: "SKILLS · CATALOG · TRUST",
-    title: "Universal SKILL.md discovery and one-shot invoke",
-    body: "Load standalone skills from Claude, Codex, Cursor, OpenCode, and Gemini roots. Enable per session or run one-shot POST …/skills/invoke without auto-running scripts. Presets across four protocols stay separate from vendor SDKs.",
+    title:
+      "Universal SKILL.md discovery, SHA-pinned URL import, and one-shot invoke",
+    body: "Load standalone skills from Claude, Codex, Cursor, OpenCode, and Gemini roots, or import SHA-pinned skills from URLs via agent-toolkit with script_execution denied by default. Enable per session or run one-shot POST .../skills/invoke.",
     href: `${basePath}/docs/skills/`,
     linkText: "Skills & plugins",
   },
@@ -51,23 +55,24 @@ const capabilities = [
     index: "02",
     label: "EXECUTION BOUNDARY",
     title: "Graduated policies and three-OS fail-closed containment",
-    body: "Run ask, auto-edit, or sandbox-auto over a bearer-authenticated loopback daemon. Shell and trusted MCP stdio default to Bubblewrap, Seatbelt, and AppContainer+Job via VEASEL_MCP_STDIO_SANDBOX=require.",
+    body: "Run ask, auto-edit, or sandbox-auto with scoped once, session, or project approvals. Shell and trusted MCP stdio default to Bubblewrap, Seatbelt, and AppContainer+Job via VEASEL_MCP_STDIO_SANDBOX=require.",
     href: `${basePath}/docs/security/`,
     linkText: "Security model",
   },
   {
     index: "03",
     label: "FOCUS STUDIO 3.0 · WORKTREES",
-    title: "Focus Studio 3.0, word-diffs, and CoW worktrees",
-    body: "Inter and JetBrains Mono across Obsidian and Daylight, collapsible Work Groups, Cite and Side Chat, secret paste guard, Settled triage with Ctrl+Z undo, Split/Unified word-diffs with hunk Stage/Discard, Merge-base compare, Markdown outline preview, and parallel /teamwork across 7 local CLIs in CoW Git worktrees with pinned USD cost schedule honesty.",
+    title: "Focus Studio 3.0, mid-thread switching, and CoW worktrees",
+    body: "Auto - Veasel decides context, mid-thread provider and model switching, ArrowUp recall, >=32 KiB paste attachments, Shift-click multi-model worktree fan-out, Ctrl+F Split/Unified word-diffs, 2-dot/3-dot ref compare, and 5 curated Desktop themes with pinned USD cost schedule honesty.",
     href: `${basePath}/docs/sessions/`,
     linkText: "Sessions & worktrees",
   },
   {
     index: "04",
     label: "TERMINAL UI",
-    title: "SolidJS + OpenTUI with /fleet, /node, /org, and DiffRenderable",
-    body: "Keyboard-first terminal shell with mint and Obsidian palettes, pixel splash, Compose drafts, Ctrl+P palette, /steer, /board, /fleet, /node, and /org commands, / @ $skill autocomplete, MarkdownRenderable replies, DiffRenderable washes, and JSON themes.",
+    title:
+      "SolidJS + OpenTUI with /board, /fleet, /node, /org, and DiffRenderable",
+    body: "Keyboard-first terminal shell with mint and Obsidian palettes, pixel splash, Compose drafts, Ctrl+P palette, DEC Mode 2031 theme sync, Shift+Enter multiline input, hostile-output path safety, / @ $skill autocomplete, MarkdownRenderable replies, and DiffRenderable washes.",
     href: `${basePath}/docs/tui/`,
     linkText: "Terminal guide",
   },
@@ -75,7 +80,7 @@ const capabilities = [
     index: "05",
     label: "V-NATIVE RUNTIME",
     title: "Builder · SSE · json2 without invented numbers",
-    body: "One compiled V 0.5.3 core drives the 4.4 MB Vulpi Desktop, 2.94 ms CLI, and OpenTUI client over SQLite WAL and resumable SSE. We publish measured startup logs. No Harbor Index or synthetic scores.",
+    body: "One compiled V 0.5.3 core drives the 4.4 MB Vulpi Desktop, 2.94 ms CLI, OpenTUI client, and Self-Hosted server over SQLite WAL and resumable SSE. We publish measured startup logs. No Harbor Index or synthetic scores.",
     href: `${basePath}/docs/architecture/`,
     linkText: "Runtime architecture",
   },
@@ -89,27 +94,113 @@ const capabilities = [
   },
   {
     index: "07",
-    label: "MISSION CONTROL · SHARING & NODES",
-    title: "Ops Board, Autopilots, Governance, and Self-Hosted Sharing",
-    body: "Track issues across a 5-column Ops Board with @mention and @squad assignment, run cron/CI/webhook Autopilots, enforce Governance breakers, and manage Orgs, RBAC, Shared Fleets, Project Sharing, Remote Runner Nodes, and AES-256-GCM sealed secrets via veasel-self-hosted.",
+    label: "MISSION CONTROL 2.0 · SELF-HOSTED",
+    title:
+      "4-layout Ops Board, Unified Autopilots, Magic-Code, and Runner Nodes",
+    body: "Track issues across Board, List, Table, and Timeline views with Saved Views, QA rejection loops, @mention Trigger Preview, and 4-mode active-run steering. Run unified Autopilots with IANA timezones, 5-run previews, payload filters, and delivery replay, plus passwordless 6-digit email magic-code, PKCE --remote CLI, RBAC, and AES-256-GCM sealed secrets.",
     href: `${basePath}/docs/self-hosted/`,
     linkText: "Self-hosted & sharing",
   },
   {
     index: "08",
     label: "ASSISTANT · CODE IDE · STUDIOS",
-    title: "Global Assistant, multi-repo Workbench, Code IDE, and Studios",
-    body: "Summon the Global Veasel Assistant anywhere with Ctrl+Shift+A, jump straight from clickable terminal file links into Code IDE, manage multi-repo diffs in Project Workbench, and run Creative/Social Studios with People in HD-2D World.",
+    title: "Global Assistant, full-repo Code IDE, Studios, and HD-2D World",
+    body: "Summon Global Veasel Assistant with Ctrl+Shift+A, search full repos and manage files in CoW Rope Code IDE (with ImagePreview and multi-lane SVG Commit Graph + Push/PR), inspect MemoryGraphPanel, and run Creative/Social Studios with Durable People in HD-2D World.",
     href: `${basePath}/docs/desktop/`,
     linkText: "Vulpi Desktop",
   },
 ];
+
+const faqItems: FaqItem[] = [
+  {
+    category: "ECOSYSTEM",
+    question: "Is Veasel just a CLI, or a complete multi-product workspace?",
+    answer:
+      "Veasel is a unified multi-product ecosystem powered by one compiled V 0.5.3 daemon and SQLite WAL store. It includes Focus Studio 3.0, Mission Control 2.0 (Ops Kanban, Autopilots, Governance, Analytics, Sharing & Nodes), a native V CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Creative/Social Studios, native ATIF-v1.8 evals, Enterprise Self-Hosted, and the agent-toolkit catalog.",
+  },
+  {
+    category: "BUILDERS",
+    question:
+      "Can individual builders use Veasel locally without Docker or cloud accounts?",
+    answer:
+      "Yes. On a workstation, Vulpi Desktop (4.4 MB minimal native shell) and Veasel Terminal (2.94 ms CLI startup) run directly on 127.0.0.1 loopback with zero Docker containers, zero Postgres/Redis sidecars, and zero Veasel cloud accounts required. Bring your own API keys or existing local CLIs such as Claude Code, Codex, OpenCode, Cursor, or Gemini.",
+  },
+  {
+    category: "TEAMS & ENTERPRISE",
+    question:
+      "How does Veasel scale to engineering teams and self-hosted infrastructure?",
+    answer:
+      "Run the exact same binary with veasel serve --self-hosted (or deploy via veasel-labs/veasel-self-hosted using Docker Compose, Caddy TLS, or Kubernetes Helm). Teams get 5-tier RBAC, private project isolation, passwordless 6-digit email magic-code login, PKCE --remote CLI pairing, OIDC, AES-256-GCM sealed secrets, 4-layout Ops Kanban boards, unified Autopilots, and Remote Runner Nodes.",
+  },
+  {
+    category: "SECURITY",
+    question:
+      "What makes Veasel's 3-OS sandbox different from other coding runners?",
+    answer:
+      "Veasel defaults to fail-closed containment via VEASEL_SHELL_SANDBOX=require and VEASEL_MCP_STDIO_SANDBOX=require using Linux Bubblewrap, macOS Seatbelt (/usr/bin/sandbox-exec), and Windows AppContainer + Job Objects. If a sandbox backend is missing, Veasel refuses execution instead of silently running bare on your host, and composer secret paste guard intercepts leaked keys before they reach prompts.",
+  },
+  {
+    category: "SKILLS & INTEGRATIONS",
+    question:
+      "How does Veasel handle SKILL.md skills, URL imports, and MCP servers safely?",
+    answer:
+      "Veasel discovers standalone SKILL.md directories across 9+ agent roots, supports one-shot per-turn invocation, and imports URL-hosted skills pinned to 40-char Git SHAs and SHA-256 digests with script_execution denied by default. Configured MCP servers require per-session trust, per-call argument approval, and Bubblewrap/Seatbelt/AppContainer containment for stdio transports.",
+  },
+  {
+    category: "LICENSE & TELEMETRY",
+    question: "Is Veasel open source and does it phone home?",
+    answer:
+      "Veasel code and original brand artwork are 100% MIT licensed with zero telemetry and zero phone-home behavior. Prompts and approved file/tool context travel only to the model provider or self-hosted server you explicitly configure.",
+  },
+];
+
+const softwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Veasel Code",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Linux, macOS, Windows",
+  softwareVersion: release,
+  license: "https://opensource.org/licenses/MIT",
+  url: "https://www.veasel.dev",
+  downloadUrl: "https://www.veasel.dev/downloads/",
+  description:
+    "Unified multi-product agentic engineering ecosystem powered by a single compiled V 0.5.3 runtime, featuring Focus Studio 3.0, Mission Control 2.0, Native CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Self-Hosted Enterprise Runner Nodes.",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqItems.map((item) => ({
+    "@type": "Question",
+    name: item.question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.answer,
+    },
+  })),
+};
 ---
 
 <SiteLayout
-  title="Veasel: The unified agentic work environment"
-  description="One local-first V core runtime. Native Vulpi desktop (4.4 MB), SolidJS + OpenTUI terminal, Universal Projects, Creative & Social Studios, Durable People, and ATIF-v1.8 evals."
+  title="Veasel: Unified Multi-Product Agentic Ecosystem"
+  description="One 4.4 MB native V core powering Focus Studio 3.0, Mission Control 2.0, CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Enterprise Self-Hosted for both solo builders and engineering teams."
 >
+  <Fragment slot="head">
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(softwareSchema)}
+    ></script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(faqSchema)}
+    ></script>
+  </Fragment>
   <!-- Chapter 1: Editorial Hero + Playable 2-NPC Isometric Mini-World -->
   <div class="hero-flagship hero-studio-stage" data-hero-stage>
     <div class="hero-grid-fallback" aria-hidden="true"></div>
@@ -118,10 +209,12 @@ const capabilities = [
     <div class="hero-hud-top wrap-wide">
       <div class="hero-hud-tag">
         <span class="hero-live-dot" aria-hidden="true"></span>
-        <span>{release} · V 0.5.3 · NATIVE AGENTIC WORKSPACE</span>
+        <span>
+          {release} · UNIFIED AGENTIC ECOSYSTEM · SOLO &amp; ENTERPRISE
+        </span>
       </div>
       <div class="hero-hud-tag hero-hud-telemetry tabular-nums">
-        <span>2.94 ms CLI</span>
+        <span>8 PILLARS · 1 V CORE</span>
         <span aria-hidden="true">·</span>
         <span>4.4 MB VULPI DESKTOP</span>
         <span aria-hidden="true">·</span>
@@ -131,6 +224,14 @@ const capabilities = [
 
     <section class="hero-split wrap-wide" aria-labelledby="hero-title">
       <div class="hero-editorial">
+        <div class="hero-audience-cues" aria-label="Target audiences">
+          <a href="#ecosystem" class="hero-audience-pill">
+            Individual Builders
+          </a>
+          <a href="#ecosystem" class="hero-audience-pill">
+            Engineering Teams &amp; Enterprises
+          </a>
+        </div>
         <h1 id="hero-title" class="hero-display">
           Build
           <br />
@@ -140,9 +241,12 @@ const capabilities = [
         </h1>
 
         <p class="hero-lead-cinematic">
-          One <strong>4.4 MB</strong> native V runtime uniting code, HD-2D agent
-          worlds, and creative studios, under fail-closed OS sandboxes and human
-          review.
+          The unified multi-product agentic ecosystem for{" "}
+          <strong>individual builders</strong> and{" "}
+          <strong>engineering teams</strong>. Focus Studio 3.0, Mission Control
+          2.0, Native CoW Code IDE, OpenTUI Terminal, HD-2D World &amp; Studios,
+          ATIF-v1.8 Evals, and Self-Hosted Runner Nodes on one{" "}
+          <strong>4.4 MB</strong> V runtime.
         </p>
 
         <div
@@ -217,8 +321,14 @@ const capabilities = [
         </div>
 
         <div class="hero-os-strip" aria-label="Explore Veasel">
-          <a class="hero-world-link" href="#world">
-            Enter Veasel World <span aria-hidden="true">→</span>
+          <a class="hero-world-link" href="#ecosystem">
+            Explore 8 pillars <span aria-hidden="true">→</span>
+          </a>
+          <span class="hero-os-sep" aria-hidden="true">
+            /
+          </span>
+          <a href={`${basePath}/compare/`}>
+            Compare vs t3code, munder &amp; multica
           </a>
           <span class="hero-os-sep" aria-hidden="true">
             /
@@ -261,8 +371,8 @@ const capabilities = [
           <span>Peak launch RSS</span>
         </a>
         <a href={`${basePath}/docs/providers/`} class="proof-cell">
-          <strong>5 CLIs</strong>
-          <span>Live status check</span>
+          <strong>11+ CLIs · 200+ APIs</strong>
+          <span>Registry &amp; live quotas</span>
         </a>
         <a href={`${basePath}/evals/`} class="proof-cell">
           <strong>ATIF-v1.8</strong>
@@ -600,6 +710,9 @@ const capabilities = [
     </div>
   </section>
 
+  <!-- Chapter 1C: Dual-Audience Ecosystem Switcher & All 8 Pillars -->
+  <EcosystemSwitcher basePath={basePath} />
+
   <!-- Chapter 2: Measured Impact Ledger -->
   <BigNumbersStrip basePath={basePath} />
 
@@ -635,6 +748,9 @@ const capabilities = [
 
   <!-- Chapter 5: Architecture & Telemetry -->
   <BenchmarkCharts basePath={basePath} />
+
+  <!-- Chapter 5B: Fail-Closed 3-OS Sandbox Showcase -->
+  <SandboxShowcase basePath={basePath} />
 
   <!-- Chapter 6: Shipped Capabilities Matrix, Readiness Ledger & Get Started -->
   <section class="band-canvas" aria-labelledby="capabilities-title">
@@ -858,6 +974,41 @@ const capabilities = [
       </div>
     </div>
   </section>
+
+  <!-- Chapter 6C: Competitive Comparison Funnel -->
+  <section
+    class="band-canvas compare-funnel-band"
+    aria-labelledby="compare-funnel-title"
+  >
+    <div class="wrap-wide section-pad compare-funnel-grid">
+      <div>
+        <p class="kicker">WHY VEASEL SURPASSES SINGLE-SURFACE TOOLS</p>
+        <h2 id="compare-funnel-title">
+          Compare Veasel against t3code, munder-difflin, and multica
+        </h2>
+        <p class="section-lede">
+          See an honest, source-verified breakdown across 3-OS fail-closed
+          sandboxing, 4.4 MB binary footprint, Ops Kanban + Autopilots, Code IDE
+          search &amp; CRUD, self-hosted SQLite zero-ceremony onboarding, and
+          MIT licensing.
+        </p>
+      </div>
+      <div class="compare-funnel-actions">
+        <a class="button button-primary" href={`${basePath}/compare/`}>
+          Open full comparison <span aria-hidden="true">→</span>
+        </a>
+        <a
+          class="button button-secondary"
+          href={`${basePath}/docs/self-hosted/`}
+        >
+          Deploy Self-Hosted
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chapter 6D: Frequently Asked Questions -->
+  <FaqAccordion basePath={basePath} items={faqItems} />
 
   <section class="band-canvas" id="get-started" aria-labelledby="finale-title">
     <div class="wrap-wide section-pad finale-grid">
@@ -1202,12 +1353,69 @@ const capabilities = [
     max-width: 540px;
   }
 
+  .hero-audience-cues {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .hero-audience-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
+    font: 600 0.68rem var(--mono);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    transition:
+      border-color 0.16s var(--ease-studio),
+      transform 0.16s var(--ease-studio);
+  }
+
+  .hero-audience-pill:hover {
+    border-color: var(--green-dark);
+    transform: translateY(-1px);
+  }
+
+  .compare-funnel-grid {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px 32px;
+  }
+
+  .compare-funnel-grid h2 {
+    margin: 10px 0 10px;
+    font: 700 clamp(1.5rem, 2.7vw, 2.2rem) / 1.1 var(--display);
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+
+  .compare-funnel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+  }
+
+  .compare-funnel-actions .button + .button {
+    margin-inline-start: 0;
+  }
+
   .hero-download-row {
     margin-top: 1.55rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     gap: 0.65rem;
+  }
+
+  .hero-download-row .button + .button {
+    margin-inline-start: 0;
   }
 
   .hero-os-btn {
