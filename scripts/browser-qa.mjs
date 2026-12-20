@@ -517,6 +517,76 @@ async function run() {
       );
       assert.equal(visibleAll, 7);
 
+      // Interactive AtifExplorer check on /evals/ (dynamic DOM must retain styles)
+      await page.goto(routeUrl("/evals/"), { waitUntil: "load" });
+      await page.locator('[data-atif-filter="tools"]').click();
+      await page.locator('[data-atif-filter="all"]').click();
+      const atifStepBtn = page.locator(".atif-step-btn").nth(1);
+      await atifStepBtn.click();
+      const atifStyleCheck = await page.evaluate(() => {
+        const btn = document.querySelector(".atif-step-btn");
+        const chip = document.querySelector(".atif-check-chip");
+        const pre = document.querySelector(".atif-detail-body pre");
+        return {
+          btnDisplay: btn ? getComputedStyle(btn).display : "",
+          btnTextAlign: btn ? getComputedStyle(btn).textAlign : "",
+          chipBorderStyle: chip ? getComputedStyle(chip).borderTopStyle : "",
+          preOverflowX: pre ? getComputedStyle(pre).overflowX : "",
+          overflow:
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth + 2,
+        };
+      });
+      assert.equal(
+        atifStyleCheck.btnDisplay,
+        "grid",
+        "Dynamic .atif-step-btn must keep CSS grid layout after interaction",
+      );
+      assert.equal(
+        atifStyleCheck.btnTextAlign,
+        "left",
+        "Dynamic .atif-step-btn must keep left alignment after interaction",
+      );
+      assert.equal(
+        atifStyleCheck.chipBorderStyle,
+        "solid",
+        "Dynamic .atif-check-chip must keep pill border styling after interaction",
+      );
+      assert.equal(
+        atifStyleCheck.preOverflowX,
+        "auto",
+        "Dynamic .atif-detail pre must scroll horizontally instead of overflowing",
+      );
+      assert.equal(
+        atifStyleCheck.overflow,
+        false,
+        "/evals/ must not overflow horizontally after clicking AtifExplorer steps",
+      );
+
+      // Interactive TraceExplorer check on /benchmarks/ (dynamic DOM must retain styles)
+      await page.goto(routeUrl("/benchmarks/"), { waitUntil: "load" });
+      const traceFilter = page.locator("[data-trace-filter]").nth(1);
+      await traceFilter.click();
+      const traceStyleCheck = await page.evaluate(() => {
+        const row = document.querySelector(".trace-span-row");
+        return {
+          rowDisplay: row ? getComputedStyle(row).display : "",
+          overflow:
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth + 2,
+        };
+      });
+      assert.equal(
+        traceStyleCheck.rowDisplay,
+        "grid",
+        "Dynamic .trace-span-row must keep CSS grid layout after interaction",
+      );
+      assert.equal(
+        traceStyleCheck.overflow,
+        false,
+        "/benchmarks/ must not overflow horizontally after filtering TraceExplorer",
+      );
+
       failures.push(...interactiveErrors);
       await context.close();
     }
