@@ -979,7 +979,7 @@ const worldTelemetryShots = [
   }
 </script>
 
-<style>
+<style is:global>
   .demo-hero-band {
     padding: clamp(52px, 6.5vw, 88px) 0 clamp(40px, 4.5vw, 60px);
     background-color: var(--canvas);
@@ -1257,7 +1257,7 @@ const worldTelemetryShots = [
     background: #0c1014;
     box-shadow: var(--shadow-stage);
   }
-  .demo-asciinema :global(.ap-wrapper) {
+  .demo-asciinema .ap-wrapper {
     font-family: var(--mono);
   }
 
