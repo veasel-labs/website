@@ -152,6 +152,12 @@ const localAiModes = [
           to a home GPU running Ollama or <code>llama.v</code>.
         </p>
 
+        <p class="hl-cost-note">
+          <strong>MIT open source, $0 forever:</strong> zero seat licenses or
+          paid tiers. Reuse existing AI subscriptions or run local Ollama and{" "}
+          <code>llama.v</code> models at $0 API cost.
+        </p>
+
         <div class="hl-hero-actions">
           <a class="button button-primary" href={homelabTreeUrl}>
             Home Lab Compose Stack <span aria-hidden="true">↗</span>
@@ -391,6 +397,12 @@ const localAiModes = [
                 observability primitive in one catalog, or open the home lab
                 directory directly on GitHub.
               </p>
+              <p class="hl-cost-note">
+                <strong>MIT open source, $0 forever:</strong> zero seat licenses
+                or paid tiers. Reuse existing AI subscriptions or run local
+                Ollama and <code>llama.v</code> models at $0 API cost.
+              </p>
+
               <div class="hl-hero-actions">
                 <a class="button button-primary" href={`${basePath}/deploy/`}>
                   Open Deployment Hub <span aria-hidden="true">→</span>
@@ -455,6 +467,20 @@ const localAiModes = [
   .hl-hero-actions .button + .button,
   .hl-hero-actions .button + .text-link {
     margin-inline-start: 0;
+  }
+
+  .hl-cost-note {
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border: 1px solid var(--accent-cyan-border);
+    border-radius: var(--radius-sm);
+    background: var(--accent-cyan-soft);
+    color: var(--ink);
+    font: 400 0.84rem / 1.55 var(--body);
+  }
+
+  .hl-cost-note strong {
+    color: var(--ink-cyan);
   }
 
   .hl-cyan-tag {

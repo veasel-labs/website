@@ -226,9 +226,36 @@ const faqItems: FaqItem[] = [
   },
   {
     category: "LICENSE & TELEMETRY",
-    question: "Is Veasel open source and does it phone home?",
+    question: "Is Veasel free and open source, and does it phone home?",
     answer:
-      "100% MIT licensed (code and original brand art) with zero telemetry. Prompts travel only to the model provider or self-hosted server you configure.",
+      "Veasel is 100% free and MIT open source (including Enterprise Self-Hosted), with zero paid tiers, zero seat licenses, and zero telemetry. You only pay for your own AI providers or infrastructure, or $0 with local models like Ollama or LM Studio.",
+  },
+];
+
+const costPillars = [
+  {
+    index: "01",
+    tag: "MIT LICENSE",
+    tone: "emerald",
+    title: "$0 forever (MIT license)",
+    detail:
+      "Desktop, Terminal, CLI, Creative & Social Studios, World, and Enterprise Self-Hosted are all MIT open source. No seat licenses, no enterprise paywall, no plans to gate core features.",
+  },
+  {
+    index: "02",
+    tag: "BYO PROVIDERS OR INFRA",
+    tone: "amber",
+    title: "Only pay your own providers or infra",
+    detail:
+      "Reuse existing Claude, Codex, Cursor, OpenCode, Muse, or Copilot subscriptions, bring your own API keys, or run on your own servers.",
+  },
+  {
+    index: "03",
+    tag: "LOCAL MODELS",
+    tone: "cyan",
+    title: "$0 AI cost with local models",
+    detail:
+      "Connect Ollama, LM Studio, or any OpenAI-compatible local server to run fully offline without paying for API tokens.",
   },
 ];
 
@@ -242,7 +269,7 @@ const softwareSchema = {
   license: "https://opensource.org/licenses/MIT",
   url: "https://www.veasel.dev",
   downloadUrl: "https://www.veasel.dev/downloads/",
-  description: `Unified multi-product agentic engineering platform powered by a single compiled V 0.5.3 runtime (${m.desktopFullMiB} MiB Vulpi Desktop, ${m.cliP50Ms} ms CLI), featuring Focus Studio 3.0, Mission Control 2.0, Native CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Self-Hosted Runner Nodes for Individuals, Home Labs, and Teams.`,
+  description: `100% free and MIT open-source agentic engineering platform powered by a single compiled V 0.5.3 runtime (${m.desktopFullMiB} MiB Vulpi Desktop, ${m.cliP50Ms} ms CLI), featuring Focus Studio 3.0, Mission Control 2.0, Native CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Enterprise Self-Hosted Runner Nodes with zero paid tiers.`,
   offers: {
     "@type": "Offer",
     price: "0",
@@ -265,8 +292,8 @@ const faqSchema = {
 ---
 
 <SiteLayout
-  title="Veasel: One Native V Platform for Agents, Diffs, and Fleets"
-  description={`One ${m.desktopFullMiB} MiB Vulpi Desktop and ${m.cliP50Ms} ms V core powering Focus Studio 3.0, Mission Control 2.0, CoW Rope Code IDE, SolidJS + OpenTUI, ATIF-v1.8 Evals, and Self-Hosted Runner Nodes for Individuals, Teams, and Home Labs.`}
+  title="Veasel: Free, Open-Source Agentic Platform (MIT)"
+  description="100% free and MIT open source, including self-hosted enterprise features. Run coding agents across Desktop, Terminal, and self-hosted servers with your own AI providers or local models."
 >
   <Fragment slot="head">
     <script
@@ -417,6 +444,14 @@ const faqSchema = {
               </a>
             </div>
           </div>
+
+          <p class="vx-cost-line">
+            <span class="vx-pill vx-pill-emerald">MIT · $0 FOREVER</span>
+            <span>
+              100% free and MIT open source, including self-hosted enterprise
+              features. Bring your own AI providers or run local models for $0.
+            </span>
+          </p>
 
           <!-- Concept C Multi-Plane Control Deck (3-Audience Mode Switcher) -->
           <div class="vx-deck" data-hero-control-deck>
@@ -770,13 +805,61 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 01 / Three First-Class Audiences, 8 Pillars & BYO AI Plane -->
-  <EcosystemSwitcher basePath={basePath} sectionIndex="01" />
+  <!-- 01 / Free & Open Source, No Paid Tiers -->
+  <section
+    class="band-alt vx-cost-band"
+    id="pricing"
+    aria-labelledby="cost-model-title"
+  >
+    <div class="wrap-wide section-pad">
+      <div class="chapter-head vx-cost-head">
+        <div>
+          <p class="kicker">01 / FREE &amp; OPEN SOURCE · NO PAID TIERS</p>
+          <h2 id="cost-model-title">
+            Free &amp; Open Source, <span>No Paid Tiers</span>
+          </h2>
+        </div>
+        <p class="section-lede">
+          Every Veasel surface and self-hosted capability is MIT open source.
+          You only pay for the AI providers or hardware you choose.
+        </p>
+      </div>
 
-  <!-- 02 / Archipelago Behavioral Storytelling Band (Concept B upgraded) -->
-  <StoryTheater basePath={basePath} sectionIndex="02" />
+      <div class="vx-cost-grid" role="list">
+        {costPillars.map((card) => (
+          <article class="vx-cost-card" role="listitem">
+            <div class="vx-cost-card-top">
+              <span class="vx-cost-idx tabular-nums">{card.index}</span>
+              <span class:list={["vx-pill", `vx-pill-${card.tone}`]}>
+                {card.tag}
+              </span>
+            </div>
+            <h3>{card.title}</h3>
+            <p>{card.detail}</p>
+          </article>
+        ))}
+      </div>
 
-  <!-- 03 / Real Product Captures & Theme-Paired Proof -->
+      <p class="vx-cost-sponsor">
+        Sustained by optional community sponsorship, never a paywall.{" "}
+        <a
+          href={platform.community.sponsors}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Sponsor on GitHub <span aria-hidden="true">↗</span>
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 / Three First-Class Audiences, 8 Pillars & BYO AI Plane -->
+  <EcosystemSwitcher basePath={basePath} sectionIndex="02" />
+
+  <!-- 03 / Archipelago Behavioral Storytelling Band (Concept B upgraded) -->
+  <StoryTheater basePath={basePath} sectionIndex="03" />
+
+  <!-- 04 / Real Product Captures & Theme-Paired Proof -->
   <section
     class="band-canvas"
     id="workbench-surfaces"
@@ -785,7 +868,7 @@ const faqSchema = {
     <div class="wrap-wide section-pad">
       <div class="chapter-head">
         <div>
-          <p class="kicker">03 / INTERACTIVE WORKBENCH</p>
+          <p class="kicker">04 / INTERACTIVE WORKBENCH</p>
           <h2 id="workbench-stage-title">
             One local V runtime
             <br />
@@ -802,20 +885,20 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 04 / Interactive Deployment Topology Explorer (Concept C) -->
-  <TopologyExplorer basePath={basePath} sectionIndex="04" />
+  <!-- 05 / Interactive Deployment Topology Explorer (Concept C) -->
+  <TopologyExplorer basePath={basePath} sectionIndex="05" />
 
-  <!-- 05 / Fail-Closed 3-OS Containment Showcase -->
-  <SandboxShowcase basePath={basePath} sectionIndex="05" />
+  <!-- 06 / Strict 3-OS Containment Showcase -->
+  <SandboxShowcase basePath={basePath} sectionIndex="06" />
 
-  <!-- 06 / Regenerated 6-Dimension Telemetry & Architecture Charts -->
-  <BigNumbersStrip basePath={basePath} sectionIndex="06" />
-  <BenchmarkCharts basePath={basePath} sectionIndex="07" />
+  <!-- 07 / Regenerated 6-Dimension Telemetry & Architecture Charts -->
+  <BigNumbersStrip basePath={basePath} sectionIndex="07" />
+  <BenchmarkCharts basePath={basePath} sectionIndex="08" />
 
-  <!-- 08 / Dedicated HD-2D Veasel World Showcase (Lower on page, NOT in hero) -->
-  <WorldGallery basePath={basePath} sectionIndex="08" />
+  <!-- 09 / Dedicated HD-2D Veasel World Showcase (Lower on page, NOT in hero) -->
+  <WorldGallery basePath={basePath} sectionIndex="09" />
 
-  <!-- 09 / Shipped Capabilities -->
+  <!-- 10 / Shipped Capabilities -->
   <section
     class="band-canvas"
     id="capabilities"
@@ -824,7 +907,7 @@ const faqSchema = {
     <div class="wrap-wide section-pad">
       <div class="chapter-head">
         <div>
-          <p class="kicker">09 / SHIPPED CAPABILITIES</p>
+          <p class="kicker">10 / SHIPPED CAPABILITIES</p>
           <h2 id="capabilities-title">
             Local control, <span>verified in source</span>
           </h2>
@@ -850,12 +933,12 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 10 / Readiness Summary -->
+  <!-- 11 / Readiness Summary -->
   <section class="band-alt" id="readiness" aria-labelledby="readiness-title">
     <div class="wrap-wide section-pad readiness-summary-wrap">
       <div class="readiness-summary-head">
         <div>
-          <p class="kicker">10 / READINESS LEDGER · {release}</p>
+          <p class="kicker">11 / READINESS LEDGER · {release}</p>
           <h2 id="readiness-title">
             Release board <span>status</span>
           </h2>
@@ -922,7 +1005,7 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 11 / Compare & Community -->
+  <!-- 12 / Compare & Community -->
   <section
     class="band-canvas compare-funnel-band"
     id="community"
@@ -930,7 +1013,7 @@ const faqSchema = {
   >
     <div class="wrap-wide section-pad compare-funnel-grid">
       <div>
-        <p class="kicker">11 / COMPARE &amp; COMMUNITY</p>
+        <p class="kicker">12 / COMPARE &amp; COMMUNITY</p>
         <h2 id="compare-funnel-title">
           Compare Veasel vs T3 Code, Munder Difflin, and Multica
         </h2>
@@ -964,14 +1047,14 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- 12 / Frequently Asked Questions -->
-  <FaqAccordion basePath={basePath} items={faqItems} sectionIndex="12" />
+  <!-- 13 / Frequently Asked Questions -->
+  <FaqAccordion basePath={basePath} items={faqItems} sectionIndex="13" />
 
-  <!-- 13 / Get Started & Install Tabs -->
+  <!-- 14 / Get Started & Install Tabs -->
   <section class="band-canvas" id="get-started" aria-labelledby="finale-title">
     <div class="wrap-wide section-pad finale-grid">
       <div class="finale-copy">
-        <p class="kicker">13 / INSTALL &amp; TRIAGE · MIT</p>
+        <p class="kicker">14 / INSTALL &amp; TRIAGE · MIT</p>
         <h2 id="finale-title">
           Install Veasel
           <br />
@@ -1394,7 +1477,83 @@ const faqSchema = {
   }
 
   .vx-hero-ctas {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
+  }
+
+  .vx-cost-line {
+    margin: 0 0 18px;
+    max-width: 60ch;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 10px;
+    color: var(--ink-secondary);
+    font: 500 0.82rem / 1.5 var(--body);
+  }
+
+  .vx-cost-band {
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .vx-cost-head {
+    margin-bottom: clamp(1.4rem, 2.6vw, 2rem);
+  }
+
+  .vx-cost-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .vx-cost-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: var(--bg-surface);
+  }
+
+  .vx-cost-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .vx-cost-idx {
+    font: 700 0.74rem / 1 var(--mono);
+    color: var(--ink-muted);
+  }
+
+  .vx-cost-card h3 {
+    margin: 2px 0 0;
+    font: 700 1.05rem / 1.25 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .vx-cost-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font: 400 0.84rem / 1.55 var(--body);
+  }
+
+  .vx-cost-sponsor {
+    margin: 16px 0 0;
+    color: var(--ink-secondary);
+    font: 500 0.82rem / 1.5 var(--body);
+  }
+
+  .vx-cost-sponsor a {
+    color: var(--ink-amber);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .vx-cost-sponsor a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .vx-download-row {
@@ -2407,6 +2566,7 @@ const faqSchema = {
       grid-template-columns: minmax(0, 1fr);
     }
     .vx-audience-strip,
+    .vx-cost-grid,
     .readiness-summary-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2421,6 +2581,7 @@ const faqSchema = {
     .vulpi-roster-strip,
     .vx-telemetry-strip,
     .vx-audience-strip,
+    .vx-cost-grid,
     .readiness-summary-grid {
       grid-template-columns: minmax(0, 1fr);
     }

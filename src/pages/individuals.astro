@@ -183,6 +183,12 @@ const sandboxLayers = [
           sandboxing.
         </p>
 
+        <p class="ind-cost-note">
+          <strong>MIT open source, $0 forever:</strong> reuse existing AI
+          subscriptions, bring your own API keys, or run local models (Ollama,
+          LM Studio) at $0 API cost.
+        </p>
+
         <div class="ind-hero-actions">
           <a class="button button-primary" href={`${basePath}/downloads/`}>
             Download Desktop &amp; CLI <span aria-hidden="true">↓</span>
@@ -487,6 +493,12 @@ const sandboxLayers = [
             <code>{release}</code> are currently <strong>unsigned</strong>;
             always verify every archive against <code>SHA256SUMS</code>.
           </p>
+          <p class="ind-cost-note">
+            <strong>MIT open source, $0 forever:</strong> reuse existing AI
+            subscriptions, bring your own API keys, or run local models (Ollama,
+            LM Studio) at $0 API cost.
+          </p>
+
           <div class="ind-hero-actions">
             <a class="button button-primary" href={`${basePath}/downloads/`}>
               Go to Downloads <span aria-hidden="true">↓</span>
@@ -581,6 +593,20 @@ const sandboxLayers = [
   .ind-hero-actions .button + .button,
   .ind-hero-actions .button + .text-link {
     margin-inline-start: 0;
+  }
+
+  .ind-cost-note {
+    margin: 14px 0 0;
+    padding: 10px 14px;
+    border: 1px solid var(--accent-emerald-border);
+    border-radius: var(--radius-sm);
+    background: var(--accent-emerald-soft);
+    color: var(--ink);
+    font: 400 0.84rem / 1.55 var(--body);
+  }
+
+  .ind-cost-note strong {
+    color: var(--ink-emerald);
   }
 
   .ind-ledger-body {
