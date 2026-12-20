@@ -144,4 +144,36 @@ describe("Continuous Excellence invariants", () => {
       }
     }
   });
+
+  it("clarifies 100% free MIT open-source cost model, zero paid tiers, and local models across homepage, audiences, and OG card", async () => {
+    const index = await readDoc("src/pages/index.astro");
+    const enterprise = await readDoc("src/pages/enterprise.astro");
+    const individuals = await readDoc("src/pages/individuals.astro");
+    const homelab = await readDoc("src/pages/homelab.astro");
+    const layout = await readDoc("src/layouts/SiteLayout.astro");
+    const ogSvg = await readDoc("public/og-card.svg");
+
+    assert.match(index, /Veasel: Free, Open-Source Agentic Platform \(MIT\)/);
+    assert.match(index, /MIT open source/i);
+    assert.match(index, /No Paid Tiers/i);
+    assert.match(index, /seat licenses/i);
+    assert.match(index, /local models/i);
+    assert.match(index, /\$0/);
+
+    assert.match(enterprise, /100% MIT open source/i);
+    assert.match(enterprise, /zero per-seat fees/i);
+    assert.match(enterprise, /commercial license tiers/i);
+    assert.match(enterprise, /local models/i);
+    assert.match(enterprise, /\$0/);
+
+    assert.match(individuals, /MIT open source/i);
+    assert.match(individuals, /\$0 API cost/i);
+    assert.match(homelab, /MIT open source/i);
+    assert.match(homelab, /\$0 API cost/i);
+
+    assert.match(layout, /og-card\.png\?v=5/);
+    assert.match(ogSvg, /6\.46 MIB/i);
+    assert.match(ogSvg, /100% FREE · MIT OPEN SOURCE/);
+    assert.doesNotMatch(ogSvg, /4\.4 MB|FAIL-CLOSED/);
+  });
 });

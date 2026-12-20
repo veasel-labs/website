@@ -13,7 +13,7 @@
   <line x1="0" y1="54" x2="1200" y2="54" stroke="#222633" stroke-width="1"/>
   <circle cx="56" cy="27" r="5" fill="#10B981"/>
   <text x="74" y="32" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#A5AEBF">V 0.5.3 CORE · 6.46 MIB VULPI · 3.93 MS CLI · 100% MIT</text>
-  <text x="1144" y="32" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" letter-spacing="1.4" fill="#F59E0B">SANDBOX: FAIL-CLOSED</text>
+  <text x="1144" y="32" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" letter-spacing="1.4" fill="#10B981">100% FREE · MIT OPEN SOURCE</text>
 
   <!-- Brand Mark + Title -->
   <g transform="translate(64 104)">
@@ -29,7 +29,7 @@
   <text x="64" y="348" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2" fill="#F59E0B">agents, diffs, and fleets</text>
 
   <text x="64" y="416" font-family="'Inter', sans-serif" font-size="28" fill="#A5AEBF">Focus 3.0 · CoW Code IDE · Mission Control · OpenTUI · Self-Hosted</text>
-  <text x="64" y="458" font-family="'Inter', sans-serif" font-size="28" fill="#A5AEBF">Workstations, Teams &amp; Home Labs on SQLite WAL · Zero Telemetry</text>
+  <text x="64" y="458" font-family="'Inter', sans-serif" font-size="28" fill="#A5AEBF">No Paid Tiers · BYO Providers or $0 Local Models · Zero Telemetry</text>
 
   <!-- Right Mascot Frame -->
   <rect x="876" y="114" width="260" height="278" rx="12" fill="#101218" stroke="#5F6A85" stroke-width="1.5"/>
