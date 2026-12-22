@@ -10,21 +10,43 @@ const releaseUrl = verifiedRelease.release_url;
 const sourceCommit = verifiedRelease.source_commit;
 const installerSizes =
   footprintReport.dimensions["3_installer_and_archive_sizes"];
-const toMiB = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(2)} MiB`;
+const releaseAssetSizes = ((
+  verifiedRelease as { asset_sizes?: Record<string, number> }
+).asset_sizes ?? {}) as Record<string, number>;
+const toMiB = (bytes: number) => `${(bytes / (1024 * 1024)).toFixed(1)} MiB`;
+const sizeFor = (assetName: string, fallbackBytes: number) =>
+  toMiB(releaseAssetSizes[assetName] ?? fallbackBytes);
+const linuxAppImageName = `veasel-desktop-${release.slice(1)}-linux-x86_64.AppImage`;
+const linuxDebName = `veasel-desktop-${release.slice(1)}-linux-x86_64.deb`;
+const macDmgName = `veasel-desktop-${release.slice(1)}-mac-arm64.dmg`;
+const winExeName = `veasel-desktop-${release.slice(1)}-win-x64.exe`;
 const sizeByAsset: Record<string, string> = {
-  "veasel-Linux.tar.gz": toMiB(installerSizes.veasel_Linux_tar_gz_bytes),
-  "veasel-macOS.tar.gz": toMiB(installerSizes.veasel_macOS_tar_gz_bytes),
-  "veasel-Windows.zip": toMiB(installerSizes.veasel_Windows_zip_bytes),
-  [`veasel-desktop-${release.slice(1)}-linux-x86_64.AppImage`]: toMiB(
+  "veasel-Linux.tar.gz": sizeFor(
+    "veasel-Linux.tar.gz",
+    installerSizes.veasel_Linux_tar_gz_bytes,
+  ),
+  "veasel-macOS.tar.gz": sizeFor(
+    "veasel-macOS.tar.gz",
+    installerSizes.veasel_macOS_tar_gz_bytes,
+  ),
+  "veasel-Windows.zip": sizeFor(
+    "veasel-Windows.zip",
+    installerSizes.veasel_Windows_zip_bytes,
+  ),
+  [linuxAppImageName]: sizeFor(
+    linuxAppImageName,
     installerSizes.veasel_desktop_linux_AppImage_bytes,
   ),
-  [`veasel-desktop-${release.slice(1)}-linux-x86_64.deb`]: toMiB(
+  [linuxDebName]: sizeFor(
+    linuxDebName,
     installerSizes.veasel_desktop_linux_deb_bytes,
   ),
-  [`veasel-desktop-${release.slice(1)}-mac-arm64.dmg`]: toMiB(
+  [macDmgName]: sizeFor(
+    macDmgName,
     installerSizes.veasel_desktop_mac_arm64_dmg_bytes,
   ),
-  [`veasel-desktop-${release.slice(1)}-win-x64.exe`]: toMiB(
+  [winExeName]: sizeFor(
+    winExeName,
     installerSizes.veasel_desktop_win_x64_exe_bytes,
   ),
 };
@@ -65,23 +87,28 @@ const horneroAurCommand = `yay -S veasel-desktop-bin veasel-code-bin`;
 const horneroServiceCommand = `systemctl --user enable --now veasel-serve.service`;
 const npmCommand = `npm i -g veasel-code\n# or run without installing:\nnpx veasel-code`;
 const unixVerifyCommand =
-  `# Verify any downloaded installer or archive present in the current directory\n` +
-  `sha256sum --check --ignore-missing SHA256SUMS\n\n` +
-  `# Or verify a specific Terminal archive (Linux / macOS):\n` +
-  `grep '  veasel-Linux.tar.gz$' SHA256SUMS | sha256sum --check\n` +
-  `grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 --check`;
+  `# Strict verification (fails if the file is missing or digest does not match)\n` +
+  `# Linux Desktop AppImage or Terminal archive:\n` +
+  `grep '  ${linuxAppImageName}$' SHA256SUMS | sha256sum --check -\n` +
+  `grep '  veasel-Linux.tar.gz$' SHA256SUMS | sha256sum --check -\n\n` +
+  `# macOS Apple Silicon Desktop .dmg or Terminal archive:\n` +
+  `grep '  ${macDmgName}$' SHA256SUMS | shasum -a 256 -c -\n` +
+  `grep '  veasel-macOS.tar.gz$' SHA256SUMS | shasum -a 256 -c -`;
 const windowsVerifyCommand =
-  `$file = 'veasel-Windows.zip' # or 'veasel-desktop-${release.slice(1)}-win-x64.exe'\n` +
-  `$expected = ((Get-Content .\\SHA256SUMS | Where-Object { $_ -match ('  ' + [regex]::Escape($file) + '$') }) -split '\\s+')[0]\n` +
+  `$file = '${winExeName}' # or 'veasel-Windows.zip'\n` +
+  `if (-not (Test-Path .\\$file)) { throw "Missing artifact: $file" }\n` +
+  `$line = (Get-Content .\\SHA256SUMS | Where-Object { $_ -match ('  ' + [regex]::Escape($file) + '$') } | Select-Object -First 1)\n` +
+  `if (-not $line) { throw "No SHA256SUMS entry for $file" }\n` +
+  `$expected = ($line -split '\\s+')[0].ToLowerInvariant()\n` +
   `$actual = (Get-FileHash .\\$file -Algorithm SHA256).Hash.ToLowerInvariant()\n` +
   `if ($actual -ne $expected) { throw 'Checksum mismatch' }\n'Checksum OK'`;
 
 const surfaceTabs = [
   {
     id: "desktop",
-    label: "Desktop (Vulpi)",
+    label: "Veasel Desktop (Vulpi)",
     tag: "GUI SHELL",
-    headline: "Native Vulpi shell over the local V daemon",
+    headline: "Veasel Desktop, powered by Vulpi over the local V daemon",
     summary:
       "Ships Focus Studio 3.0, CoW Rope Code IDE, 4-layout Mission Control, Creative & Social Studios, People, and the HD-2D World across 5 curated themes with zero bundled Chromium.",
     command:
@@ -147,6 +174,14 @@ const osMatrix = [
     sandbox: "Bubblewrap (fail-closed require)",
     signing: "Self-compiled from tagged commit",
   },
+  {
+    os: "macOS Intel",
+    arch: "x86_64 (Source build / Unverified)",
+    desktop: "Source build only (Apple Silicon .dmg is arm64-only)",
+    terminal: "Build from source with V 0.5.3 + SQLite dev headers (v -prod .)",
+    sandbox: "Seatbelt (fail-closed require)",
+    signing: "Self-compiled from tagged commit",
+  },
 ];
 ---
 
@@ -174,8 +209,8 @@ const osMatrix = [
           <em>Verify every binary</em>
         </h1>
         <p class="lede">
-          Start with <strong>Veasel Desktop</strong> for Focus, Code IDE,
-          Mission Control, and the 4-room World, or add{" "}
+          Start with <strong>Veasel Desktop, powered by Vulpi</strong> for
+          Focus, Code IDE, Mission Control, and the 4-room World, or add{" "}
           <strong>Veasel Terminal</strong> for the SolidJS + OpenTUI client and
           headless CLI on the exact same V daemon. New to Veasel? Follow the{" "}
           <a href={`${basePath}/try/`}>2-minute onboarding guide</a>. Every link
@@ -436,48 +471,61 @@ const osMatrix = [
 
       {hasVerifiedImmutableRelease &&
       Object.entries(desktopPlatforms).length > 0 ? (
-        <div class="studio-matrix desktop-matrix">
-          {Object.entries(desktopPlatforms).map(([platform, metadata]) => {
-            const label = desktopLabels[platform];
-            if (!label) return null;
-            return (
-              <article class="platform-cell">
-                <div class="platform-meta">
-                  <span class="platform-code">{label.code}</span>
-                  <span class="platform-arch">{label.arch}</span>
-                </div>
-                <h3>{label.name}</h3>
-                <div class="desktop-asset-list">
-                  {metadata.assets.map((name) => (
-                    <a class="desktop-download" href={assetUrl(name)}>
-                      <span>
-                        {desktopAssetLabel(name)}
-                        {sizeByAsset[name] && (
-                          <small class="desktop-asset-size tabular-nums">
-                            {" "}
-                            · {sizeByAsset[name]}
-                          </small>
-                        )}
-                      </span>
-                      <span aria-hidden="true">↓</span>
-                    </a>
-                  ))}
-                </div>
-                <p class="platform-footnote">
-                  {metadata.signed
-                    ? "Signed installer."
-                    : "Unsigned preview installer."}
-                  {platform === "macos" && !metadata.signed
-                    ? " The macOS disk image is not notarized; Gatekeeper may ask you to approve opening it."
-                    : ""}
-                  {platform === "windows" && !metadata.signed
-                    ? " Windows SmartScreen may display a warning."
-                    : ""}
-                </p>
-              </article>
-            );
-          })}
-        </div>
+        <>
+          <aside class="callout signing-notice">
+            <strong>Unsigned preview installers:</strong> Prebuilt Desktop
+            installers for {release} are currently unsigned and not yet
+            Apple-notarized or Authenticode-signed. Verify the SHA-256 digest
+            below before launching. Code signing and Apple notarization are
+            tracked on the{" "}
+            <a class="text-link" href={`${basePath}/docs/roadmap/`}>
+              public roadmap
+            </a>
+            .
+          </aside>
+          <div class="studio-matrix desktop-matrix">
+            {Object.entries(desktopPlatforms).map(([platform, metadata]) => {
+              const label = desktopLabels[platform];
+              if (!label) return null;
+              return (
+                <article class="platform-cell">
+                  <div class="platform-meta">
+                    <span class="platform-code">{label.code}</span>
+                    <span class="platform-arch">{label.arch}</span>
+                  </div>
+                  <h3>{label.name}</h3>
+                  <div class="desktop-asset-list">
+                    {metadata.assets.map((name) => (
+                      <a class="desktop-download" href={assetUrl(name)}>
+                        <span>
+                          {desktopAssetLabel(name)}
+                          {sizeByAsset[name] && (
+                            <small class="desktop-asset-size tabular-nums">
+                              {" "}
+                              · {sizeByAsset[name]}
+                            </small>
+                          )}
+                        </span>
+                        <span aria-hidden="true">↓</span>
+                      </a>
+                    ))}
+                  </div>
+                  <p class="platform-footnote">
+                    {metadata.signed
+                      ? "Signed installer."
+                      : "Unsigned preview installer."}
+                    {platform === "macos" && !metadata.signed
+                      ? " The macOS disk image is not notarized; Gatekeeper may ask you to approve opening it."
+                      : ""}
+                    {platform === "windows" && !metadata.signed
+                      ? " Windows SmartScreen may display a warning."
+                      : ""}
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </>
       ) : (
         <p class="paused-note">
           {hasVerifiedImmutableRelease
@@ -693,8 +741,8 @@ const osMatrix = [
             </span>
           )}
           <p class="platform-footnote">
-            Ready to run. SQLite dev headers are needed only if building from
-            source.
+            {sizeByAsset["veasel-Linux.tar.gz"]} · Ready to run. SQLite dev
+            headers are needed only if building from source.
           </p>
         </article>
 
@@ -718,7 +766,8 @@ const osMatrix = [
             </span>
           )}
           <p class="platform-footnote">
-            Apple Silicon build. Preview binaries are not signed or notarized.
+            {sizeByAsset["veasel-macOS.tar.gz"]} · Apple Silicon build. Preview
+            binaries are not signed or notarized.
           </p>
         </article>
 
@@ -742,8 +791,8 @@ const osMatrix = [
             </span>
           )}
           <p class="platform-footnote">
-            Extract the archive, then run <code>veasel.exe --help</code> in
-            PowerShell.
+            {sizeByAsset["veasel-Windows.zip"]} · Extract the archive, then run{" "}
+            <code>veasel.exe --help</code> in PowerShell.
           </p>
         </article>
       </div>
@@ -959,9 +1008,13 @@ const osMatrix = [
 
   .download-hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: clamp(2rem, 4vw, 4rem);
     align-items: start;
+  }
+
+  .hero-copy {
+    min-width: 0;
   }
 
   .hero-copy h1 {
@@ -1118,10 +1171,14 @@ const osMatrix = [
 
   .surface-tab-panel {
     display: grid;
-    grid-template-columns: minmax(0, 1.2fr) minmax(260px, 0.8fr);
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
     gap: 18px 28px;
     align-items: center;
     padding: 20px 22px;
+  }
+
+  .surface-tab-panel > * {
+    min-width: 0;
   }
 
   .surface-tab-panel[hidden] {
@@ -1166,8 +1223,15 @@ const osMatrix = [
     gap: 10px 16px;
   }
 
+  .signing-notice {
+    margin: 0 0 20px;
+    max-width: none;
+  }
+
   .os-matrix-wrap {
     margin-top: 28px;
+    min-width: 0;
+    max-width: 100%;
     padding: 20px 22px;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
