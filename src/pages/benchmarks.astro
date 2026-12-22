@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import TraceExplorer from "../components/TraceExplorer.astro";
+import verifiedRelease from "../data/verified-release.json";
 import startupReport from "../../public/data/benchmarks/cli-startup-linux-x64-2026-12-19.json";
 import tuiStartupReport from "../../public/data/benchmarks/tui-startup-linux-x64-2026-12-19.json";
 import storeReport from "../../public/data/benchmarks/store-benchmark-linux-x64-2026-12-19.json";
@@ -10,6 +11,11 @@ import { getPlatformData } from "../data/platform-data";
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const platform = getPlatformData(basePath);
 const m = platform.metricsSummary;
+const currentReleaseTag = verifiedRelease.tag;
+const currentReleaseCommit = verifiedRelease.source_commit.slice(0, 12);
+const benchmarkedReleaseTag = footprintReport.base_release_tag;
+const benchmarkedCommit = footprintReport.base_commit_sha.slice(0, 12);
+const benchmarkHost = footprintReport.host;
 const dim1 = footprintReport.dimensions["1_minimal_binary_footprint"];
 const dim2 = footprintReport.dimensions["2_full_app_binary_footprint"];
 const dim3 = footprintReport.dimensions["3_installer_and_archive_sizes"];
@@ -125,7 +131,9 @@ const scoreboardMetrics = [
         <div class="bench-scoreboard-head">
           <span class="bench-scoreboard-kicker">
             <span class="bench-scoreboard-dot" aria-hidden="true"></span>
-            VERIFIED RUNTIME SCOREBOARD · REAL MEASUREMENTS
+            VERIFIED RUNTIME SCOREBOARD · BENCHMARKED {
+              benchmarkedReleaseTag
+            } @ {benchmarkedCommit} (CURRENT RELEASE: {currentReleaseTag})
           </span>
           <a class="bench-scoreboard-jump" href="#trace-explorer">
             Jump to OTLP / ATIF Trace Explorer ↓
@@ -146,6 +154,62 @@ const scoreboardMetrics = [
             </a>
           ))}
         </div>
+      </div>
+
+      <div
+        class="bench-provenance-card"
+        role="region"
+        aria-label="Benchmark provenance, units, and scope boundaries"
+      >
+        <dl class="bench-provenance-grid tabular-nums">
+          <div>
+            <dt>Benchmarked build vs current release</dt>
+            <dd>
+              Measured on <code>{benchmarkedReleaseTag}</code> (commit{" "}
+              <code>{benchmarkedCommit}</code>, {reportDate}); current published
+              release is <code>{currentReleaseTag}</code> (commit{" "}
+              <code>{currentReleaseCommit}</code>). Numbers are never silently
+              re-stamped onto newer tags without re-running the harness.
+            </dd>
+          </div>
+          <div>
+            <dt>OS &amp; hardware scope</dt>
+            <dd>
+              <strong>Linux x86_64 only</strong> ({benchmarkHost.os}{" "}
+              {benchmarkHost.kernel}, {benchmarkHost.cpu_model},{" "}
+              {benchmarkHost.cpu_threads} threads, {benchmarkHost.ram_total}{" "}
+              RAM). Not cross-platform macOS or Windows baselines; full GUI
+              WebKitGTK process-tree PSS/RSS is{" "}
+              <code>not_measured_no_xvfb_run</code> on this headless host.
+            </dd>
+          </div>
+          <div>
+            <dt>Units: MiB vs MB · binary vs installer · RSS vs PSS</dt>
+            <dd>
+              Sizes and memory use binary <strong>MiB</strong> (1 MiB =
+              1,048,576 bytes, not decimal MB = 1,000,000 bytes). Compiled{" "}
+              <code>veasel-desktop</code> binary ({m.desktopFullMiB} MiB) is
+              reported separately from packaged installers
+              (AppImage/deb/dmg/exe) and CLI+TUI archives. <strong>RSS</strong>{" "}
+              counts all resident pages including shared libraries;{" "}
+              <strong>PSS</strong> divides shared pages proportionally across
+              processes.
+            </dd>
+          </div>
+          <div>
+            <dt>Runtime responsiveness only</dt>
+            <dd>
+              <strong>
+                Startup latency is runtime responsiveness, never evidence of
+                model coding quality.
+              </strong>{" "}
+              Launch time, binary size, and SQLite throughput measure local
+              harness overhead with zero model calls. See{" "}
+              <a href={`${basePath}/evals/`}>/evals/</a> for ATIF-v1.8 trace
+              validation and evaluation status.
+            </dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
@@ -989,6 +1053,8 @@ const scoreboardMetrics = [
   }
 
   .bench-evidence {
+    min-width: 0;
+    max-width: 100%;
     padding: clamp(22px, 3vw, 32px);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
@@ -997,6 +1063,49 @@ const scoreboardMetrics = [
     transition:
       border-color 0.22s var(--ease-studio),
       box-shadow 0.22s var(--ease-studio);
+  }
+
+  .bench-provenance-card {
+    padding: 18px 20px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .bench-provenance-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    margin: 0;
+  }
+
+  .bench-provenance-grid > div {
+    min-width: 0;
+  }
+
+  .bench-provenance-grid dt {
+    color: var(--ink-subtle);
+    font: 600 0.62rem var(--mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .bench-provenance-grid dd {
+    margin: 5px 0 0;
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.58;
+    overflow-wrap: anywhere;
+  }
+
+  .bench-provenance-grid dd strong {
+    color: var(--ink);
+  }
+
+  .bench-provenance-grid dd a {
+    color: var(--green-ink);
+    text-underline-offset: 3px;
   }
 
   .bench-evidence:hover {
@@ -1249,6 +1358,8 @@ const scoreboardMetrics = [
   }
 
   .bench-method {
+    min-width: 0;
+    max-width: 100%;
     padding: clamp(22px, 3vw, 30px);
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
@@ -1299,7 +1410,8 @@ const scoreboardMetrics = [
     }
 
     .bench-evidence-grid,
-    .bench-method-grid {
+    .bench-method-grid,
+    .bench-provenance-grid {
       grid-template-columns: 1fr;
     }
   }

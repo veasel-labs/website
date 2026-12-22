@@ -165,6 +165,13 @@ const secondaryPeers = [
     note: "Rust CLI + typed app-server, Seatbelt/Landlock + Windows WFP/LPAC network egress. Veasel wraps codex app-server and matches Bubblewrap/Seatbelt/AppContainer+Job (explicitly documenting the Windows WFP/LPAC bound).",
   },
   {
+    name: "Cursor",
+    repo: "cursor.com",
+    version: "IDE + Agent CLI",
+    license: "Proprietary",
+    note: "Leading AI-native editor with mature Tab autocomplete, Composer/Agent workflows, and deep IDE ergonomics. Veasel detects and invokes installed Cursor CLI alongside its own local runtime rather than asking developers to give up their daily editor.",
+  },
+  {
     name: "Gemini CLI",
     repo: "google-gemini/gemini-cli",
     version: "v0.74.1",
@@ -191,6 +198,29 @@ const secondaryPeers = [
     version: "v1.57.0",
     license: "MIT",
     note: "Agent Canvas self-hosted control center across Docker/VM cloud sandboxes and Slack. Veasel targets lightweight single-binary V + SQLite WAL self-hosting and home labs.",
+  },
+];
+
+const peerStrengthsAndGaps = [
+  {
+    title: "Where competitors lead today",
+    items: [
+      "Orca ships a native Expo React Native mobile app with OTA updates, mature inline diff comments, and turnkey cloud relay integrations.",
+      "Paperclip has a mature PostgreSQL multi-user schema (377 tables), budget reservations, and the agentcompanies/v1 blueprint catalog.",
+      "T3 Code delivers native iOS/Android apps, AppleSpeech/local STT voice dictation, OS Window SnapShots, 1Password integration, and a built-in Chromium agent browser.",
+      "Munder Difflin offers turnkey tunnelmole/localtunnel webhook exposure, The Stapler floating overlay, and MemPalace semantic memory.",
+      "Multica supports multi-writer PostgreSQL 17 + Redis horizontal scaling, Yjs real-time collaborative Docs, 31 CLI drivers, and Feishu/DingTalk/WeCom/WeChat channels.",
+    ],
+  },
+  {
+    title: "Missing or experimental in Veasel today",
+    items: [
+      "Desktop preview installers (.AppImage, .deb, .dmg, .exe) are currently unsigned and not notarized (Gatekeeper/SmartScreen warnings apply; verify SHA256SUMS).",
+      "Windows ConPTY interactive TUI smoke remains open in the release checklist; current TUI startup benchmarks cover Linux x64 only.",
+      "Windows AppContainer + Job Object containment is not Codex-level WFP/LPAC kernel network egress filtering.",
+      "No composer voice dictation, no OS Window SnapShots, and no native App Store iOS/Android binaries (uses installable E2EE Mobile PWA instead).",
+      "Goose CLI harness is experimental opt-in, and Veasel has no Harbor Index or SWE-bench leaderboard submission yet.",
+    ],
   },
 ];
 
@@ -275,9 +305,27 @@ const intentionalScopeChoices = [
           <code>multica-ai/multica</code>
         </a>{" "}
         <code>v0.17.0</code> as of 2026-12-19). We credit every real competitor
-        feature accurately alongside Veasel's verified leads and deliberate
-        tradeoffs.
+        feature accurately, separate feature availability from multi-year
+        production maturity, and state Veasel's deliberate tradeoffs and open
+        gaps plainly.
       </p>
+
+      <aside class="compatibility-banner compare-adopt-banner" role="note">
+        <span class="compatibility-mark" aria-hidden="true">
+          +
+        </span>
+        <div>
+          <strong>Adopt Veasel alongside your existing coding agents</strong>
+          <p>
+            Veasel does not force you to abandon Claude Code, Codex, OpenCode,
+            Cursor, Gemini CLI, Goose, or Zed. It detects installed CLIs, shares
+            <code>.claude/skills</code> and <code>SKILL.md</code>, speaks ACP
+            with editors like Zed, and wraps local workflows with a single
+            SQLite WAL history, review-gated diffs, and fail-closed 3-OS
+            sandboxes.
+          </p>
+        </div>
+      </aside>
 
       <div class="compare-actions">
         <a class="button button-primary" href={`${basePath}/downloads/`}>
@@ -301,6 +349,15 @@ const intentionalScopeChoices = [
       <div class="compare-head">
         <p class="kicker">01 / PRIMARY COMPETITOR MATRIX</p>
         <h2 id="matrix-heading">Source-verified capability comparison</h2>
+        <p class="section-lede">
+          Feature availability in a matrix does not equal equal maturity:
+          established single-purpose tools often have deeper edge-case mileage
+          in their core workflows, while Veasel ships a unified MIT runtime
+          still in active prerelease (<code>{release}</code>).
+        </p>
+        <p class="compare-scroll-hint" aria-hidden="true">
+          Scroll horizontally to compare all 6 platforms →
+        </p>
       </div>
 
       <div
@@ -359,13 +416,23 @@ const intentionalScopeChoices = [
           <article class="peer-row">
             <div class="peer-meta">
               <strong>{peer.name}</strong>
-              <a
-                href={`https://github.com/${peer.repo}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <code>{peer.repo}</code>
-              </a>
+              {peer.repo.includes("/") ? (
+                <a
+                  href={`https://github.com/${peer.repo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <code>{peer.repo}</code>
+                </a>
+              ) : (
+                <a
+                  href={`https://${peer.repo}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <code>{peer.repo}</code>
+                </a>
+              )}
               <span>
                 {peer.version} · {peer.license}
               </span>
@@ -393,6 +460,19 @@ const intentionalScopeChoices = [
           <article class="scope-card">
             <h3>{item.title}</h3>
             <p>{item.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="gaps-grid">
+        {peerStrengthsAndGaps.map((group) => (
+          <article class="gaps-card">
+            <h3>{group.title}</h3>
+            <ul class="guide-list">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
           </article>
         ))}
       </div>
@@ -445,8 +525,24 @@ const intentionalScopeChoices = [
     color: var(--ink);
   }
 
+  .compare-adopt-banner {
+    margin-top: 22px;
+    max-width: 82ch;
+  }
+
+  .compare-scroll-hint {
+    display: none;
+    margin: 10px 0 0;
+    color: var(--ink-subtle);
+    font: 600 0.7rem var(--mono);
+    letter-spacing: 0.04em;
+  }
+
   .compare-table-wrap {
     overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    min-width: 0;
     border: 1px solid var(--line-strong);
     border-radius: var(--radius-md);
     background: var(--surface);
@@ -579,8 +675,40 @@ const intentionalScopeChoices = [
     line-height: 1.6;
   }
 
+  .gaps-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .gaps-card {
+    min-width: 0;
+    padding: 20px 22px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+
+  .gaps-card h3 {
+    margin: 0 0 12px;
+    font: 700 1.06rem/1.28 var(--display);
+    color: var(--ink);
+  }
+
+  .gaps-card .guide-list {
+    margin: 0;
+  }
+
+  @media (max-width: 1260px) {
+    .compare-scroll-hint {
+      display: block;
+    }
+  }
+
   @media (max-width: 900px) {
     .scope-matrix,
+    .gaps-grid,
     .peer-row {
       grid-template-columns: 1fr;
     }

@@ -41,19 +41,19 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     <div class="data-flow" aria-label="Current message data flow">
       <div>
         <small>01 · CLIENT</small>
-        <strong>Desktop / TUI / CLI</strong>
+        <strong>Veasel Desktop / OpenTUI / CLI</strong>
         <span>loopback HTTP + bearer token</span>
       </div>
       <b aria-hidden="true">→</b>
       <div>
         <small>02 · LOCAL MACHINE</small>
-        <strong>V daemon + SQLite</strong>
+        <strong>V daemon + SQLite WAL</strong>
         <span>session WAL + review gates</span>
       </div>
       <b aria-hidden="true">→</b>
       <div>
         <small>03 · CONFIGURED PROVIDER</small>
-        <strong>Model API</strong>
+        <strong>Model API (or local Ollama)</strong>
         <span>prompt + approved context</span>
       </div>
     </div>
@@ -235,31 +235,77 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
     </div>
 
     <div class="doc-panel">
+      <h2>Local-first storage, provider data, and third-party CLI telemetry</h2>
+      <ul class="guide-list">
+        <li>
+          <strong>Local-first storage is not local inference:</strong> sessions,
+          approvals, diffs, and audit events stay on disk in{" "}
+          <code>~/.local/share/veasel/veasel.sqlite3</code> (SQLite WAL). When
+          you configure a hosted model provider (Anthropic, OpenAI, Gemini,
+          OpenRouter, etc.), your prompts, attached files, workspace excerpts
+          read by tools, and approved tool outputs are transmitted over HTTPS to
+          that provider. To keep inference on-machine, point Veasel at a local
+          loopback/LAN runtime such as Ollama, <code>llama.v</code>, or vLLM.
+        </li>
+        <li>
+          <strong>Zero Veasel telemetry vs third-party CLI boundaries:</strong>{" "}
+          Veasel itself collects zero analytics, zero crash telemetry, and makes
+          zero phone-home requests. However, if you configure Veasel to invoke
+          installed third-party coding CLIs (such as Claude Code, Codex,
+          OpenCode, Cursor, Gemini CLI, or Goose), those external binaries run
+          under their own vendor privacy policies and telemetry controls (for
+          example, set <code>DO_NOT_TRACK=1</code> or vendor-specific opt-out
+          flags where supported).
+        </li>
+        <li>
+          <strong>Credential storage (OS keychain vs local files):</strong> MCP
+          named credentials (<code>mcp_credentials.v</code>) and MCP OAuth
+          refresh tokens (<code>mcp_oauth_refresh.v</code>) use the{" "}
+          <strong>OS keychain by default</strong>. Provider API keys saved via{" "}
+          <code>/connect</code> or the TUI are stored in owner-only (
+          <code>0600</code>) <code>$VEASEL_DATA_DIR/model-settings.json</code>{" "}
+          (plaintext at rest on disk; supply keys via environment variables if
+          your security policy prohibits plaintext config files). The loopback
+          bearer token lives in <code>0600</code> <code>api-token</code>, and
+          remote PKCE CLI tokens live in <code>0600</code>{" "}
+          <code>~/.config/veasel/credentials.json</code>.
+        </li>
+      </ul>
+    </div>
+
+    <div class="doc-panel">
       <h2>Execution policy &amp; loopback protections</h2>
       <ul class="guide-list">
         <li>
-          <strong>Loopback authentication:</strong> the daemon binds to loopback
-          only, rejects non-loopback <code>Host</code> and browser{" "}
-          <code>Origin</code> headers, and requires a bearer token on every
-          route except the unauthenticated health probe (token stored with
-          owner-only permissions; same-user processes remain within the local
-          trust boundary).
+          <strong>Loopback authentication &amp; network boundary:</strong> the
+          daemon binds to <code>127.0.0.1:4097</code> only by default, rejects
+          non-loopback <code>Host</code> and browser <code>Origin</code> headers
+          against DNS rebinding, and requires a constant-time SHA-256 verified
+          bearer token on every route except the unauthenticated health probe
+          (same-UID local processes remain within the host OS trust boundary).
         </li>
         <li>
-          <strong>Provider transport &amp; keys:</strong> remote model endpoints
-          require HTTPS (loopback HTTP allowed locally), redirects are refused,
-          and API responses never echo saved credentials. Keys saved via TUI
-          live in owner-only <code>model-settings.json</code> (plaintext at
-          rest; use env vars if OS keychain policy requires).
+          <strong>Provider transport &amp; redirect refusal:</strong> remote
+          model and Streamable HTTP MCP endpoints require HTTPS (loopback HTTP
+          allowed locally), HTTP redirects are refused, API responses never echo
+          saved credentials, and ATIF trace exports run{" "}
+          <code>trace_redaction</code> to strip known secret prefixes (
+          <code>sk-</code>, <code>ghp_</code>, <code>xox*</code>,{" "}
+          <code>AIza</code>, <code>AKIA</code>, <code>eyJ</code>) and matching
+          environment values.
         </li>
         <li>
           <strong>Workspace root containment:</strong> list, read, and search
-          stay inside the session root and skip symlinks during traversal.
+          stay inside the canonical session root using <code>O_NOFOLLOW</code>{" "}
+          checks and skip symlinks during traversal.
         </li>
         <li>
-          <strong>Graduated execution policy:</strong> default <code>ask</code>{" "}
-          requires inspect-then-approve for edits, shell, and MCP (edits verify
-          file snapshots before atomic replacement). Server-gated{" "}
+          <strong>
+            Graduated execution policy (default <code>ask</code>):
+          </strong>{" "}
+          default <code>ask</code> requires inspect-then-approve for edits,
+          shell, and MCP (edits verify file snapshots before atomic replacement,
+          and rejected or interrupted actions are never replayed). Server-gated{" "}
           <code>auto-edit</code> (<code>VEASEL_ALLOW_AUTO_EDIT=1</code>)
           auto-applies in-root edits while gating shell/MCP;{" "}
           <code>sandbox-auto</code> (
@@ -309,9 +355,15 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         </li>
       </ul>
       <p>
-        Under <code>require</code> (default), missing backends fail closed.
-        Sandboxes are defense-in-depth, not VMs, inherited environment variables
-        may still carry secrets. See{" "}
+        <strong>Real sandbox limitations (never oversimplified):</strong> under{" "}
+        <code>require</code> (default), missing backends fail closed, but OS
+        sandboxes are defense-in-depth rather than hardware VMs or microVMs.
+        Specifically: (1) Windows AppContainer + Job is not Codex-level WFP/LPAC
+        network egress filtering; (2) stdio MCP sandbox wraps share host
+        network; (3) approved shell commands on Linux/macOS can inherit host
+        environment variables unless explicitly filtered (tracked in{" "}
+        <code>SECURITY_THREAT_MODEL.md</code>); and (4) same-UID local processes
+        share the host OS user boundary. See{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/docs/SHELL_COMMANDS.md">
           docs/SHELL_COMMANDS.md
         </a>
@@ -343,12 +395,28 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
           .
         </li>
         <li>
-          <strong>Scoped runner tokens &amp; AES-256-GCM secrets:</strong>{" "}
+          <strong>
+            Scoped runner tokens, remote trust &amp; AES-256-GCM secrets:
+          </strong>{" "}
           remote runner nodes authenticate with scoped <code>vs_node_...</code>{" "}
-          tokens restricted to node heartbeat and lease endpoints, while{" "}
+          tokens restricted to node heartbeat and atomic 90-second lease
+          endpoints; runners have no direct access to the server SQLite database
+          or org secret store and execute confined to{" "}
+          <code>--workspace-root</code>. Meanwhile,{" "}
           <code>enterprise_secrets</code> encrypt fail-closed via V stdlib
           AES-256-GCM (<code>VEASEL_MASTER_KEY</code> + AAD scope binding +{" "}
           <code>VEASEL_MASTER_KEY_PREVIOUS</code> rotation).
+        </li>
+        <li>
+          <strong>SQLite single-writer &amp; backup recovery:</strong> Veasel
+          Self-Hosted uses one <code>veasel-server</code> SQLite WAL writer (
+          <code>replicas: 1</code>, <code>strategy.type: Recreate</code>,{" "}
+          <code>ReadWriteOnce</code> storage, never shared NFS/EFS). Create
+          consistent hot snapshots with <code>scripts/backup-restore.sh</code>{" "}
+          (SQLite <code>.backup</code> + <code>PRAGMA integrity_check</code>) or
+          the Helm backup <code>CronJob</code>, and store{" "}
+          <code>VEASEL_MASTER_KEY</code> offline so encrypted org secrets remain
+          recoverable after restore.
         </li>
         <li>
           <strong>Composer secret paste guard:</strong> pasting API keys or

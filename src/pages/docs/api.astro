@@ -16,8 +16,10 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       <em>workspace API</em>
     </h1>
     <p class="lede">
-      The versioned HTTP/SSE API connects Vulpi Desktop, the SolidJS + OpenTUI
-      client, and headless CLI tools to the V daemon on loopback. Every route
+      The versioned HTTP/SSE API connects{" "}
+      <strong>Veasel Desktop, powered by Vulpi</strong>,{" "}
+      <strong>Veasel Terminal / OpenTUI</strong>, and{" "}
+      <strong>Veasel CLI</strong> to the V daemon on loopback. Every route
       except the unauthenticated health probe requires a bearer token, with{" "}
       <code>Host</code> and <code>Origin</code> checks enforced.
     </p>
