@@ -28,7 +28,7 @@ const workbenchModes = [
     id: "diff",
     hotkey: "y / n",
     label: "Diff Gate",
-    panelTitle: "veasel-desktop · Focus 3.0 · Split Word-Diff",
+    panelTitle: "Veasel Desktop · Focus 3.0 · Split Word-Diff",
     badge: "BWRAP REQUIRE",
     badgeTone: "amber",
     type: "diff-gate",
@@ -43,7 +43,7 @@ const workbenchModes = [
     id: "focus",
     hotkey: "Alt+2",
     label: "Focus 3.0",
-    panelTitle: "veasel-desktop · Focus (Theme-Paired) · Live Thread",
+    panelTitle: "Veasel Desktop · Focus (Theme-Paired) · Live Thread",
     badge: "THEME-PAIRED",
     badgeTone: "cyan",
     type: "shot",
@@ -61,7 +61,7 @@ const workbenchModes = [
     id: "fleet",
     hotkey: "Alt+3",
     label: "Ops Fleet",
-    panelTitle: "veasel-desktop · Mission Control · 5-Column Ops Board",
+    panelTitle: "Veasel Desktop · Mission Control · 5-Column Ops Board",
     badge: "4 LAYOUTS",
     badgeTone: "emerald",
     type: "shot",
@@ -77,13 +77,13 @@ const workbenchModes = [
   {
     id: "tui",
     hotkey: "Ctrl+K",
-    label: "OpenTUI",
-    panelTitle: "veasel-tui · SolidJS + OpenTUI Obsidian Cockpit",
+    label: "Terminal",
+    panelTitle: "Veasel Terminal / OpenTUI · Obsidian Cockpit",
     badge: `${m.tuiVersionMs} MS TUI`,
     badgeTone: "cyan",
     type: "shot",
     shot: platform.shots.tuiObsidian,
-    alt: "Veasel OpenTUI terminal interface in Obsidian palette with session tree and diff rendering",
+    alt: "Veasel Terminal OpenTUI interface in Obsidian palette with session tree and diff rendering",
     metrics: [
       { k: "TUI p50", v: `${m.tuiVersionMs} ms` },
       { k: "PTY Conn", v: `${m.tuiPtyMs} ms` },
@@ -97,8 +97,8 @@ const audienceGateways = [
   {
     index: "01",
     label: "INDIVIDUALS",
-    title: "Desktop-first local studio",
-    detail: `Start in Vulpi Desktop (${m.desktopFullMiB} MiB) with Focus 3.0 & CoW IDE, then drop into OpenTUI anytime on 127.0.0.1.`,
+    title: "Desktop-first local workspace",
+    detail: `Start in Veasel Desktop, powered by Vulpi (${m.desktopFullMiB} MiB), then switch to Veasel Terminal / OpenTUI anytime on 127.0.0.1.`,
     href: `${basePath}/individuals/`,
     cta: "Individuals guide",
     tone: "emerald",
@@ -106,9 +106,9 @@ const audienceGateways = [
   {
     index: "02",
     label: "TEAMS & ENTERPRISE",
-    title: "Self-hosted fleet",
+    title: "Veasel Self-Hosted fleets",
     detail:
-      "5-tier RBAC, Ops Kanban, Autopilots, Magic-Code, and Runner Nodes.",
+      "5-tier RBAC, Mission Control Ops Kanban, Autopilots, Magic-Code/OIDC, and Remote Runner Nodes.",
     href: `${basePath}/enterprise/`,
     cta: "Enterprise guide",
     tone: "amber",
@@ -117,7 +117,7 @@ const audienceGateways = [
     index: "03",
     label: "HOME LABS",
     title: "Proxmox, NAS & Ollama",
-    detail: `${m.serveIdleRssMiB} MiB idle RSS behind Tailscale Serve with local GPUs.`,
+    detail: `${m.serveIdleRssMiB} MiB idle RSS behind Tailscale Serve with local GPU runner nodes.`,
     href: `${basePath}/homelab/`,
     cta: "Home Lab guide",
     tone: "cyan",
@@ -201,14 +201,14 @@ const faqItems: FaqItem[] = [
     category: "BUILDERS & HOME LABS",
     question:
       "Can individual builders and home labs use Veasel without Docker or cloud accounts?",
-    answer: `Yes. Vulpi Desktop (${m.desktopFullMiB} MiB) and Veasel Terminal (${m.cliP50Ms} ms CLI) run on 127.0.0.1 loopback with zero Docker or database sidecars. Home labs run at ${m.serveIdleRssMiB} MiB idle RSS behind Tailscale Serve with local Ollama.`,
+    answer: `Yes. Veasel Desktop, powered by Vulpi (${m.desktopFullMiB} MiB), Veasel Terminal / OpenTUI, and Veasel CLI (${m.cliP50Ms} ms) run on 127.0.0.1 loopback with zero Docker or database sidecars. Home labs run Veasel Self-Hosted at ${m.serveIdleRssMiB} MiB idle RSS behind Tailscale Serve with local Ollama.`,
   },
   {
     category: "TEAMS & ENTERPRISE",
     question:
       "How does Veasel scale to engineering teams and self-hosted infrastructure?",
     answer:
-      "Run the same binary with veasel serve --self-hosted behind Docker Compose, Caddy TLS, Helm, ArgoCD/Flux, or OpenTofu AWS. Teams get 5-tier RBAC, 6-digit magic-code, PKCE --remote CLI, OIDC, AES-256-GCM secrets, and Runner Nodes.",
+      "Run the same binary as Veasel Self-Hosted (veasel serve --self-hosted) behind Docker Compose, Caddy TLS, Helm, ArgoCD/Flux, or OpenTofu AWS. Teams get 5-tier RBAC, 6-digit magic-code, PKCE --remote CLI, OIDC, AES-256-GCM secrets, and Runner Nodes.",
   },
   {
     category: "SECURITY",
@@ -239,7 +239,7 @@ const costPillars = [
     tone: "emerald",
     title: "$0 forever (MIT license)",
     detail:
-      "Desktop, Terminal, CLI, Creative & Social Studios, World, and Enterprise Self-Hosted are all MIT open source. No seat licenses, no enterprise paywall, no plans to gate core features.",
+      "Veasel Desktop, Veasel Terminal / OpenTUI, Veasel CLI, Creative & Social Studios, World, and Veasel Self-Hosted are all MIT open source. No seat licenses, no enterprise paywall.",
   },
   {
     index: "02",
@@ -269,7 +269,7 @@ const softwareSchema = {
   license: "https://opensource.org/licenses/MIT",
   url: "https://www.veasel.dev",
   downloadUrl: "https://www.veasel.dev/downloads/",
-  description: `100% free and MIT open-source agentic engineering platform powered by a single compiled V 0.5.3 runtime (${m.desktopFullMiB} MiB Vulpi Desktop, ${m.cliP50Ms} ms CLI), featuring Focus Studio 3.0, Mission Control 2.0, Native CoW Rope Code IDE, SolidJS + OpenTUI Terminal, HD-2D World & Studios, ATIF-v1.8 Evals, and Enterprise Self-Hosted Runner Nodes with zero paid tiers.`,
+  description: `100% free and MIT open-source agentic engineering platform powered by a single compiled V 0.5.3 runtime (${m.desktopFullMiB} MiB Veasel Desktop powered by Vulpi, ${m.cliP50Ms} ms Veasel CLI), featuring Focus Studio 3.0, Mission Control 2.0, Native CoW Rope Code IDE, Veasel Terminal / OpenTUI, HD-2D World & Studios, ATIF-v1.8 Evals, and Veasel Self-Hosted Runner Nodes with zero paid tiers.`,
   offers: {
     "@type": "Offer",
     price: "0",
@@ -316,13 +316,11 @@ const faqSchema = {
           CORE · {release}
         </span>
         <span class="vx-ruler-item">
-          VULPI {m.desktopFullMiB} MIB · CLI {m.cliP50Ms} MS · {m.cliRssMiB} MIB
-          RSS
+          DESKTOP {m.desktopFullMiB} MIB · CLI {m.cliP50Ms} MS
         </span>
         <span class="vx-ruler-item">
           SQLITE WAL · ZERO TELEMETRY · 100% MIT
         </span>
-        <span class="vx-ruler-item vx-ruler-amber">SANDBOX: STRICT 3-OS</span>
       </div>
 
       <div class="vx-hero-split">
@@ -343,58 +341,44 @@ const faqSchema = {
               class="vx-mascot-pixel"
             />
             <span class="kicker">
-              AGENTIC ENGINEERING &amp; OPERATIONS PLATFORM
+              ONE NATIVE V PLATFORM · DESKTOP, TERMINAL &amp; SELF-HOSTED
             </span>
           </div>
 
           <h1 id="hero-title" class="vx-h1">
-            One native V platform for{" "}
-            <span class="vx-h1-accent">agents, diffs, and fleets</span>
+            One workspace{" "}
+            <span class="vx-h1-accent">for all your AI agents</span>
           </h1>
 
           <p class="vx-lead">
-            Start in <strong>Vulpi Desktop</strong> (Focus 3.0, CoW Rope Code
-            IDE, Mission Control) and transition seamlessly to{" "}
-            <strong>OpenTUI</strong> or headless CLI on the exact same V +
-            SQLite WAL core. Built for <strong>Individuals</strong>,{" "}
-            <strong>Teams &amp; Enterprises</strong>, and{" "}
-            <strong>Home Labs</strong> with zero Chromium tax and strict 3-OS
-            sandboxing.
+            Bring your existing AI tools and subscriptions, work visually in{" "}
+            <strong>Veasel Desktop, powered by Vulpi</strong>, or drop into{" "}
+            <strong>Veasel Terminal / OpenTUI</strong> and{" "}
+            <strong>Veasel CLI</strong> on the same local runtime. Manage
+            multiple agents, projects, and workflows while keeping control of
+            your data. $0 forever, 100% MIT open source.
           </p>
 
           <div class="vx-hero-ctas" data-hero-cta-region>
             <div
               class="vx-download-row"
               role="group"
-              aria-label="Individuals downloads and guide"
+              aria-label="Individuals onboarding and downloads"
               data-hero-cta-group="individuals"
             >
-              <a
-                class="vx-btn vx-btn-primary"
-                href={platform.downloads.linux}
-                data-os-btn="linux"
-              >
-                <span>Linux .AppImage</span>
-                <span aria-hidden="true">↓</span>
+              <a class="vx-btn vx-btn-primary" href={`${basePath}/try/`}>
+                <span>Try Veasel</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
+                <span>Interactive Demo</span>
+                <span aria-hidden="true">→</span>
               </a>
               <a
-                class="vx-btn vx-btn-secondary"
-                href={platform.downloads.macos}
-                data-os-btn="macos"
+                class="vx-btn vx-btn-ghost"
+                href={`${basePath}/downloads/#desktop-installers`}
               >
-                <span>macOS .dmg</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <a
-                class="vx-btn vx-btn-secondary"
-                href={platform.downloads.windows}
-                data-os-btn="windows"
-              >
-                <span>Windows .exe</span>
-                <span aria-hidden="true">↓</span>
-              </a>
-              <a class="vx-btn vx-btn-ghost" href={`${basePath}/individuals/`}>
-                Individuals guide <span aria-hidden="true">→</span>
+                Desktop &amp; CLI Downloads <span aria-hidden="true">↓</span>
               </a>
             </div>
 
@@ -409,14 +393,9 @@ const faqSchema = {
                 <span>Deploy Self-Hosted</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a
-                class="vx-btn vx-btn-secondary"
-                href={platform.community.enterpriseAdoption}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>Enterprise Adoption Support</span>
-                <span aria-hidden="true">↗</span>
+              <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
+                <span>Interactive Demo</span>
+                <span aria-hidden="true">→</span>
               </a>
               <a class="vx-btn vx-btn-ghost" href={`${basePath}/enterprise/`}>
                 Enterprise guide <span aria-hidden="true">→</span>
@@ -434,15 +413,15 @@ const faqSchema = {
                 <span>Home Lab Guide</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a
-                class="vx-btn vx-btn-secondary"
-                href={`${basePath}/deploy/#homelab`}
-              >
-                <span>Docker &amp; Tailscale Stack</span>
+              <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
+                <span>Interactive Demo</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a class="vx-btn vx-btn-ghost" href={`${basePath}/downloads/`}>
-                Downloads <span aria-hidden="true">→</span>
+              <a
+                class="vx-btn vx-btn-ghost"
+                href={`${basePath}/deploy/#homelab`}
+              >
+                Docker &amp; Tailscale Stack <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>
@@ -450,8 +429,8 @@ const faqSchema = {
           <p class="vx-cost-line">
             <span class="vx-pill vx-pill-emerald">MIT · $0 FOREVER</span>
             <span>
-              100% free and MIT open source, including self-hosted enterprise
-              features. Bring your own AI providers or run local models for $0.
+              Bring your own AI subscriptions, API keys, or local models. Zero
+              paid tiers, zero telemetry.
             </span>
           </p>
 
@@ -1058,13 +1037,13 @@ const faqSchema = {
       <div class="finale-copy">
         <p class="kicker">14 / START WITH DESKTOP OR TERMINAL · MIT</p>
         <h2 id="finale-title">
-          Start in Vulpi Desktop
+          Start in Veasel Desktop
           <br />
-          <span>Transition to OpenTUI or CLI anytime</span>
+          <span>Switch to Terminal or CLI anytime</span>
         </h2>
         <p class="lede">
           {immutableRelease
-            ? `Install Vulpi Desktop ${release} in 60 seconds, connect any model or local CLI, and optionally run veasel triage (${m.triageIsolatedMs} ms isolated DB; ${m.triageLiveProbesS} s live CLI probes) or launch OpenTUI on the exact same SQLite WAL store.`
+            ? `Install Veasel Desktop, powered by Vulpi (${release}), connect any model or local CLI, and optionally run veasel triage (${m.triageIsolatedMs} ms isolated DB; ${m.triageLiveProbesS} s live CLI probes) or open Veasel Terminal / OpenTUI on the exact same SQLite WAL store.`
             : "Explore the guides. Download links return after an immutable release is verified."}
         </p>
 
@@ -1117,7 +1096,7 @@ const faqSchema = {
         {immutableRelease ? (
           <div class="quickstart-steps">
             <div class="quickstart-step">
-              <small>01 · LAUNCH VULPI DESKTOP</small>
+              <small>01 · LAUNCH VEASEL DESKTOP</small>
               <code>AppImage / .dmg / .exe · Auto working context</code>
             </div>
             <div class="quickstart-step">
@@ -1125,11 +1104,12 @@ const faqSchema = {
               <code>Providers · Claude / Codex / Ollama · /status</code>
             </div>
             <div class="quickstart-step">
-              <small>03 · PROGRESS TO TERMINAL ANYTIME</small>
+              <small>03 · SWITCH TO TERMINAL OR CLI ANYTIME</small>
               <code>Ctrl+Shift+T dock · veasel · veasel triage</code>
             </div>
             <div class="quickstart-foot">
-              Vulpi Desktop + SolidJS OpenTUI · V 0.5.3 · SQLite WAL
+              Veasel Desktop (Vulpi) + Veasel Terminal / OpenTUI · V 0.5.3 ·
+              SQLite WAL
             </div>
           </div>
         ) : (
@@ -1511,6 +1491,7 @@ const faqSchema = {
   }
 
   .vx-cost-card {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -1580,6 +1561,7 @@ const faqSchema = {
   }
 
   .vx-audience-card {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -2358,9 +2340,11 @@ const faqSchema = {
   }
 
   .cap-row-title {
+    min-width: 0;
     margin: 0;
     font: 600 0.88rem / 1.4 var(--body);
     color: var(--ink);
+    overflow-wrap: anywhere;
   }
 
   .cap-row .text-link {
@@ -2410,6 +2394,7 @@ const faqSchema = {
   }
 
   .readiness-chip {
+    min-width: 0;
     display: grid;
     grid-template-columns: 18px minmax(0, 1fr) auto;
     gap: 8px 10px;
@@ -2491,9 +2476,14 @@ const faqSchema = {
   /* Finale Quickstart */
   .finale-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
     gap: clamp(2rem, 4vw, 3.5rem);
     align-items: start;
+  }
+
+  .finale-copy,
+  .quickstart-card {
+    min-width: 0;
   }
 
   .finale-copy h2 {
@@ -2533,6 +2523,7 @@ const faqSchema = {
   }
 
   .quickstart-step {
+    min-width: 0;
     padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);

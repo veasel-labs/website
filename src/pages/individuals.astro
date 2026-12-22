@@ -15,14 +15,14 @@ const hasSignedDesktop = Object.values(verifiedRelease.desktop ?? {}).some(
 
 const quickstartCmd = `veasel triage
 veasel
-# Inside Focus or OpenTUI:
+# Inside Veasel Desktop (Focus) or Veasel Terminal / OpenTUI:
 /connect   # Claude, Codex, OpenCode, Gemini, or local Ollama`;
 
-const installCliCmd = `# macOS Apple Silicon (Veasel Terminal CLI/TUI)
+const installCliCmd = `# macOS Apple Silicon (Veasel Terminal / OpenTUI + Veasel CLI)
 brew tap veasel-labs/tap
 brew install --cask veasel-code
 
-# Arch Linux AUR (Veasel Terminal CLI/TUI)
+# Arch Linux AUR (Veasel Terminal / OpenTUI + Veasel CLI)
 yay -S veasel-code-bin`;
 
 const focusGalleries = [
@@ -74,10 +74,10 @@ const ideAndCreativeGalleries = [
     id: "opentui",
     badge: `${m.tuiVersionMs} MS TUI`,
     tone: "emerald",
-    title: "Obsidian OpenTUI Terminal Client",
+    title: "Veasel Terminal / OpenTUI",
     shot: platform.shots.tuiObsidian,
-    alt: "Veasel SolidJS and OpenTUI Obsidian interface showing session tabs, pending review gate, and Compose bar",
-    caption: `SolidJS + OpenTUI starts in ${m.tuiVersionMs} ms (${m.tuiPtyMs} ms PTY connected, ${m.tuiRssMiB} MiB RSS) with Ctrl+P quick open, DiffRenderable, MarkdownRenderable, DEC Mode 2031 theme sync, and 4.5:1 minimum contrast.`,
+    alt: "Veasel Terminal OpenTUI Obsidian interface showing session tabs, pending review gate, and Compose bar",
+    caption: `Veasel Terminal / OpenTUI starts in ${m.tuiVersionMs} ms (${m.tuiPtyMs} ms PTY connected, ${m.tuiRssMiB} MiB RSS) on the exact same V daemon and SQLite WAL store as Veasel Desktop. Switch between Desktop and Terminal mid-session with Ctrl+P quick open, DiffRenderable, and DEC Mode 2031 theme sync.`,
   },
   {
     id: "code-ide",
@@ -114,18 +114,18 @@ const ideAndCreativeGalleries = [
 const workstationPillars = [
   {
     code: "01 · FOCUS STUDIO 3.0",
-    title: "Auto context & worktree fan-out",
-    body: "Default to Auto working context or Pin a folder, switch models mid-thread via portable context handoff, and Shift-click to fan out parallel models across isolated Git worktrees.",
+    title: "Multi-project workspaces & parallel worktrees",
+    body: "Default to Auto working context across Git and non-git projects, switch providers mid-thread via portable context handoff, and Shift-click to fan out parallel models across isolated Git worktrees.",
   },
   {
-    code: "02 · OBSIDIAN OPENTUI",
-    title: "Keyboard-first terminal cockpit",
-    body: `Built with SolidJS + OpenTUI in ${m.tuiVersionMs} ms startup. Navigate /projects, /attention, /patches, and /commands with Ctrl+P quick-open, fuzzy $skill autocomplete, and hostile-path safety.`,
+    code: "02 · DESKTOP + TERMINAL",
+    title: "Seamless Veasel Desktop & OpenTUI interop",
+    body: `Start visually in Veasel Desktop, powered by Vulpi, and drop into Veasel Terminal / OpenTUI (${m.tuiVersionMs} ms startup) or Veasel CLI on the exact same local daemon, sessions, and approval queue.`,
   },
   {
     code: "03 · COW ROPE CODE IDE",
     title: "Zero Chromium tax on your machine",
-    body: `A single ${m.desktopFullMiB} MiB (${m.desktopStrippedMiB} MiB stripped) native Vulpi desktop shell replaces ~187 MB Electron/Chromium wrappers while adding MultiBuffer editing, SVG Commit Graph, and GitHub PR flow.`,
+    body: `A single ${m.desktopFullMiB} MiB (${m.desktopStrippedMiB} MiB stripped) native Veasel Desktop shell replaces ~187 MB Chromium-based wrappers while adding MultiBuffer editing, SVG Commit Graph, and GitHub PR flow.`,
   },
   {
     code: "04 · CREATIVE & SOCIAL STUDIOS",
@@ -176,11 +176,12 @@ const sandboxLayers = [
           <em>without the Chromium tax</em>
         </h1>
         <p class="lede">
-          Run Focus Studio 3.0, Obsidian OpenTUI, a native V CoW Rope Code IDE,
-          11-stage Creative &amp; Social Studios, and the HD-2D World on one
-          loopback V daemon + embedded SQLite WAL store. Bring your own API
-          keys, local Ollama models, or 7 verified coding CLIs with strict OS
-          sandboxing.
+          Run <strong>Veasel Desktop, powered by Vulpi</strong> (Focus Studio
+          3.0, CoW Rope Code IDE, Creative &amp; Social Studios, HD-2D World)
+          alongside <strong>Veasel Terminal / OpenTUI</strong> and{" "}
+          <strong>Veasel CLI</strong> on one local V daemon and SQLite WAL
+          store. Manage existing coding agents, parallel Git worktrees, split
+          diff approvals, and local models on 127.0.0.1 loopback.
         </p>
 
         <p class="ind-cost-note">
@@ -190,17 +191,14 @@ const sandboxLayers = [
         </p>
 
         <div class="ind-hero-actions">
-          <a class="button button-primary" href={`${basePath}/downloads/`}>
+          <a class="button button-primary" href={`${basePath}/try/`}>
+            Try Veasel <span aria-hidden="true">→</span>
+          </a>
+          <a class="button button-secondary" href={`${basePath}/downloads/`}>
             Download Desktop &amp; CLI <span aria-hidden="true">↓</span>
           </a>
-          <a
-            class="button button-secondary"
-            href={`${basePath}/docs/quickstart/`}
-          >
-            Quickstart Guide <span aria-hidden="true">→</span>
-          </a>
           <a class="text-link" href={`${basePath}/demo/`}>
-            Try interactive demo <span aria-hidden="true">↗</span>
+            Interactive demo <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -218,11 +216,11 @@ const sandboxLayers = [
         <div class="ind-ledger-body">
           <div class="studio-ledger">
             <div class="studio-ledger-row">
-              <span class="ind-key">VULPI DESKTOP</span>
+              <span class="ind-key">VEASEL DESKTOP</span>
               <strong class="ind-val tabular-nums">
                 {m.desktopFullMiB} MiB ({m.desktopStrippedMiB} MiB stripped)
               </strong>
-              <span class="ind-note">zero Chromium</span>
+              <span class="ind-note">powered by Vulpi</span>
             </div>
             <div class="studio-ledger-row">
               <span class="ind-key">CLI / TUI P50</span>
@@ -395,31 +393,36 @@ const sandboxLayers = [
             verified external agent CLIs behind one unified approval contract.
           </p>
 
-          <div
-            class="provider-table ind-cli-table"
-            role="table"
-            aria-label="BYO CLI harnesses and adapter status"
-          >
-            <div class="provider-table-row provider-table-head" role="row">
-              <b role="columnheader">Harness / CLI</b>
-              <b role="columnheader">Status</b>
-              <b role="columnheader">Wire Contract</b>
-            </div>
-            {platform.byoClis.map((cli) => (
-              <div class="provider-table-row" role="row">
-                <strong role="cell">{cli.name}</strong>
-                <span role="cell">
-                  <span
-                    class:list={["ind-status-pill", `ind-status-${cli.status}`]}
-                  >
-                    {cli.status}
-                  </span>
-                </span>
-                <span role="cell">
-                  <code>{cli.protocol}</code>
-                </span>
+          <div class="ind-table-scroll">
+            <div
+              class="provider-table ind-cli-table"
+              role="table"
+              aria-label="BYO CLI harnesses and adapter status"
+            >
+              <div class="provider-table-row provider-table-head" role="row">
+                <b role="columnheader">Harness / CLI</b>
+                <b role="columnheader">Status</b>
+                <b role="columnheader">Wire Contract</b>
               </div>
-            ))}
+              {platform.byoClis.map((cli) => (
+                <div class="provider-table-row" role="row">
+                  <strong role="cell">{cli.name}</strong>
+                  <span role="cell">
+                    <span
+                      class:list={[
+                        "ind-status-pill",
+                        `ind-status-${cli.status}`,
+                      ]}
+                    >
+                      {cli.status}
+                    </span>
+                  </span>
+                  <span role="cell">
+                    <code>{cli.protocol}</code>
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -500,14 +503,11 @@ const sandboxLayers = [
           </p>
 
           <div class="ind-hero-actions">
-            <a class="button button-primary" href={`${basePath}/downloads/`}>
-              Go to Downloads <span aria-hidden="true">↓</span>
+            <a class="button button-primary" href={`${basePath}/try/`}>
+              Try Veasel <span aria-hidden="true">→</span>
             </a>
-            <a
-              class="button button-secondary"
-              href={`${basePath}/docs/quickstart/`}
-            >
-              Read Quickstart <span aria-hidden="true">→</span>
+            <a class="button button-secondary" href={`${basePath}/downloads/`}>
+              Downloads <span aria-hidden="true">↓</span>
             </a>
             <a class="text-link" href={`${basePath}/homelab/`}>
               Moving to a Home Lab? <span aria-hidden="true">→</span>
@@ -551,6 +551,21 @@ const sandboxLayers = [
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
     gap: clamp(1.75rem, 4vw, 3.25rem);
     align-items: start;
+  }
+
+  .ind-hero-copy,
+  .ind-ledger-card,
+  .ind-shot-card,
+  .ind-pillar-cell,
+  .ind-byo-split > *,
+  .ind-byo-right,
+  .ind-bottom-grid > * {
+    min-width: 0;
+  }
+
+  .ind-table-scroll {
+    width: 100%;
+    overflow-x: auto;
   }
 
   .ind-kicker-row {
