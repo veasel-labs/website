@@ -5,74 +5,101 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <DocsLayout
-  title="First session"
-  description="Install Veasel Code, connect a provider with /connect, and complete your first reviewed session."
+  title="Quickstart"
+  description="Start with Vulpi Desktop in 60 seconds, connect a provider, review your first split word-diff, and transition to OpenTUI or headless CLI anytime."
 >
   <section class="doc-page">
-    <p class="kicker">FIELD GUIDE / FIRST SESSION</p>
+    <p class="kicker">FIELD GUIDE / QUICKSTART</p>
     <h1>
-      From install to
+      Sixty seconds to
       <br />
-      <em>first review</em>
+      <em>Vulpi Desktop</em>
     </h1>
     <p class="lede">
-      Four steps: install, connect a model, open a workspace session, and review
-      every proposed change before it executes.
+      Start in <strong>Vulpi Desktop</strong> (Focus Studio 3.0, CoW Rope Code
+      IDE, Mission Control), connect any model or local CLI, and transition to
+      the complementary <strong>OpenTUI</strong> or headless CLI anytime on the
+      exact same SQLite WAL store.
     </p>
 
     <div class="doc-panel">
-      <h2>1. Install</h2>
+      <h2>1. Install Vulpi Desktop</h2>
       <p>
-        Grab a verified build from the{" "}
-        <a href={`${basePath}/docs/install/`}>install guide</a> or{" "}
-        <a href={`${basePath}/downloads/`}>downloads</a>, then confirm with{" "}
-        <code>veasel --version</code>.
+        Download the verified installer for Linux (<code>.AppImage</code> /{" "}
+        <code>.deb</code>), macOS (<code>.dmg</code>), or Windows (
+        <code>.exe</code>) from <a href={`${basePath}/try/`}>/try/</a>,{" "}
+        <a href={`${basePath}/docs/install/`}>install guide</a>, or{" "}
+        <a href={`${basePath}/downloads/#desktop-installers`}>downloads</a>.
+        Verify against <code>SHA256SUMS</code>, then launch{" "}
+        <strong>Vulpi Desktop</strong>.
       </p>
     </div>
 
     <div class="doc-panel">
-      <h2>2. Connect a model</h2>
-      <pre><code>veasel
-# in the TUI:
-/connect</code></pre>
+      <h2>2. Connect a provider or run $0 local</h2>
       <p>
-        Press <kbd>s</kbd> from home for full model settings or run{" "}
-        <code>/models</code> in a session (<kbd>Ctrl+U</kbd> endpoint,{" "}
-        <kbd>Ctrl+O</kbd> output budget). Local presets such as Ollama need no
-        key. Setting the output budget to 0 keeps Veasel’s 4,096-token default,
-        except Meta, which leaves it unset.
+        Open <strong>Providers</strong> in the sidebar (or type{" "}
+        <code>/connect</code> or <code>/models</code> directly in the Focus
+        composer). Paste an Anthropic, OpenAI, or Gemini key, reuse already
+        installed CLIs (Claude Code, Codex, OpenCode, Cursor, Antigravity,
+        Copilot), or point to a local Ollama / llama.v server at $0 API cost.
+      </p>
+      <p>
+        Run <code>/triage</code> inside Focus (or <code>veasel triage</code> in
+        a shell) to verify SQLite WAL health, strict 3-OS sandbox readiness, and
+        discovered local CLIs.
       </p>
     </div>
 
     <div class="doc-panel">
-      <h2>3. Open a workspace session</h2>
+      <h2>3. Start in Auto context &amp; review your first word-diff</h2>
       <p>
-        Press <kbd>n</kbd> to bind a new session to an existing project folder;
-        sessions and events persist in local SQLite. On home, navigate with{" "}
-        <kbd>j</kbd>/<kbd>k</kbd>, type to filter, jump slots <kbd>1</kbd>–
-        <kbd>9</kbd>, and press Enter to open. Ask a question about the repo,
-        Veasel can request bounded read-only tools inside that root. See the{" "}
-        <a href={`${basePath}/docs/tui/`}>TUI guide</a> or <code>/help</code>.
+        Leave working context on <strong>Auto</strong> (or pin a repository
+        folder) and ask a question about your codebase. Default policy is{" "}
+        <code>ask</code>: nothing modifies files or runs commands until you
+        inspect and approve it.
       </p>
+      <ul class="guide-list">
+        <li>
+          <strong>Split word-diffs &amp; hunk actions:</strong> inspect proposed
+          edits side-by-side, search diffs with <kbd>Ctrl+F</kbd>, stage or
+          discard individual hunks, and grant scoped approvals (
+          <code>once</code>, <code>session</code>, or <code>project</code>).
+        </li>
+        <li>
+          <strong>Full slash command parity in Focus:</strong> use{" "}
+          <code>/status</code>, <code>/usage</code>, <code>/export</code> (
+          <kbd>Ctrl+E</kbd>), <code>/compact</code>, <code>/map</code>,{" "}
+          <code>/runs</code>, <code>/delegate</code>, <code>/checkpoints</code>,
+          and <code>/review</code> without leaving Desktop.
+        </li>
+        <li>
+          <strong>Branch Toolbar &amp; Mission Control:</strong> create or lock
+          isolated Git worktrees, run deterministic reviews, push or open a PR,
+          or switch to Mission Control for Ops Kanban, Goals, Task Ledger, and
+          Autopilots.
+        </li>
+      </ul>
     </div>
 
     <div class="doc-panel">
-      <h2>4. Review before effect</h2>
+      <h2>4. Progressing to Terminal UI &amp; Headless CLI</h2>
       <p>
-        Default policy is <code>ask</code>: nothing modifies files or runs
-        commands until you open and approve it. Server-gated{" "}
-        <code>auto-edit</code> and <code>sandbox-auto</code> modes live in{" "}
-        <a href={`${basePath}/docs/security/`}>security</a>.
+        Starting in Desktop never locks you out of the terminal. Every surface
+        reads and writes the exact same <code>veasel.sqlite3</code> WAL store
+        over <code>127.0.0.1:4097</code>:
       </p>
-      <pre><code>/patches
-Ctrl+R   # inspect diff and approve or reject
+      <pre><code># Step A: Open the embedded Terminal Dock inside Desktop
+Ctrl+Shift+T     # DEC Mode 2031 theme-synced PTY shell
 
-/commands
-Ctrl+R   # inspect command, cwd, timeout, and sandbox before approval
+# Step B: Launch standalone OpenTUI anywhere (over SSH or in tmux)
+veasel           # reuses the daemon; same sessions, /connect, /patches, Ctrl+R
 
+# Step C: Configure MCP or run headless automation &amp; evals
 veasel mcp add [user|project] stdio &lt;name&gt; &lt;command&gt; [args…]
 /mcp trust configured/&lt;name&gt;
-/mcp calls or Ctrl+R   # inspect MCP call arguments before approval</code></pre>
+/mcp calls or Ctrl+R   # inspect MCP call arguments before approval
+veasel run --prompt "…" --workspace . --json</code></pre>
       <p>
         Diff reviews lead with added/removed counts. Shell reviews show the
         exact command, directory, timeout, and sandbox status. MCP requires
@@ -92,8 +119,11 @@ veasel mcp add [user|project] stdio &lt;name&gt; &lt;command&gt; [args…]
     </aside>
 
     <p class="doc-next">
+      <a class="text-link" href={`${basePath}/docs/desktop/`}>
+        Explore Vulpi Desktop <span aria-hidden="true">→</span>
+      </a>
       <a class="text-link" href={`${basePath}/docs/tui/`}>
-        Learn the TUI <span aria-hidden="true">→</span>
+        Learn OpenTUI <span aria-hidden="true">→</span>
       </a>
       <a class="text-link" href={`${basePath}/docs/providers/`}>
         More providers <span aria-hidden="true">→</span>

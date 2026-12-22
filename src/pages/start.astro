@@ -1,0 +1,67 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const tryUrl = `${basePath}/try/`;
+---
+
+<SiteLayout
+  title="Start with Veasel"
+  description="Redirecting to the 2-minute Veasel Desktop onboarding page at /try/."
+  canonicalOverride={tryUrl}
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content={`0;url=${tryUrl}`} />
+    <script is:inline define:vars={{ tryUrl }}>
+      window.location.replace(tryUrl);
+    </script>
+  </Fragment>
+
+  <section class="band-canvas section-pad start-redirect-band">
+    <div class="wrap-wide start-redirect-box">
+      <p class="kicker">REDIRECTING TO /TRY/</p>
+      <h1>Redirecting to Try Veasel</h1>
+      <p class="lede">
+        Opening the 2-minute Veasel Desktop onboarding guide. If your browser
+        does not redirect automatically, continue below.
+      </p>
+      <div class="start-redirect-actions">
+        <a class="button button-primary" href={tryUrl}>
+          Continue to /try/ <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button-secondary" href={`${basePath}/downloads/`}>
+          All downloads
+        </a>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .start-redirect-band {
+    min-height: 50vh;
+    display: grid;
+    align-items: center;
+  }
+
+  .start-redirect-box {
+    max-width: 620px;
+    padding: 28px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  .start-redirect-box h1 {
+    margin: 10px 0 12px;
+    font: 700 clamp(1.75rem, 3vw, 2.4rem) / 1.1 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .start-redirect-actions {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+</style>

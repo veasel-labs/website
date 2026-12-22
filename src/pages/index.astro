@@ -97,8 +97,8 @@ const audienceGateways = [
   {
     index: "01",
     label: "INDIVIDUALS",
-    title: "Local-first studio",
-    detail: `Vulpi ${m.desktopFullMiB} MiB, Focus 3.0, CoW IDE, and OpenTUI on 127.0.0.1.`,
+    title: "Desktop-first local studio",
+    detail: `Start in Vulpi Desktop (${m.desktopFullMiB} MiB) with Focus 3.0 & CoW IDE, then drop into OpenTUI anytime on 127.0.0.1.`,
     href: `${basePath}/individuals/`,
     cta: "Individuals guide",
     tone: "emerald",
@@ -353,8 +353,10 @@ const faqSchema = {
           </h1>
 
           <p class="vx-lead">
-            Supervise coding agents, inspect split word-diffs, and run
-            self-hosted fleets across <strong>Individuals</strong>,{" "}
+            Start in <strong>Vulpi Desktop</strong> (Focus 3.0, CoW Rope Code
+            IDE, Mission Control) and transition seamlessly to{" "}
+            <strong>OpenTUI</strong> or headless CLI on the exact same V +
+            SQLite WAL core. Built for <strong>Individuals</strong>,{" "}
             <strong>Teams &amp; Enterprises</strong>, and{" "}
             <strong>Home Labs</strong> with zero Chromium tax and strict 3-OS
             sandboxing.
@@ -765,6 +767,10 @@ const faqSchema = {
           </div>
 
           <div class="vx-hero-quicklinks">
+            <a href={`${basePath}/try/`}>
+              Try in 2 min <span aria-hidden="true">→</span>
+            </a>
+            <span aria-hidden="true">·</span>
             <a href="#ecosystem">
               8 pillars <span aria-hidden="true">→</span>
             </a>
@@ -1050,15 +1056,15 @@ const faqSchema = {
   <section class="band-canvas" id="get-started" aria-labelledby="finale-title">
     <div class="wrap-wide section-pad finale-grid">
       <div class="finale-copy">
-        <p class="kicker">14 / INSTALL &amp; TRIAGE · MIT</p>
+        <p class="kicker">14 / START WITH DESKTOP OR TERMINAL · MIT</p>
         <h2 id="finale-title">
-          Install Veasel
+          Start in Vulpi Desktop
           <br />
-          <span>Verify your machine with veasel triage</span>
+          <span>Transition to OpenTUI or CLI anytime</span>
         </h2>
         <p class="lede">
           {immutableRelease
-            ? `Install ${release}, run veasel triage (${m.triageIsolatedMs} ms isolated DB; ${m.triageLiveProbesS} s live CLI probes), and connect your models.`
+            ? `Install Vulpi Desktop ${release} in 60 seconds, connect any model or local CLI, and optionally run veasel triage (${m.triageIsolatedMs} ms isolated DB; ${m.triageLiveProbesS} s live CLI probes) or launch OpenTUI on the exact same SQLite WAL store.`
             : "Explore the guides. Download links return after an immutable release is verified."}
         </p>
 
@@ -1071,14 +1077,17 @@ const faqSchema = {
         />
 
         <div class="finale-actions">
-          <a
-            class="button button-primary"
-            href={basePath + "/downloads/#desktop-installers"}
-          >
-            Get Veasel Desktop <span aria-hidden="true">→</span>
+          <a class="button button-primary" href={`${basePath}/try/`}>
+            Try in 2 min <span aria-hidden="true">→</span>
           </a>
           <a
             class="button button-secondary"
+            href={basePath + "/downloads/#desktop-installers"}
+          >
+            Get Veasel Desktop <span aria-hidden="true">↓</span>
+          </a>
+          <a
+            class="button button-quiet"
             href={basePath + "/downloads/#terminal-downloads"}
           >
             Get Veasel Terminal <span aria-hidden="true">↓</span>
@@ -1100,7 +1109,7 @@ const faqSchema = {
         <div class="studio-frame-bar">
           <span>
             {immutableRelease
-              ? `VERIFIED PREVIEW · ${release}`
+              ? `DESKTOP FIRST · ${release}`
               : `METADATA · ${release} · DOWNLOADS PAUSED`}
           </span>
           <span>MIT</span>
@@ -1108,19 +1117,19 @@ const faqSchema = {
         {immutableRelease ? (
           <div class="quickstart-steps">
             <div class="quickstart-step">
-              <small>01 · VERIFY SANDBOXES &amp; HARNESSES</small>
-              <code>veasel triage</code>
+              <small>01 · LAUNCH VULPI DESKTOP</small>
+              <code>AppImage / .dmg / .exe · Auto working context</code>
             </div>
             <div class="quickstart-step">
-              <small>02 · CONNECT PROVIDER</small>
-              <code>/connect · paste key · pick model</code>
+              <small>02 · CONNECT PROVIDER OR $0 LOCAL</small>
+              <code>Providers · Claude / Codex / Ollama · /status</code>
             </div>
             <div class="quickstart-step">
-              <small>03 · WORK WITH APPROVALS</small>
-              <code>/patches · /commands · /mcp · /skills</code>
+              <small>03 · PROGRESS TO TERMINAL ANYTIME</small>
+              <code>Ctrl+Shift+T dock · veasel · veasel triage</code>
             </div>
             <div class="quickstart-foot">
-              V 0.5.3 runtime · SolidJS + OpenTUI · SQLite WAL
+              Vulpi Desktop + SolidJS OpenTUI · V 0.5.3 · SQLite WAL
             </div>
           </div>
         ) : (

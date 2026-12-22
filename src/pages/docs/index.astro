@@ -8,38 +8,67 @@ const release = verifiedRelease.tag;
 const categories = [
   {
     index: "01",
-    title: "Start Here",
+    title: "Get Started (Desktop First)",
     summary:
-      "Install the binary, connect a provider, and run your first reviewed turn.",
+      "Start with Vulpi Desktop in 60 seconds, connect a provider, and review your first split word-diff.",
     featured: true,
     items: [
       {
+        href: "/try/",
+        title: "Try in 2 minutes",
+        note: "Shareable Desktop-first onboarding guide and progression ladder.",
+      },
+      {
+        href: "/docs/desktop/",
+        title: "Desktop Studio",
+        note: "Vulpi Desktop: Focus 3.0, Code IDE, Mission Control, and HD-2D World.",
+      },
+      {
         href: "/docs/install/",
         title: "Install",
-        note: "Verified archives, Homebrew, AUR, or build from source.",
+        note: "Desktop installers first, plus CLI/OpenTUI archives, Homebrew, and AUR.",
       },
       {
         href: "/docs/quickstart/",
-        title: "First session",
-        note: "Run /connect, open a workspace, and review an action.",
+        title: "Quickstart",
+        note: "60-second Desktop flow and seamless progression into OpenTUI & CLI.",
       },
+    ],
+  },
+  {
+    index: "02",
+    title: "Terminal & CLI",
+    summary:
+      "Complementary SolidJS + OpenTUI client and headless CLI on the exact same V + SQLite WAL core.",
+    featured: false,
+    items: [
       {
         href: "/docs/tui/",
         title: "Terminal UI",
-        note: "SolidJS + OpenTUI · mint · Ctrl+P · Compose · / @ $ · reviews.",
+        note: "SolidJS + OpenTUI · mint · Ctrl+P · Compose · / @ $ · shared daemon.",
+      },
+      {
+        href: "/docs/api/",
+        title: "API & headless",
+        note: "Loopback HTTP, SSE, veasel run, and headless CLI tools.",
       },
       {
         href: "/docs/troubleshooting/",
         title: "Troubleshooting",
         note: "Server health, /connect, sandbox backends, and uncertain turns.",
       },
+      {
+        href: "/demo/",
+        title: "Interactive demo",
+        note: "Walkthrough of terminal, desktop, and review surfaces.",
+      },
     ],
   },
   {
-    index: "02",
-    title: "Runtime & Architecture",
+    index: "03",
+    title: "Runtime & Fleet",
     summary:
-      "Loopback V daemon, provider catalog, context engine, and headless CLI.",
+      "Loopback V daemon, provider catalog, context engine, and self-hosted infrastructure.",
     featured: false,
     items: [
       {
@@ -58,33 +87,9 @@ const categories = [
         note: "Compaction, repo map, prompt cache, parallel reads, async turns.",
       },
       {
-        href: "/docs/api/",
-        title: "API & headless",
-        note: "Loopback HTTP, SSE, veasel run, and headless CLI tools.",
-      },
-      {
         href: "/docs/self-hosted/",
         title: "Self-hosted & enterprise",
         note: "Orgs, RBAC, shared fleets/squads, runner nodes, Docker/Caddy/Helm.",
-      },
-    ],
-  },
-  {
-    index: "03",
-    title: "Desktop & World",
-    summary:
-      "Graphical Vulpi Desktop workspace, 4-room HD-2D World, and project roadmap.",
-    featured: false,
-    items: [
-      {
-        href: "/docs/desktop/",
-        title: "Vulpi Desktop",
-        note: "Focus, Code IDE, Studios, and 4-room HD-2D World.",
-      },
-      {
-        href: "/demo/",
-        title: "Interactive demo",
-        note: "Walkthrough of terminal, desktop, and review surfaces.",
       },
       {
         href: "/docs/faq/",
@@ -230,24 +235,27 @@ const categories = [
     </nav>
 
     <div class="doc-panel" data-reveal>
-      <h2>Five-minute path</h2>
+      <h2>Two-minute path (Desktop first, Terminal ready)</h2>
       <div class="code-chrome">
         <div class="code-chrome-bar">
-          <span>TERMINAL · QUICKSTART</span>
+          <span>DESKTOP + TERMINAL PROGRESSION</span>
           <span>127.0.0.1:4097</span>
         </div>
-        <pre><code>veasel
-# In the TUI:
-/connect          # paste key → pick model
-# open a workspace session, then ask a question
-/patches          # inspect a proposed file edit
-/commands         # inspect a proposed shell command
-/mcp · /skills    # manage tools or skills</code></pre>
+        <pre><code># 1. Start in Vulpi Desktop (.AppImage / .dmg / .exe)
+#    Connect any provider or local Ollama, then inspect your first split word-diff
+#    Run slash commands directly in Focus: /status · /usage · /export · /review
+
+# 2. Progress to Terminal anytime (same SQLite WAL store):
+Ctrl+Shift+T      # embedded Terminal Dock inside Desktop
+veasel            # standalone SolidJS + OpenTUI client
+veasel run --prompt "…" --workspace . --json</code></pre>
       </div>
       <p>
+        New to Veasel? Follow the{" "}
+        <a href={`${basePath}/try/`}>2-minute onboarding guide</a> or jump
+        straight to the <a href={`${basePath}/docs/quickstart/`}>quickstart</a>.
         Default loopback API: <code>127.0.0.1:4097</code>. API-only:{" "}
-        <code>veasel serve</code>. Headless:{" "}
-        <code>veasel run --prompt "…" --workspace . --json</code>.
+        <code>veasel serve</code>.
       </p>
     </div>
 
