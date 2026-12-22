@@ -12,9 +12,12 @@ interface Props {
   title: string;
   description: string;
   canonicalOverride?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
 }
 
-const { title, description, canonicalOverride } = Astro.props;
+const { title, description, canonicalOverride, ogImage, ogImageAlt } =
+  Astro.props;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const currentPath = Astro.url.pathname.replace(basePath, "") || "/";
 const release = verifiedRelease.tag;
@@ -25,9 +28,15 @@ const canonicalUrl = canonicalOverride
   : Astro.site
     ? new URL(Astro.url.pathname, Astro.site).toString()
     : undefined;
+const resolvedOgPath = ogImage
+  ? `${basePath}${ogImage.startsWith("/") ? ogImage : `/${ogImage}`}`
+  : `${basePath}/og-card.png?v=5`;
 const ogImageUrl = Astro.site
-  ? new URL(`${basePath}/og-card.png?v=5`, Astro.site).toString()
+  ? new URL(resolvedOgPath, Astro.site).toString()
   : undefined;
+const resolvedOgImageAlt =
+  ogImageAlt ??
+  "Veasel: 100% free and MIT open-source agentic platform across Desktop, Terminal, and self-hosted servers";
 const ogTitle = /^veasel\b/i.test(title) ? title : `${title} | Veasel`;
 const pageTitle = /^veasel\b/i.test(title) ? title : `${title} · Veasel`;
 
@@ -169,6 +178,42 @@ const orgSchema = {
     "https://github.com/veasel-labs/agent-toolkit",
   ],
 };
+
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "Veasel",
+  url: "https://www.veasel.dev",
+  publisher: {
+    "@type": "Organization",
+    name: "Veasel Labs",
+    url: "https://www.veasel.dev",
+  },
+};
+
+const siteSoftwareSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  name: "Veasel Desktop",
+  alternateName: "Vulpi Desktop",
+  applicationCategory: "DeveloperApplication",
+  operatingSystem: "Linux, macOS, Windows",
+  softwareVersion: release,
+  license: "https://opensource.org/license/mit",
+  isAccessibleForFree: true,
+  url: "https://www.veasel.dev/try/",
+  downloadUrl: "https://www.veasel.dev/downloads/",
+  offers: {
+    "@type": "Offer",
+    price: "0",
+    priceCurrency: "USD",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Veasel Labs",
+    url: "https://www.veasel.dev",
+  },
+};
 ---
 
 <!doctype html>
@@ -185,14 +230,12 @@ const orgSchema = {
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Veasel: 100% free and MIT open-source agentic platform across Desktop, Terminal, and self-hosted servers"
-    />
+    <meta property="og:image:alt" content={resolvedOgImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={ogTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={resolvedOgImageAlt} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" type="image/svg+xml" href={`${basePath}/mark.svg`} />
     <link
@@ -221,6 +264,14 @@ const orgSchema = {
     <script
       type="application/ld+json"
       set:html={JSON.stringify(orgSchema)}
+    ></script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(webSiteSchema)}
+    ></script>
+    <script
+      type="application/ld+json"
+      set:html={JSON.stringify(siteSoftwareSchema)}
     ></script>
     <slot name="head" />
     <script is:inline>

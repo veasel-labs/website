@@ -33,5 +33,14 @@
     "veasel-desktop-0.163.0-next.0-linux-x86_64.deb": "https://github.com/veasel-labs/veasel/releases/download/v0.163.0-next.0/veasel-desktop-0.163.0-next.0-linux-x86_64.deb",
     "veasel-desktop-0.163.0-next.0-mac-arm64.dmg": "https://github.com/veasel-labs/veasel/releases/download/v0.163.0-next.0/veasel-desktop-0.163.0-next.0-mac-arm64.dmg",
     "veasel-desktop-0.163.0-next.0-win-x64.exe": "https://github.com/veasel-labs/veasel/releases/download/v0.163.0-next.0/veasel-desktop-0.163.0-next.0-win-x64.exe"
+  },
+  "asset_sizes": {
+    "veasel-desktop-0.163.0-next.0-linux-x86_64.AppImage": 14805496,
+    "veasel-desktop-0.163.0-next.0-linux-x86_64.deb": 12189202,
+    "veasel-desktop-0.163.0-next.0-mac-arm64.dmg": 9697698,
+    "veasel-desktop-0.163.0-next.0-win-x64.exe": 11265998,
+    "veasel-Linux.tar.gz": 52797094,
+    "veasel-macOS.tar.gz": 38237050,
+    "veasel-Windows.zip": 57480557
   }
 }

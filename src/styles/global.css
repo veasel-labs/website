@@ -272,6 +272,18 @@ main {
   overflow-x: clip;
 }
 
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 main:focus {
   outline: none;
 }
@@ -1119,6 +1131,8 @@ html.reveal-ready [data-reveal].is-revealed {
 /* ── Studio Frame, Matrix & Ledger Primitives ────────────────────── */
 
 .studio-frame {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   background: var(--surface);
@@ -1128,9 +1142,11 @@ html.reveal-ready [data-reveal].is-revealed {
 
 .studio-frame-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
+  min-width: 0;
   min-height: 36px;
   padding: 6px 14px;
   border-bottom: 1px solid var(--line);
@@ -1145,12 +1161,15 @@ html.reveal-ready [data-reveal].is-revealed {
 .studio-matrix {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  min-width: 0;
+  max-width: 100%;
   border-top: 1px solid var(--line);
   border-left: 1px solid var(--line);
   background: var(--canvas);
 }
 
 .studio-matrix > * {
+  min-width: 0;
   padding: 24px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -1162,6 +1181,8 @@ html.reveal-ready [data-reveal].is-revealed {
 }
 
 .studio-ledger {
+  min-width: 0;
+  max-width: 100%;
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
   font-variant-numeric: tabular-nums;
@@ -1169,12 +1190,17 @@ html.reveal-ready [data-reveal].is-revealed {
 
 .studio-ledger-row {
   display: grid;
-  grid-template-columns: minmax(140px, 0.32fr) 1fr auto;
+  grid-template-columns: minmax(140px, 0.32fr) minmax(0, 1fr) auto;
+  min-width: 0;
   gap: 10px 20px;
   align-items: baseline;
   padding: 14px 4px;
   border-bottom: 1px solid var(--line);
   transition: background-color 0.14s var(--ease-studio);
+}
+
+.studio-ledger-row > * {
+  min-width: 0;
 }
 
 .studio-ledger-row:last-child {
@@ -1656,6 +1682,8 @@ pre {
 
 .code-chrome {
   margin: 16px 0;
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   overflow: hidden;
@@ -1665,9 +1693,11 @@ pre {
 
 .code-chrome-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px 12px;
+  min-width: 0;
   padding: 8px 16px;
   border-bottom: 1px solid rgba(237, 241, 238, 0.1);
   background: #11161c;
@@ -1922,6 +1952,9 @@ pre {
 
 .provider-table {
   margin-top: 20px;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
   background: transparent;
