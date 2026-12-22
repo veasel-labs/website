@@ -16,39 +16,39 @@ const audiences = [
     id: "builders",
     badge: "FOR INDIVIDUAL BUILDERS",
     tabTitle: "Individual Builders",
-    title: "Start in Vulpi Desktop, progress to Terminal anytime",
-    summary: `Begin in one ${m.desktopFullMiB} MiB native Vulpi Desktop studio (Focus 3.0, CoW Code IDE, Mission Control) and transition seamlessly to the ${m.cliP50Ms} ms OpenTUI client or headless CLI on the exact same local V + SQLite WAL core. Fan out parallel models into isolated Git worktrees, review word-diffs hunk by hunk, and keep full control on your machine.`,
+    title: "Start in Veasel Desktop, switch to Terminal anytime",
+    summary: `Begin in Veasel Desktop, powered by Vulpi (${m.desktopFullMiB} MiB), and drop into Veasel Terminal / OpenTUI or Veasel CLI (${m.cliP50Ms} ms) on the same local V + SQLite WAL core. Fan out parallel models into isolated Git worktrees, review word-diffs hunk by hunk, and keep control of your data.`,
     highlights: platform.audiences[0].highlights,
-    commandLabel: "DESKTOP FIRST · TUI COMPANION",
+    commandLabel: "DESKTOP FIRST · TERMINAL COMPANION",
     command:
-      "# 1. Launch Vulpi Desktop (.AppImage / .dmg / .exe) or try in 2 min\n# 2. Press Ctrl+Shift+T inside Desktop or run `veasel` for OpenTUI\n" +
+      "# 1. Launch Veasel Desktop (.AppImage / .dmg / .exe) or try in 2 min\n# 2. Press Ctrl+Shift+T inside Desktop or run `veasel` for Terminal / OpenTUI\n" +
       platform.audiences[0].command,
     primaryCta: {
-      label: "Try Vulpi Desktop (2 min)",
+      label: "Try Veasel (2 min)",
       href: `${basePath}/try/`,
     },
     secondaryCta: {
-      label: "Explore Focus Studio",
-      href: `${basePath}/docs/desktop/`,
+      label: "Individuals guide",
+      href: `${basePath}/individuals/`,
     },
   },
   {
     id: "teams",
     badge: "FOR ENGINEERING TEAMS & ENTERPRISES",
     tabTitle: "Teams & Enterprises",
-    title: "Command fleets, boards, and remote nodes from one binary",
+    title: "Command fleets, boards, and remote nodes with Veasel Self-Hosted",
     summary:
-      "Deploy the exact same compiled V + SQLite WAL binary in multi-user self-hosted mode with zero PostgreSQL or Redis sidecars. Coordinate teams across 4 Ops Board layouts, scheduled Autopilots, RBAC, Helm/GitOps/OpenTofu, and sandboxed Runner Nodes.",
+      "Deploy the exact same compiled V + SQLite WAL binary as Veasel Self-Hosted with zero PostgreSQL or Redis sidecars. Coordinate teams across 4 Ops Board layouts, scheduled Autopilots, 5-tier RBAC, Helm/GitOps/OpenTofu, and sandboxed Runner Nodes.",
     highlights: platform.audiences[1].highlights,
-    commandLabel: "TEAM SELF-HOSTED QUICKSTART",
+    commandLabel: "VEASEL SELF-HOSTED QUICKSTART",
     command: platform.audiences[1].command,
     primaryCta: {
-      label: "Self-Hosted Guide",
-      href: `${basePath}/docs/self-hosted/`,
+      label: "Enterprise Guide",
+      href: `${basePath}/enterprise/`,
     },
     secondaryCta: {
-      label: "Compare vs Alternatives",
-      href: `${basePath}/compare/`,
+      label: "Deploy Self-Hosted",
+      href: `${basePath}/deploy/`,
     },
   },
   {
@@ -56,17 +56,17 @@ const audiences = [
     badge: "FOR HOME LABS & LOCAL GPUS",
     tabTitle: "Home Labs",
     title: "Low-footprint single binary for Proxmox, Raspberry Pi, and NAS",
-    summary: `Keep an always-on agent daemon running at ${m.serveIdleRssMiB} MiB idle RSS (${m.serveIdlePssMiB} MiB PSS) with zero Postgres RAM tax. Pair Ollama or llama.v endpoints over Tailscale or LAN HTTPS and bridge laptops to home GPU runner nodes.`,
+    summary: `Keep Veasel Self-Hosted running 24/7 at ${m.serveIdleRssMiB} MiB idle RSS (${m.serveIdlePssMiB} MiB PSS) with zero Postgres RAM tax. Pair Ollama or llama.v endpoints over Tailscale or LAN HTTPS and bridge laptops to home GPU runner nodes.`,
     highlights: platform.audiences[2].highlights,
     commandLabel: "HOME LAB QUICKSTART",
     command: platform.audiences[2].command,
     primaryCta: {
-      label: "Explore Home Lab Topology",
-      href: "#topology-explorer",
+      label: "Home Lab Guide",
+      href: `${basePath}/homelab/`,
     },
     secondaryCta: {
-      label: "Tailscale & CasaOS Guide",
-      href: `${basePath}/docs/self-hosted/#homelab`,
+      label: "Explore Home Lab Topology",
+      href: "#topology-explorer",
     },
   },
 ];
@@ -158,7 +158,7 @@ const pillars = [
     tag: "COMPANION · CTRL+P · /BOARD",
     audience: "CLI & SSH Engineers",
     summary:
-      "Complementary keyboard-first terminal client sharing the exact same V daemon, SQLite WAL sessions, and approval queue as Vulpi Desktop. Transition from Desktop anytime over SSH or tmux with DEC Mode 2031 theme sync, Shift+Enter drafts, and 4.5:1 minimum contrast.",
+      "Complementary keyboard-first Veasel Terminal / OpenTUI client sharing the exact same V daemon, SQLite WAL sessions, and approval queue as Veasel Desktop. Switch over SSH or tmux with DEC Mode 2031 theme sync, Shift+Enter drafts, and 4.5:1 minimum contrast.",
     specs: [
       "DiffRenderable + MarkdownRenderable",
       "/board, /fleet, /node, /org commands",
@@ -328,11 +328,12 @@ const enginePlanes = [
         </h2>
       </div>
       <p class="section-lede">
-        Start in <strong>Vulpi Desktop</strong> and transition to{" "}
-        <strong>OpenTUI</strong> or headless CLI whenever you want keyboard
-        speed. Switch between <strong>Individual Builders</strong>,{" "}
+        Start in <strong>Veasel Desktop, powered by Vulpi</strong>, and switch
+        to <strong>Veasel Terminal / OpenTUI</strong> or{" "}
+        <strong>Veasel CLI</strong> whenever you want keyboard speed. Explore
+        how <strong>Individual Builders</strong>,{" "}
         <strong>Teams &amp; Enterprises</strong>, and <strong>Home Labs</strong>{" "}
-        to see how all 8 product pillars share one SQLite WAL and SSE engine.
+        share one SQLite WAL and SSE engine.
       </p>
     </div>
 
@@ -720,6 +721,13 @@ const enginePlanes = [
     display: none;
   }
 
+  .audience-copy,
+  .audience-cmd-frame,
+  .pillar-info,
+  .pillar-shot-frame {
+    min-width: 0;
+  }
+
   .audience-copy h3 {
     margin: 0 0 10px;
     font: 700 clamp(1.35rem, 2.2vw, 1.8rem) / 1.14 var(--display);
@@ -742,6 +750,7 @@ const enginePlanes = [
   }
 
   .audience-highlight-card {
+    min-width: 0;
     padding: 12px 14px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
@@ -1037,11 +1046,12 @@ const enginePlanes = [
 
   .engine-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
     gap: 10px;
   }
 
   .engine-chip {
+    min-width: 0;
     padding: 11px 13px;
     border: 1px solid var(--line);
     border-radius: var(--radius-sm);
@@ -1110,6 +1120,13 @@ const enginePlanes = [
     }
     .audience-tab:last-child {
       border-bottom: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .audience-tab,
+    .pillar-pill {
+      transition: none;
     }
   }
 </style>
