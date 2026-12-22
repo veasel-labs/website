@@ -16,14 +16,16 @@ const audiences = [
     id: "builders",
     badge: "FOR INDIVIDUAL BUILDERS",
     tabTitle: "Individual Builders",
-    title: "Ship faster in a local-first native studio",
-    summary: `Replace sluggish Chromium-shell wrappers with one ${m.desktopFullMiB} MiB Vulpi desktop shell and ${m.cliP50Ms} ms CLI/TUI runtime. Start in Auto context, fan out parallel models into isolated Git worktrees, review word-diffs hunk by hunk, and keep full control on your machine.`,
+    title: "Start in Vulpi Desktop, progress to Terminal anytime",
+    summary: `Begin in one ${m.desktopFullMiB} MiB native Vulpi Desktop studio (Focus 3.0, CoW Code IDE, Mission Control) and transition seamlessly to the ${m.cliP50Ms} ms OpenTUI client or headless CLI on the exact same local V + SQLite WAL core. Fan out parallel models into isolated Git worktrees, review word-diffs hunk by hunk, and keep full control on your machine.`,
     highlights: platform.audiences[0].highlights,
-    commandLabel: "INDIVIDUAL QUICKSTART",
-    command: platform.audiences[0].command,
+    commandLabel: "DESKTOP FIRST · TUI COMPANION",
+    command:
+      "# 1. Launch Vulpi Desktop (.AppImage / .dmg / .exe) or try in 2 min\n# 2. Press Ctrl+Shift+T inside Desktop or run `veasel` for OpenTUI\n" +
+      platform.audiences[0].command,
     primaryCta: {
-      label: "Download Vulpi Desktop",
-      href: `${basePath}/downloads/#desktop-installers`,
+      label: "Try Vulpi Desktop (2 min)",
+      href: `${basePath}/try/`,
     },
     secondaryCta: {
       label: "Explore Focus Studio",
@@ -153,10 +155,10 @@ const pillars = [
     id: "opentui",
     index: "05",
     name: "SolidJS + OpenTUI Terminal",
-    tag: "CTRL+P · /BOARD · /FLEET · /NODE",
+    tag: "COMPANION · CTRL+P · /BOARD",
     audience: "CLI & SSH Engineers",
     summary:
-      "Keyboard-first terminal client sharing the exact same V daemon and approval queue. Includes DEC Mode 2031 theme notifications, Shift+Enter multiline drafts, wrapped-line link reconstruction, hostile-output path safety, and 4.5:1 minimum contrast.",
+      "Complementary keyboard-first terminal client sharing the exact same V daemon, SQLite WAL sessions, and approval queue as Vulpi Desktop. Transition from Desktop anytime over SSH or tmux with DEC Mode 2031 theme sync, Shift+Enter drafts, and 4.5:1 minimum contrast.",
     specs: [
       "DiffRenderable + MarkdownRenderable",
       "/board, /fleet, /node, /org commands",
@@ -326,11 +328,11 @@ const enginePlanes = [
         </h2>
       </div>
       <p class="section-lede">
-        Veasel is not a single CLI wrapper. Switch between{" "}
-        <strong>Individual Builders</strong>,{" "}
+        Start in <strong>Vulpi Desktop</strong> and transition to{" "}
+        <strong>OpenTUI</strong> or headless CLI whenever you want keyboard
+        speed. Switch between <strong>Individual Builders</strong>,{" "}
         <strong>Teams &amp; Enterprises</strong>, and <strong>Home Labs</strong>{" "}
-        to see how all 8 product pillars run on one local-first SQLite WAL and
-        SSE engine.
+        to see how all 8 product pillars share one SQLite WAL and SSE engine.
       </p>
     </div>
 

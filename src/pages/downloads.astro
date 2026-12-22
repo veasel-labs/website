@@ -174,11 +174,13 @@ const osMatrix = [
           <em>Verify every binary</em>
         </h1>
         <p class="lede">
-          Choose <strong>Veasel Desktop</strong> for Focus, Code IDE, Mission
-          Control, and the 4-room World, or <strong>Veasel Terminal</strong> for
-          the SolidJS + OpenTUI client and headless CLI. Every link below comes
-          from the immutable release manifest; signing status sits beside each
-          installer.
+          Start with <strong>Veasel Desktop</strong> for Focus, Code IDE,
+          Mission Control, and the 4-room World, or add{" "}
+          <strong>Veasel Terminal</strong> for the SolidJS + OpenTUI client and
+          headless CLI on the exact same V daemon. New to Veasel? Follow the{" "}
+          <a href={`${basePath}/try/`}>2-minute onboarding guide</a>. Every link
+          below comes from the immutable release manifest; signing status sits
+          beside each installer.
         </p>
         <div class="hero-actions">
           <a class="button button-primary" href="#desktop-installers">
@@ -186,6 +188,9 @@ const osMatrix = [
           </a>
           <a class="button button-secondary" href="#terminal-downloads">
             Veasel Terminal <span aria-hidden="true">↓</span>
+          </a>
+          <a class="button button-quiet" href={`${basePath}/try/`}>
+            Try in 2 min <span aria-hidden="true">→</span>
           </a>
           <a class="button button-quiet" href={`${basePath}/deploy/`}>
             Self-Hosted / Deploy <span aria-hidden="true">→</span>

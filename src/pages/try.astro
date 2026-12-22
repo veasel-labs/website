@@ -1,0 +1,894 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CopyButton from "../components/CopyButton.astro";
+import verifiedRelease from "../data/verified-release.json";
+import { getPlatformData } from "../data/platform-data";
+
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const release = verifiedRelease.tag;
+const immutableRelease = verifiedRelease.immutable === true;
+const assets = (verifiedRelease.assets ?? {}) as Record<string, string>;
+const desktopPlatforms = (verifiedRelease.desktop ?? {}) as Record<
+  string,
+  { arch: string; signed: boolean; assets: string[] } | undefined
+>;
+const platform = getPlatformData(basePath);
+const m = platform.metricsSummary;
+
+const linuxAppImage = desktopPlatforms.linux?.assets?.find((a) =>
+  a.endsWith(".AppImage"),
+);
+const linuxDeb = desktopPlatforms.linux?.assets?.find((a) =>
+  a.endsWith(".deb"),
+);
+const macDmg = desktopPlatforms.macos?.assets?.find((a) => a.endsWith(".dmg"));
+const winExe = desktopPlatforms.windows?.assets?.find((a) =>
+  a.endsWith(".exe"),
+);
+
+const osInstallers = [
+  {
+    os: "linux",
+    label: "Linux .AppImage",
+    arch: "x86_64",
+    filename: linuxAppImage ?? "",
+    href:
+      immutableRelease && linuxAppImage && assets[linuxAppImage]
+        ? assets[linuxAppImage]
+        : `${basePath}/downloads/#desktop-installers`,
+    altLabel: linuxDeb ? ".deb package" : "",
+    altHref:
+      immutableRelease && linuxDeb && assets[linuxDeb] ? assets[linuxDeb] : "",
+  },
+  {
+    os: "macos",
+    label: "macOS .dmg",
+    arch: "Apple silicon",
+    filename: macDmg ?? "",
+    href:
+      immutableRelease && macDmg && assets[macDmg]
+        ? assets[macDmg]
+        : `${basePath}/downloads/#desktop-installers`,
+    altLabel: "",
+    altHref: "",
+  },
+  {
+    os: "windows",
+    label: "Windows .exe",
+    arch: "x86_64",
+    filename: winExe ?? "",
+    href:
+      immutableRelease && winExe && assets[winExe]
+        ? assets[winExe]
+        : `${basePath}/downloads/#desktop-installers`,
+    altLabel: "",
+    altHref: "",
+  },
+];
+
+const shaVerifyCommand =
+  immutableRelease && assets["SHA256SUMS"]
+    ? `curl -fsSLO ${assets["SHA256SUMS"]} && sha256sum --check --ignore-missing SHA256SUMS`
+    : "sha256sum --check --ignore-missing SHA256SUMS";
+
+const firstRunSteps = [
+  {
+    step: "01",
+    tag: "INSTALL & VERIFY",
+    title: "Download and open Vulpi Desktop",
+    detail: `Launch the native ${m.desktopFullMiB} MiB Desktop app for Linux, macOS, or Windows (no Electron or bundled Chromium). Optionally run veasel triage in a shell to verify sandbox readiness.`,
+    code: "AppImage / .dmg / .exe  # optional: veasel triage",
+  },
+  {
+    step: "02",
+    tag: "BYO KEYS OR $0 LOCAL",
+    title: "Connect any provider or run $0 local",
+    detail:
+      "Paste an Anthropic, OpenAI, or Gemini key in Providers, reuse installed Claude Code, Codex, Cursor, OpenCode, or Copilot CLIs, or connect Ollama / LM Studio offline at $0 AI cost.",
+    code: "Providers -> API key, local CLI, or Ollama",
+  },
+  {
+    step: "03",
+    tag: "FOCUS STUDIO 3.0",
+    title: "Start in Auto context and inspect your first split word-diff",
+    detail:
+      "Stage or discard hunks individually, grant scoped approvals (once, session, or project), press Ctrl+P for Command Palette, or run Focus slash commands (/status, /usage, /export, /delegate).",
+    code: "Auto context · Split word-diff · /status · /export",
+  },
+];
+
+const progressionLadder = [
+  {
+    rung: "RUNG 01",
+    badge: "DEFAULT START",
+    tone: "amber",
+    title: "Vulpi Desktop",
+    subtitle: "Full visual workbench",
+    description:
+      "Start here: Focus Studio 3.0 split word-diffs, CoW Rope Code IDE, 4-layout Mission Control Ops Board, Creative & Social Studios, People, and HD-2D World.",
+    command: "Focus 3.0 · Ctrl+P · 5 built-in themes",
+    href: `${basePath}/docs/desktop/`,
+    cta: "Explore Desktop",
+  },
+  {
+    rung: "RUNG 02",
+    badge: "CTRL+SHIFT+T",
+    tone: "emerald",
+    title: "Embedded Terminal Dock",
+    subtitle: "Shell inside Desktop",
+    description:
+      "Toggle the integrated PTY terminal dock right beside your diffs with Ctrl+Shift+T, automatically synced to your active Desktop theme via DEC Mode 2031.",
+    command: "Ctrl+Shift+T  # theme-synced PTY dock",
+    href: `${basePath}/docs/desktop/`,
+    cta: "See shortcuts",
+  },
+  {
+    rung: "RUNG 03",
+    badge: "OPENTUI",
+    tone: "cyan",
+    title: "Veasel OpenTUI",
+    subtitle: "SSH & multiplexer cockpit",
+    description:
+      "Run `veasel` in any terminal or over SSH without losing state. It reads and writes the exact same SQLite WAL sessions, `/connect`, `/mcp`, `/skills`, `Ctrl+P`, and `/patches` queue.",
+    command: "veasel  # same SQLite WAL + /patches + Ctrl+R",
+    href: `${basePath}/docs/tui/`,
+    cta: "Read TUI guide",
+  },
+  {
+    rung: "RUNG 04",
+    badge: "CI & FLEETS",
+    tone: "emerald",
+    title: "Headless CLI & Self-Hosted",
+    subtitle: "Automation & Runner Nodes",
+    description:
+      "Script single-turn automation with `veasel exec` / `veasel run`, score ATIF-v1.8 trajectories with `veasel eval`, or deploy `veasel serve --self-hosted` for teams and homelabs.",
+    command: "veasel exec · veasel eval · veasel serve --self-hosted",
+    href: `${basePath}/deploy/`,
+    cta: "Open Deploy Hub",
+  },
+];
+
+const quickLinks = [
+  {
+    label: "60s Quickstart",
+    detail: "Desktop setup & TUI progression",
+    href: `${basePath}/docs/quickstart/`,
+  },
+  {
+    label: "Interactive Demo",
+    detail: "Walkthrough & asciinema replay",
+    href: `${basePath}/demo/`,
+  },
+  {
+    label: "Desktop Guide",
+    detail: "Focus 3.0, IDE & full TUI parity",
+    href: `${basePath}/docs/desktop/`,
+  },
+  {
+    label: "OpenTUI Guide",
+    detail: "Shortcuts, / @ $ & theme tokens",
+    href: `${basePath}/docs/tui/`,
+  },
+  {
+    label: "All Downloads",
+    detail: "Desktop, CLI archives, AUR & Brew",
+    href: `${basePath}/downloads/`,
+  },
+  {
+    label: "Discussions",
+    detail: "Questions & community feedback",
+    href: platform.community.discussions,
+    external: true,
+  },
+  {
+    label: "Discord",
+    detail: "Chat with builders & contributors",
+    href: platform.community.discord,
+    external: true,
+  },
+];
+---
+
+<SiteLayout
+  title="Try Veasel Desktop in Two Minutes"
+  description="Start with Vulpi Desktop in two minutes: OS-matched installers, 3-step first run, and seamless progression into OpenTUI and headless CLI on one SQLite WAL core."
+>
+  <section class="try-hero band-canvas" aria-labelledby="try-title">
+    <div class="try-grid-bg" aria-hidden="true"></div>
+    <div class="wrap-wide try-hero-inner">
+      <div class="try-hero-copy">
+        <div class="try-identity-row">
+          <img
+            src={`${basePath}/v-logo.png`}
+            alt="Native V core logo"
+            width="24"
+            height="24"
+          />
+          <img
+            src={`${basePath}/veasel-companion-v8.png`}
+            alt="Veasel pixel companion"
+            width="26"
+            height="26"
+            class="try-mascot-pixel"
+          />
+          <span class="kicker">
+            START HERE · DESKTOP + TERMINAL ON ONE NATIVE CORE
+          </span>
+        </div>
+
+        <h1 id="try-title">Try Veasel Desktop in two minutes</h1>
+
+        <p class="lede">
+          Start with <strong>Vulpi Desktop</strong> ({m.desktopFullMiB} MiB
+          native app: Focus Studio 3.0, CoW Rope Code IDE, Mission Control) and
+          move into <strong>Veasel OpenTUI</strong> or headless CLI anytime on
+          the exact same V + SQLite WAL core. 100% MIT open source, zero
+          telemetry, $0 forever.
+        </p>
+
+        {immutableRelease ? (
+          <div class="try-downloads" id="desktop-installers" data-try-downloads>
+            <div
+              class="try-os-row"
+              role="group"
+              aria-label="Download Vulpi Desktop for your operating system"
+            >
+              {osInstallers.map((item, idx) => (
+                <a
+                  class:list={[
+                    "try-os-btn",
+                    idx === 0 ? "is-primary" : "is-secondary",
+                  ]}
+                  href={item.href}
+                  data-try-os-btn={item.os}
+                >
+                  <span class="try-os-btn-main">
+                    <strong>{item.label}</strong>
+                    <small>{item.arch}</small>
+                  </span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              ))}
+            </div>
+
+            <div class="try-verify-strip">
+              <div class="try-verify-meta">
+                <span class="try-release-pill">VERIFIED · {release}</span>
+                <span>
+                  Unsigned preview installers: check{" "}
+                  <a href={assets["SHA256SUMS"] ?? `${basePath}/downloads/`}>
+                    SHA256SUMS
+                  </a>{" "}
+                  and{" "}
+                  <a href={assets["release.json"] ?? `${basePath}/downloads/`}>
+                    release.json
+                  </a>
+                  {linuxDeb && assets[linuxDeb] ? (
+                    <>
+                      {" "}
+                      · Linux <a href={assets[linuxDeb]}>.deb package</a>
+                    </>
+                  ) : null}
+                  .
+                </span>
+              </div>
+              <div class="try-verify-cmd">
+                <code tabindex="0">{shaVerifyCommand}</code>
+                <CopyButton
+                  text={shaVerifyCommand}
+                  label="Copy SHA-256 verification command"
+                />
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div class="try-paused-box">
+            <p>
+              Desktop downloads are paused until an immutable verified release
+              is published. Inspect release metadata on{" "}
+              <a href={`${basePath}/downloads/#desktop-installers`}>
+                Downloads
+              </a>
+              .
+            </p>
+          </div>
+        )}
+      </div>
+
+      <aside
+        class="studio-frame try-preview-card"
+        aria-label="Vulpi Desktop preview"
+      >
+        <div class="studio-frame-bar">
+          <span>VULPI DESKTOP · FOCUS 3.0 · AUTO CONTEXT</span>
+          <span>127.0.0.1 LOOPBACK</span>
+        </div>
+        <a
+          class="try-preview-shot"
+          href={`${basePath}/docs/desktop/`}
+          aria-label="Open Vulpi Desktop guide"
+        >
+          <img
+            src={platform.shots.focusAuto.src}
+            alt="Vulpi Desktop Focus workspace defaulting to Auto working context alongside detected local CLIs"
+            width={platform.shots.focusAuto.width}
+            height={platform.shots.focusAuto.height}
+            data-try-light-src={platform.shots.focusDaylight.src}
+            data-try-dark-src={platform.shots.focusAuto.src}
+            loading="eager"
+            decoding="sync"
+          />
+        </a>
+        <div class="try-preview-foot">
+          <span>Obsidian &amp; Daylight themes · 5 built-in palettes</span>
+          <a href={`${basePath}/docs/desktop/`}>
+            Full Desktop tour <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="band-alt section-pad" aria-labelledby="try-steps-title">
+    <div class="wrap-wide">
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">01 / THREE-STEP FIRST RUN</p>
+          <h2 id="try-steps-title">
+            From download to your first reviewed diff
+          </h2>
+        </div>
+        <p class="section-lede">
+          No cloud account required. Everything runs locally in SQLite WAL with
+          fail-closed 3-OS sandboxing and explicit review gates.
+        </p>
+      </div>
+
+      <div class="try-steps-grid" role="list">
+        {firstRunSteps.map((item) => (
+          <article class="try-step-card" role="listitem">
+            <div class="try-step-head">
+              <span class="try-step-num tabular-nums">{item.step}</span>
+              <span class="try-step-tag">{item.tag}</span>
+            </div>
+            <h3>{item.title}</h3>
+            <p>{item.detail}</p>
+            <code class="try-step-code" tabindex="0">
+              {item.code}
+            </code>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="band-canvas section-pad"
+    id="progression"
+    aria-labelledby="try-progression-title"
+  >
+    <div class="wrap-wide">
+      <div class="chapter-head">
+        <div>
+          <p class="kicker">02 / ONE ECOSYSTEM · ZERO LOCK-IN</p>
+          <h2 id="try-progression-title">
+            Start in Desktop, progress to OpenTUI or CLI whenever you want
+          </h2>
+        </div>
+        <p class="section-lede">
+          Desktop, Embedded Terminal, OpenTUI, and Headless CLI share the exact
+          same <code>veasel.sqlite3</code> store, provider keys, MCP trust
+          rules, and approval queue.
+        </p>
+      </div>
+
+      <div class="try-ladder-grid" role="list">
+        {progressionLadder.map((item) => (
+          <article class="try-ladder-card" role="listitem">
+            <div class="try-ladder-top">
+              <span class="try-ladder-rung tabular-nums">{item.rung}</span>
+              <span class:list={["vx-pill", `vx-pill-${item.tone}`]}>
+                {item.badge}
+              </span>
+            </div>
+            <h3>{item.title}</h3>
+            <p class="try-ladder-sub">{item.subtitle}</p>
+            <p class="try-ladder-desc">{item.description}</p>
+            <pre
+              class="try-ladder-cmd"
+              tabindex="0"
+            ><code>{item.command}</code></pre>
+            <a class="text-link try-ladder-link" href={item.href}>
+              {item.cta} <span aria-hidden="true">→</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="band-tint section-pad" aria-labelledby="try-links-title">
+    <div class="wrap-wide">
+      <div class="try-links-head">
+        <p class="kicker">03 / QUICK LINKS</p>
+        <h2 id="try-links-title">Where to go next</h2>
+      </div>
+      <div class="try-links-grid">
+        {quickLinks.map((link) => (
+          <a
+            class="try-quick-card"
+            href={link.href}
+            target={link.external ? "_blank" : undefined}
+            rel={link.external ? "noopener noreferrer" : undefined}
+          >
+            <strong>
+              {link.label}{" "}
+              <span aria-hidden="true">{link.external ? "↗" : "→"}</span>
+            </strong>
+            <span>{link.detail}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const osBtns = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>("[data-try-os-btn]"),
+    );
+    if (osBtns.length > 0) {
+      const ua = navigator.userAgent.toLowerCase();
+      const detected = ua.includes("mac")
+        ? "macos"
+        : ua.includes("win")
+          ? "windows"
+          : "linux";
+      for (const btn of osBtns) {
+        const isMatch = btn.getAttribute("data-try-os-btn") === detected;
+        btn.classList.toggle("is-primary", isMatch);
+        btn.classList.toggle("is-secondary", !isMatch);
+      }
+    }
+
+    const previewImg = document.querySelector<HTMLImageElement>(
+      "img[data-try-light-src]",
+    );
+    if (previewImg) {
+      const syncPreviewTheme = () => {
+        const isLight = document.documentElement.dataset.theme === "light";
+        const nextSrc = isLight
+          ? previewImg.getAttribute("data-try-light-src")
+          : previewImg.getAttribute("data-try-dark-src");
+        if (nextSrc && previewImg.getAttribute("src") !== nextSrc) {
+          previewImg.setAttribute("src", nextSrc);
+        }
+      };
+      syncPreviewTheme();
+      new MutationObserver(syncPreviewTheme).observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["data-theme"],
+      });
+    }
+  </script>
+</SiteLayout>
+
+<style>
+  .try-hero {
+    position: relative;
+    padding: clamp(32px, 4.5vw, 56px) 0 clamp(40px, 5vw, 64px);
+    border-bottom: 1px solid var(--border-hairline);
+    overflow-x: clip;
+  }
+
+  .try-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .try-hero-inner {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: clamp(1.5rem, 3.2vw, 3rem);
+    align-items: start;
+  }
+
+  .try-identity-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .try-mascot-pixel {
+    image-rendering: pixelated;
+  }
+
+  .try-hero-copy h1 {
+    margin: 12px 0 14px;
+    font: 700 clamp(2.1rem, 4.2vw, 3.4rem) / 1.05 var(--display);
+    letter-spacing: -0.035em;
+    color: var(--ink-primary);
+    max-width: 17ch;
+  }
+
+  .try-hero-copy .lede {
+    max-width: 60ch;
+  }
+
+  .try-downloads {
+    margin-top: 22px;
+  }
+
+  .try-os-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .try-os-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 46px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    text-decoration: none;
+    transition:
+      transform 0.15s var(--ease-studio),
+      border-color 0.15s var(--ease-studio),
+      background-color 0.15s var(--ease-studio);
+  }
+
+  .try-os-btn.is-primary {
+    border-color: var(--button-bg);
+    background: var(--button-bg);
+    color: var(--button-fg);
+  }
+
+  .try-os-btn.is-secondary {
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .try-os-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent-amber);
+  }
+
+  .try-os-btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
+  }
+
+  .try-os-btn-main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    line-height: 1.2;
+  }
+
+  .try-os-btn-main strong {
+    font: 700 0.84rem var(--body);
+  }
+
+  .try-os-btn-main small {
+    font: 500 0.66rem var(--mono);
+    opacity: 0.84;
+  }
+
+  .try-verify-strip {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    display: grid;
+    gap: 10px;
+  }
+
+  .try-verify-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 10px;
+    font: 500 0.76rem/1.45 var(--body);
+    color: var(--ink-secondary);
+  }
+
+  .try-verify-meta a {
+    color: var(--green-ink);
+    font-weight: 600;
+    text-underline-offset: 3px;
+  }
+
+  .try-release-pill {
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid var(--accent-emerald-border);
+    background: var(--accent-emerald-soft);
+    color: var(--green-ink);
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.06em;
+  }
+
+  .try-verify-cmd {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: #121614;
+    color: #edf1ee;
+  }
+
+  .try-verify-cmd code {
+    min-width: 0;
+    overflow-x: auto;
+    white-space: nowrap;
+    font: 500 0.7rem/1.4 var(--mono);
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .try-paused-box {
+    margin-top: 18px;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--accent-amber-border);
+    background: var(--accent-amber-soft);
+    color: var(--ink-amber);
+    font-size: 0.85rem;
+  }
+
+  .try-preview-card {
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .try-preview-shot {
+    display: block;
+    background: var(--surface-inset);
+  }
+
+  .try-preview-shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .try-preview-foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 11px 14px;
+    border-top: 1px solid var(--border-hairline);
+    background: var(--band-alt);
+    font: 500 0.74rem/1.4 var(--body);
+    color: var(--ink-secondary);
+  }
+
+  .try-preview-foot a {
+    color: var(--green-ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .try-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .try-step-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  .try-step-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .try-step-num {
+    font: 700 0.78rem var(--mono);
+    color: var(--ink-amber);
+  }
+
+  .try-step-tag {
+    font: 600 0.6rem var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .try-step-card h3 {
+    margin: 0;
+    font: 700 1.05rem/1.25 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .try-step-card p {
+    margin: 0;
+    color: var(--ink-secondary);
+    font-size: 0.85rem;
+    line-height: 1.55;
+    flex: 1 1 auto;
+  }
+
+  .try-step-code {
+    display: block;
+    padding: 8px 10px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--band-alt);
+    color: var(--ink-primary);
+    font: 500 0.72rem/1.4 var(--mono);
+    overflow-x: auto;
+  }
+
+  .try-ladder-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .try-ladder-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+  }
+
+  .try-ladder-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .try-ladder-rung {
+    font: 700 0.68rem var(--mono);
+    color: var(--ink-muted);
+  }
+
+  .try-ladder-card h3 {
+    margin: 2px 0 0;
+    font: 700 1.02rem/1.2 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .try-ladder-sub {
+    margin: 0;
+    font: 600 0.74rem var(--mono);
+    color: var(--ink-amber);
+  }
+
+  .try-ladder-desc {
+    margin: 0;
+    font-size: 0.82rem;
+    line-height: 1.52;
+    color: var(--ink-secondary);
+    flex: 1 1 auto;
+  }
+
+  .try-ladder-cmd {
+    margin: 4px 0 2px;
+    padding: 8px 10px;
+    border-radius: var(--radius-sm);
+    background: #121614;
+    color: #7ee8b7;
+    font: 500 0.68rem/1.4 var(--mono);
+    overflow-x: auto;
+  }
+
+  .try-ladder-cmd code {
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0;
+  }
+
+  .try-ladder-link {
+    margin-top: 4px;
+    font-size: 0.78rem;
+  }
+
+  .try-links-head {
+    margin-bottom: 18px;
+  }
+
+  .try-links-head h2 {
+    margin: 6px 0 0;
+    font: 700 clamp(1.35rem, 2.4vw, 1.85rem) / 1.15 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .try-links-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+  }
+
+  .try-quick-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    background: var(--bg-surface);
+    text-decoration: none;
+    transition:
+      border-color 0.15s var(--ease-studio),
+      transform 0.15s var(--ease-studio);
+  }
+
+  .try-quick-card:hover {
+    border-color: var(--accent-amber);
+    transform: translateY(-1px);
+  }
+
+  .try-quick-card strong {
+    color: var(--ink-primary);
+    font: 700 0.86rem/1.3 var(--display);
+  }
+
+  .try-quick-card span {
+    color: var(--ink-secondary);
+    font: 400 0.76rem/1.4 var(--body);
+  }
+
+  :global(:root[data-theme="dark"]) .try-verify-cmd,
+  :global(:root[data-theme="dark"]) .try-ladder-cmd {
+    background: #090c10;
+    border: 1px solid var(--border-hairline);
+  }
+
+  @media (max-width: 1024px) {
+    .try-hero-inner {
+      grid-template-columns: 1fr;
+    }
+    .try-ladder-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 720px) {
+    .try-steps-grid,
+    .try-ladder-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .try-os-btn,
+    .try-quick-card {
+      transition: none;
+    }
+  }
+</style>

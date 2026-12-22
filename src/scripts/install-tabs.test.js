@@ -12,12 +12,24 @@ const indexSource = await readFile(
 );
 
 describe("InstallTabs component", () => {
-  it("exposes accessible tablist controls for Linux curl, Homebrew, AUR, and Source", () => {
+  it("promotes Vulpi Desktop as the index 0 default tab while preserving CLI/TUI tabs", () => {
+    assert.match(installTabsSource, /id:\s*"desktop"/);
+    assert.match(installTabsSource, /label:\s*"Vulpi Desktop"/);
+    assert.match(installTabsSource, /badge:\s*"FLAGSHIP"/);
+    assert.match(installTabsSource, /const tabs = \[\s*\{\s*id:\s*"desktop"/);
+    assert.match(
+      installTabsSource,
+      /aria-selected=\{index === 0 \? "true" : "false"\}/,
+    );
+  });
+
+  it("exposes accessible tablist controls for Desktop, Linux curl, Homebrew, AUR, and Source", () => {
     assert.match(installTabsSource, /role="tablist"/);
     assert.match(installTabsSource, /role="tab"/);
     assert.match(installTabsSource, /role="tabpanel"/);
     assert.match(installTabsSource, /ArrowRight/);
     assert.match(installTabsSource, /ArrowLeft/);
+    assert.match(installTabsSource, /Vulpi Desktop/);
     assert.match(installTabsSource, /Linux \(curl\)/);
     assert.match(installTabsSource, /macOS \(Homebrew\)/);
     assert.match(installTabsSource, /Arch Linux \(AUR\)/);

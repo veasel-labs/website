@@ -43,6 +43,19 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       </div>
     </div>
 
+    <aside class="callout">
+      <strong>
+        Shared V daemon &amp; SQLite WAL continuity with Vulpi Desktop.
+      </strong>{" "}
+      OpenTUI is the complementary terminal companion to{" "}
+      <a href={`${basePath}/docs/desktop/`}>Vulpi Desktop</a>. Starting in
+      Desktop and opening the embedded Terminal Dock (<kbd>Ctrl+Shift+T</kbd>)
+      or running <code>veasel</code> over SSH reads and writes the exact same{" "}
+      <code>~/.local/share/veasel/veasel.sqlite3</code> WAL store, provider
+      credentials, MCP trust policies, and approval queue over loopback{" "}
+      <code>127.0.0.1:4097</code>.
+    </aside>
+
     <div class="doc-panel">
       <h2>Home &amp; session navigation</h2>
       <div

@@ -446,6 +446,69 @@ const galleryItems = [
     </div>
 
     <div class="doc-panel">
+      <h2>Full TUI &amp; CLI parity inside Desktop</h2>
+      <p>
+        Every user-facing workflow available in <code>veasel</code> CLI or
+        OpenTUI works natively from Vulpi Desktop without opening a separate
+        terminal:
+      </p>
+      <ul class="guide-list">
+        <li>
+          <strong>Focus composer slash commands &amp; shortcuts:</strong>{" "}
+          dispatch <code>/help</code> (or <kbd>?</kbd>), <code>/status</code>{" "}
+          (portable context handoffs), <code>/usage</code> (session &amp; global
+          token/cost breakdown), <code>/export</code> (<kbd>Ctrl+E</kbd>{" "}
+          Markdown or JSON export), <code>/compact</code> (non-destructive
+          context compaction), <code>/map</code> (ranked repository map),{" "}
+          <code>/runs</code> (durable operations &amp; results),{" "}
+          <code>/delegate</code> (spawn subagent), <code>/checkpoints</code> /{" "}
+          <code>/checkpoint create</code>, <code>/review</code> (deterministic
+          diff review), <code>/triage</code> / <code>/doctor</code>,{" "}
+          <code>/rename</code>, <code>/patches</code>, <code>/commands</code>,{" "}
+          <code>/mcp calls</code>, <code>/connect</code>, <code>/models</code>,{" "}
+          <code>/settings</code>, <code>/theme</code>, and{" "}
+          <code>/teamwork</code>.
+        </li>
+        <li>
+          <strong>MCP server lifecycle, credentials &amp; OAuth PKCE:</strong>{" "}
+          add or remove stdio/HTTP MCP servers with registry validation, store
+          named HTTP credentials, run OAuth PKCE authorize/complete/refresh
+          flows, and toggle per-session MCP server trust right from Providers or
+          Focus.
+        </li>
+        <li>
+          <strong>Skills import &amp; per-session invocation:</strong> import
+          URL-hosted skills pinned by Git SHA and SHA-256 (with explicit{" "}
+          <code>accept_unreviewed</code> security disclosure), refresh installed
+          skills, toggle session skill availability, or invoke a skill for a
+          single turn.
+        </li>
+        <li>
+          <strong>Worktree lifecycle, Shadow Checkpoints &amp; Triage:</strong>{" "}
+          lock/unlock, remove, and prune Git worktrees from the Branch Toolbar;
+          inspect the global worktree admin ledger; create, restore, and prune
+          manual Shadow Checkpoints; run deterministic git diff reviews; and
+          inspect live System Triage diagnostics and ATIF-v1.8 Evals (inspect,
+          grade, score, redacted OTLP export).
+        </li>
+        <li>
+          <strong>Mission Control, People &amp; Enterprise parity:</strong>{" "}
+          admit Goals and accept tasks or verifier receipts; manage the
+          persistent Task Ledger DAG (ready, claim, heartbeat, block, done);
+          hold/release Teamwork tasks; configure Slack/Discord Bot Gateways;
+          manage Agent Presets; visualize the People Org Chart and import/export
+          Company Blueprints; accept Org Invites; seal AES-256-GCM Org Secrets;
+          and rotate self-hosted API tokens.
+        </li>
+      </ul>
+      <p>
+        Need a shell anyway? Press <kbd>Ctrl+Shift+T</kbd> for the embedded
+        Terminal Dock, or launch standalone OpenTUI anytime on the exact same
+        SQLite WAL session store.
+      </p>
+    </div>
+
+    <div class="doc-panel">
       <h2>Clean-slate local storage</h2>
       <p>
         Desktop talks directly to <code>veasel serve</code> backed by SQLite WAL

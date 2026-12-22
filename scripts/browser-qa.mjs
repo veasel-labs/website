@@ -13,6 +13,7 @@ const distDir = path.join(root, "dist");
 
 const ALL_ROUTES = [
   "/",
+  "/try/",
   "/individuals/",
   "/enterprise/",
   "/homelab/",
@@ -32,6 +33,7 @@ const ALL_ROUTES = [
 
 const AXE_ROUTES = [
   "/",
+  "/try/",
   "/individuals/",
   "/enterprise/",
   "/homelab/",

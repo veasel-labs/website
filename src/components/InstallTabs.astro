@@ -1,5 +1,6 @@
 ---
 import CopyButton from "./CopyButton.astro";
+import verifiedRelease from "../data/verified-release.json";
 
 interface Props {
   basePath: string;
@@ -17,6 +18,50 @@ const {
   windowsArchiveUrl,
 } = Astro.props;
 
+const releaseAssets = (verifiedRelease.assets ?? {}) as Record<string, string>;
+const desktopPlatforms = (verifiedRelease.desktop ?? {}) as Record<
+  string,
+  { assets?: string[] } | undefined
+>;
+const linuxAppImageName =
+  desktopPlatforms.linux?.assets?.find((a) => a.endsWith(".AppImage")) ?? "";
+const macDmgName =
+  desktopPlatforms.macos?.assets?.find((a) => a.endsWith(".dmg")) ?? "";
+const winExeName =
+  desktopPlatforms.windows?.assets?.find((a) => a.endsWith(".exe")) ?? "";
+
+const desktopLinks = [
+  {
+    os: "linux",
+    label: "Linux (.AppImage)",
+    href:
+      immutableRelease && linuxAppImageName && releaseAssets[linuxAppImageName]
+        ? releaseAssets[linuxAppImageName]
+        : `${basePath}/downloads/#desktop-installers`,
+  },
+  {
+    os: "macos",
+    label: "macOS (.dmg)",
+    href:
+      immutableRelease && macDmgName && releaseAssets[macDmgName]
+        ? releaseAssets[macDmgName]
+        : `${basePath}/downloads/#desktop-installers`,
+  },
+  {
+    os: "windows",
+    label: "Windows (.exe)",
+    href:
+      immutableRelease && winExeName && releaseAssets[winExeName]
+        ? releaseAssets[winExeName]
+        : `${basePath}/downloads/#desktop-installers`,
+  },
+];
+
+const desktopVerifyCmd =
+  immutableRelease && releaseAssets["SHA256SUMS"]
+    ? `curl -fsSLO ${releaseAssets["SHA256SUMS"]} && sha256sum --check --ignore-missing SHA256SUMS`
+    : "";
+
 const linuxCmd =
   immutableRelease && linuxArchiveUrl
     ? `curl -fsSLO ${linuxArchiveUrl} && tar -xzf veasel-Linux.tar.gz && ./veasel --version`
@@ -32,6 +77,20 @@ const sourceCmd =
 
 const tabs = [
   {
+    id: "desktop",
+    label: "Vulpi Desktop",
+    badge: "FLAGSHIP",
+    command: desktopVerifyCmd,
+    pausedText:
+      "Desktop installer links are paused until an immutable release is verified.",
+    footnote: immutableRelease
+      ? `Focus 3.0, CoW IDE, Mission Control, and integrated Terminal Dock (${release}). Start in 2 minutes via`
+      : "Release manifest checks run before linking installers on",
+    linkLabel: "Try Veasel guide",
+    linkHref: `${basePath}/try/`,
+    isDesktop: true,
+  },
+  {
     id: "linux",
     label: "Linux (curl)",
     badge: "ARCHIVE",
@@ -43,6 +102,7 @@ const tabs = [
       : "Release manifest checks run before linking archives on",
     linkLabel: "Downloads",
     linkHref: `${basePath}/downloads/#terminal-archives`,
+    isDesktop: false,
   },
   {
     id: "homebrew",
@@ -54,6 +114,7 @@ const tabs = [
     footnote: "Installs Veasel Terminal (CLI + OpenTUI). For the .dmg app see",
     linkLabel: "Desktop installers",
     linkHref: `${basePath}/downloads/#desktop-installers`,
+    isDesktop: false,
   },
   {
     id: "aur",
@@ -65,6 +126,7 @@ const tabs = [
     footnote: "Tracks verified prereleases via veasel-code-bin. Installers on",
     linkLabel: "Downloads",
     linkHref: `${basePath}/downloads/#desktop-installers`,
+    isDesktop: false,
   },
   {
     id: "windows",
@@ -77,6 +139,7 @@ const tabs = [
       "Downloads the verified Windows terminal archive. For the .exe installer see",
     linkLabel: "Desktop installers",
     linkHref: `${basePath}/downloads/#desktop-installers`,
+    isDesktop: false,
   },
   {
     id: "source",
@@ -88,6 +151,7 @@ const tabs = [
       "Requires V pinned in .v-version, SQLite headers, and Bun 1.4.2+ for TUI dev ·",
     linkLabel: "Install guide",
     linkHref: `${basePath}/docs/install/`,
+    isDesktop: false,
   },
   {
     id: "selfhosted",
@@ -100,6 +164,7 @@ const tabs = [
       "Single binary SQLite WAL + Caddy TLS + passwordless magic-code auth ·",
     linkLabel: "Self-hosted guide",
     linkHref: `${basePath}/docs/self-hosted/`,
+    isDesktop: false,
   },
 ];
 ---
@@ -137,6 +202,23 @@ const tabs = [
         hidden={index !== 0}
         data-install-panel={tab.id}
       >
+        {tab.isDesktop && immutableRelease && (
+          <div
+            class="install-desktop-row"
+            aria-label="Vulpi Desktop installers"
+          >
+            {desktopLinks.map((item) => (
+              <a
+                class="install-desktop-btn"
+                href={item.href}
+                data-install-desktop-os={item.os}
+              >
+                <span>{item.label}</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            ))}
+          </div>
+        )}
         {tab.command ? (
           <div class="install-cmd-row">
             <span class="install-prompt" aria-hidden="true">
@@ -207,6 +289,19 @@ const tabs = [
           if (nextId) selectTab(nextId, { focus: true });
         }
       });
+    }
+
+    const ua = navigator.userAgent.toLowerCase();
+    const detectedOs = ua.includes("mac")
+      ? "macos"
+      : ua.includes("win")
+        ? "windows"
+        : "linux";
+    for (const link of root.querySelectorAll("[data-install-desktop-os]")) {
+      link.classList.toggle(
+        "is-primary",
+        link.getAttribute("data-install-desktop-os") === detectedOs,
+      );
     }
   }
 </script>
@@ -281,6 +376,43 @@ const tabs = [
   }
   .install-tab-panel[hidden] {
     display: none;
+  }
+  .install-desktop-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .install-desktop-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 34px;
+    padding: 0 12px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--line-strong);
+    background: var(--surface-soft);
+    color: var(--ink);
+    font: 600 0.74rem var(--body);
+    text-decoration: none;
+    transition:
+      background-color 0.14s var(--ease-studio),
+      border-color 0.14s var(--ease-studio),
+      transform 0.14s var(--ease-studio);
+  }
+  .install-desktop-btn:hover {
+    border-color: var(--accent-amber);
+    transform: translateY(-1px);
+  }
+  .install-desktop-btn.is-primary {
+    border-color: var(--button-bg);
+    background: var(--button-bg);
+    color: var(--button-fg);
+    font-weight: 700;
+  }
+  .install-desktop-btn:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 2px;
   }
   .install-cmd-row {
     display: flex;

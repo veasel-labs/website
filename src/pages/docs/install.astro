@@ -5,54 +5,75 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <DocsLayout
-  title="Install Veasel Code"
-  description="Install Veasel Code on Linux, macOS, or Windows from GitHub Releases, Homebrew, or the AUR."
+  title="Install Veasel"
+  description="Install Vulpi Desktop on Linux, macOS, or Windows, then add Veasel CLI and OpenTUI or deploy Self-Hosted with Docker and Helm."
 >
   <section class="doc-page">
     <p class="kicker">FIELD GUIDE / INSTALL</p>
     <h1>
-      Get a verified
+      Install Vulpi Desktop
       <br />
-      <em>release build</em>
+      <em>and Terminal CLI</em>
     </h1>
     <p class="lede">
-      Install from official SHA-256 verified archives or tracked package
-      managers. Release binaries bundle everything needed, no V compiler
-      required.
+      Start with <strong>Vulpi Desktop</strong> installers for Linux, macOS, and
+      Windows, or install the complementary{" "}
+      <strong>Veasel CLI &amp; OpenTUI</strong> binary and{" "}
+      <strong>Self-Hosted</strong> stacks. Every artifact ships with{" "}
+      <code>SHA256SUMS</code> verification.
     </p>
 
     <div class="doc-panel">
-      <h2>Official archives</h2>
+      <h2>1. Install Vulpi Desktop</h2>
       <p>
-        Download Linux, macOS, or Windows archives from the{" "}
-        <a href={`${basePath}/downloads/`}>downloads page</a> or{" "}
+        Grab the verified desktop bundle for Linux (<code>.AppImage</code> or{" "}
+        <code>.deb</code>), macOS Apple Silicon (<code>.dmg</code>), or Windows
+        x64 (<code>.exe</code>) from the{" "}
+        <a href={`${basePath}/try/`}>2-minute onboarding page</a> or{" "}
+        <a href={`${basePath}/downloads/#desktop-installers`}>
+          Desktop installers
+        </a>
+        .
+      </p>
+      <pre><code># Verify downloaded installer against SHA256SUMS:
+sha256sum --check --ignore-missing SHA256SUMS
+# On macOS:
+shasum -a 256 --check --ignore-missing SHA256SUMS</code></pre>
+      <p>
+        See the <a href={`${basePath}/docs/desktop/`}>Desktop guide</a> for
+        per-platform checksum commands and unsigned-preview notes. Desktop
+        includes the embedded Terminal Dock (<kbd>Ctrl+Shift+T</kbd>) and talks
+        to the local V + SQLite WAL core.
+      </p>
+    </div>
+
+    <div class="doc-panel">
+      <h2>2. Install Veasel CLI &amp; OpenTUI</h2>
+      <p>
+        Install the standalone terminal client (<code>veasel</code>) and
+        headless runner whenever you work over SSH, in tmux, or in CI. Homebrew
+        and AUR packages install Veasel Terminal only, sharing the same SQLite
+        WAL store as Desktop.
+      </p>
+      <h3>Official archives (Linux, macOS, Windows)</h3>
+      <p>
+        Download from{" "}
+        <a href={`${basePath}/downloads/#terminal-archives`}>
+          Terminal archives
+        </a>{" "}
+        or{" "}
         <a href="https://github.com/veasel-labs/veasel/releases">
           GitHub Releases
         </a>
-        . Every release ships <code>SHA256SUMS</code>. Verify the digest before
-        running.
+        . Archives bundle the V backend and standalone <code>veasel-tui</code>{" "}
+        with no compiler or Bun required.
       </p>
       <pre><code># After extracting onto your PATH:
 veasel --version
+veasel triage
 veasel</code></pre>
-      <p>
-        Archives include the V backend and standalone <code>veasel-tui</code>.
-        Bun is only needed when building the TUI from source.
-      </p>
-    </div>
 
-    <div class="doc-panel">
-      <h2>Graphical Desktop app</h2>
-      <p>
-        Vulpi Desktop ships as separate Linux, macOS, and Windows installers.
-        Homebrew and AUR install Veasel Terminal only. See the{" "}
-        <a href={`${basePath}/docs/desktop/`}>Desktop guide</a> for verified
-        installers and checksum commands.
-      </p>
-    </div>
-
-    <div class="doc-panel">
-      <h2>Homebrew (macOS)</h2>
+      <h3>Homebrew (macOS)</h3>
       <pre><code>brew tap veasel-labs/tap
 brew install --cask veasel-code</code></pre>
       <p>
@@ -62,10 +83,8 @@ brew install --cask veasel-code</code></pre>
         </a>
         .
       </p>
-    </div>
 
-    <div class="doc-panel">
-      <h2>Arch Linux (AUR)</h2>
+      <h3>Arch Linux (AUR)</h3>
       <pre><code>yay -S veasel-code-bin</code></pre>
       <p>
         PKGBUILDs:{" "}
@@ -74,10 +93,8 @@ brew install --cask veasel-code</code></pre>
         </a>
         .
       </p>
-    </div>
 
-    <div class="doc-panel">
-      <h2>From source (contributors)</h2>
+      <h3>From source (contributors)</h3>
       <p>
         Requires the V revision pinned in <code>.v-version</code>, SQLite
         development headers for <code>db.sqlite</code>, and Bun 1.4.2+ for TUI
@@ -86,7 +103,7 @@ brew install --cask veasel-code</code></pre>
       <pre><code>v run .
 # or build, then:
 veasel serve   # API only on 127.0.0.1:4097
-veasel         # reuses or starts the server, then opens the TUI</code></pre>
+veasel         # reuses or starts the server, then opens OpenTUI</code></pre>
       <p>
         See{" "}
         <a href="https://github.com/veasel-labs/veasel/blob/main/CONTRIBUTING.md">
@@ -100,15 +117,35 @@ veasel         # reuses or starts the server, then opens the TUI</code></pre>
       </p>
     </div>
 
+    <div class="doc-panel">
+      <h2>3. Self-Hosted / Docker / Helm</h2>
+      <p>
+        Deploy the exact same binary in multi-user team or homelab mode behind
+        Docker Compose + Caddy TLS, Kubernetes Helm, ArgoCD/Flux GitOps, or
+        Tailscale Serve with zero PostgreSQL or Redis sidecars.
+      </p>
+      <pre><code>git clone https://github.com/veasel-labs/veasel-self-hosted.git
+cd veasel-self-hosted
+./scripts/quickstart.sh</code></pre>
+      <p>
+        Explore full presets in the{" "}
+        <a href={`${basePath}/deploy/`}>Deploy Hub</a> and{" "}
+        <a href={`${basePath}/docs/self-hosted/`}>Self-hosted guide</a>.
+      </p>
+    </div>
+
     <aside class="callout">
       <strong>Prereleases only.</strong> Tagged builds come from verified pushes
-      to <code>main</code>. Always check <code>SHA256SUMS</code> before
-      extracting.
+      to <code>main</code>. Always check <code>SHA256SUMS</code> before running
+      downloaded artifacts.
     </aside>
 
     <p class="doc-next">
       <a class="text-link" href={`${basePath}/docs/quickstart/`}>
-        Next: first session <span aria-hidden="true">→</span>
+        Next: 60-second quickstart <span aria-hidden="true">→</span>
+      </a>
+      <a class="text-link" href={`${basePath}/try/`}>
+        Try in 2 minutes <span aria-hidden="true">→</span>
       </a>
       <a class="text-link" href={`${basePath}/downloads/`}>
         Open downloads <span aria-hidden="true">↓</span>
