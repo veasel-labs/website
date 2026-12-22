@@ -2,8 +2,10 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import AtifExplorer from "../components/AtifExplorer.astro";
 import atifMeta from "../../public/data/evals/atif-smoke-0.131.0-next.0.meta.json";
+import verifiedRelease from "../data/verified-release.json";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const currentRelease = verifiedRelease.tag;
 const harborCommit = "dc933be707feafbb9efcdf092cb8a0e391332617";
 const ciWorkflow =
   "https://github.com/veasel-labs/veasel/blob/main/.github/workflows/ci.yml";
@@ -72,7 +74,14 @@ const qualityScoreboard =
           <div class="evals-posture-row">
             <dt>EVAL CLI</dt>
             <dd>
-              <code>veasel eval inspect|grade|score</code>
+              <code>veasel eval inspect|grade|score|export</code>
+            </dd>
+          </div>
+          <div class="evals-posture-row">
+            <dt>CURRENT RELEASE</dt>
+            <dd>
+              <code>{currentRelease}</code> (smoke sample from{" "}
+              <code>{atifMeta.veasel_version}</code>)
             </dd>
           </div>
         </dl>
@@ -159,15 +168,31 @@ const qualityScoreboard =
             computes per-case and suite metrics across trial runs, enforces
             thresholds, and flags promotion candidates.
           </li>
+          <li>
+            <code>
+              veasel eval export &lt;trace.json&gt; --otlp --out
+              artifacts/otlp.json
+            </code>{" "}
+            exports credential-redacted OpenTelemetry GenAI semantic convention
+            spans (<code>invoke_agent</code>, <code>chat</code>,{" "}
+            <code>execute_tool</code>) to disk or an OTLP/HTTP JSON collector.
+          </li>
         </ul>
         <p>
-          Metrics separate interactive help from unattended loops. Unbiased{" "}
-          <code>pass@k</code> (<code>1 - C(n-c, k)/C(n, k)</code>) measures the
-          probability that at least one of <code>k</code> trials succeeds in
-          interactive coding. Consistency <code>pass^k</code> (
-          <code>(c/n)^k</code>) measures the probability that all <code>k</code>{" "}
-          consecutive trials succeed in autonomous loops. Capability cases that
-          clear <code>promote_pass_pow_k</code> (default <code>0.90</code> at{" "}
+          Metrics separate interactive help from unattended loops (for{" "}
+          <code>n</code> total trials, <code>c</code> passing trials, and target{" "}
+          <code>k</code> with <code>0 &lt;= c &lt;= n</code> and{" "}
+          <code>n &gt;= k</code>). Unbiased <code>pass@k</code> (
+          <code>1 - C(n-c, k)/C(n, k)</code>, defined as <code>1.0</code> when{" "}
+          <code>n - c &lt; k</code>) measures the probability that at least one
+          of <code>k</code> trials succeeds in interactive coding. Consistency{" "}
+          <code>pass^k</code> (<code>(c/n)^k</code>) measures the probability
+          that all <code>k</code> consecutive independent trials succeed in
+          autonomous loops. For example, at <code>n = 5</code>,{" "}
+          <code>c = 4</code>, and <code>k = 3</code>: <code>pass@3 = 1.0</code>{" "}
+          (since <code>n - c = 1 &lt; 3</code>), while{" "}
+          <code>pass^3 = (4/5)^3 = 0.512</code>. Capability cases that clear{" "}
+          <code>promote_pass_pow_k</code> (default <code>0.90</code> at{" "}
           <code>n &gt;= k</code>) graduate into regression gates.
         </p>
         <ol class="guide-list">
@@ -599,9 +624,12 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
     width: min(1080px, calc(100% - clamp(2rem, 5vw, 4rem)));
     margin-inline: auto;
     padding-top: 0;
+    min-width: 0;
   }
 
   .evals-page :global(.doc-panel) {
+    min-width: 0;
+    max-width: 100%;
     border-color: var(--line-strong);
     box-shadow: var(--shadow-sm);
     transition:
@@ -641,6 +669,8 @@ VEASEL_VERSION=0.131.0-next.0 benchmarks/harbor/smoke.sh
     background: var(--surface-soft);
     color: var(--ink);
     overflow-x: auto;
+    max-width: 100%;
+    min-width: 0;
     font: 500 0.8rem/1.65 var(--mono);
   }
 

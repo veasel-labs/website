@@ -43,10 +43,10 @@ const backupCmd = `# Hot SQLite WAL snapshot + PRAGMA integrity_check verificati
 const homelabStacks = [
   {
     tag: "TAILSCALE SERVE",
-    status: "Verified Compose config (x64)",
+    status: "Syntax-validated config (CI smoke on Compose x64)",
     title: "Zero-Port-Forward Tailnet HTTPS",
     detail:
-      "Pairs veasel-server with a Tailscale Serve sidecar so your tailnet gets automatic TLS and unbuffered SSE without exposing port 4097 to the public internet. Add --profile ollama to co-locate Ollama.",
+      "Pairs Veasel Self-Hosted (veasel-server) with a Tailscale Serve sidecar so your tailnet gets automatic TLS and unbuffered SSE without exposing port 4097 to the public internet. Add --profile ollama to co-locate Ollama.",
     files: [
       {
         label: "deploy/homelab/docker-compose.tailscale.yml",
@@ -60,7 +60,7 @@ const homelabStacks = [
   },
   {
     tag: "CASAOS / ZIMAOS",
-    status: "Multi-arch amd64/arm64 manifest",
+    status: "Syntax-validated manifest (amd64/arm64)",
     title: "One-Import Appliance Preset",
     detail:
       "Import casaos-app.yaml directly in CasaOS or ZimaOS Custom Install. Persists SQLite WAL data to /DATA/AppData/veasel/data and prompts for VEASEL_API_TOKEN, VEASEL_MASTER_KEY, and Ollama URL.",
@@ -73,7 +73,7 @@ const homelabStacks = [
   },
   {
     tag: "PROXMOX / SYSTEMD",
-    status: "Hardened Linux systemd units",
+    status: "Community-documented setup + hardened units",
     title: "Proxmox LXC & Bare-Metal Units",
     detail:
       "Run directly inside a 512 MiB Debian 12 Proxmox LXC or Linux mini-PC using hardened systemd services (NoNewPrivileges=yes, ProtectSystem=strict, loopback 127.0.0.1:4097 behind Caddy).",
@@ -90,7 +90,7 @@ const homelabStacks = [
   },
   {
     tag: "BACKUP & RESTORE",
-    status: "Shellcheck + SQLite .backup",
+    status: "CI-verified (ShellCheck + SQLite .backup)",
     title: "Hot SQLite WAL Snapshots",
     detail:
       "Safely snapshot a live SQLite WAL database while sessions are running using sqlite3 .backup followed by PRAGMA integrity_check, avoiding raw cp races against -wal files.",
@@ -144,12 +144,14 @@ const localAiModes = [
           <em>without the database RAM tax</em>
         </h1>
         <p class="lede">
-          Run a continuous Veasel server on a mini-PC, NAS, CasaOS box, or
-          unprivileged Proxmox LXC at{" "}
+          Run always-on agents with <strong>Veasel Self-Hosted</strong> on a
+          mini-PC, NAS, CasaOS box, or unprivileged Proxmox LXC at{" "}
           <strong>{m.serveIdleRssMiB} MiB idle RSS</strong> ({m.serveIdlePssMiB}{" "}
           MiB PSS on Linux x64) with embedded SQLite WAL. Expose it privately
-          via Tailscale Serve, pair laptops with PKCE, and offload heavy turns
-          to a home GPU running Ollama or <code>llama.v</code>.
+          via Tailscale Serve, connect from{" "}
+          <strong>Veasel Desktop, powered by Vulpi</strong>, or{" "}
+          <strong>Veasel Terminal / OpenTUI</strong> via PKCE, and offload heavy
+          turns to a home GPU runner running Ollama or <code>llama.v</code>.
         </p>
 
         <p class="hl-cost-note">
@@ -228,14 +230,15 @@ const localAiModes = [
   >
     <div class="wrap-wide">
       <div class="section-intro hl-section-head">
-        <p class="kicker">01 / FOUR VERIFIED HOME LAB PRESETS</p>
+        <p class="kicker">01 / HOME LAB DEPLOYMENT PRESETS</p>
         <h2 id="homelab-stacks-heading">
           Tailscale Serve, CasaOS, Proxmox LXC, and <span>WAL Backups</span>
         </h2>
         <p class="section-lede">
-          Every preset below links directly to its source manifest in{" "}
-          <a href={selfHostedBase}>veasel-labs/veasel-self-hosted</a>. No
-          Postgres, Redis, or external telemetry sidecars.
+          Every preset links directly to its manifest in{" "}
+          <a href={selfHostedBase}>veasel-labs/veasel-self-hosted</a>, with
+          explicit labels separating CI-verified paths, syntax-validated
+          configs, and community-documented setups.
         </p>
       </div>
 
@@ -280,25 +283,27 @@ const localAiModes = [
             awake.
           </p>
 
-          <div
-            class="provider-table hl-ai-table"
-            role="table"
-            aria-label="Local model inference endpoints"
-          >
-            <div class="provider-table-row provider-table-head" role="row">
-              <b role="columnheader">Mode</b>
-              <b role="columnheader">Base URL</b>
-              <b role="columnheader">Configuration Notes</b>
-            </div>
-            {localAiModes.map((item) => (
-              <div class="provider-table-row" role="row">
-                <strong role="cell">{item.mode}</strong>
-                <span role="cell">
-                  <code>{item.endpoint}</code>
-                </span>
-                <span role="cell">{item.notes}</span>
+          <div class="hl-table-scroll">
+            <div
+              class="provider-table hl-ai-table"
+              role="table"
+              aria-label="Local model inference endpoints"
+            >
+              <div class="provider-table-row provider-table-head" role="row">
+                <b role="columnheader">Mode</b>
+                <b role="columnheader">Base URL</b>
+                <b role="columnheader">Configuration Notes</b>
               </div>
-            ))}
+              {localAiModes.map((item) => (
+                <div class="provider-table-row" role="row">
+                  <strong role="cell">{item.mode}</strong>
+                  <span role="cell">
+                    <code>{item.endpoint}</code>
+                  </span>
+                  <span role="cell">{item.notes}</span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
 
@@ -351,24 +356,42 @@ const localAiModes = [
             </span>
             <div>
               <strong>
-                ARM64 / Raspberry Pi / NAS vs Linux x64 verification status
+                Verification tiers &amp; SQLite single-writer invariant
               </strong>
               <p>
-                <strong>Verified in CI (Linux x64):</strong> End-to-end Docker
-                Compose smoke tests (<code>tests/compose-smoke.sh</code>) and
-                the <code>{m.serveIdleRssMiB} MiB</code> idle RSS footprint
-                measurement run on Linux x64 (<code>ubuntu-24.04</code>).
+                <strong>CI-verified paths:</strong> End-to-end Docker Compose
+                smoke tests (<code>tests/compose-smoke.sh</code>), the{" "}
+                <code>{m.serveIdleRssMiB} MiB</code> idle RSS measurement (
+                <code>ubuntu-24.04</code> Linux x64), and{" "}
+                <code>scripts/backup-restore.sh</code> ShellCheck + SQLite{" "}
+                <code>.backup</code> verification run in automated CI.
               </p>
               <p>
-                <strong>ARM64 &amp; Raspberry Pi 4/5 paths:</strong> The GHCR
-                release workflow (<code>publish-images.yml</code>) builds
-                multi-arch OCI images (<code>linux/amd64</code> and{" "}
-                <code>linux/arm64</code> via QEMU/Buildx) and{" "}
-                <code>casaos-app.yaml</code> targets both architectures.
-                Bare-metal release tarballs in{" "}
-                <code>verified-release.json</code> currently cover Linux x64,
-                macOS arm64, and Windows x64; bare-metal ARM64 Linux hosts use
-                the multi-arch container image or compile from source in V.
+                <strong>Syntax-validated configs:</strong>{" "}
+                <code>docker-compose.tailscale.yml</code>,{" "}
+                <code>tailscale-serve.json</code>, <code>casaos-app.yaml</code>,
+                hardened <code>systemd</code> units, and multi-arch{" "}
+                <code>linux/amd64</code> + <code>linux/arm64</code> OCI image
+                builds (<code>publish-images.yml</code>) are validated for
+                syntax and build integrity.
+              </p>
+              <p>
+                <strong>Community-documented setups:</strong> Bare-metal ARM64 /
+                Raspberry Pi 4 &amp; 5, Proxmox LXC tuning, and NAS appliance
+                deployments are documented from community setups rather than
+                dedicated hardware CI runners. Bare-metal release tarballs
+                currently cover Linux x64, macOS arm64, and Windows x64; ARM64
+                Linux hosts use the multi-arch OCI container or compile from
+                source in V.
+              </p>
+              <p>
+                <strong>SQLite single-writer note:</strong>{" "}
+                <code>veasel-server</code> runs one embedded SQLite WAL writer
+                per data volume. Keep storage on local disk (never mount{" "}
+                <code>veasel.sqlite3</code> over NFS/SMB or across concurrent
+                server containers), snapshot safely via{" "}
+                <code>scripts/backup-restore.sh</code>, and scale execution by
+                attaching outbound GPU <code>veasel node run</code> nodes.
               </p>
             </div>
           </aside>
@@ -425,6 +448,19 @@ const localAiModes = [
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: clamp(1.75rem, 4vw, 3.25rem);
     align-items: start;
+  }
+
+  .hl-hero-grid > *,
+  .hl-stack-cell,
+  .hl-split > *,
+  .hl-code-stack,
+  .hl-next-card {
+    min-width: 0;
+  }
+
+  .hl-table-scroll {
+    width: 100%;
+    overflow-x: auto;
   }
 
   .hl-kicker-row {
