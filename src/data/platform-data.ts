@@ -206,7 +206,7 @@ export function getPlatformData(basePath: string) {
       headline: "Local-first workbench with zero cloud ceremony",
       summary: `Run Focus Studio 3.0, CoW Rope Code IDE, and SolidJS + OpenTUI directly on 127.0.0.1 loopback. Bring your own API keys or local CLIs, run veasel triage in ${triageIsolatedMs} ms (--skip-cli-probes isolated DB; ${triageDefaultDbMs} ms default DB; ${triageLiveProbesS} s with live CLI probes), and isolate every turn inside a 3-OS kernel sandbox.`,
       command:
-        "veasel triage\nveasel\n# Inside Focus or TUI:\n/connect   # Claude, Codex, OpenCode, Gemini, Ollama",
+        "veasel triage\nveasel\n# Inside Focus or TUI:\n/connect   # Claude Code, Codex, Antigravity (agy), Muse Code, OpenCode, Ollama",
       installHint: `${desktopFullMiB} MiB Desktop · ${cliP50Ms} ms CLI p50`,
       specs: [
         { key: "Topology", val: "127.0.0.1 loopback daemon + SQLite WAL" },
@@ -260,7 +260,7 @@ export function getPlatformData(basePath: string) {
         {
           plane: "PLANE 04 · MODELS",
           title: "BYO CLIs & Local Keys",
-          meta: "Claude · Codex · OpenCode · Ollama",
+          meta: "Claude · Codex · Antigravity · Muse · OpenCode · Ollama",
           status: "EXPLICIT",
         },
       ],
@@ -594,24 +594,32 @@ export function getPlatformData(basePath: string) {
   const byoClis = [
     { name: "Claude Code", status: "verified", protocol: "claude stream-json" },
     { name: "OpenAI Codex", status: "verified", protocol: "codex app-server" },
-    { name: "OpenCode", status: "verified", protocol: "opencode serve / run" },
+    {
+      name: "Antigravity CLI (agy)",
+      status: "verified",
+      protocol: "agy ACP (Gemini 4+)",
+    },
+    { name: "Muse Code", status: "verified", protocol: "muse ACP" },
+    { name: "OpenCode", status: "verified", protocol: "opencode ACP" },
     {
       name: "Cursor Agent",
       status: "verified",
-      protocol: "cursor-agent stream",
+      protocol: "cursor-agent stream-json",
     },
-    { name: "Antigravity (agy)", status: "verified", protocol: "agy headless" },
-    { name: "GitHub Copilot", status: "verified", protocol: "copilot CLI" },
-    { name: "Muse", status: "verified", protocol: "muse CLI" },
     {
-      name: "Pi / Goose / Aider / Qwen",
+      name: "GitHub Copilot CLI",
+      status: "verified",
+      protocol: "copilot ACP",
+    },
+    {
+      name: "Pi / Goose / Aider / Qwen Code",
       status: "experimental",
-      protocol: "opt-in harnesses",
+      protocol: "wired session harnesses",
     },
     {
-      name: "Amp / Cline / Crush / Kiro / Windsurf",
+      name: "Amp / Cline / Crush / Factory Droid / Kiro / Mistral Vibe / Warp / Windsurf / ZCode",
       status: "blocked",
-      protocol: "fail-closed contract",
+      protocol: "detected on PATH (fail-closed contract)",
     },
   ];
 

@@ -172,11 +172,32 @@ const secondaryPeers = [
     note: "Leading AI-native editor with mature Tab autocomplete, Composer/Agent workflows, and deep IDE ergonomics. Veasel detects and invokes installed Cursor CLI alongside its own local runtime rather than asking developers to give up their daily editor.",
   },
   {
-    name: "Gemini CLI",
+    name: "Antigravity CLI (agy)",
+    repo: "Google Antigravity CLI",
+    version: "agy ACP",
+    license: "Proprietary",
+    note: "Google's interactive multi-agent coding terminal for Gemini 4+, Google AI Pro & Ultra, and free individual accounts (replacing Gemini CLI for individual plans on June 18, 2026). Veasel wires agy natively over ACP alongside direct Gemini HTTP API adapters.",
+  },
+  {
+    name: "Muse Code",
+    repo: "Meta Muse Code",
+    version: "muse ACP",
+    license: "Proprietary",
+    note: "Meta's interactive coding agent CLI powering Muse Wonder and Muse Spark models. Veasel detects and runs installed Muse Code natively over ACP alongside direct Meta HTTP endpoints.",
+  },
+  {
+    name: "GitHub Copilot CLI",
+    repo: "github/copilot-cli",
+    version: "copilot ACP",
+    license: "Proprietary",
+    note: "GitHub's native coding CLI backed by GitHub Copilot subscriptions. Veasel wires copilot natively over ACP so your existing Copilot plan runs inside Focus, People, and Teamwork.",
+  },
+  {
+    name: "Gemini CLI (Enterprise Code Assist)",
     repo: "google-gemini/gemini-cli",
     version: "v0.74.1",
     license: "Apache-2.0",
-    note: "Folder-trust sandbox, 1M context, Google Search & MCP. Veasel integrates Gemini via direct HTTP adapter with prompt caching plus agy CLI.",
+    note: "Designed for Gemini Code Assist Standard/Enterprise on Google Cloud (individual plans and Gemini 4+ moved to Antigravity CLI). For individual and Gemini 4+ workflows, Veasel integrates Antigravity CLI (agy) over ACP plus direct Gemini HTTP with prompt caching.",
   },
   {
     name: "Goose",
@@ -317,8 +338,10 @@ const intentionalScopeChoices = [
         <div>
           <strong>Adopt Veasel alongside your existing coding agents</strong>
           <p>
-            Veasel does not force you to abandon Claude Code, Codex, OpenCode,
-            Cursor, Gemini CLI, Goose, or Zed. It detects installed CLIs, shares
+            Veasel does not force you to abandon Claude Code, OpenAI Codex,
+            Antigravity CLI (agy), Muse Code, OpenCode, Cursor, GitHub Copilot
+            CLI, Pi, Goose, Aider, Qwen Code, or Zed. It detects installed CLIs,
+            shares
             <code>.claude/skills</code> and <code>SKILL.md</code>, speaks ACP
             with editors like Zed, and wraps local workflows with a single
             SQLite WAL history, review-gated diffs, and fail-closed 3-OS

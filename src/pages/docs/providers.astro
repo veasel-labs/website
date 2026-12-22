@@ -29,6 +29,121 @@ const modelsDevCommit = catalog.source.commit;
     </p>
 
     <div class="doc-panel">
+      <h2>Installed CLI harnesses (20 registered)</h2>
+      <p>
+        Beyond direct HTTP API keys, Veasel auto-detects and orchestrates your
+        existing coding agent CLIs and subscriptions from{" "}
+        <code>provider_cli_registry.v</code>. Eleven harnesses have wired
+        session protocols (streaming turns, tool events, and approvals); nine
+        more are detected on <code>PATH</code> with fail-closed status
+        reporting.
+      </p>
+      <div
+        class="provider-table"
+        role="table"
+        aria-label="Supported installed CLI harnesses"
+      >
+        <div class="provider-table-row provider-table-head" role="row">
+          <b role="columnheader">Harness</b>
+          <b role="columnheader">Binary / Protocol</b>
+          <b role="columnheader">Status &amp; notes</b>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Claude Code</b>
+          <span role="cell">
+            <code>claude</code> · <code>stream-json</code>
+          </span>
+          <span role="cell">
+            Wired session runner with <code>--model</code> forwarding, mid-turn
+            steering, and approval gates
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">OpenAI Codex</b>
+          <span role="cell">
+            <code>codex</code> · <code>app-server</code>
+          </span>
+          <span role="cell">
+            Wired session runner over typed Codex app-server protocol
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Antigravity CLI</b>
+          <span role="cell">
+            <code>agy</code> · <code>acp</code>
+          </span>
+          <span role="cell">
+            Wired ACP runner for Google Antigravity CLI (Gemini 4+, Google AI
+            Pro &amp; Ultra, free individual accounts)
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Muse Code</b>
+          <span role="cell">
+            <code>muse</code> · <code>acp</code>
+          </span>
+          <span role="cell">
+            Wired ACP runner for Meta Muse Code (Muse Wonder and Muse Spark
+            subscriptions)
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">OpenCode</b>
+          <span role="cell">
+            <code>opencode</code> · <code>acp</code>
+          </span>
+          <span role="cell">
+            Wired ACP runner with enforced Veasel <code>ask</code> permission
+            guards
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Cursor Agent</b>
+          <span role="cell">
+            <code>cursor-agent</code> · <code>cursor-stream-json</code>
+          </span>
+          <span role="cell">
+            Wired session runner with auth-status verification
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">GitHub Copilot CLI</b>
+          <span role="cell">
+            <code>copilot</code> · <code>acp</code>
+          </span>
+          <span role="cell">
+            Wired native ACP runner using your GitHub Copilot subscription
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">Pi, Goose, Aider, Qwen Code</b>
+          <span role="cell">
+            <code>pi</code> / <code>goose</code> / <code>aider</code> /{" "}
+            <code>qwen</code>
+          </span>
+          <span role="cell">
+            Wired external harnesses (<code>pi-json</code>,{" "}
+            <code>goose-headless</code>, <code>aider-headless</code>,{" "}
+            <code>qwen-stream-json</code>)
+          </span>
+        </div>
+        <div class="provider-table-row" role="row">
+          <b role="cell">
+            Amp, Cline, Crush, Factory Droid, Kiro CLI, Mistral Vibe, Warp
+            Agent, Windsurf CLI, ZCode
+          </b>
+          <span role="cell">
+            Detected on <code>PATH</code>
+          </span>
+          <span role="cell">
+            Registered for presence/version detection under a fail-closed
+            contract (not yet wired for interactive session turns)
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div class="doc-panel">
       <h2>Wire protocols</h2>
       <p>
         The V backend keeps keys server-side, streams bounded responses, and
