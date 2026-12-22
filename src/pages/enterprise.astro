@@ -110,9 +110,30 @@ const securityPillars = [
     body: "Remote Runner Nodes poll via scoped vs_node_... bearer tokens, dispatch 24-agent DAG tasks with subtree holds and crash recovery, claim jobs atomically, and drain cleanly via veasel node drain.",
   },
   {
-    code: "04 · AUDIT & BLUEPRINTS",
-    title: "Org charts, blueprints & Ask gates",
-    body: "Model Person reports_to escalation chains, export secret-scrubbed veasel.company.json blueprints, keep local bot gateways locked to Ask mode, and trace every event in /v1/audit.",
+    code: "04 · EVALS & AUDIT",
+    title: "ATIF-v1.8 evals, org charts & Ask gates",
+    body: "Measure agent reliability with veasel eval (ATIF-v1.8 trajectories, pass@k, pass^k, OTLP export), model Person reports_to escalation chains, export veasel.company.json blueprints, keep local bot gateways locked to Ask mode, and trace every event in /v1/audit.",
+  },
+];
+
+const pilotPhases = [
+  {
+    step: "PHASE 01 · WEEK 1",
+    title: "Local evaluation in Veasel Desktop",
+    detail:
+      "Engineers test Veasel Desktop, powered by Vulpi, and Veasel Terminal / OpenTUI on 127.0.0.1 loopback with existing AI subscriptions, split diff approvals, and veasel eval baselines.",
+  },
+  {
+    step: "PHASE 02 · WEEKS 2 TO 4",
+    title: "Single-team Veasel Self-Hosted pilot",
+    detail:
+      "Stand up one veasel serve --self-hosted server via Docker Compose + Caddy TLS, onboard one squad via Magic-Code or OIDC, attach 1-2 Remote Runner Nodes, and configure budget alerts.",
+  },
+  {
+    step: "PHASE 03 · EXPANSION",
+    title: "Org governance & GitOps rollout",
+    detail:
+      "Promote proven configs to Helm, ArgoCD/Flux, or OpenTofu AWS, enforce 5-tier RBAC, wire OTel/Prometheus/Grafana observability, and scale compute with dedicated runner pools.",
   },
 ];
 
@@ -179,7 +200,7 @@ const supportChannels = [
   {
     tag: "SUSTAIN MIT",
     title: "GitHub Sponsors",
-    body: "Back ongoing 100% MIT development of Veasel, Vulpi Desktop, and veasel-self-hosted without proprietary license walls.",
+    body: "Back ongoing 100% MIT development of Veasel, Veasel Desktop (powered by Vulpi), and veasel-self-hosted without proprietary license walls.",
     cta: "Sponsor on GitHub",
     href: sponsorsUrl,
     primary: false,
@@ -199,27 +220,30 @@ const supportChannels = [
           <span class="ent-pill">100% MIT · ZERO TELEMETRY · NO EE GATE</span>
         </div>
         <h1>
-          Self-hosted fleet control
+          Veasel Self-Hosted
           <br />
-          <em>from one compiled binary</em>
+          <em>fleet control from one binary</em>
         </h1>
         <p class="lede">
-          Flip the exact same V 0.5.3 + SQLite WAL runtime into multi-user mode
-          with <code>veasel serve --self-hosted</code>. Coordinate teams using
+          Flip the same V 0.5.3 + SQLite WAL runtime powering{" "}
+          <strong>Veasel Desktop, powered by Vulpi</strong>, and{" "}
+          <strong>Veasel Terminal / OpenTUI</strong> into multi-user mode with{" "}
+          <code>veasel serve --self-hosted</code>. Coordinate teams with
           4-layout Mission Control 2.0, unified <code>Person</code> org charts,
           portable <code>veasel.company.json</code> blueprints, live governance
           circuit breakers, native GitHub/Linear/Slack HMAC webhooks, local bot
-          gateways locked to <code>Ask</code> mode, and confined Remote Runner
-          Nodes without deploying PostgreSQL or Redis.
+          gateways locked to <code>Ask</code> mode,{" "}
+          <a href={`${basePath}/evals/`}>ATIF-v1.8 evals</a>, and confined
+          Remote Runner Nodes without PostgreSQL or Redis.
         </p>
 
         <div class="ent-cost-banner" role="note">
           <strong>100% MIT open source, $0 per-seat</strong>
           <p>
-            Enterprise Self-Hosted is 100% MIT open source with zero per-seat
-            fees, zero commercial license tiers, and no paid enterprise gate.
-            You only pay for your own infrastructure and AI providers (or $0 API
-            cost with local models).
+            Veasel Self-Hosted is 100% MIT open source with zero per-seat fees,
+            zero commercial license tiers, and no paid enterprise gate. You only
+            pay for your own infrastructure and AI providers (or $0 API cost
+            with local models).
           </p>
         </div>
 
@@ -393,18 +417,19 @@ const supportChannels = [
         </span>
         <div>
           <strong>
-            Architectural invariant: SQLite WAL single-writer + horizontal
-            runners
+            Honest scope: SQLite single-writer, no commercial SLAs or
+            certifications
           </strong>
           <p>
             <code>veasel-server</code> uses embedded SQLite WAL (
             <code>veasel.sqlite3</code>) and intentionally runs as a single
             writer (<code>replicas: 1</code>,{" "}
             <code>strategy.type: Recreate</code>, <code>ReadWriteOnce</code> PVC
-            in Kubernetes; single EBS volume on AWS). Veasel does not support
-            multi-writer server clustering. Scale execution capacity
-            horizontally by attaching stateless <code>veasel node run</code>{" "}
-            Remote Runner Nodes.
+            in Kubernetes; single EBS volume on AWS). Veasel makes no claims of
+            proprietary multi-writer HA clustering, commercial SLAs, or formal
+            compliance certifications (such as SOC 2, ISO 27001, or HIPAA).
+            Scale execution capacity horizontally by attaching stateless{" "}
+            <code>veasel node run</code> Remote Runner Nodes.
           </p>
         </div>
       </aside>
@@ -445,18 +470,31 @@ const supportChannels = [
   >
     <div class="wrap-wide">
       <div class="section-intro ent-section-head">
-        <p class="kicker">04 / OPEN-SOURCE ADOPTION SUPPORT</p>
+        <p class="kicker">
+          04 / REALISTIC PILOT JOURNEY &amp; ADOPTION SUPPORT
+        </p>
         <h2 id="support-heading">
-          Direct maintainer pathways with <span>zero vendor lock-in</span>
+          Incremental rollout with <span>direct maintainer pathways</span>
         </h2>
         <p class="section-lede">
           Veasel ships 100% MIT licensed with no paid enterprise tier, no
-          invented SLAs, and no proprietary feature walls. Use the channels
-          below for pilot planning, security reviews, and deployment help.
+          commercial SLAs, no claimed compliance certifications, and no
+          proprietary feature walls. Start with a local pilot and expand only
+          when your team validates the workflow.
         </p>
       </div>
 
-      <div class="studio-matrix ent-support-matrix">
+      <div class="studio-matrix ent-pilot-matrix">
+        {pilotPhases.map((phase) => (
+          <article class="ent-pillar-cell">
+            <span class="card-label">{phase.step}</span>
+            <h3>{phase.title}</h3>
+            <p>{phase.detail}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="studio-matrix ent-support-matrix ent-support-spaced">
         {supportChannels.map((ch) => (
           <article
             class:list={[
@@ -489,6 +527,14 @@ const supportChannels = [
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
     gap: clamp(1.75rem, 4vw, 3.25rem);
     align-items: start;
+  }
+
+  .ent-hero-grid > *,
+  .ent-shot-card,
+  .ent-pillar-cell,
+  .ent-iac-cell,
+  .ent-support-cell {
+    min-width: 0;
   }
 
   .ent-kicker-row {
@@ -675,6 +721,14 @@ const supportChannels = [
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
+  .ent-pilot-matrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ent-support-spaced {
+    margin-top: 22px;
+  }
+
   .ent-pillar-cell h3,
   .ent-iac-cell h3,
   .ent-support-cell h3 {
@@ -694,6 +748,8 @@ const supportChannels = [
 
   .ent-rbac-wrap {
     margin-top: 26px;
+    width: 100%;
+    overflow-x: auto;
   }
 
   .ent-rbac-wrap .provider-table-row {
@@ -762,7 +818,8 @@ const supportChannels = [
 
   @media (max-width: 960px) {
     .ent-hero-grid,
-    .ent-shot-grid {
+    .ent-shot-grid,
+    .ent-pilot-matrix {
       grid-template-columns: 1fr;
     }
   }
