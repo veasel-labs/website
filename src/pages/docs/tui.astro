@@ -5,22 +5,23 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <DocsLayout
-  title="Terminal UI"
-  description="The Veasel Code TUI is SolidJS + OpenTUI: mint chrome, pixel splash, Compose, Ctrl+P command palette, reviews, and / @ $ autocomplete."
+  title="Veasel Terminal / OpenTUI"
+  description="Veasel Terminal / OpenTUI is built with SolidJS + OpenTUI: mint chrome, pixel splash, Compose, Ctrl+P command palette, reviews, and / @ $ autocomplete."
 >
   <section class="doc-page">
-    <p class="kicker">FIELD GUIDE / TUI</p>
+    <p class="kicker">FIELD GUIDE / VEASEL TERMINAL / OPENTUI</p>
     <h1>
       The terminal UI
       <br />
       <em>worth standardizing on</em>
     </h1>
     <p class="lede">
-      Built with <strong>SolidJS + OpenTUI</strong> over the loopback API:
-      Veasel mint chrome, pixel splash, Compose drafts, <kbd>Ctrl+P</kbd>{" "}
-      command palette, diff and shell review overlays, and <code>/</code> ·{" "}
-      <code>@</code> · <code>$</code> autocomplete. Type <code>/help</code>{" "}
-      inside any session for live shortcuts.
+      <strong>Veasel Terminal / OpenTUI</strong> is built with{" "}
+      <strong>SolidJS + OpenTUI</strong> over the loopback API: Veasel mint
+      chrome, pixel splash, Compose drafts, <kbd>Ctrl+P</kbd> command palette,
+      diff and shell review overlays, and <code>/</code> · <code>@</code> ·{" "}
+      <code>$</code> autocomplete. Type <code>/help</code> inside any session
+      for live shortcuts.
     </p>
 
     <div class="compatibility-banner">
@@ -45,15 +46,17 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
     <aside class="callout">
       <strong>
-        Shared V daemon &amp; SQLite WAL continuity with Vulpi Desktop.
+        Shared V daemon &amp; SQLite WAL continuity with Veasel Desktop, powered
+        by Vulpi.
       </strong>{" "}
-      OpenTUI is the complementary terminal companion to{" "}
-      <a href={`${basePath}/docs/desktop/`}>Vulpi Desktop</a>. Starting in
-      Desktop and opening the embedded Terminal Dock (<kbd>Ctrl+Shift+T</kbd>)
-      or running <code>veasel</code> over SSH reads and writes the exact same{" "}
-      <code>~/.local/share/veasel/veasel.sqlite3</code> WAL store, provider
-      credentials, MCP trust policies, and approval queue over loopback{" "}
-      <code>127.0.0.1:4097</code>.
+      <strong>Veasel Terminal / OpenTUI</strong> is the complementary terminal
+      companion to{" "}
+      <a href={`${basePath}/docs/desktop/`}>Veasel Desktop, powered by Vulpi</a>
+      . Starting in Desktop and opening the embedded Terminal Dock (
+      <kbd>Ctrl+Shift+T</kbd>) or running <code>veasel</code> over SSH reads and
+      writes the exact same <code>~/.local/share/veasel/veasel.sqlite3</code>{" "}
+      WAL store, provider credentials, MCP trust policies, and approval queue
+      over loopback <code>127.0.0.1:4097</code>.
     </aside>
 
     <div class="doc-panel">
@@ -303,3 +306,16 @@ veasel mcp enable|disable|remove [user|project] &lt;name&gt;
     </p>
   </section>
 </DocsLayout>
+
+<style>
+  .doc-page :global(.doc-panel),
+  .doc-page :global(.provider-table) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .doc-page :global(pre) {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+</style>

@@ -6,25 +6,25 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 <DocsLayout
   title="Install Veasel"
-  description="Install Vulpi Desktop on Linux, macOS, or Windows, then add Veasel CLI and OpenTUI or deploy Self-Hosted with Docker and Helm."
+  description="Install Veasel Desktop, powered by Vulpi on Linux, macOS, or Windows, then add Veasel CLI and Veasel Terminal / OpenTUI or deploy Veasel Self-Hosted with Docker and Helm."
 >
   <section class="doc-page">
     <p class="kicker">FIELD GUIDE / INSTALL</p>
     <h1>
-      Install Vulpi Desktop
+      Install Veasel Desktop
       <br />
-      <em>and Terminal CLI</em>
+      <em>and Veasel CLI / OpenTUI</em>
     </h1>
     <p class="lede">
-      Start with <strong>Vulpi Desktop</strong> installers for Linux, macOS, and
-      Windows, or install the complementary{" "}
-      <strong>Veasel CLI &amp; OpenTUI</strong> binary and{" "}
-      <strong>Self-Hosted</strong> stacks. Every artifact ships with{" "}
-      <code>SHA256SUMS</code> verification.
+      Start with <strong>Veasel Desktop, powered by Vulpi</strong> installers
+      for Linux, macOS, and Windows, or install the complementary{" "}
+      <strong>Veasel CLI</strong> and <strong>Veasel Terminal / OpenTUI</strong>{" "}
+      binary and <strong>Veasel Self-Hosted</strong> stacks. Every artifact
+      ships with <code>SHA256SUMS</code> verification.
     </p>
 
     <div class="doc-panel">
-      <h2>1. Install Vulpi Desktop</h2>
+      <h2>1. Install Vulpi Desktop (Veasel Desktop, powered by Vulpi)</h2>
       <p>
         Grab the verified desktop bundle for Linux (<code>.AppImage</code> or{" "}
         <code>.deb</code>), macOS Apple Silicon (<code>.dmg</code>), or Windows
@@ -35,16 +35,55 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         </a>
         .
       </p>
-      <pre><code># Verify downloaded installer against SHA256SUMS:
+      <pre><code># Linux: verify downloaded installer against SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
-# On macOS:
-shasum -a 256 --check --ignore-missing SHA256SUMS</code></pre>
+
+# macOS: verify downloaded .dmg against SHA256SUMS
+shasum -a 256 --check --ignore-missing SHA256SUMS
+
+# Windows (PowerShell): compare Get-FileHash against SHA256SUMS
+Get-FileHash .\veasel-desktop-*-win-x64.exe -Algorithm SHA256</code></pre>
       <p>
         See the <a href={`${basePath}/docs/desktop/`}>Desktop guide</a> for
-        per-platform checksum commands and unsigned-preview notes. Desktop
-        includes the embedded Terminal Dock (<kbd>Ctrl+Shift+T</kbd>) and talks
-        to the local V + SQLite WAL core.
+        exact per-file copyable checksum commands. Veasel Desktop includes the
+        embedded Terminal Dock (<kbd>Ctrl+Shift+T</kbd>) and talks to the local
+        V + SQLite WAL core.
       </p>
+    </div>
+
+    <div class="doc-panel">
+      <h2>Code signing, macOS notarization, and signing roadmap</h2>
+      <p>
+        <strong>Current preview status (unsigned):</strong> all current{" "}
+        <code>-next.0</code> prerelease installers for{" "}
+        <strong>Veasel Desktop, powered by Vulpi</strong> are{" "}
+        <strong>unsigned and not notarized</strong> (<code>signed: false</code>{" "}
+        in <code>release.json</code>). Always verify your download against{" "}
+        <code>SHA256SUMS</code> and <code>release.json</code> from the same
+        immutable GitHub Release before opening.
+      </p>
+      <ul class="guide-list">
+        <li>
+          <strong>macOS Gatekeeper:</strong> because the <code>.dmg</code> is
+          not yet Apple-notarized, macOS Gatekeeper will warn on first launch.
+          After verifying the SHA-256 checksum, open it via Right-Click →{" "}
+          <strong>Open</strong> or System Settings → Privacy &amp; Security.
+        </li>
+        <li>
+          <strong>Windows SmartScreen:</strong> because the <code>.exe</code> is
+          not yet Authenticode-signed, SmartScreen may prompt before running.
+          Verify the <code>Get-FileHash</code> digest against{" "}
+          <code>SHA256SUMS</code> first.
+        </li>
+        <li>
+          <strong>Documented signing roadmap:</strong> Apple Developer ID code
+          signing + notarization for macOS <code>.dmg</code>, Authenticode
+          signing for Windows <code>.exe</code>, and Sigstore/Cosign or GPG
+          attestations for release manifests are tracked prerequisites ahead of
+          general availability (<code>v1.0</code>), not shipped in current
+          prereleases.
+        </li>
+      </ul>
     </div>
 
     <div class="doc-panel">
@@ -52,8 +91,9 @@ shasum -a 256 --check --ignore-missing SHA256SUMS</code></pre>
       <p>
         Install the standalone terminal client (<code>veasel</code>) and
         headless runner whenever you work over SSH, in tmux, or in CI. Homebrew
-        and AUR packages install Veasel Terminal only, sharing the same SQLite
-        WAL store as Desktop.
+        and AUR packages install <strong>Veasel Terminal / OpenTUI</strong> and{" "}
+        <strong>Veasel CLI</strong> only, sharing the same SQLite WAL store as
+        Veasel Desktop.
       </p>
       <h3>Official archives (Linux, macOS, Windows)</h3>
       <p>
@@ -118,7 +158,7 @@ veasel         # reuses or starts the server, then opens OpenTUI</code></pre>
     </div>
 
     <div class="doc-panel">
-      <h2>3. Self-Hosted / Docker / Helm</h2>
+      <h2>3. Self-Hosted / Docker / Helm (Veasel Self-Hosted)</h2>
       <p>
         Deploy the exact same binary in multi-user team or homelab mode behind
         Docker Compose + Caddy TLS, Kubernetes Helm, ArgoCD/Flux GitOps, or
@@ -130,7 +170,7 @@ cd veasel-self-hosted
       <p>
         Explore full presets in the{" "}
         <a href={`${basePath}/deploy/`}>Deploy Hub</a> and{" "}
-        <a href={`${basePath}/docs/self-hosted/`}>Self-hosted guide</a>.
+        <a href={`${basePath}/docs/self-hosted/`}>Veasel Self-Hosted guide</a>.
       </p>
     </div>
 
@@ -153,3 +193,15 @@ cd veasel-self-hosted
     </p>
   </section>
 </DocsLayout>
+
+<style>
+  .doc-page :global(.doc-panel) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .doc-page :global(pre) {
+    overflow-x: auto;
+    max-width: 100%;
+  }
+</style>
