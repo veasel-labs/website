@@ -499,6 +499,10 @@ const quickLinks = [
     align-items: start;
   }
 
+  .try-hero-copy {
+    min-width: 0;
+  }
+
   .try-identity-row {
     display: flex;
     align-items: center;
@@ -592,6 +596,10 @@ const quickLinks = [
     border-radius: var(--radius-md);
     background: var(--bg-surface);
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     gap: 10px;
   }
 
@@ -625,6 +633,9 @@ const quickLinks = [
     align-items: center;
     justify-content: space-between;
     gap: 10px;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
     padding: 8px 10px;
     border-radius: var(--radius-sm);
     background: #121614;
@@ -632,6 +643,7 @@ const quickLinks = [
   }
 
   .try-verify-cmd code {
+    flex: 1 1 auto;
     min-width: 0;
     overflow-x: auto;
     white-space: nowrap;
