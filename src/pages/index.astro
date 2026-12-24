@@ -330,18 +330,23 @@ const faqSchema = {
             <img
               src={`${basePath}/v-logo.png`}
               alt="Native V core logo"
-              width="22"
-              height="22"
-            />
-            <img
-              src={`${basePath}/veasel-companion-v8.png`}
-              alt="Veasel pixel companion"
               width="24"
               height="24"
-              class="vx-mascot-pixel"
             />
+            <span
+              class="vx-mascot-pill"
+              title="Original Twilight Workshop Veasel companion"
+            >
+              <img
+                src={`${basePath}/veasel-companion-v8.png`}
+                alt="Veasel pixel companion"
+                width="28"
+                height="28"
+                class="vx-mascot-pixel"
+              />
+            </span>
             <span class="kicker">
-              ONE NATIVE V PLATFORM · DESKTOP, TERMINAL &amp; SELF-HOSTED
+              ONE NATIVE V PLATFORM · TWILIGHT WORKSHOP
             </span>
           </div>
 
@@ -520,7 +525,61 @@ const faqSchema = {
               </span>
             </div>
 
-            <!-- Agent Roster Strip (4 Archetypes) -->
+            <!-- Workshop Companions & Critters Strip -->
+            <div
+              class="vx-critters-bar"
+              aria-label="Workshop mascot and animal critters"
+            >
+              <div class="vx-critters-group">
+                <span class="vx-critter-chip">
+                  <img
+                    src={`${basePath}/veasel-companion-v8.png`}
+                    alt="Veasel companion mascot"
+                    width="22"
+                    height="22"
+                    class="vx-mascot-pixel"
+                    decoding="async"
+                  />
+                  <span>Veasel</span>
+                </span>
+                <span class="vx-critter-chip">
+                  <img
+                    src={`${basePath}/world-art/critter-owl.webp`}
+                    alt="Lantern Owl critter"
+                    width="22"
+                    height="22"
+                    class="vx-mascot-pixel"
+                    decoding="async"
+                  />
+                  <span>Lantern Owl</span>
+                </span>
+                <span class="vx-critter-chip">
+                  <img
+                    src={`${basePath}/world-art/critter-cat.webp`}
+                    alt="Ember Workshop Cat critter"
+                    width="22"
+                    height="22"
+                    class="vx-mascot-pixel"
+                    decoding="async"
+                  />
+                  <span>Ember Cat</span>
+                </span>
+                <span class="vx-critter-chip">
+                  <img
+                    src={`${basePath}/world-art/critter-hedgehog.webp`}
+                    alt="Mossy Rune Hedgehog critter"
+                    width="22"
+                    height="22"
+                    class="vx-mascot-pixel"
+                    decoding="async"
+                  />
+                  <span>Rune Hedgehog</span>
+                </span>
+              </div>
+              <span class="vx-critters-tag">TWILIGHT CAST</span>
+            </div>
+
+            <!-- Agent Roster Strip (4 Balanced Male/Female Archetypes) -->
             <div class="vulpi-roster-strip" aria-label="Live hero agent roster">
               <div class="vulpi-roster-chip">
                 <span class="vulpi-roster-avatar">
@@ -1362,6 +1421,20 @@ const faqSchema = {
     overflow-x: clip;
   }
 
+  :global(:root[data-theme="dark"]) .vx-hero {
+    background-image:
+      radial-gradient(
+        circle at 18% 12%,
+        rgba(245, 166, 35, 0.09),
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 82% 24%,
+        rgba(56, 189, 248, 0.08),
+        transparent 48%
+      );
+  }
+
   .vx-hero-grid-bg {
     position: absolute;
     inset: 0;
@@ -1433,8 +1506,20 @@ const faqSchema = {
     flex-wrap: wrap;
   }
 
+  .vx-mascot-pill {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--hearth-hairline-strong);
+    background: var(--bg-surface);
+    box-shadow: var(--pixel-frame-shadow);
+  }
+
   .vx-mascot-pixel {
     image-rendering: pixelated;
+    image-rendering: crisp-edges;
   }
 
   .vx-h1 {
@@ -1660,7 +1745,7 @@ const faqSchema = {
   .vx-btn-primary {
     border-color: var(--accent-amber);
     background: var(--accent-amber);
-    color: #090a0d;
+    color: #0d101d;
     font-weight: 700;
   }
 
@@ -1695,9 +1780,10 @@ const faqSchema = {
   .vx-deck {
     min-width: 0;
     max-width: 100%;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--hearth-hairline-strong);
     border-radius: 8px;
     background: var(--bg-surface);
+    box-shadow: var(--pixel-frame-shadow);
     overflow: hidden;
   }
 
@@ -1735,7 +1821,7 @@ const faqSchema = {
   .vx-mode-btn[aria-selected="true"] {
     border-color: var(--accent-amber);
     background: var(--accent-amber);
-    color: #090a0d;
+    color: #0d101d;
   }
 
   .vx-mode-num {
@@ -1858,11 +1944,11 @@ const faqSchema = {
   .vx-workbench {
     min-width: 0;
     max-width: 100%;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--hearth-hairline-strong);
     border-radius: 8px;
     background: var(--bg-surface);
     overflow: hidden;
-    box-shadow: var(--shadow-stage);
+    box-shadow: var(--pixel-frame-shadow), var(--shadow-stage);
   }
 
   .vx-wb-topbar {
@@ -1889,6 +1975,42 @@ const faqSchema = {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+  }
+
+  .vx-critters-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border-hairline);
+    background: var(--bg-elevated);
+  }
+
+  .vx-critters-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .vx-critter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 7px 2px 4px;
+    border-radius: 4px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: 600 0.65rem / 1.2 var(--mono);
+  }
+
+  .vx-critters-tag {
+    color: var(--ink-amber);
+    font: 700 0.6rem / 1.2 var(--mono);
+    letter-spacing: 0.08em;
   }
 
   .vulpi-roster-strip {
@@ -1986,13 +2108,13 @@ const faqSchema = {
   .vx-split-panes {
     display: grid;
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-    background: #090a0d;
-    color: #f1f3f7;
+    background: #0d101d;
+    color: #f4efe6;
     border-bottom: 1px solid var(--border-hairline);
   }
 
   .vx-code-pane {
-    border-right: 1px solid #222633;
+    border-right: 1px solid rgba(235, 224, 200, 0.14);
     min-width: 0;
   }
 
@@ -2003,14 +2125,14 @@ const faqSchema = {
     justify-content: space-between;
     gap: 6px 10px;
     padding: 7px 12px;
-    border-bottom: 1px solid #222633;
-    background: #101218;
+    border-bottom: 1px solid rgba(235, 224, 200, 0.14);
+    background: #14192b;
     font: 600 0.66rem / 1.2 var(--mono);
-    color: #a5aebf;
+    color: #c2bbd0;
   }
 
   .vx-diff-stat {
-    color: #10b981;
+    color: #34d399;
   }
 
   .vx-code-pane pre {
@@ -2019,11 +2141,11 @@ const faqSchema = {
     max-width: 100%;
     font: 500 0.69rem / 1.65 var(--mono);
     overflow-x: auto;
-    color: #f1f3f7;
+    color: #f4efe6;
   }
 
   .vx-code-pane .ln {
-    color: #828b9e;
+    color: #9791aa;
     margin-right: 6px;
     user-select: none;
   }
@@ -2032,27 +2154,27 @@ const faqSchema = {
     color: #38bdf8;
   }
   .vx-code-pane .fn {
-    color: #f59e0b;
+    color: #f5a623;
   }
   .vx-code-pane .ty {
-    color: #10b981;
+    color: #34d399;
   }
   .vx-code-pane .cm {
-    color: #828b9e;
+    color: #9791aa;
   }
   .vx-code-pane .str {
-    color: #fbbf24;
+    color: #fbbf49;
   }
   .vx-code-pane .d-del {
     display: inline-block;
     width: 100%;
-    background: rgba(244, 63, 94, 0.16);
+    background: rgba(251, 113, 133, 0.16);
     color: #fb7185;
   }
   .vx-code-pane .d-add {
     display: inline-block;
     width: 100%;
-    background: rgba(16, 185, 129, 0.16);
+    background: rgba(52, 211, 153, 0.16);
     color: #34d399;
   }
 
@@ -2062,7 +2184,7 @@ const faqSchema = {
     display: flex;
     flex-direction: column;
     gap: 10px;
-    background: #101218;
+    background: #14192b;
   }
 
   .vx-agent-head {
@@ -2070,7 +2192,7 @@ const faqSchema = {
     align-items: center;
     justify-content: space-between;
     font: 600 0.65rem / 1.2 var(--mono);
-    color: #828b9e;
+    color: #9791aa;
   }
 
   .vx-agent-head b {
@@ -2079,50 +2201,50 @@ const faqSchema = {
 
   .vx-stream-card {
     padding: 10px;
-    border: 1px solid #222633;
+    border: 1px solid rgba(235, 224, 200, 0.14);
     border-radius: 6px;
-    background: #171a22;
+    background: #1c233b;
   }
 
   .vx-stream-card strong {
     display: block;
     font: 700 0.78rem / 1.3 var(--display);
-    color: #f1f3f7;
+    color: #f4efe6;
     margin-bottom: 4px;
   }
 
   .vx-stream-card p {
     margin: 0;
     font: 400 0.72rem / 1.45 var(--body);
-    color: #a5aebf;
+    color: #c2bbd0;
   }
 
   .vx-gate-box {
     padding: 10px;
-    border: 1px solid rgba(245, 158, 11, 0.44);
+    border: 1px solid rgba(245, 166, 35, 0.48);
     border-radius: 6px;
-    background: rgba(245, 158, 11, 0.1);
+    background: rgba(245, 166, 35, 0.1);
   }
 
   .vx-gate-box[data-gate-state="approved"] {
-    border-color: rgba(16, 185, 129, 0.44);
-    background: rgba(16, 185, 129, 0.12);
+    border-color: rgba(52, 211, 153, 0.48);
+    background: rgba(52, 211, 153, 0.12);
   }
 
   .vx-gate-box[data-gate-state="rejected"] {
-    border-color: rgba(244, 63, 94, 0.44);
-    background: rgba(244, 63, 94, 0.12);
+    border-color: rgba(251, 113, 133, 0.48);
+    background: rgba(251, 113, 133, 0.12);
   }
 
   .vx-gate-box small {
     display: block;
     font: 700 0.62rem / 1.3 var(--mono);
-    color: #f59e0b;
+    color: #f5a623;
     margin-bottom: 4px;
   }
 
   .vx-gate-box[data-gate-state="approved"] small {
-    color: #10b981;
+    color: #34d399;
   }
 
   .vx-gate-box[data-gate-state="rejected"] small {
@@ -2133,7 +2255,7 @@ const faqSchema = {
     margin: 0 0 10px;
     font-size: 0.74rem;
     line-height: 1.45;
-    color: #f1f3f7;
+    color: #f4efe6;
   }
 
   .vx-gate-box code {
@@ -2162,8 +2284,8 @@ const faqSchema = {
   }
 
   .vx-gate-ok {
-    background: #f59e0b;
-    color: #090a0d;
+    background: #f5a623;
+    color: #0d101d;
   }
 
   .vx-gate-no {
@@ -2172,9 +2294,9 @@ const faqSchema = {
   }
 
   .vx-gate-reset {
-    background: #1e222d;
-    border-color: #5f6a85;
-    color: #f1f3f7;
+    background: #1c233b;
+    border-color: #65607a;
+    color: #f4efe6;
   }
 
   .vx-shot-trigger {
@@ -2595,7 +2717,7 @@ const faqSchema = {
     }
     .vx-code-pane {
       border-right: 0;
-      border-bottom: 1px solid #222633;
+      border-bottom: 1px solid rgba(235, 224, 200, 0.14);
     }
     .vx-plane-cell,
     .vx-telemetry-cell,

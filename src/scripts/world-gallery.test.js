@@ -11,7 +11,7 @@ async function readDoc(relativePath) {
 }
 
 describe("WorldGallery and ProductStage HD-2D showcase", () => {
-  it("bundles all HD-2D dioramas and 4 hero portraits in public/world-art", async () => {
+  it("bundles all HD-2D dioramas, 6 hero portraits, and 3 critter sprites in public/world-art", async () => {
     const expectedAssets = [
       "public/world-art/open-world-mmo.webp",
       "public/world-art/village.webp",
@@ -22,6 +22,11 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       "public/world-art/portrait-implementer.webp",
       "public/world-art/portrait-reviewer.webp",
       "public/world-art/portrait-security.webp",
+      "public/world-art/portrait-director.webp",
+      "public/world-art/portrait-curator.webp",
+      "public/world-art/critter-owl.webp",
+      "public/world-art/critter-cat.webp",
+      "public/world-art/critter-hedgehog.webp",
     ];
     for (const rel of expectedAssets) {
       const info = await stat(path.join(root, rel));
@@ -46,6 +51,11 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
       "portrait-implementer.webp",
       "portrait-reviewer.webp",
       "portrait-security.webp",
+      "portrait-director.webp",
+      "portrait-curator.webp",
+      "critter-owl.webp",
+      "critter-cat.webp",
+      "critter-hedgehog.webp",
     ]) {
       assert.match(worldGallery, new RegExp(portrait));
     }

@@ -186,22 +186,22 @@ const scenarios = [
     function readColors() {
       const dark = document.documentElement.dataset.theme === "dark";
       return {
-        bg: dark ? "#090A0D" : "#F7F8FA",
-        surface: dark ? "#101218" : "#FFFFFF",
-        elevated: dark ? "#171A22" : "#EFF1F5",
-        hairline: dark ? "#222633" : "#E2E6EE",
-        strong: dark ? "#5F6A85" : "#8A94A8",
-        ink: dark ? "#F1F3F7" : "#0F1218",
-        muted: dark ? "#A5AEBF" : "#475063",
-        amber: "#F59E0B",
-        amberInk: dark ? "#F59E0B" : "#9A4306",
+        bg: dark ? "#0D101D" : "#F6F3EC",
+        surface: dark ? "#14192B" : "#FFFFFF",
+        elevated: dark ? "#1C233B" : "#ECE6D8",
+        hairline: dark ? "rgba(235, 224, 200, 0.14)" : "#DFD7C6",
+        strong: dark ? "rgba(235, 224, 200, 0.28)" : "#888275",
+        ink: dark ? "#F4EFE6" : "#181A24",
+        muted: dark ? "#C2BBD0" : "#494D61",
+        amber: dark ? "#F5A623" : "#F59E0B",
+        amberInk: dark ? "#F5A623" : "#92400E",
         amberFillTint: dark
-          ? "rgba(245, 158, 11, 0.14)"
-          : "rgba(245, 158, 11, 0.11)",
+          ? "rgba(245, 166, 35, 0.14)"
+          : "rgba(245, 158, 11, 0.12)",
         cyan: "#38BDF8",
         cyanInk: dark ? "#38BDF8" : "#0369A1",
-        emerald: "#10B981",
-        emeraldInk: dark ? "#10B981" : "#047857",
+        emerald: dark ? "#34D399" : "#10B981",
+        emeraldInk: dark ? "#34D399" : "#036647",
         crimsonFill: "#BE123C",
       };
     }
@@ -375,7 +375,7 @@ const scenarios = [
         ctx.beginPath();
         ctx.roundRect(passX - 48, 152, 96, 26, 4);
         ctx.fill();
-        ctx.fillStyle = "#090A0D";
+        ctx.fillStyle = "#0D101D";
         ctx.font = '700 11px "JetBrains Mono Variable", monospace';
         ctx.fillText("DIFF PASS", passX - 34, 169);
 
@@ -537,7 +537,7 @@ const scenarios = [
         ctx.beginPath();
         ctx.roundRect(flowX - 44, 127, 88, 28, 4);
         ctx.fill();
-        ctx.fillStyle = "#090A0D";
+        ctx.fillStyle = "#0D101D";
         ctx.font = '700 11px "JetBrains Mono Variable", monospace';
         ctx.fillText("DRAFT #11", flowX - 31, 145);
 
@@ -638,9 +638,10 @@ const scenarios = [
   }
 
   .st-theater {
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--hearth-hairline-strong);
     border-radius: 10px;
     background: var(--bg-surface);
+    box-shadow: var(--pixel-frame-shadow), var(--shadow-card);
     overflow: hidden;
   }
 
@@ -686,7 +687,7 @@ const scenarios = [
   .st-sc-btn[aria-selected="true"] {
     border-color: var(--accent-amber);
     background: var(--accent-amber);
-    color: #090a0d;
+    color: #0d101d;
   }
 
   .st-sc-idx {

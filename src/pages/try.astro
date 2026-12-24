@@ -319,13 +319,18 @@ const quickLinks = [
             width="24"
             height="24"
           />
-          <img
-            src={`${basePath}/veasel-companion-v8.png`}
-            alt="Veasel pixel companion"
-            width="26"
-            height="26"
-            class="try-mascot-pixel"
-          />
+          <span
+            class="try-mascot-pill"
+            title="Original Twilight Workshop Veasel companion"
+          >
+            <img
+              src={`${basePath}/veasel-companion-v8.png`}
+              alt="Veasel pixel companion"
+              width="28"
+              height="28"
+              class="try-mascot-pixel"
+            />
+          </span>
           <span class="kicker">
             START HERE · VEASEL DESKTOP, POWERED BY VULPI
           </span>
@@ -540,8 +545,96 @@ const quickLinks = [
             decoding="sync"
           />
         </a>
+        <div
+          class="try-preview-cast"
+          aria-label="Twilight Workshop cast and critters"
+        >
+          <span class="try-cast-label">WORKSHOP CREW</span>
+          <div class="try-cast-avatars">
+            <img
+              src={`${basePath}/veasel-companion-v8.png`}
+              alt="Veasel companion"
+              width="24"
+              height="24"
+              class="try-mascot-pixel"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/critter-owl.webp`}
+              alt="Lantern Owl"
+              width="24"
+              height="24"
+              class="try-mascot-pixel"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/critter-cat.webp`}
+              alt="Ember Cat"
+              width="24"
+              height="24"
+              class="try-mascot-pixel"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/critter-hedgehog.webp`}
+              alt="Mossy Rune Hedgehog"
+              width="24"
+              height="24"
+              class="try-mascot-pixel"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/portrait-architect.webp`}
+              alt="Architect portrait"
+              width="24"
+              height="24"
+              class="try-cast-portrait"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/portrait-implementer.webp`}
+              alt="Implementer portrait"
+              width="24"
+              height="24"
+              class="try-cast-portrait"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/portrait-reviewer.webp`}
+              alt="Reviewer portrait"
+              width="24"
+              height="24"
+              class="try-cast-portrait"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/portrait-security.webp`}
+              alt="Security portrait"
+              width="24"
+              height="24"
+              class="try-cast-portrait"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/portrait-director.webp`}
+              alt="Creative Director portrait"
+              width="24"
+              height="24"
+              class="try-cast-portrait"
+              decoding="async"
+            />
+            <img
+              src={`${basePath}/world-art/portrait-curator.webp`}
+              alt="Guild Chronicler portrait"
+              width="24"
+              height="24"
+              class="try-cast-portrait"
+              decoding="async"
+            />
+          </div>
+        </div>
         <div class="try-preview-foot">
-          <span>Obsidian &amp; Daylight themes · 5 built-in palettes</span>
+          <span>Twilight &amp; Daylight themes · 5 built-in palettes</span>
           <a href={`${basePath}/demo/`}>
             Try interactive demo <span aria-hidden="true">→</span>
           </a>
@@ -952,6 +1045,20 @@ const quickLinks = [
     overflow-x: clip;
   }
 
+  :global(:root[data-theme="dark"]) .try-hero {
+    background-image:
+      radial-gradient(
+        circle at 16% 14%,
+        rgba(245, 166, 35, 0.08),
+        transparent 44%
+      ),
+      radial-gradient(
+        circle at 84% 22%,
+        rgba(56, 189, 248, 0.08),
+        transparent 48%
+      );
+  }
+
   .try-grid-bg {
     position: absolute;
     inset: 0;
@@ -982,8 +1089,20 @@ const quickLinks = [
     flex-wrap: wrap;
   }
 
+  .try-mascot-pill {
+    display: inline-grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 6px;
+    border: 1px solid var(--hearth-hairline-strong);
+    background: var(--bg-surface);
+    box-shadow: var(--pixel-frame-shadow);
+  }
+
   .try-mascot-pixel {
     image-rendering: pixelated;
+    image-rendering: crisp-edges;
   }
 
   .try-hero-copy h1 {
@@ -1265,8 +1384,9 @@ const quickLinks = [
     overflow: hidden;
     padding: 8px 10px;
     border-radius: var(--radius-sm);
-    background: #121614;
-    color: #edf1ee;
+    background: #080a14;
+    color: #f4efe6;
+    border: 1px solid rgba(235, 224, 200, 0.14);
   }
 
   .try-verify-cmd code {
@@ -1294,6 +1414,37 @@ const quickLinks = [
   .try-preview-card {
     background: var(--bg-surface);
     overflow: hidden;
+  }
+
+  .try-preview-cast {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 14px;
+    border-top: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+  }
+
+  .try-cast-label {
+    font: 700 0.6rem var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--ink-amber);
+  }
+
+  .try-cast-avatars {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .try-cast-portrait {
+    border-radius: 4px;
+    border: 1px solid var(--hearth-hairline-strong);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
   }
 
   .try-preview-shot {
@@ -1576,8 +1727,8 @@ const quickLinks = [
     margin: 4px 0 2px;
     padding: 8px 10px;
     border-radius: var(--radius-sm);
-    background: #121614;
-    color: #7ee8b7;
+    background: #080a14;
+    color: #34d399;
     font: 500 0.68rem/1.4 var(--mono);
     overflow-x: auto;
     max-width: 100%;
@@ -1643,8 +1794,8 @@ const quickLinks = [
 
   :global(:root[data-theme="dark"]) .try-verify-cmd,
   :global(:root[data-theme="dark"]) .try-ladder-cmd {
-    background: #090c10;
-    border: 1px solid var(--border-hairline);
+    background: #080a14;
+    border: 1px solid var(--hearth-hairline);
   }
 
   @media (max-width: 1024px) {

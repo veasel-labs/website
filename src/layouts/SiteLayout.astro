@@ -222,7 +222,7 @@ const siteSoftwareSchema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f8fa" />
+    <meta name="theme-color" content="#0d101d" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={description} />
@@ -278,7 +278,7 @@ const siteSoftwareSchema = {
       (() => {
         const key = "veasel-theme";
         const query = window.matchMedia("(prefers-color-scheme: dark)");
-        let mode = "system";
+        let mode = "dark";
         try {
           const saved = localStorage.getItem(key);
           if (saved === "system" || saved === "light" || saved === "dark") {
@@ -295,7 +295,7 @@ const siteSoftwareSchema = {
           .querySelector('meta[name="theme-color"]')
           ?.setAttribute(
             "content",
-            resolved === "dark" ? "#090a0d" : "#f7f8fa",
+            resolved === "dark" ? "#0d101d" : "#f6f3ec",
           );
       })();
     </script>

@@ -1,20 +1,22 @@
 # Third-party notices
 
-## Veasel Code pixel companion
+## Original Veasel pixel-art assets
 
-The Veasel Code pixel companion in `public/veasel-companion-v8.png` is a
-generated pixel-art refinement of the project-owned Veasel companion. Its image
-reference was the existing Veasel artwork; no official V mascot artwork was
-included or used as an image input. This asset is distributed under this
-repository's MIT license.
-The upstream artwork is
-available from the [V mascot repository](https://github.com/vlang/v-mascot)
-under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/); no upstream
-mascot file is included on this website.
+The Veasel companion (`public/veasel-companion.png` and
+`public/veasel-companion-v8.png`), workshop critters
+(`public/world-art/critter-*.webp`), and pixel-art character portraits
+(`public/world-art/portrait-*.webp`) are 100% original Veasel Labs creations
+maintained in the `veasel` repository and distributed under this repository's
+MIT license.
+
+The official V mascot artwork in [vlang/v-mascot](https://github.com/vlang/v-mascot)
+is licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/);
+no upstream mascot file is included, adapted, or used as a reference input on
+this website.
 
 ## V programming language logo
 
-The V logo image is from [`vlang/website`](https://github.com/vlang/website/tree/72c3b95115a3a6737175bead5aa46330d3819d1f/static/img),
+The V logo image (`public/v-logo.png`) is from [`vlang/website`](https://github.com/vlang/website/tree/72c3b95115a3a6737175bead5aa46330d3819d1f/static/img),
 copyright © 2026 Alexander Medvednikov, under the MIT license:
 
 MIT License
