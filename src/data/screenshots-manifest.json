@@ -1,62 +1,125 @@
 {
-  "commit_sha": "a446252a175ae813253a68d14c1930e2b4c08cb3",
-  "captured_at": "2026-12-24T03:48:53Z",
+  "commit_sha": "19f2a751099477719fab4879360e0a76f315ed2a",
+  "captured_at": "2026-12-24T17:26:31Z",
   "files": [
+    {
+      "slot": "desktop-assistant",
+      "name": "desktop-assistant.png",
+      "sha256": "35cc809bd45e8c1d8c74874078b2488c0deeb6c33cf9de288fac1ea00e287fba",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-command-palette",
+      "name": "desktop-command-palette.png",
+      "sha256": "9ac328e5120f66d795f6eec847bcf260e367c41bbff871ca39ca08dc251c9f62",
+      "width": 2880,
+      "height": 1800
+    },
     {
       "slot": "desktop-code",
       "name": "desktop-code.png",
-      "sha256": "170a3c439287c60c3f2115051d396cac346f69ce29875c468343cf142a1e90bf",
+      "sha256": "6d3ff20806f14b09ae74902da2d7116fb740ef3af509f45e2b116da75a3ee533",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-focus-daylight",
       "name": "desktop-focus-daylight.png",
-      "sha256": "2c8c8ebcc605a1b17a3dbc5891db1d2ee7fddced5cea8c017c0a3f4dad50f503",
+      "sha256": "5d41cabdf328608b02d715fa1ccca0b1fe280654b7151c5742808b6bc0981734",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-focus-session",
       "name": "desktop-focus-session.png",
-      "sha256": "2d3cfc2953a4ce0c94d74a523eaa7ba5d00fcd942af253c63a271831a9ad86f5",
+      "sha256": "f3139ba76f23c2ed31046805a65d8110e5d164ac8c8edd6dc6424e7794eb1814",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-mission-control",
       "name": "desktop-mission-control.png",
-      "sha256": "787ae60fc684c0fc6be624d5c7f6012f7ecca830c1802f4de20d42fcff77266c",
+      "sha256": "c12f9d025e00d86d891106b10c414dbef5f61d43647210e69f8565f82b5a7e6e",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-people",
       "name": "desktop-people.png",
-      "sha256": "a855e953be2f0378d06b96919d375db4f1262d2519acd788cd9cc0fc11e2f2ec",
+      "sha256": "8002e93263df4e63da6ace0e92c247028a20368c04f533b222ee722731b90672",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-providers",
       "name": "desktop-providers.png",
-      "sha256": "04c701b0e905b6b8802ec01931a00f157c5081bf05dd2e7f402496b24fa6199b",
+      "sha256": "e7c1db149a8218b19d7bbd7384763dfe017e47ae51ee88dc8163764f45c7eb82",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-world-creative",
       "name": "desktop-world-creative.png",
-      "sha256": "780d2176fb655fb320c21aa35cf6e584818fc0faab54cf2f082bea151db2bb47",
+      "sha256": "1c0e0e19e73aa989805ee25d1b5128e9ad5f2133c8ba4122b7d1b96a2b5863c1",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-world-obsidian",
       "name": "desktop-world-obsidian.png",
-      "sha256": "ea17bb366b17df1500cf38e10725f5aed5ae133665636a07566deffb9bc380df",
+      "sha256": "7854f02d7de63cc922591dd1024d13b21e8b7f2c5f2b8c59a3175aeac4e0f94f",
       "width": 2880,
       "height": 1800
+    },
+    {
+      "slot": "desktop-focus-split-diff",
+      "name": "desktop-focus-split-diff.png",
+      "sha256": "1e53ed5fae6787c21d6bceeb9e6dfee56dd8b8618460d9b08196cc89b1b42782",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-focus-work-group",
+      "name": "desktop-focus-work-group.png",
+      "sha256": "6131b43d5c37ea8d922344e2410089900f945710e51c77f93b2688edd5c17d60",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-autopilots",
+      "name": "desktop-autopilots.png",
+      "sha256": "2b46c2d0da2092a70244774ddae969ddfd604b0822f64c6f325f986f25473aa1",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-ops-board",
+      "name": "desktop-ops-board.png",
+      "sha256": "e6d4ec364047cf220bfbfe4c6adaaa801fbf027a72a4ed987db715f07ad087d1",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-sharing-nodes",
+      "name": "desktop-sharing-nodes.png",
+      "sha256": "06c5e0dfed974b372dab20ebaac9423e0d131ceacc95a9609c16cf2732315191",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "desktop-project-workbench",
+      "name": "desktop-project-workbench.png",
+      "sha256": "c857c32ef46dd4813d2a8b448737f32a4c0465c52cece806eeb3a027f7a42278",
+      "width": 2880,
+      "height": 1800
+    },
+    {
+      "slot": "tui-obsidian",
+      "name": "tui-obsidian.png",
+      "sha256": "320e162bfe8e8e36c70e9e2743b05b94371ecc6117012907553237ff6750ca62",
+      "width": 2400,
+      "height": 1360
     },
     {
       "slot": "desktop-focus-auto",
@@ -66,44 +129,9 @@
       "height": 1800
     },
     {
-      "slot": "desktop-ops-board",
-      "name": "desktop-ops-board.png",
-      "sha256": "6d91663dfdec584b313bb324dd452c4bcd1193174dd20faedf6404f743697fd2",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-autopilots",
-      "name": "desktop-autopilots.png",
-      "sha256": "fd58f266ea2ed766d608ec7def85d7cfb0e0c342ed9c989d075d04816c4ab0fe",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-assistant",
-      "name": "desktop-assistant.png",
-      "sha256": "c9387dbd3cae79344c9c3f6e17da983258066b77491644ac9e81e2d0f802147a",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-project-workbench",
-      "name": "desktop-project-workbench.png",
-      "sha256": "b1d063dcea77682522a7a7e39c718891e58db83dc4d65a13bca514742f17a065",
-      "width": 2880,
-      "height": 1800
-    },
-    {
       "slot": "desktop-projects",
       "name": "desktop-projects.png",
       "sha256": "b1d063dcea77682522a7a7e39c718891e58db83dc4d65a13bca514742f17a065",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-command-palette",
-      "name": "desktop-command-palette.png",
-      "sha256": "b8621b0e325b6c0bc801662ae5f9528b67dd4858a2404e9f14179d6fca9692c7",
       "width": 2880,
       "height": 1800
     },
@@ -127,34 +155,6 @@
       "sha256": "7c126571cbc0125d9dd8c206393f617422976a72d7b9d2c449dcdc0dc1d60fcf",
       "width": 2880,
       "height": 1800
-    },
-    {
-      "slot": "desktop-sharing-nodes",
-      "name": "desktop-sharing-nodes.png",
-      "sha256": "f4b6a6dc366d1c650914099d6d12c927672fd486736bfa9fe01ab503c6d21f52",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-focus-split-diff",
-      "name": "desktop-focus-split-diff.png",
-      "sha256": "361b572d230009f49b115e48d5e6b3e1d6f6229d1221c4db4e60e02d2d242a47",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "desktop-focus-work-group",
-      "name": "desktop-focus-work-group.png",
-      "sha256": "5e19db73ec728ad68dd61cccc946b9f243d3088ed7b2f98462091cde8a9290b7",
-      "width": 2880,
-      "height": 1800
-    },
-    {
-      "slot": "tui-obsidian",
-      "name": "tui-obsidian.png",
-      "sha256": "5ebdf09f1b67a49d4c28a92810520040c763b9b639cd9418a31efb04555d841f",
-      "width": 2400,
-      "height": 1360
     }
   ]
 }
