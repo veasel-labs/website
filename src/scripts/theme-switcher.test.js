@@ -46,8 +46,8 @@ describe("Theme resolution helpers", () => {
   });
 
   it("returns matching theme-color values for light and dark themes", () => {
-    assert.equal(getThemeColor("light"), "#f7f8fa");
-    assert.equal(getThemeColor("dark"), "#090a0d");
+    assert.equal(getThemeColor("light"), "#f6f3ec");
+    assert.equal(getThemeColor("dark"), "#0d101d");
   });
 });
 
@@ -58,6 +58,7 @@ describe("Zero-flash boot script, ThemeSwitcher component, and CSS tokens", () =
     const head = headMatch[0];
     assert.match(head, /<script is:inline>/);
     assert.match(head, /"veasel-theme"/);
+    assert.match(head, /let mode = "dark";/);
     assert.match(head, /prefers-color-scheme:\s*dark/);
     assert.match(head, /dataset\.theme\s*=/);
     assert.match(head, /dataset\.themeMode\s*=/);
@@ -69,8 +70,11 @@ describe("Zero-flash boot script, ThemeSwitcher component, and CSS tokens", () =
     assert.match(themeSwitcher, /role="group"/);
     assert.match(themeSwitcher, /data-theme-mode="system"/);
     assert.match(themeSwitcher, /data-theme-mode="light"/);
-    assert.match(themeSwitcher, /data-theme-mode="dark"/);
-    assert.match(themeSwitcher, /aria-pressed="true"/);
+    assert.match(
+      themeSwitcher,
+      /data-theme-mode="dark"[\s\S]*?aria-pressed="true"/,
+    );
+    assert.match(themeSwitcher, /dataset\.themeMode \|\| "dark"/);
     assert.match(themeSwitcher, /<svg[\s\S]*aria-hidden="true"/);
     assert.match(themeSwitcher, /ArrowRight/);
     assert.match(themeSwitcher, /ArrowLeft/);
@@ -81,21 +85,21 @@ describe("Zero-flash boot script, ThemeSwitcher component, and CSS tokens", () =
     assert.match(themeSwitcher, /localStorage\.setItem/);
   });
 
-  it("defines both light (Daylight) and dark (Obsidian) DESIGN_SYSTEM.md token palettes in global.css", () => {
-    assert.match(globalCss, /:root\s*\{[\s\S]*?--paper:\s*#f7f8fa;/);
-    assert.match(globalCss, /:root\s*\{[\s\S]*?--green-dark:\s*#047857;/);
+  it("defines both light (Daylight Workshop) and dark (Twilight Workshop) token palettes in global.css", () => {
+    assert.match(globalCss, /:root\s*\{[\s\S]*?--paper:\s*#f6f3ec;/);
+    assert.match(globalCss, /:root\s*\{[\s\S]*?--green-dark:\s*#036647;/);
     assert.match(globalCss, /:root\s*\{[\s\S]*?--accent-amber:\s*#f59e0b;/);
     assert.match(
       globalCss,
-      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--paper:\s*#090a0d;/,
+      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--paper:\s*#0d101d;/,
     );
     assert.match(
       globalCss,
-      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green:\s*#10b981;/,
+      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green:\s*#34d399;/,
     );
     assert.match(
       globalCss,
-      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green-dark:\s*#10b981;/,
+      /:root\[data-theme="dark"\]\s*\{[\s\S]*?--green-dark:\s*#34d399;/,
     );
   });
 });

@@ -1,46 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 630" width="1200" height="630">
   <defs>
+    <linearGradient id="twilightSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#080A14"/>
+      <stop offset="52%" stop-color="#0D101D"/>
+      <stop offset="100%" stop-color="#171E38"/>
+    </linearGradient>
+    <radialGradient id="amberHearth" cx="0.84" cy="0.42" r="0.34">
+      <stop offset="0%" stop-color="#F5A623" stop-opacity="0.22"/>
+      <stop offset="65%" stop-color="#F5A623" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#0D101D" stop-opacity="0"/>
+    </radialGradient>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#222633" stroke-width="1"/>
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#232B4A" stroke-width="1"/>
     </pattern>
   </defs>
 
-  <rect width="1200" height="630" fill="#090A0D"/>
-  <rect width="1200" height="630" fill="url(#grid)" opacity="0.75"/>
+  <rect width="1200" height="630" fill="url(#twilightSky)"/>
+  <rect width="1200" height="630" fill="url(#grid)" opacity="0.65"/>
+  <rect width="1200" height="630" fill="url(#amberHearth)"/>
+
+  <!-- Subtle twilight stars (clear of text) -->
+  <rect x="760" y="96" width="4" height="4" fill="#FDE68A" opacity="0.85"/>
+  <rect x="824" y="138" width="3" height="3" fill="#38BDF8" opacity="0.8"/>
+  <rect x="1156" y="156" width="4" height="4" fill="#F4EFE6" opacity="0.7"/>
+  <rect x="1080" y="502" width="4" height="4" fill="#34D399" opacity="0.75"/>
+  <rect x="1142" y="468" width="3" height="3" fill="#FDE68A" opacity="0.75"/>
 
   <!-- Top Telemetry Ruler -->
-  <rect x="0" y="0" width="1200" height="54" fill="#101218"/>
-  <line x1="0" y1="54" x2="1200" y2="54" stroke="#222633" stroke-width="1"/>
-  <circle cx="56" cy="27" r="5" fill="#10B981"/>
-  <text x="74" y="32" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#A5AEBF">V 0.5.3 CORE · 6.46 MIB VULPI · 3.93 MS CLI · 100% MIT</text>
-  <text x="1144" y="32" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" letter-spacing="1.4" fill="#10B981">100% FREE · MIT OPEN SOURCE</text>
+  <rect x="0" y="0" width="1200" height="54" fill="#101424"/>
+  <line x1="0" y1="54" x2="1200" y2="54" stroke="#F5A623" stroke-opacity="0.32" stroke-width="1.5"/>
+  <circle cx="56" cy="27" r="5" fill="#34D399"/>
+  <text x="74" y="32" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="600" letter-spacing="1.4" fill="#C2BBD0">V 0.5.3 CORE · 6.46 MIB VULPI · 3.93 MS CLI · 100% MIT</text>
+  <text x="1144" y="32" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" letter-spacing="1.4" fill="#34D399">100% FREE · MIT OPEN SOURCE</text>
 
   <!-- Brand Mark + Title -->
   <g transform="translate(64 104)">
-    <rect width="72" height="72" rx="14" fill="#101218" stroke="#5F6A85" stroke-width="1.5"/>
+    <rect width="72" height="72" rx="14" fill="#14192B" stroke="#F5A623" stroke-opacity="0.54" stroke-width="1.5"/>
     <image xlink:href="v-logo.png" x="12" y="12" width="48" height="48"/>
-    <text x="92" y="49" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="44" font-weight="700" letter-spacing="-1.5" fill="#F1F3F7">veasel</text>
-    <rect x="248" y="18" width="184" height="34" rx="6" fill="#171A22" stroke="#F59E0B" stroke-width="1.2"/>
-    <text x="340" y="40" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" fill="#F59E0B">v0.150.0-next.0</text>
+    <text x="92" y="49" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="44" font-weight="700" letter-spacing="-1.5" fill="#F4EFE6">veasel</text>
+    <rect x="248" y="18" width="212" height="34" rx="6" fill="#1C233B" stroke="#F5A623" stroke-width="1.4"/>
+    <text x="354" y="40" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" fill="#FBBF49">TWILIGHT WORKSHOP</text>
   </g>
 
   <!-- Main Headline & Copy (ZERO em-dashes) -->
-  <text x="64" y="276" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2" fill="#F1F3F7">One native V platform for</text>
-  <text x="64" y="348" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2" fill="#F59E0B">agents, diffs, and fleets</text>
+  <text x="64" y="276" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2" fill="#F4EFE6">One native V platform for</text>
+  <text x="64" y="348" font-family="'Space Grotesk', 'Inter', sans-serif" font-size="64" font-weight="700" letter-spacing="-2.2" fill="#F5A623">agents, diffs, and fleets</text>
 
-  <text x="64" y="416" font-family="'Inter', sans-serif" font-size="28" fill="#A5AEBF">Focus 3.0 · CoW Code IDE · Mission Control · OpenTUI · Self-Hosted</text>
-  <text x="64" y="458" font-family="'Inter', sans-serif" font-size="28" fill="#A5AEBF">No Paid Tiers · BYO Providers or $0 Local Models · Zero Telemetry</text>
+  <text x="64" y="438" font-family="'Inter', sans-serif" font-size="24" fill="#C2BBD0">Focus 3.0 · CoW Code IDE · Mission Control · OpenTUI · Self-Hosted</text>
+  <text x="64" y="478" font-family="'Inter', sans-serif" font-size="24" fill="#C2BBD0">No Paid Tiers · BYO Providers or $0 Local Models · Zero Telemetry</text>
 
-  <!-- Right Mascot Frame -->
-  <rect x="876" y="114" width="260" height="278" rx="12" fill="#101218" stroke="#5F6A85" stroke-width="1.5"/>
-  <rect x="876" y="114" width="260" height="38" rx="12" fill="#171A22"/>
-  <line x1="876" y1="152" x2="1136" y2="152" stroke="#222633" stroke-width="1"/>
-  <text x="896" y="139" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="600" fill="#38BDF8">VEASEL COMPANION</text>
-  <image xlink:href="veasel-companion-v8.png" x="916" y="168" width="180" height="180" style="image-rendering:pixelated"/>
-  <text x="1006" y="376" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600" fill="#10B981">BWRAP · SEATBELT · APPCONTAINER</text>
+  <!-- Right Mascot Workshop Frame -->
+  <rect x="868" y="94" width="268" height="292" rx="14" fill="#14192B" stroke="#F5A623" stroke-opacity="0.48" stroke-width="1.8"/>
+  <rect x="868" y="94" width="268" height="40" rx="14" fill="#1C233B"/>
+  <rect x="868" y="122" width="268" height="12" fill="#1C233B"/>
+  <line x1="868" y1="134" x2="1136" y2="134" stroke="#F5A623" stroke-opacity="0.28" stroke-width="1"/>
+  <circle cx="888" cy="114" r="4" fill="#F5A623"/>
+  <text x="902" y="119" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" fill="#38BDF8">VEASEL COMPANION</text>
+  <rect x="892" y="148" width="220" height="196" rx="10" fill="#0D101D" stroke="#283254" stroke-width="1"/>
+  <image xlink:href="veasel-companion-v8.png" x="910" y="154" width="184" height="184" style="image-rendering:pixelated"/>
+  <text x="1002" y="370" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#34D399">BWRAP · SEATBELT · APPCONTAINER</text>
 
-  <!-- Bottom Signal Amber Strip (Dark Ink on Signal Amber) -->
-  <rect x="0" y="558" width="1200" height="72" fill="#F59E0B"/>
-  <text x="64" y="603" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" letter-spacing="2.2" fill="#090A0D">HTTPS://WWW.VEASEL.DEV</text>
-  <text x="1136" y="603" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" letter-spacing="1.6" fill="#090A0D">INDIVIDUALS · TEAMS · HOME LABS</text>
+  <!-- Bottom Lantern Amber Strip (Dark Ink on Lantern Amber) -->
+  <rect x="0" y="558" width="1200" height="72" fill="#F5A623"/>
+  <text x="64" y="603" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" letter-spacing="2.2" fill="#0D101D">HTTPS://WWW.VEASEL.DEV</text>
+  <text x="1136" y="603" text-anchor="end" font-family="'JetBrains Mono', monospace" font-size="22" font-weight="700" letter-spacing="1.6" fill="#0D101D">INDIVIDUALS · TEAMS · HOME LABS</text>
 </svg>

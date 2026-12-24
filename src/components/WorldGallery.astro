@@ -9,25 +9,93 @@ const { basePath, sectionIndex = "07" } = Astro.props;
 const portraitBySlot = {
   architect: {
     portrait: `${basePath}/world-art/portrait-architect.webp`,
+    critter: `${basePath}/world-art/critter-owl.webp`,
+    critterName: "Lantern Owl",
     accent: "amber",
-    alt: "HD-2D portrait of the planning and direction specialist holding a luminous blueprint crystal",
+    alt: "Twilight pixel-art portrait of the female Systems Architect in a twilight-indigo cloak holding a luminous cyan astrolabe crystal",
   },
   implementer: {
     portrait: `${basePath}/world-art/portrait-implementer.webp`,
+    critter: `${basePath}/world-art/critter-cat.webp`,
+    critterName: "Ember Cat",
     accent: "cyan",
-    alt: "HD-2D portrait of the builder and production specialist wearing brass goggles",
+    alt: "Twilight pixel-art portrait of the male Workshop Artificer wearing brass goggles and holding an amber gear-spanner",
   },
   reviewer: {
     portrait: `${basePath}/world-art/portrait-reviewer.webp`,
+    critter: `${basePath}/world-art/critter-hedgehog.webp`,
+    critterName: "Mossy Rune Hedgehog",
     accent: "emerald",
-    alt: "HD-2D portrait of the verification and editorial specialist holding an emerald inspection lantern",
+    alt: "Twilight pixel-art portrait of the female Verification Alchemist holding an emerald inspection lantern",
   },
   security: {
     portrait: `${basePath}/world-art/portrait-security.webp`,
+    critter: `${basePath}/veasel-companion-v8.png`,
+    critterName: "Veasel Companion",
     accent: "bronze",
-    alt: "HD-2D portrait of the security and QA sentinel in bronze-plated armor",
+    alt: "Twilight pixel-art portrait of the male Lantern Sentinel wearing a bronze shoulder pauldron and cyan ward shield",
   },
 } as const;
+
+const workshopCompanions = [
+  {
+    src: `${basePath}/veasel-companion-v8.png`,
+    name: "Veasel Mascot",
+    note: "Twilight Companion",
+    pixel: true,
+  },
+  {
+    src: `${basePath}/world-art/critter-owl.webp`,
+    name: "Lantern Owl",
+    note: "Docs & Night Watch",
+    pixel: true,
+  },
+  {
+    src: `${basePath}/world-art/critter-cat.webp`,
+    name: "Ember Cat",
+    note: "Local Builds & Focus",
+    pixel: true,
+  },
+  {
+    src: `${basePath}/world-art/critter-hedgehog.webp`,
+    name: "Rune Hedgehog",
+    note: "SQLite WAL & Skills",
+    pixel: true,
+  },
+  {
+    src: `${basePath}/world-art/portrait-director.webp`,
+    name: "Atelier Director",
+    note: "Creative Studio Cast",
+    pixel: false,
+  },
+  {
+    src: `${basePath}/world-art/portrait-curator.webp`,
+    name: "Guild Chronicler",
+    note: "Community & Lore",
+    pixel: false,
+  },
+];
+
+const sceneCritters = [
+  {
+    src: `${basePath}/world-art/critter-owl.webp`,
+    alt: "Lantern Owl perched by the watchtower",
+    x: "20%",
+    y: "34%",
+  },
+  {
+    src: `${basePath}/world-art/critter-cat.webp`,
+    alt: "Ember Cat resting near the warm hearth",
+    x: "77%",
+    y: "72%",
+  },
+  {
+    src: `${basePath}/world-art/critter-hedgehog.webp`,
+    alt: "Mossy Rune Hedgehog carrying a mint crystal shard",
+    x: "22%",
+    y: "76%",
+  },
+];
 
 type PortraitSlot = keyof typeof portraitBySlot;
 
@@ -1209,6 +1277,37 @@ const scenes = [
       );
     })}
 
+    <div
+      class="world-companions-strip"
+      aria-label="Workshop critters and extended cast"
+    >
+      <span class="world-companions-kicker">
+        TWILIGHT CRITTERS &amp; EXTENDED CAST
+      </span>
+      <div class="world-companions-list">
+        {workshopCompanions.map((item) => (
+          <div class="world-companion-chip">
+            <img
+              src={item.src}
+              alt={`${item.name}, ${item.note}`}
+              width="28"
+              height="28"
+              class:list={[
+                "world-companion-img",
+                item.pixel ? "is-pixel-sprite" : "is-portrait",
+              ]}
+              loading="lazy"
+              decoding="async"
+            />
+            <span class="world-companion-meta">
+              <strong>{item.name}</strong>
+              <small>{item.note}</small>
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+
     <div class="world-stage">
       {scenes.map((scene, index) => (
         <figure
@@ -1269,6 +1368,21 @@ const scenes = [
             />
             <canvas class="world-atmosphere-canvas" aria-hidden="true"></canvas>
             <canvas class="world-physics-fx" aria-hidden="true"></canvas>
+
+            <div class="world-critters-overlay" aria-hidden="true">
+              {sceneCritters.map((critter, cIdx) => (
+                <img
+                  src={critter.src}
+                  alt=""
+                  width="32"
+                  height="32"
+                  class="world-scene-critter"
+                  style={`left: ${critter.x}; top: ${critter.y}; --critter-delay: ${cIdx * -0.9}s;`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ))}
+            </div>
 
             <div class="world-pins" aria-label={`${scene.name} stations`}>
               {scene.stations.map((station, sIdx) => (
@@ -1361,10 +1475,12 @@ const scenes = [
                                 height="7"
                                 fill={
                                   hero.id === "security"
-                                    ? "#334155"
+                                    ? "#26314d"
                                     : hero.id === "implementer"
-                                      ? "#1e293b"
-                                      : "#1f2937"
+                                      ? "#3c3024"
+                                      : hero.id === "reviewer"
+                                        ? "#2b213d"
+                                        : "#1c233b"
                                 }
                               />
                               <rect
@@ -1373,7 +1489,7 @@ const scenes = [
                                 width="5"
                                 height="4"
                                 fill={
-                                  hero.id === "security" ? "#78350f" : "#3b2314"
+                                  hero.id === "security" ? "#5c3415" : "#4a2c18"
                                 }
                               />
                               <rect
@@ -1381,7 +1497,7 @@ const scenes = [
                                 y="42"
                                 width="5"
                                 height="1"
-                                fill="#0f172a"
+                                fill="#0d101d"
                               />
                             </g>
                             <g class="npc-leg-right">
@@ -1392,10 +1508,12 @@ const scenes = [
                                 height="7"
                                 fill={
                                   hero.id === "security"
-                                    ? "#334155"
+                                    ? "#26314d"
                                     : hero.id === "implementer"
-                                      ? "#1e293b"
-                                      : "#1f2937"
+                                      ? "#3c3024"
+                                      : hero.id === "reviewer"
+                                        ? "#2b213d"
+                                        : "#1c233b"
                                 }
                               />
                               <rect
@@ -1404,7 +1522,7 @@ const scenes = [
                                 width="5"
                                 height="4"
                                 fill={
-                                  hero.id === "security" ? "#78350f" : "#3b2314"
+                                  hero.id === "security" ? "#5c3415" : "#4a2c18"
                                 }
                               />
                               <rect
@@ -1412,7 +1530,7 @@ const scenes = [
                                 y="42"
                                 width="5"
                                 height="1"
-                                fill="#0f172a"
+                                fill="#0d101d"
                               />
                             </g>
                           </g>
@@ -1425,7 +1543,7 @@ const scenes = [
                                   y="21"
                                   width="3"
                                   height="9"
-                                  fill="#312e81"
+                                  fill="#1b2342"
                                 />
                                 <rect
                                   x="9"
@@ -1441,21 +1559,28 @@ const scenes = [
                                   y="20"
                                   width="14"
                                   height="14"
-                                  fill="#1e1b4b"
+                                  fill="#14192b"
                                 />
                                 <rect
                                   x="12"
                                   y="21"
                                   width="12"
                                   height="13"
-                                  fill="#312e81"
+                                  fill="#28345e"
                                 />
                                 <rect
-                                  x="16"
+                                  x="15"
                                   y="21"
-                                  width="4"
-                                  height="13"
-                                  fill="#f59e0b"
+                                  width="6"
+                                  height="3"
+                                  fill="#f5a623"
+                                />
+                                <rect
+                                  x="17"
+                                  y="24"
+                                  width="2"
+                                  height="10"
+                                  fill="#f5a623"
                                 />
                                 <rect
                                   x="12"
@@ -1471,42 +1596,28 @@ const scenes = [
                                   height="2"
                                   fill="#fef3c7"
                                 />
-                                <rect
-                                  x="13"
-                                  y="20"
-                                  width="10"
-                                  height="2"
-                                  fill="#fbbf24"
-                                />
                               </g>
                               <g class="npc-head">
                                 <rect
-                                  x="12"
+                                  x="11"
                                   y="7"
-                                  width="12"
+                                  width="14"
                                   height="13"
-                                  fill="#312e81"
-                                />
-                                <rect
-                                  x="14"
-                                  y="5"
-                                  width="8"
-                                  height="3"
-                                  fill="#4338ca"
+                                  fill="#1b2342"
                                 />
                                 <rect
                                   x="13"
-                                  y="10"
+                                  y="5"
                                   width="10"
-                                  height="2"
-                                  fill="#fbbf24"
+                                  height="3"
+                                  fill="#28345e"
                                 />
                                 <rect
-                                  x="17"
-                                  y="10"
-                                  width="2"
-                                  height="2"
-                                  fill="#fef3c7"
+                                  x="12"
+                                  y="8"
+                                  width="12"
+                                  height="5"
+                                  fill="#c7c3e6"
                                 />
                                 <rect
                                   x="13"
@@ -1516,32 +1627,32 @@ const scenes = [
                                   fill="#f3cfb0"
                                 />
                                 <rect
-                                  x="13"
+                                  x="11"
                                   y="12"
                                   width="2"
-                                  height="6"
-                                  fill="#e2e8f0"
+                                  height="8"
+                                  fill="#b5b0d9"
                                 />
                                 <rect
-                                  x="21"
+                                  x="23"
                                   y="12"
                                   width="2"
-                                  height="5"
-                                  fill="#e2e8f0"
+                                  height="8"
+                                  fill="#b5b0d9"
                                 />
                                 <rect
-                                  x="15"
+                                  x="14"
                                   y="15"
                                   width="2"
                                   height="2"
-                                  fill="#0f172a"
+                                  fill="#38bdf8"
                                 />
                                 <rect
-                                  x="19"
+                                  x="20"
                                   y="15"
                                   width="2"
                                   height="2"
-                                  fill="#0f172a"
+                                  fill="#38bdf8"
                                 />
                                 <rect
                                   x="16"
@@ -1557,7 +1668,7 @@ const scenes = [
                                   y="21"
                                   width="4"
                                   height="8"
-                                  fill="#4338ca"
+                                  fill="#28345e"
                                 />
                                 <rect
                                   x="24"
@@ -1579,7 +1690,7 @@ const scenes = [
                                     y="16"
                                     width="4"
                                     height="2"
-                                    fill="#fbbf24"
+                                    fill="#f5a623"
                                   />
                                   <rect
                                     x="27"
@@ -1615,14 +1726,14 @@ const scenes = [
                                   y="21"
                                   width="3"
                                   height="8"
-                                  fill="#334155"
+                                  fill="#4a3c2c"
                                 />
                                 <rect
                                   x="9"
                                   y="28"
                                   width="3"
                                   height="3"
-                                  fill="#78350f"
+                                  fill="#78563a"
                                 />
                               </g>
                               <g class="npc-torso">
@@ -1631,28 +1742,28 @@ const scenes = [
                                   y="20"
                                   width="12"
                                   height="14"
-                                  fill="#1e293b"
+                                  fill="#4a3c2c"
                                 />
                                 <rect
                                   x="13"
-                                  y="22"
+                                  y="21"
                                   width="10"
-                                  height="11"
-                                  fill="#0284c7"
+                                  height="12"
+                                  fill="#66513a"
                                 />
                                 <rect
-                                  x="14"
+                                  x="15"
                                   y="20"
-                                  width="2"
-                                  height="12"
-                                  fill="#78350f"
+                                  width="6"
+                                  height="3"
+                                  fill="#f5a623"
                                 />
                                 <rect
-                                  x="20"
-                                  y="20"
-                                  width="2"
-                                  height="12"
-                                  fill="#78350f"
+                                  x="16"
+                                  y="21"
+                                  width="4"
+                                  height="2"
+                                  fill="#f4efe6"
                                 />
                                 <rect
                                   x="12"
@@ -1666,14 +1777,7 @@ const scenes = [
                                   y="29"
                                   width="4"
                                   height="2"
-                                  fill="#fbbf24"
-                                />
-                                <rect
-                                  x="15"
-                                  y="24"
-                                  width="6"
-                                  height="3"
-                                  fill="#38bdf8"
+                                  fill="#fbbf49"
                                 />
                               </g>
                               <g class="npc-head">
@@ -1682,14 +1786,14 @@ const scenes = [
                                   y="7"
                                   width="12"
                                   height="6"
-                                  fill="#9a3412"
+                                  fill="#8c4a27"
                                 />
                                 <rect
                                   x="11"
                                   y="9"
                                   width="14"
                                   height="3"
-                                  fill="#b45309"
+                                  fill="#a85d34"
                                 />
                                 <rect
                                   x="13"
@@ -1700,21 +1804,21 @@ const scenes = [
                                 />
                                 <rect
                                   x="12"
-                                  y="10"
+                                  y="9"
                                   width="12"
                                   height="3"
-                                  fill="#d97706"
+                                  fill="#f5a623"
                                 />
                                 <rect
                                   x="13"
-                                  y="10"
+                                  y="9"
                                   width="4"
                                   height="3"
                                   fill="#38bdf8"
                                 />
                                 <rect
                                   x="19"
-                                  y="10"
+                                  y="9"
                                   width="4"
                                   height="3"
                                   fill="#38bdf8"
@@ -1724,14 +1828,14 @@ const scenes = [
                                   y="15"
                                   width="2"
                                   height="2"
-                                  fill="#0f172a"
+                                  fill="#f5a623"
                                 />
                                 <rect
                                   x="19"
                                   y="15"
                                   width="2"
                                   height="2"
-                                  fill="#0f172a"
+                                  fill="#f5a623"
                                 />
                                 <rect
                                   x="16"
@@ -1747,14 +1851,14 @@ const scenes = [
                                   y="21"
                                   width="4"
                                   height="8"
-                                  fill="#334155"
+                                  fill="#4a3c2c"
                                 />
                                 <rect
                                   x="24"
                                   y="28"
                                   width="3"
                                   height="3"
-                                  fill="#78350f"
+                                  fill="#78563a"
                                 />
                                 <g class="npc-prop">
                                   <rect
@@ -1762,28 +1866,28 @@ const scenes = [
                                     y="16"
                                     width="2"
                                     height="14"
-                                    fill="#cbd5e1"
+                                    fill="#c2bbd0"
                                   />
                                   <rect
                                     x="25"
                                     y="13"
                                     width="6"
                                     height="3"
-                                    fill="#94a3b8"
+                                    fill="#f5a623"
                                   />
                                   <rect
                                     x="27"
                                     y="12"
                                     width="2"
                                     height="2"
-                                    fill="#0f172a"
+                                    fill="#0d101d"
                                   />
                                   <rect
                                     x="26"
                                     y="14"
                                     width="4"
                                     height="1"
-                                    fill="#f8fafc"
+                                    fill="#f4efe6"
                                   />
                                 </g>
                               </g>
@@ -1798,7 +1902,7 @@ const scenes = [
                                   y="21"
                                   width="3"
                                   height="8"
-                                  fill="#065f46"
+                                  fill="#3b2a4d"
                                 />
                                 <rect
                                   x="9"
@@ -1814,35 +1918,28 @@ const scenes = [
                                   y="20"
                                   width="14"
                                   height="14"
-                                  fill="#064e3b"
+                                  fill="#3b2a4d"
                                 />
                                 <rect
                                   x="13"
                                   y="21"
                                   width="10"
                                   height="12"
-                                  fill="#047857"
+                                  fill="#4e3866"
+                                />
+                                <rect
+                                  x="15"
+                                  y="20"
+                                  width="6"
+                                  height="4"
+                                  fill="#34d399"
                                 />
                                 <rect
                                   x="16"
                                   y="21"
                                   width="4"
-                                  height="11"
-                                  fill="#ecfdf5"
-                                />
-                                <rect
-                                  x="17"
-                                  y="23"
-                                  width="2"
-                                  height="6"
-                                  fill="#10b981"
-                                />
-                                <rect
-                                  x="12"
-                                  y="20"
-                                  width="2"
-                                  height="13"
-                                  fill="#78350f"
+                                  height="3"
+                                  fill="#f4efe6"
                                 />
                                 <rect
                                   x="12"
@@ -1856,30 +1953,37 @@ const scenes = [
                                   y="29"
                                   width="2"
                                   height="2"
-                                  fill="#fbbf24"
+                                  fill="#f5a623"
                                 />
                               </g>
                               <g class="npc-head">
                                 <rect
                                   x="11"
-                                  y="7"
-                                  width="13"
-                                  height="5"
-                                  fill="#047857"
+                                  y="6"
+                                  width="14"
+                                  height="7"
+                                  fill="#a64026"
                                 />
                                 <rect
                                   x="13"
                                   y="5"
-                                  width="9"
+                                  width="10"
                                   height="3"
-                                  fill="#10b981"
+                                  fill="#c85634"
                                 />
                                 <rect
-                                  x="15"
-                                  y="8"
+                                  x="11"
+                                  y="12"
                                   width="2"
-                                  height="2"
-                                  fill="#fbbf24"
+                                  height="11"
+                                  fill="#a64026"
+                                />
+                                <rect
+                                  x="23"
+                                  y="12"
+                                  width="2"
+                                  height="7"
+                                  fill="#a64026"
                                 />
                                 <rect
                                   x="13"
@@ -1889,41 +1993,18 @@ const scenes = [
                                   fill="#f3cfb0"
                                 />
                                 <rect
-                                  x="12"
-                                  y="11"
-                                  width="3"
-                                  height="5"
-                                  fill="#334155"
-                                />
-                                <rect
-                                  x="21"
-                                  y="11"
-                                  width="3"
-                                  height="5"
-                                  fill="#334155"
-                                />
-                                <rect
                                   x="15"
                                   y="15"
                                   width="2"
                                   height="2"
-                                  fill="#0f172a"
+                                  fill="#34d399"
                                 />
                                 <rect
                                   x="19"
                                   y="15"
                                   width="2"
                                   height="2"
-                                  fill="#0f172a"
-                                />
-                                <rect
-                                  x="18"
-                                  y="14"
-                                  width="4"
-                                  height="4"
-                                  fill="none"
-                                  stroke="#fbbf24"
-                                  stroke-width="1"
+                                  fill="#34d399"
                                 />
                                 <rect
                                   x="16"
@@ -1939,7 +2020,7 @@ const scenes = [
                                   y="21"
                                   width="4"
                                   height="8"
-                                  fill="#047857"
+                                  fill="#4e3866"
                                 />
                                 <rect
                                   x="24"
@@ -1954,21 +2035,21 @@ const scenes = [
                                     y="24"
                                     width="5"
                                     height="2"
-                                    fill="#d97706"
+                                    fill="#f5a623"
                                   />
                                   <rect
                                     x="27"
                                     y="26"
                                     width="3"
                                     height="5"
-                                    fill="#3ef0a8"
+                                    fill="#34d399"
                                   />
                                   <rect
                                     x="28"
                                     y="27"
                                     width="1"
                                     height="3"
-                                    fill="#ecfdf5"
+                                    fill="#f4efe6"
                                   />
                                   <rect
                                     x="26"
@@ -1990,14 +2071,14 @@ const scenes = [
                                   y="20"
                                   width="4"
                                   height="4"
-                                  fill="#c2410c"
+                                  fill="#f5a623"
                                 />
                                 <rect
                                   x="9"
                                   y="24"
                                   width="3"
                                   height="7"
-                                  fill="#475569"
+                                  fill="#26314d"
                                 />
                               </g>
                               <g class="npc-torso">
@@ -2006,107 +2087,93 @@ const scenes = [
                                   y="20"
                                   width="14"
                                   height="14"
-                                  fill="#334155"
+                                  fill="#26314d"
                                 />
                                 <rect
                                   x="12"
                                   y="21"
                                   width="12"
-                                  height="10"
-                                  fill="#b45309"
+                                  height="11"
+                                  fill="#334166"
                                 />
                                 <rect
                                   x="14"
-                                  y="22"
+                                  y="20"
                                   width="8"
-                                  height="7"
-                                  fill="#d97706"
-                                />
-                                <rect
-                                  x="16"
-                                  y="28"
-                                  width="4"
-                                  height="7"
-                                  fill="#9a3412"
+                                  height="3"
+                                  fill="#f5a623"
                                 />
                                 <rect
                                   x="10"
                                   y="19"
                                   width="4"
                                   height="4"
-                                  fill="#fb923c"
+                                  fill="#c97b28"
                                 />
                                 <rect
                                   x="22"
                                   y="19"
                                   width="4"
                                   height="4"
-                                  fill="#fb923c"
+                                  fill="#c97b28"
                                 />
                                 <rect
                                   x="12"
                                   y="29"
                                   width="12"
                                   height="2"
-                                  fill="#1e293b"
+                                  fill="#14192b"
                                 />
                                 <rect
                                   x="17"
                                   y="29"
                                   width="2"
                                   height="2"
-                                  fill="#fbbf24"
+                                  fill="#f5a623"
                                 />
                               </g>
                               <g class="npc-head">
                                 <rect
-                                  x="16"
-                                  y="5"
-                                  width="4"
-                                  height="3"
-                                  fill="#ea580c"
+                                  x="12"
+                                  y="7"
+                                  width="12"
+                                  height="6"
+                                  fill="#1c2541"
                                 />
                                 <rect
-                                  x="12"
-                                  y="8"
-                                  width="12"
-                                  height="12"
-                                  fill="#9a3412"
+                                  x="11"
+                                  y="9"
+                                  width="14"
+                                  height="4"
+                                  fill="#2d3a5e"
                                 />
                                 <rect
                                   x="13"
-                                  y="9"
+                                  y="12"
                                   width="10"
-                                  height="10"
-                                  fill="#d97706"
-                                />
-                                <rect
-                                  x="14"
-                                  y="13"
-                                  width="8"
-                                  height="4"
-                                  fill="#0f172a"
+                                  height="8"
+                                  fill="#e8b896"
                                 />
                                 <rect
                                   x="15"
-                                  y="14"
+                                  y="15"
                                   width="2"
                                   height="2"
-                                  fill="#fb923c"
+                                  fill="#f5a623"
                                 />
                                 <rect
                                   x="19"
-                                  y="14"
+                                  y="15"
                                   width="2"
                                   height="2"
-                                  fill="#fb923c"
+                                  fill="#f5a623"
                                 />
                                 <rect
-                                  x="15"
+                                  x="16"
                                   y="18"
-                                  width="6"
-                                  height="2"
-                                  fill="#78350f"
+                                  width="4"
+                                  height="1"
+                                  fill="#a46a47"
                                 />
                               </g>
                               <g class="npc-arm-front">
@@ -2115,14 +2182,14 @@ const scenes = [
                                   y="22"
                                   width="4"
                                   height="8"
-                                  fill="#475569"
+                                  fill="#334166"
                                 />
                                 <rect
                                   x="24"
                                   y="29"
                                   width="3"
                                   height="2"
-                                  fill="#fb923c"
+                                  fill="#e8b896"
                                 />
                                 <g class="npc-prop">
                                   <rect
@@ -2130,35 +2197,28 @@ const scenes = [
                                     y="19"
                                     width="7"
                                     height="11"
-                                    fill="#78350f"
+                                    fill="#f5a623"
                                   />
                                   <rect
                                     x="27"
                                     y="20"
                                     width="5"
                                     height="9"
-                                    fill="#d97706"
+                                    fill="#1c233b"
                                   />
                                   <rect
-                                    x="28"
+                                    x="29"
                                     y="22"
-                                    width="3"
+                                    width="1"
                                     height="5"
-                                    fill="#fb923c"
-                                  />
-                                  <rect
-                                    x="27"
-                                    y="30"
-                                    width="5"
-                                    height="2"
-                                    fill="#b45309"
+                                    fill="#38bdf8"
                                   />
                                   <rect
                                     x="28"
-                                    y="32"
+                                    y="24"
                                     width="3"
                                     height="1"
-                                    fill="#92400e"
+                                    fill="#38bdf8"
                                   />
                                 </g>
                               </g>
@@ -2740,7 +2800,86 @@ const scenes = [
     height: 100%;
     border-radius: 4px;
     object-fit: cover;
-    background: #090c10;
+    background: #0d101d;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+
+  .world-companions-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    margin-bottom: 20px;
+    padding: 10px 14px;
+    border: 1px solid var(--hearth-hairline-strong);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    box-shadow: var(--pixel-frame-shadow);
+  }
+  .world-companions-kicker {
+    color: var(--ink-amber);
+    font: 700 0.62rem var(--mono);
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+  .world-companions-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .world-companion-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 10px 4px 6px;
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background: var(--band-alt);
+  }
+  .world-companion-img {
+    display: block;
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+  }
+  .world-companion-img.is-portrait {
+    border-radius: 4px;
+    border: 1px solid var(--hearth-hairline);
+    object-fit: cover;
+  }
+  .world-companion-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+  .world-companion-meta strong {
+    font: 700 0.72rem var(--display);
+    color: var(--ink);
+  }
+  .world-companion-meta small {
+    font: 500 0.6rem var(--mono);
+    color: var(--muted);
+  }
+  .world-critters-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+  }
+  .world-scene-critter {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    transform: translate(-50%, -50%);
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 4px 6px rgba(5, 7, 16, 0.78));
+    animation: agent-idle-bob 3.6s ease-in-out var(--critter-delay, 0s) infinite;
   }
   .roster-meta {
     display: block;
@@ -2792,8 +2931,8 @@ const scenes = [
     border: 1px solid var(--hearth-hairline-strong);
     border-radius: var(--radius-md);
     overflow: hidden;
-    background: #090c10;
-    box-shadow: var(--shadow-stage);
+    background: #0d101d;
+    box-shadow: var(--pixel-frame-shadow), var(--shadow-stage);
   }
   .world-figure {
     margin: 0;
@@ -2807,17 +2946,17 @@ const scenes = [
     gap: 12px;
     min-height: 44px;
     padding: 0 16px;
-    border-bottom: 1px solid rgba(237, 241, 238, 0.1);
-    background: #11161c;
+    border-bottom: 1px solid rgba(244, 239, 230, 0.12);
+    background: #14192b;
   }
   .world-chrome-reticle {
     display: inline-grid;
     place-items: center;
-    color: #e59a3c;
+    color: #f5a623;
     flex-shrink: 0;
   }
   .world-chrome-title {
-    color: #edf1ee;
+    color: #f4efe6;
     font: 600 0.72rem var(--mono);
     letter-spacing: 0.03em;
     overflow: hidden;
@@ -2826,7 +2965,7 @@ const scenes = [
   }
   .world-chrome-telemetry {
     margin-left: auto;
-    color: #8d9993;
+    color: #9791aa;
     font: 500 0.62rem var(--mono);
     letter-spacing: 0.08em;
     white-space: nowrap;
@@ -2834,9 +2973,9 @@ const scenes = [
   .world-chrome-badge {
     padding: 3px 8px;
     border-radius: 4px;
-    border: 1px solid rgba(229, 154, 60, 0.36);
-    background: rgba(229, 154, 60, 0.12);
-    color: #f0b454;
+    border: 1px solid rgba(245, 166, 35, 0.38);
+    background: rgba(245, 166, 35, 0.12);
+    color: #fbbf49;
     font: 600 0.58rem var(--mono);
     letter-spacing: 0.07em;
     white-space: nowrap;
@@ -2844,9 +2983,9 @@ const scenes = [
   .world-zoom-btn {
     padding: 5px 11px;
     border-radius: 4px;
-    border: 1px solid rgba(237, 241, 238, 0.2);
-    background: rgba(237, 241, 238, 0.05);
-    color: #edf1ee;
+    border: 1px solid rgba(244, 239, 230, 0.22);
+    background: rgba(244, 239, 230, 0.06);
+    color: #f4efe6;
     font: 600 0.64rem var(--mono);
     cursor: pointer;
     white-space: nowrap;
@@ -2855,18 +2994,18 @@ const scenes = [
       color 0.16s var(--ease-studio);
   }
   .world-zoom-btn:hover {
-    border-color: rgba(229, 154, 60, 0.65);
-    color: #f0b454;
+    border-color: rgba(245, 166, 35, 0.65);
+    color: #fbbf49;
   }
   .world-zoom-btn:focus-visible {
-    outline: 2px solid #e59a3c;
+    outline: 2px solid #f5a623;
     outline-offset: 2px;
   }
 
   .world-canvas {
     position: relative;
     aspect-ratio: 16 / 9;
-    background: #090c10;
+    background: #0d101d;
     overflow: hidden;
   }
   .world-canvas > img,
@@ -2908,13 +3047,13 @@ const scenes = [
     gap: 7px;
     padding: 5px 10px 5px 7px;
     border-radius: 4px;
-    border: 1px solid rgba(229, 154, 60, 0.44);
-    background: #101218;
-    color: #f1f3f7;
+    border: 1px solid rgba(245, 166, 35, 0.44);
+    background: #14192b;
+    color: #f4efe6;
     font: 600 0.66rem var(--mono);
     letter-spacing: 0.02em;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 6px 20px rgba(5, 7, 16, 0.55);
     transition:
       transform 0.16s var(--ease-studio),
       border-color 0.16s var(--ease-studio),
@@ -2925,28 +3064,28 @@ const scenes = [
   .world-pin.is-active {
     z-index: 4;
     transform: translate(-50%, -50%) scale(1.04);
-    border-color: #f0b454;
-    background: rgba(17, 22, 28, 0.96);
+    border-color: #f5a623;
+    background: rgba(20, 25, 43, 0.96);
     color: #fff6e0;
     box-shadow:
-      0 0 0 2px rgba(229, 154, 60, 0.24),
-      0 10px 26px rgba(0, 0, 0, 0.65);
+      0 0 0 2px rgba(245, 166, 35, 0.25),
+      0 10px 26px rgba(5, 7, 16, 0.68);
   }
   .world-pin:focus-visible {
-    outline: 2px solid #e59a3c;
+    outline: 2px solid #f5a623;
     outline-offset: 2px;
   }
   .world-pin-dot {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #e59a3c;
-    box-shadow: 0 0 0 3px rgba(229, 154, 60, 0.25);
+    background: #f5a623;
+    box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.25);
     flex-shrink: 0;
   }
   .world-pin.is-active .world-pin-dot {
-    background: #3ef0a8;
-    box-shadow: 0 0 0 3px rgba(62, 240, 168, 0.28);
+    background: #34d399;
+    box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
   }
   .world-pin-tag {
     white-space: nowrap;
@@ -3283,9 +3422,9 @@ const scenes = [
     gap: 18px 28px;
     align-items: start;
     padding: 20px 22px;
-    border-top: 1px solid rgba(237, 241, 238, 0.1);
-    background: #11161c;
-    color: #edf1ee;
+    border-top: 1px solid rgba(244, 239, 230, 0.12);
+    background: #14192b;
+    color: #f4efe6;
   }
   .world-inspector-heading {
     display: flex;
@@ -3296,16 +3435,16 @@ const scenes = [
   }
   .world-inspector-heading strong {
     font: 700 1.02rem var(--display);
-    color: #edf1ee;
+    color: #f4efe6;
   }
   .world-inspector-heading span {
-    color: #e59a3c;
+    color: #f5a623;
     font: 600 0.58rem var(--mono);
     letter-spacing: 0.08em;
   }
   .world-inspector-scene p {
     margin: 0;
-    color: #98a49e;
+    color: #c2bbd0;
     font-size: 0.84rem;
     line-height: 1.62;
   }
@@ -3315,8 +3454,8 @@ const scenes = [
     gap: 10px;
     padding: 12px 14px;
     border-radius: var(--radius-sm);
-    border: 1px solid rgba(229, 154, 60, 0.25);
-    background: rgba(12, 16, 20, 0.72);
+    border: 1px solid rgba(245, 166, 35, 0.28);
+    background: rgba(13, 16, 29, 0.78);
   }
   .world-station-chips {
     display: flex;
@@ -3326,9 +3465,9 @@ const scenes = [
   .world-station-chip {
     padding: 4px 9px;
     border-radius: 4px;
-    border: 1px solid rgba(237, 241, 238, 0.14);
-    background: rgba(237, 241, 238, 0.03);
-    color: #98a49e;
+    border: 1px solid rgba(244, 239, 230, 0.16);
+    background: rgba(244, 239, 230, 0.04);
+    color: #c2bbd0;
     font: 600 0.62rem var(--mono);
     cursor: pointer;
     transition:
@@ -3337,27 +3476,27 @@ const scenes = [
       background-color 0.14s var(--ease-studio);
   }
   .world-station-chip:hover {
-    border-color: rgba(229, 154, 60, 0.44);
-    color: #edf1ee;
+    border-color: rgba(245, 166, 35, 0.48);
+    color: #f4efe6;
   }
   .world-station-chip.is-active {
-    border-color: rgba(229, 154, 60, 0.58);
-    background: rgba(229, 154, 60, 0.14);
-    color: #f0b454;
+    border-color: rgba(245, 166, 35, 0.62);
+    background: rgba(245, 166, 35, 0.14);
+    color: #fbbf49;
   }
   .world-station-chip:focus-visible {
-    outline: 2px solid #e59a3c;
+    outline: 2px solid #f5a623;
     outline-offset: 2px;
   }
   .world-station-system {
     margin: 0 0 3px;
-    color: #3ef0a8;
+    color: #34d399;
     font: 600 0.72rem var(--mono);
     letter-spacing: 0.02em;
   }
   .world-station-copy {
     margin: 0;
-    color: #c5d0ca;
+    color: #c2bbd0;
     font-size: 0.82rem;
     line-height: 1.55;
   }
@@ -3438,6 +3577,9 @@ const scenes = [
   @media (prefers-reduced-motion: reduce) {
     .world-diorama-img {
       transform: none;
+    }
+    .world-scene-critter {
+      animation: none;
     }
     .world-pill,
     .roster-card,
