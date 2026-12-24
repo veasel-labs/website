@@ -1,0 +1,743 @@
+---
+interface Props {
+  basePath?: string;
+}
+
+const { basePath = "" } = Astro.props;
+
+interface InventorySlot {
+  id: string;
+  row: string;
+  glyph: string;
+  name: string;
+  shortLabel: string;
+  tone: "amber" | "cyan" | "emerald" | "crimson";
+  summary: string;
+  command: string;
+  href: string;
+}
+
+const slots: InventorySlot[] = [
+  // Row 1: Core Surfaces
+  {
+    id: "focus",
+    row: "Core Surfaces",
+    glyph: "⚔",
+    name: "Focus Studio 3.0",
+    shortLabel: "Focus",
+    tone: "amber",
+    summary:
+      "Multi-repo Universal Project sessions, split word-diffs, inline y/n approval gates, and worktree fan-out.",
+    command: "veasel desktop -> Focus",
+    href: `${basePath}/docs/desktop/`,
+  },
+  {
+    id: "code",
+    row: "Core Surfaces",
+    glyph: "⚒",
+    name: "CoW Rope Code IDE",
+    shortLabel: "Code",
+    tone: "cyan",
+    summary:
+      "Native file explorer, syntax editor, hunk staging, and live browser preview inside the same local binary.",
+    command: "Ctrl+2 -> Code IDE",
+    href: `${basePath}/docs/desktop/`,
+  },
+  {
+    id: "tui",
+    row: "Core Surfaces",
+    glyph: "⌨",
+    name: "Veasel OpenTUI",
+    shortLabel: "OpenTUI",
+    tone: "emerald",
+    summary:
+      "Full terminal workbench over SSH or tmux sharing the exact same SQLite WAL store, /connect, and /patches.",
+    command: "veasel",
+    href: `${basePath}/docs/tui/`,
+  },
+  {
+    id: "world",
+    row: "Core Surfaces",
+    glyph: "🏰",
+    name: "Veasel World",
+    shortLabel: "World",
+    tone: "amber",
+    summary:
+      "Interactive HD-2D village and studio dioramas showing live sessions, People, critters, and approvals.",
+    command: "Ctrl+4 -> World",
+    href: `${basePath}/#world`,
+  },
+  {
+    id: "mission",
+    row: "Core Surfaces",
+    glyph: "📜",
+    name: "Mission Control 2.0",
+    shortLabel: "Mission",
+    tone: "crimson",
+    summary:
+      "5-column Ops Kanban board, Autopilots, Budgets, Governance circuit breakers, and Remote Runner Nodes.",
+    command: "Ctrl+5 -> Mission Control",
+    href: `${basePath}/enterprise/`,
+  },
+  {
+    id: "people",
+    row: "Core Surfaces",
+    glyph: "🧙",
+    name: "People & Teamwork",
+    shortLabel: "Teamwork",
+    tone: "cyan",
+    summary:
+      "Durable specialists with isolated worktrees, multi-agent /teamwork runs, and clean Markdown integration.",
+    command: "/teamwork <goal>",
+    href: `${basePath}/docs/sessions/`,
+  },
+  // Row 2: Connected AI Harnesses
+  {
+    id: "claude",
+    row: "AI Harnesses",
+    glyph: "✦",
+    name: "Claude Code",
+    shortLabel: "Claude",
+    tone: "amber",
+    summary:
+      "Reuse your local Claude Code subscription with native streaming, tool gates, and MCP tools.",
+    command: "veasel /connect claude-code",
+    href: `${basePath}/docs/providers/`,
+  },
+  {
+    id: "codex",
+    row: "AI Harnesses",
+    glyph: "⚙",
+    name: "OpenAI Codex",
+    shortLabel: "Codex",
+    tone: "emerald",
+    summary:
+      "Run OpenAI Codex CLI side by side with Claude Code in parallel worktrees or multi-model fan-out.",
+    command: "veasel /connect codex",
+    href: `${basePath}/docs/providers/`,
+  },
+  {
+    id: "agy",
+    row: "AI Harnesses",
+    glyph: "✧",
+    name: "Antigravity CLI (agy)",
+    shortLabel: "Agy",
+    tone: "cyan",
+    summary:
+      "First-class harness support for Antigravity CLI with project-wide context and session parity.",
+    command: "veasel /connect agy",
+    href: `${basePath}/docs/providers/`,
+  },
+  {
+    id: "muse",
+    row: "AI Harnesses",
+    glyph: "◈",
+    name: "Muse Code",
+    shortLabel: "Muse",
+    tone: "amber",
+    summary:
+      "Connect Muse Code directly into Focus, Teamwork subagents, and scheduled Autopilots.",
+    command: "veasel /connect muse",
+    href: `${basePath}/docs/providers/`,
+  },
+  {
+    id: "cursor",
+    row: "AI Harnesses",
+    glyph: "❖",
+    name: "Cursor & Copilot CLI",
+    shortLabel: "Cursor",
+    tone: "cyan",
+    summary:
+      "Bring Cursor Agent, GitHub Copilot CLI, OpenCode, Goose, Aider, Pi, or Qwen Code under one roof.",
+    command: "veasel /connect cursor-agent",
+    href: `${basePath}/docs/providers/`,
+  },
+  {
+    id: "local",
+    row: "AI Harnesses",
+    glyph: "🔥",
+    name: "Local Models ($0)",
+    shortLabel: "Local $0",
+    tone: "emerald",
+    summary:
+      "Point Veasel at Ollama, LM Studio, or any OpenAI-compatible local endpoint with zero token spend.",
+    command: "veasel /connect ollama",
+    href: `${basePath}/homelab/`,
+  },
+  // Row 3: Guardrails, Skills & Fleet
+  {
+    id: "sandbox",
+    row: "Guild Guardrails",
+    glyph: "🛡",
+    name: "3-OS Kernel Sandbox",
+    shortLabel: "Sandbox",
+    tone: "crimson",
+    summary:
+      "Fail-closed Bubblewrap (Linux), Seatbelt (macOS), and AppContainer (Windows) containment for shell & MCP.",
+    command: "VEASEL_SHELL_SANDBOX=require",
+    href: `${basePath}/docs/security/`,
+  },
+  {
+    id: "skills",
+    row: "Guild Guardrails",
+    glyph: "📖",
+    name: "Universal SKILL.md",
+    shortLabel: "Skills",
+    tone: "amber",
+    summary:
+      "Discover local skills, import SHA-pinned URLs with script execution denied by default, and invoke with $skill.",
+    command: "$skill-name",
+    href: `${basePath}/docs/skills/`,
+  },
+  {
+    id: "mcp",
+    row: "Guild Guardrails",
+    glyph: "🔌",
+    name: "Sandboxed MCP Vault",
+    shortLabel: "MCP",
+    tone: "cyan",
+    summary:
+      "Connect Linear, ClickUp, GitHub, Postgres, or Creative Studio MCP servers behind per-call approvals.",
+    command: "veasel mcp list",
+    href: `${basePath}/docs/mcp/`,
+  },
+  {
+    id: "evals",
+    row: "Guild Guardrails",
+    glyph: "🧪",
+    name: "ATIF-v1.8 Evals",
+    shortLabel: "Evals",
+    tone: "emerald",
+    summary:
+      "Measure agent reliability with pass@k, pass^k, trajectory inspection, and OpenTelemetry export.",
+    command: "veasel eval run",
+    href: `${basePath}/evals/`,
+  },
+  {
+    id: "studios",
+    row: "Guild Guardrails",
+    glyph: "🎨",
+    name: "Creative & Social Studios",
+    shortLabel: "Studios",
+    tone: "amber",
+    summary:
+      "Ship videos, sprites, brand-linted social drafts, and cross-project content queues in dedicated studios.",
+    command: "Ctrl+7 -> Studios",
+    href: `${basePath}/individuals/`,
+  },
+  {
+    id: "fleet",
+    row: "Guild Guardrails",
+    glyph: "⚡",
+    name: "Self-Hosted Runners",
+    shortLabel: "Fleet",
+    tone: "crimson",
+    summary:
+      "Scale across Tailscale, Docker, Helm, or Proxmox with 5-tier RBAC, AES-256-GCM secrets, and Runner Nodes.",
+    command: "veasel node run --labels gpu",
+    href: `${basePath}/deploy/`,
+  },
+];
+
+const rows = ["Core Surfaces", "AI Harnesses", "Guild Guardrails"];
+const first = slots[0];
+---
+
+<section
+  class="guild-inv-band"
+  id="guild-inventory"
+  aria-labelledby="guild-inv-title"
+>
+  <div class="wrap-wide section-pad">
+    <div class="guild-inv-stage">
+      <!-- Left Guide Column: Full-Body Mina + Snoozing Veasel -->
+      <div class="guild-inv-guide">
+        <span class="guild-ribbon">✦ GUILD ARSENAL ✦</span>
+        <h2 id="guild-inv-title" class="guild-inv-title">
+          Every tool in one <span>carved workshop</span>
+        </h2>
+        <p class="guild-inv-copy">
+          Click any brass-framed slot on the shelf to inspect how Veasel unifies
+          your coding agents, sandboxes, studios, and self-hosted fleet into a
+          single local workspace.
+        </p>
+
+        <div class="guild-inv-art-wrap" aria-hidden="true">
+          <img
+            src={`${basePath}/world-art/hero-mina-fullbody.webp`}
+            alt=""
+            width="240"
+            height="320"
+            class="guild-inv-mina pixel-art"
+            loading="lazy"
+            decoding="async"
+          />
+          <img
+            src={`${basePath}/world-art/veasel-snoozing-rug.webp`}
+            alt=""
+            width="160"
+            height="120"
+            class="guild-inv-veasel pixel-art"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+
+        <div
+          class="guild-inv-critter-row"
+          aria-label="Workshop animal companions"
+        >
+          <img
+            src={`${basePath}/world-art/critter-owl.webp`}
+            alt="Lantern Owl companion"
+            width="36"
+            height="36"
+            class="pixel-art"
+            loading="lazy"
+          />
+          <img
+            src={`${basePath}/world-art/critter-cat.webp`}
+            alt="Ember Cat companion"
+            width="36"
+            height="36"
+            class="pixel-art"
+            loading="lazy"
+          />
+          <img
+            src={`${basePath}/world-art/critter-hedgehog.webp`}
+            alt="Rune Hedgehog companion"
+            width="36"
+            height="36"
+            class="pixel-art"
+            loading="lazy"
+          />
+          <span>100% original Veasel Labs pixel cast · MIT</span>
+        </div>
+      </div>
+
+      <!-- Right Cabinet: Carved Oak Multi-Shelf RPG Inventory Grid -->
+      <div class="guild-cabinet" data-guild-cabinet>
+        <img
+          src={`${basePath}/world-art/guild-lantern.webp`}
+          alt=""
+          aria-hidden="true"
+          width="54"
+          height="63"
+          class="guild-cabinet-lantern pixel-art"
+          loading="lazy"
+        />
+
+        <div class="guild-cabinet-header">
+          <span class="guild-cabinet-crest">
+            VEASEL WORKSHOP INVENTORY · 18 SLOTS
+          </span>
+          <span class="guild-cabinet-sub">SELECT A SLOT TO INSPECT</span>
+        </div>
+
+        <div
+          class="guild-shelves"
+          role="tablist"
+          aria-label="Veasel workshop inventory slots"
+        >
+          {rows.map((rowName) => (
+            <div class="guild-shelf-row">
+              <div class="guild-shelf-label">{rowName}</div>
+              <div class="guild-slot-grid">
+                {slots
+                  .filter((s) => s.row === rowName)
+                  .map((slot) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      class:list={["guild-slot", `guild-slot-${slot.tone}`]}
+                      aria-selected={slot.id === first.id ? "true" : "false"}
+                      data-inv-slot={slot.id}
+                      data-inv-name={slot.name}
+                      data-inv-row={slot.row}
+                      data-inv-summary={slot.summary}
+                      data-inv-command={slot.command}
+                      data-inv-href={slot.href}
+                    >
+                      <span class="guild-slot-glyph" aria-hidden="true">
+                        {slot.glyph}
+                      </span>
+                      <span class="guild-slot-name">{slot.shortLabel}</span>
+                    </button>
+                  ))}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <!-- Warm Parchment Ledger Inspector -->
+        <div class="guild-parchment-ledger" aria-live="polite" data-inv-ledger>
+          <div class="guild-ledger-head">
+            <span class="guild-ledger-cat" data-inv-out-row>
+              {first.row}
+            </span>
+            <code class="guild-ledger-cmd" data-inv-out-cmd>
+              {first.command}
+            </code>
+          </div>
+          <div class="guild-ledger-body">
+            <div>
+              <h3 class="guild-ledger-title" data-inv-out-name>
+                {first.name}
+              </h3>
+              <p class="guild-ledger-summary" data-inv-out-summary>
+                {first.summary}
+              </p>
+            </div>
+            <a class="guild-ledger-link" href={first.href} data-inv-out-href>
+              Inspect <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (() => {
+    const cabinet = document.querySelector("[data-guild-cabinet]");
+    if (!cabinet) return;
+    const buttons = Array.from(cabinet.querySelectorAll("[data-inv-slot]"));
+    const outRow = cabinet.querySelector("[data-inv-out-row]");
+    const outName = cabinet.querySelector("[data-inv-out-name]");
+    const outSummary = cabinet.querySelector("[data-inv-out-summary]");
+    const outCmd = cabinet.querySelector("[data-inv-out-cmd]");
+    const outHref = cabinet.querySelector("[data-inv-out-href]");
+
+    const selectSlot = (btn) => {
+      buttons.forEach((b) =>
+        b.setAttribute("aria-selected", b === btn ? "true" : "false"),
+      );
+      if (outRow) outRow.textContent = btn.dataset.invRow || "";
+      if (outName) outName.textContent = btn.dataset.invName || "";
+      if (outSummary) outSummary.textContent = btn.dataset.invSummary || "";
+      if (outCmd) outCmd.textContent = btn.dataset.invCommand || "";
+      if (outHref && btn.dataset.invHref)
+        outHref.setAttribute("href", btn.dataset.invHref);
+    };
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => selectSlot(btn));
+    });
+  })();
+</script>
+
+<style>
+  .guild-inv-band {
+    position: relative;
+    background: var(--bg-canvas);
+    border-bottom: 2px solid var(--border-chrome, var(--border-hairline));
+    overflow-x: clip;
+  }
+
+  :global(:root[data-theme="dark"]) .guild-inv-band {
+    background:
+      radial-gradient(
+        ellipse 60% 50% at 15% 40%,
+        rgba(245, 166, 35, 0.08),
+        transparent 68%
+      ),
+      linear-gradient(180deg, #11162c 0%, #0d1224 100%);
+  }
+
+  .guild-inv-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+    gap: clamp(1.5rem, 3vw, 2.75rem);
+    align-items: center;
+  }
+
+  .guild-inv-guide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .guild-inv-title {
+    margin: 0;
+    font: 700 clamp(1.6rem, 2.8vw, 2.35rem) / 1.08 var(--pixel, var(--display));
+    letter-spacing: -0.01em;
+    color: var(--ink-primary);
+  }
+
+  .guild-inv-title span {
+    color: var(--ink-amber);
+  }
+
+  .guild-inv-copy {
+    margin: 0;
+    max-width: 44ch;
+    color: var(--ink-secondary);
+    font: 400 0.94rem / 1.6 var(--body);
+  }
+
+  .guild-inv-art-wrap {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    margin-top: 4px;
+  }
+
+  .guild-inv-mina {
+    width: clamp(150px, 16vw, 210px);
+    height: auto;
+    filter: drop-shadow(0 8px 18px rgba(6, 5, 14, 0.55));
+  }
+
+  .guild-inv-veasel {
+    width: clamp(112px, 12vw, 152px);
+    height: auto;
+    margin-left: -26px;
+    margin-bottom: 4px;
+    filter: drop-shadow(0 6px 14px rgba(6, 5, 14, 0.55));
+  }
+
+  .guild-inv-critter-row {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1.5px solid var(--hearth-hairline-strong);
+    background: var(--bg-surface);
+    color: var(--ink-secondary);
+    font: 600 0.72rem / 1.3 var(--mono);
+  }
+
+  /* Carved Oak RPG Inventory Cabinet */
+  .guild-cabinet {
+    position: relative;
+    padding: clamp(14px, 2vw, 22px);
+    border-radius: 12px;
+    border: 3px solid var(--timber-mid, #653c22);
+    background:
+      linear-gradient(
+        180deg,
+        rgba(139, 86, 50, 0.22) 0%,
+        rgba(42, 24, 15, 0.32) 100%
+      ),
+      var(--bg-surface);
+    box-shadow: var(--wood-frame-shadow, var(--shadow-stage));
+    min-width: 0;
+  }
+
+  .guild-cabinet-lantern {
+    position: absolute;
+    top: -18px;
+    right: 16px;
+    width: 46px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(245, 166, 35, 0.5));
+  }
+
+  .guild-cabinet-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 54px 12px 2px;
+    border-bottom: 2px solid var(--timber-mid, var(--border-strong));
+    margin-bottom: 14px;
+  }
+
+  .guild-cabinet-crest {
+    font: 700 0.76rem / 1.3 var(--pixel, var(--mono));
+    letter-spacing: 0.04em;
+    color: var(--ink-amber);
+  }
+
+  .guild-cabinet-sub {
+    font: 600 0.65rem / 1.3 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--ink-muted);
+  }
+
+  .guild-shelves {
+    display: grid;
+    gap: 12px;
+  }
+
+  .guild-shelf-row {
+    display: grid;
+    gap: 6px;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1.5px solid var(--timber-mid, var(--border-hairline));
+    background: var(--surface-inset);
+    box-shadow: var(--slot-frame-shadow, inset 0 2px 6px rgba(0, 0, 0, 0.45));
+  }
+
+  .guild-shelf-label {
+    font: 700 0.64rem / 1.2 var(--pixel, var(--mono));
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-secondary);
+  }
+
+  .guild-slot-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .guild-slot {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 68px;
+    padding: 8px 4px;
+    border-radius: 6px;
+    border: 2px solid var(--timber-mid, #5e3820);
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+    box-shadow:
+      inset 0 2px 5px rgba(4, 5, 14, 0.55),
+      inset 0 -1px 0 rgba(255, 214, 128, 0.14);
+    transition:
+      transform 0.14s var(--ease-studio),
+      border-color 0.14s var(--ease-studio),
+      box-shadow 0.14s var(--ease-studio),
+      background-color 0.14s var(--ease-studio);
+  }
+
+  .guild-slot:hover {
+    transform: translateY(-2px);
+    border-color: var(--timber-rim, var(--accent-amber));
+    background: var(--bg-elevated);
+  }
+
+  .guild-slot[aria-selected="true"] {
+    border-color: var(--accent-amber);
+    background: var(--tint-amber);
+    box-shadow:
+      0 0 0 1px var(--accent-amber),
+      0 0 14px rgba(245, 166, 35, 0.34),
+      inset 0 1px 0 rgba(255, 232, 168, 0.35);
+  }
+
+  .guild-slot-glyph {
+    font-size: 1.2rem;
+    line-height: 1;
+  }
+
+  .guild-slot-name {
+    font: 700 0.62rem / 1.15 var(--mono);
+    text-align: center;
+    color: var(--ink-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    max-width: 100%;
+  }
+
+  /* Warm Parchment Ledger Inspector inside the wooden cabinet */
+  .guild-parchment-ledger {
+    margin-top: 14px;
+    padding: 14px 16px;
+    border-radius: 8px;
+    border: 2px solid #9b6a34;
+    background: linear-gradient(180deg, #f6e3be 0%, #ebd09c 100%);
+    color: #27170e;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 238, 0.8),
+      inset 0 -2px 0 rgba(120, 74, 30, 0.32);
+  }
+
+  .guild-ledger-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .guild-ledger-cat {
+    font: 700 0.64rem / 1.2 var(--pixel, var(--mono));
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #7f1a18;
+  }
+
+  .guild-ledger-cmd {
+    padding: 2px 8px;
+    border-radius: 4px;
+    border: 1px solid #9b6a34;
+    background: #27170e;
+    color: #f8e8c8;
+    font: 600 0.7rem / 1.3 var(--mono);
+  }
+
+  .guild-ledger-body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .guild-ledger-title {
+    margin: 0 0 4px;
+    font: 700 1rem / 1.2 var(--pixel, var(--display));
+    color: #20120a;
+  }
+
+  .guild-ledger-summary {
+    margin: 0;
+    max-width: 54ch;
+    font: 500 0.86rem / 1.5 var(--body);
+    color: #3d2415;
+  }
+
+  .guild-ledger-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 6px;
+    border: 2px solid #4a1412;
+    background: linear-gradient(180deg, #c6312b 0%, #921e1a 100%);
+    color: #fff6e5;
+    font: 700 0.78rem / 1 var(--body);
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 2px 0 #3a0f0e;
+  }
+
+  .guild-ledger-link:hover {
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  @media (max-width: 1024px) {
+    .guild-inv-stage {
+      grid-template-columns: 1fr;
+    }
+    .guild-slot-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 520px) {
+    .guild-slot-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .guild-cabinet-lantern {
+      display: none;
+    }
+  }
+</style>
