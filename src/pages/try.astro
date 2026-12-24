@@ -310,336 +310,399 @@ const quickLinks = [
 >
   <section class="try-hero band-canvas" aria-labelledby="try-title">
     <div class="try-grid-bg" aria-hidden="true"></div>
-    <div class="wrap-wide try-hero-inner">
-      <div class="try-hero-copy">
-        <div class="try-identity-row">
-          <img
-            src={`${basePath}/v-logo.png`}
-            alt="Native V core logo"
-            width="24"
-            height="24"
-          />
-          <span
-            class="try-mascot-pill"
-            title="Original Twilight Workshop Veasel companion"
-          >
-            <img
-              src={`${basePath}/veasel-companion-v8.png`}
-              alt="Veasel pixel companion"
-              width="28"
-              height="28"
-              class="try-mascot-pixel"
-            />
-          </span>
-          <span class="kicker">
-            START HERE · VEASEL DESKTOP, POWERED BY VULPI
+    <div class="wrap-wide try-guild-board-wrap">
+      <div class="try-guild-board">
+        <img
+          src={`${basePath}/world-art/guild-lantern.webp`}
+          alt=""
+          aria-hidden="true"
+          width="48"
+          height="56"
+          class="try-board-lantern try-board-lantern-left pixel-art"
+        />
+        <img
+          src={`${basePath}/world-art/guild-lantern.webp`}
+          alt=""
+          aria-hidden="true"
+          width="48"
+          height="56"
+          class="try-board-lantern try-board-lantern-right pixel-art"
+        />
+        <div class="try-board-ribbon-wrap">
+          <span class="guild-ribbon">
+            ✦ START YOUR QUEST · VEASEL DESKTOP IN TWO MINUTES ✦
           </span>
         </div>
-
-        <h1 id="try-title">Try Veasel Desktop in two minutes</h1>
-
-        <p class="lede">
-          <strong>One workspace for all your AI agents:</strong> Veasel Desktop,
-          powered by Vulpi. Use your existing Claude Code, Codex, Antigravity
-          CLI (agy), Muse Code, OpenCode, Cursor, or GitHub Copilot CLI
-          subscriptions, bring your own API keys, or run local models with
-          Ollama and LM Studio.
-        </p>
-
-        <ul class="try-trust-strip" aria-label="Core guarantees">
-          <li>No Veasel cloud account required</li>
-          <li>$0 MIT open-source software</li>
-          <li>Zero telemetry · 127.0.0.1 local-first</li>
-        </ul>
-
-        <p class="try-cost-note">
-          Veasel software is 100% free under the MIT license with no seat fees
-          or paid tiers. Any external AI subscriptions, model API keys, or cloud
-          hosts you connect are billed separately by those providers; local
-          models via Ollama or LM Studio run at $0 external AI cost.
-        </p>
-
-        <div
-          class="try-mobile-notice"
-          data-try-mobile-notice
-          hidden
-          role="region"
-          aria-label="Mobile visitor notice"
-        >
-          <p>
-            <strong>Browsing on mobile?</strong> Veasel Desktop installs on
-            Linux (x86_64), macOS (Apple Silicon), and Windows (x86_64). Try the
-            browser walkthrough now or copy this permanent link for your
-            desktop.
-          </p>
-          <div class="try-mobile-actions">
-            <a class="button button-primary" href={`${basePath}/demo/`}>
-              Explore Demo <span aria-hidden="true">→</span>
-            </a>
-            <button
-              type="button"
-              class="button button-secondary"
-              data-try-copy-url
-            >
-              Copy /try/ link for desktop
-            </button>
-          </div>
-        </div>
-
-        <div class="try-arch-notice" data-try-arch-notice hidden role="status">
-          <strong>Architecture notice:</strong>{" "}
-          <span data-try-arch-text>
-            Prebuilt Desktop installers target Linux x86_64, macOS Apple
-            Silicon, and Windows x86_64.
-          </span>{" "}
-          <a href="#platform-matrix">Check the platform support matrix</a>.
-        </div>
-
-        {immutableRelease ? (
-          <div class="try-downloads" id="desktop-installers" data-try-downloads>
-            <div class="try-os-switcher">
-              <span class="try-os-switcher-label" data-try-detected-label>
-                Select OS:
-              </span>
-              <div
-                class="try-os-pills"
-                role="group"
-                aria-label="Override detected operating system"
+        <div class="try-hero-inner">
+          <div class="try-hero-copy">
+            <div class="try-identity-row">
+              <img
+                src={`${basePath}/v-logo.png`}
+                alt="Native V core logo"
+                width="24"
+                height="24"
+              />
+              <span
+                class="try-mascot-pill"
+                title="Original Twilight Workshop Veasel companion"
               >
-                {osInstallers.map((item, idx) => (
-                  <button
-                    type="button"
-                    class:list={["try-os-pill", idx === 0 && "is-active"]}
-                    aria-pressed={idx === 0 ? "true" : "false"}
-                    data-try-os-pill={item.os}
-                  >
-                    {item.shortLabel}
-                  </button>
-                ))}
+                <img
+                  src={`${basePath}/veasel-companion-v8.png`}
+                  alt="Veasel pixel companion"
+                  width="28"
+                  height="28"
+                  class="try-mascot-pixel"
+                />
+              </span>
+              <span class="kicker">
+                START HERE · VEASEL DESKTOP, POWERED BY VULPI
+              </span>
+            </div>
+
+            <h1 id="try-title">Try Veasel Desktop in two minutes</h1>
+
+            <p class="lede">
+              <strong>One workspace for all your AI agents:</strong> Veasel
+              Desktop, powered by Vulpi. Use your existing Claude Code, Codex,
+              Antigravity CLI (agy), Muse Code, OpenCode, Cursor, or GitHub
+              Copilot CLI subscriptions, bring your own API keys, or run local
+              models with Ollama and LM Studio.
+            </p>
+
+            <ul class="try-trust-strip" aria-label="Core guarantees">
+              <li>No Veasel cloud account required</li>
+              <li>$0 MIT open-source software</li>
+              <li>Zero telemetry · 127.0.0.1 local-first</li>
+            </ul>
+
+            <p class="try-cost-note">
+              Veasel software is 100% free under the MIT license with no seat
+              fees or paid tiers. Any external AI subscriptions, model API keys,
+              or cloud hosts you connect are billed separately by those
+              providers; local models via Ollama or LM Studio run at $0 external
+              AI cost.
+            </p>
+
+            <div
+              class="try-mobile-notice"
+              data-try-mobile-notice
+              hidden
+              role="region"
+              aria-label="Mobile visitor notice"
+            >
+              <p>
+                <strong>Browsing on mobile?</strong> Veasel Desktop installs on
+                Linux (x86_64), macOS (Apple Silicon), and Windows (x86_64). Try
+                the browser walkthrough now or copy this permanent link for your
+                desktop.
+              </p>
+              <div class="try-mobile-actions">
+                <a class="button button-primary" href={`${basePath}/demo/`}>
+                  Explore Demo <span aria-hidden="true">→</span>
+                </a>
+                <button
+                  type="button"
+                  class="button button-secondary"
+                  data-try-copy-url
+                >
+                  Copy /try/ link for desktop
+                </button>
               </div>
             </div>
 
             <div
-              class="try-os-row"
-              role="group"
-              aria-label="Download Veasel Desktop for your operating system"
+              class="try-arch-notice"
+              data-try-arch-notice
+              hidden
+              role="status"
             >
-              {osInstallers.map((item, idx) => (
-                <a
-                  class:list={[
-                    "try-os-btn",
-                    idx === 0 ? "is-primary" : "is-secondary",
-                  ]}
-                  href={item.href}
-                  data-try-os-btn={item.os}
-                >
-                  <span class="try-os-btn-main">
-                    <strong>{item.label}</strong>
-                    <small class="tabular-nums">
-                      {item.arch}
-                      {item.size ? ` · ${item.size}` : ""}
-                    </small>
+              <strong>Architecture notice:</strong>{" "}
+              <span data-try-arch-text>
+                Prebuilt Desktop installers target Linux x86_64, macOS Apple
+                Silicon, and Windows x86_64.
+              </span>{" "}
+              <a href="#platform-matrix">Check the platform support matrix</a>.
+            </div>
+
+            {immutableRelease ? (
+              <div
+                class="try-downloads"
+                id="desktop-installers"
+                data-try-downloads
+              >
+                <div class="try-os-switcher">
+                  <span class="try-os-switcher-label" data-try-detected-label>
+                    Select OS:
                   </span>
-                  <span aria-hidden="true">↓</span>
-                </a>
-              ))}
-              <a class="try-demo-cta" href={`${basePath}/demo/`}>
-                <span>Explore Demo</span>
-                <span aria-hidden="true">→</span>
+                  <div
+                    class="try-os-pills"
+                    role="group"
+                    aria-label="Override detected operating system"
+                  >
+                    {osInstallers.map((item, idx) => (
+                      <button
+                        type="button"
+                        class:list={["try-os-pill", idx === 0 && "is-active"]}
+                        aria-pressed={idx === 0 ? "true" : "false"}
+                        data-try-os-pill={item.os}
+                      >
+                        {item.shortLabel}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div
+                  class="try-os-row"
+                  role="group"
+                  aria-label="Download Veasel Desktop for your operating system"
+                >
+                  {osInstallers.map((item, idx) => (
+                    <a
+                      class:list={[
+                        "try-os-btn",
+                        idx === 0 ? "is-primary" : "is-secondary",
+                      ]}
+                      href={item.href}
+                      data-try-os-btn={item.os}
+                    >
+                      <span class="try-os-btn-main">
+                        <strong>{item.label}</strong>
+                        <small class="tabular-nums">
+                          {item.arch}
+                          {item.size ? ` · ${item.size}` : ""}
+                        </small>
+                      </span>
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  ))}
+                  <a class="try-demo-cta" href={`${basePath}/demo/`}>
+                    <span>Explore Demo</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+
+                <p class="try-footprint-note">
+                  <strong>Size transparency:</strong> Download buttons show
+                  actual <code>{release}</code> installer sizes (9.2 to 14.1 MiB
+                  packaged for your OS). The unstripped native core desktop
+                  binary is <strong>{m.desktopFullMiB} MiB</strong>; live
+                  runtime memory scales with open workspaces, OS webview, and
+                  active sessions.
+                </p>
+
+                <div class="try-verify-strip">
+                  <div class="try-verify-meta">
+                    <span class="try-release-pill">VERIFIED · {release}</span>
+                    <span>
+                      Unsigned preview installers (code signing &amp;
+                      notarization are on the{" "}
+                      <a href={`${basePath}/docs/roadmap/`}>roadmap</a>): verify{" "}
+                      <a
+                        href={assets["SHA256SUMS"] ?? `${basePath}/downloads/`}
+                      >
+                        SHA256SUMS
+                      </a>{" "}
+                      and{" "}
+                      <a
+                        href={
+                          assets["release.json"] ?? `${basePath}/downloads/`
+                        }
+                      >
+                        release.json
+                      </a>
+                      {linuxDeb && assets[linuxDeb] ? (
+                        <>
+                          {" "}
+                          · Linux{" "}
+                          <a href={assets[linuxDeb]}>
+                            .deb ({formatMiB(linuxDeb)})
+                          </a>
+                        </>
+                      ) : null}
+                      .
+                    </span>
+                  </div>
+                  <div class="try-verify-cmd-wrap">
+                    <div class="try-verify-cmd-label">
+                      <span data-try-verify-os-label>
+                        STRICT SHA-256 CHECK · LINUX (FAILS IF MISSING OR
+                        INVALID)
+                      </span>
+                    </div>
+                    <div class="try-verify-cmd">
+                      <code
+                        tabindex="0"
+                        data-try-verify-code
+                        data-verify-linux={verifyCommands.linux}
+                        data-verify-macos={verifyCommands.macos}
+                        data-verify-windows={verifyCommands.windows}
+                      >
+                        {verifyCommands.linux}
+                      </code>
+                      <CopyButton
+                        text={verifyCommands.linux}
+                        label="Copy SHA-256 verification command"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div class="try-paused-box">
+                <p>
+                  Desktop downloads are paused until an immutable verified
+                  release is published. Inspect release metadata on{" "}
+                  <a href={`${basePath}/downloads/#desktop-installers`}>
+                    Downloads
+                  </a>{" "}
+                  or{" "}
+                  <a href={`${basePath}/demo/`}>explore the interactive demo</a>
+                  .
+                </p>
+              </div>
+            )}
+          </div>
+
+          <aside
+            class="studio-frame try-preview-card"
+            aria-label="Veasel Desktop preview"
+          >
+            <div class="studio-frame-bar">
+              <span>VEASEL DESKTOP · VULPI · FOCUS 3.0</span>
+              <span>127.0.0.1 LOOPBACK</span>
+            </div>
+            <a
+              class="try-preview-shot"
+              href={`${basePath}/docs/desktop/`}
+              aria-label="Open Veasel Desktop guide"
+            >
+              <img
+                src={platform.shots.focusAuto.src}
+                alt="Veasel Desktop Focus workspace defaulting to Auto working context alongside detected local CLIs"
+                width={platform.shots.focusAuto.width}
+                height={platform.shots.focusAuto.height}
+                data-try-light-src={platform.shots.focusDaylight.src}
+                data-try-dark-src={platform.shots.focusAuto.src}
+                loading="eager"
+                decoding="sync"
+              />
+            </a>
+            <div
+              class="try-preview-cast"
+              aria-label="Twilight Workshop cast and critters"
+            >
+              <span class="try-cast-label">WORKSHOP CREW</span>
+              <div class="try-cast-avatars">
+                <img
+                  src={`${basePath}/veasel-companion-v8.png`}
+                  alt="Veasel companion"
+                  width="24"
+                  height="24"
+                  class="try-mascot-pixel"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/critter-owl.webp`}
+                  alt="Lantern Owl"
+                  width="24"
+                  height="24"
+                  class="try-mascot-pixel"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/critter-cat.webp`}
+                  alt="Ember Cat"
+                  width="24"
+                  height="24"
+                  class="try-mascot-pixel"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/critter-hedgehog.webp`}
+                  alt="Mossy Rune Hedgehog"
+                  width="24"
+                  height="24"
+                  class="try-mascot-pixel"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/portrait-architect.webp`}
+                  alt="Architect portrait"
+                  width="24"
+                  height="24"
+                  class="try-cast-portrait"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/portrait-implementer.webp`}
+                  alt="Implementer portrait"
+                  width="24"
+                  height="24"
+                  class="try-cast-portrait"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/portrait-reviewer.webp`}
+                  alt="Reviewer portrait"
+                  width="24"
+                  height="24"
+                  class="try-cast-portrait"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/portrait-security.webp`}
+                  alt="Security portrait"
+                  width="24"
+                  height="24"
+                  class="try-cast-portrait"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/portrait-director.webp`}
+                  alt="Creative Director portrait"
+                  width="24"
+                  height="24"
+                  class="try-cast-portrait"
+                  decoding="async"
+                />
+                <img
+                  src={`${basePath}/world-art/portrait-curator.webp`}
+                  alt="Guild Chronicler portrait"
+                  width="24"
+                  height="24"
+                  class="try-cast-portrait"
+                  decoding="async"
+                />
+              </div>
+            </div>
+            <div class="try-preview-foot">
+              <span>Twilight &amp; Daylight themes · 5 built-in palettes</span>
+              <a href={`${basePath}/demo/`}>
+                Try interactive demo <span aria-hidden="true">→</span>
               </a>
             </div>
-
-            <p class="try-footprint-note">
-              <strong>Size transparency:</strong> Download buttons show actual{" "}
-              <code>{release}</code> installer sizes (9.2 to 14.1 MiB packaged
-              for your OS). The unstripped native core desktop binary is{" "}
-              <strong>{m.desktopFullMiB} MiB</strong>; live runtime memory
-              scales with open workspaces, OS webview, and active sessions.
-            </p>
-
-            <div class="try-verify-strip">
-              <div class="try-verify-meta">
-                <span class="try-release-pill">VERIFIED · {release}</span>
-                <span>
-                  Unsigned preview installers (code signing &amp; notarization
-                  are on the <a href={`${basePath}/docs/roadmap/`}>roadmap</a>):
-                  verify{" "}
-                  <a href={assets["SHA256SUMS"] ?? `${basePath}/downloads/`}>
-                    SHA256SUMS
-                  </a>{" "}
-                  and{" "}
-                  <a href={assets["release.json"] ?? `${basePath}/downloads/`}>
-                    release.json
-                  </a>
-                  {linuxDeb && assets[linuxDeb] ? (
-                    <>
-                      {" "}
-                      · Linux{" "}
-                      <a href={assets[linuxDeb]}>
-                        .deb ({formatMiB(linuxDeb)})
-                      </a>
-                    </>
-                  ) : null}
-                  .
-                </span>
-              </div>
-              <div class="try-verify-cmd-wrap">
-                <div class="try-verify-cmd-label">
-                  <span data-try-verify-os-label>
-                    STRICT SHA-256 CHECK · LINUX (FAILS IF MISSING OR INVALID)
-                  </span>
-                </div>
-                <div class="try-verify-cmd">
-                  <code
-                    tabindex="0"
-                    data-try-verify-code
-                    data-verify-linux={verifyCommands.linux}
-                    data-verify-macos={verifyCommands.macos}
-                    data-verify-windows={verifyCommands.windows}
-                  >
-                    {verifyCommands.linux}
-                  </code>
-                  <CopyButton
-                    text={verifyCommands.linux}
-                    label="Copy SHA-256 verification command"
-                  />
-                </div>
-              </div>
+            <div class="try-preview-snooze" aria-hidden="true">
+              <img
+                src={`${basePath}/world-art/veasel-snoozing-rug.webp`}
+                alt=""
+                width="124"
+                height="93"
+                class="pixel-art"
+                loading="eager"
+              />
+              <img
+                src={`${basePath}/world-art/hero-rowan-fullbody.webp`}
+                alt=""
+                width="92"
+                height="122"
+                class="pixel-art"
+                loading="eager"
+              />
             </div>
-          </div>
-        ) : (
-          <div class="try-paused-box">
-            <p>
-              Desktop downloads are paused until an immutable verified release
-              is published. Inspect release metadata on{" "}
-              <a href={`${basePath}/downloads/#desktop-installers`}>
-                Downloads
-              </a>{" "}
-              or <a href={`${basePath}/demo/`}>explore the interactive demo</a>.
-            </p>
-          </div>
-        )}
+          </aside>
+        </div>
       </div>
-
-      <aside
-        class="studio-frame try-preview-card"
-        aria-label="Veasel Desktop preview"
-      >
-        <div class="studio-frame-bar">
-          <span>VEASEL DESKTOP · VULPI · FOCUS 3.0</span>
-          <span>127.0.0.1 LOOPBACK</span>
-        </div>
-        <a
-          class="try-preview-shot"
-          href={`${basePath}/docs/desktop/`}
-          aria-label="Open Veasel Desktop guide"
-        >
-          <img
-            src={platform.shots.focusAuto.src}
-            alt="Veasel Desktop Focus workspace defaulting to Auto working context alongside detected local CLIs"
-            width={platform.shots.focusAuto.width}
-            height={platform.shots.focusAuto.height}
-            data-try-light-src={platform.shots.focusDaylight.src}
-            data-try-dark-src={platform.shots.focusAuto.src}
-            loading="eager"
-            decoding="sync"
-          />
-        </a>
-        <div
-          class="try-preview-cast"
-          aria-label="Twilight Workshop cast and critters"
-        >
-          <span class="try-cast-label">WORKSHOP CREW</span>
-          <div class="try-cast-avatars">
-            <img
-              src={`${basePath}/veasel-companion-v8.png`}
-              alt="Veasel companion"
-              width="24"
-              height="24"
-              class="try-mascot-pixel"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/critter-owl.webp`}
-              alt="Lantern Owl"
-              width="24"
-              height="24"
-              class="try-mascot-pixel"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/critter-cat.webp`}
-              alt="Ember Cat"
-              width="24"
-              height="24"
-              class="try-mascot-pixel"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/critter-hedgehog.webp`}
-              alt="Mossy Rune Hedgehog"
-              width="24"
-              height="24"
-              class="try-mascot-pixel"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/portrait-architect.webp`}
-              alt="Architect portrait"
-              width="24"
-              height="24"
-              class="try-cast-portrait"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/portrait-implementer.webp`}
-              alt="Implementer portrait"
-              width="24"
-              height="24"
-              class="try-cast-portrait"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/portrait-reviewer.webp`}
-              alt="Reviewer portrait"
-              width="24"
-              height="24"
-              class="try-cast-portrait"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/portrait-security.webp`}
-              alt="Security portrait"
-              width="24"
-              height="24"
-              class="try-cast-portrait"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/portrait-director.webp`}
-              alt="Creative Director portrait"
-              width="24"
-              height="24"
-              class="try-cast-portrait"
-              decoding="async"
-            />
-            <img
-              src={`${basePath}/world-art/portrait-curator.webp`}
-              alt="Guild Chronicler portrait"
-              width="24"
-              height="24"
-              class="try-cast-portrait"
-              decoding="async"
-            />
-          </div>
-        </div>
-        <div class="try-preview-foot">
-          <span>Twilight &amp; Daylight themes · 5 built-in palettes</span>
-          <a href={`${basePath}/demo/`}>
-            Try interactive demo <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </aside>
     </div>
   </section>
 
@@ -1041,22 +1104,88 @@ const quickLinks = [
   .try-hero {
     position: relative;
     padding: clamp(28px, 4vw, 52px) 0 clamp(36px, 4.5vw, 60px);
-    border-bottom: 1px solid var(--border-hairline);
+    border-bottom: 2px solid var(--border-chrome, var(--border-hairline));
     overflow-x: clip;
   }
 
   :global(:root[data-theme="dark"]) .try-hero {
-    background-image:
-      radial-gradient(
-        circle at 16% 14%,
-        rgba(245, 166, 35, 0.08),
-        transparent 44%
+    background:
+      linear-gradient(
+        180deg,
+        rgba(13, 18, 38, 0.72) 0%,
+        rgba(15, 21, 42, 0.88) 60%,
+        rgba(15, 21, 42, 0.98) 100%
       ),
-      radial-gradient(
-        circle at 84% 22%,
-        rgba(56, 189, 248, 0.08),
-        transparent 48%
-      );
+      url("/world-art/twilight-village-bg.webp") center top / cover no-repeat;
+  }
+
+  .try-guild-board-wrap {
+    position: relative;
+    z-index: 1;
+  }
+
+  .try-guild-board {
+    position: relative;
+    padding: clamp(1.35rem, 2.6vw, 2.2rem);
+    border-radius: 14px;
+    border: 3px solid var(--timber-mid, #653c22);
+    background: linear-gradient(
+      180deg,
+      rgba(139, 86, 50, 0.16) 0%,
+      rgba(25, 22, 38, 0.95) 20%,
+      rgba(25, 22, 38, 0.98) 100%
+    );
+    box-shadow: var(--wood-frame-shadow, var(--shadow-stage));
+  }
+
+  :global(:root:not([data-theme="dark"])) .try-guild-board {
+    background: linear-gradient(
+      180deg,
+      rgba(241, 217, 171, 0.45) 0%,
+      rgba(255, 255, 255, 0.97) 24%,
+      #ffffff 100%
+    );
+  }
+
+  .try-board-ribbon-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: calc(-1 * clamp(1.35rem, 2.6vw, 2.2rem) - 16px);
+    margin-bottom: 18px;
+  }
+
+  .try-board-lantern {
+    position: absolute;
+    top: -12px;
+    width: 44px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(245, 166, 35, 0.55));
+  }
+
+  .try-board-lantern-left {
+    left: 14px;
+  }
+
+  .try-board-lantern-right {
+    right: 14px;
+  }
+
+  .try-preview-snooze {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 4px 14px 0;
+    background:
+      linear-gradient(180deg, transparent 0%, rgba(139, 86, 50, 0.16) 100%),
+      var(--surface-inset);
+    border-top: 1.5px solid var(--timber-mid, var(--border-hairline));
+  }
+
+  @media (max-width: 640px) {
+    .try-board-lantern {
+      display: none;
+    }
   }
 
   .try-grid-bg {
@@ -1413,6 +1542,8 @@ const quickLinks = [
 
   .try-preview-card {
     background: var(--bg-surface);
+    border: 2px solid var(--timber-mid, var(--hearth-hairline-strong));
+    box-shadow: var(--wood-frame-shadow, var(--shadow-card));
     overflow: hidden;
   }
 

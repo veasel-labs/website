@@ -2,6 +2,7 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import InstallTabs from "../components/InstallTabs.astro";
 import EcosystemSwitcher from "../components/EcosystemSwitcher.astro";
+import GuildInventoryCabinet from "../components/GuildInventoryCabinet.astro";
 import StoryTheater from "../components/StoryTheater.astro";
 import ProductStage from "../components/ProductStage.astro";
 import TopologyExplorer from "../components/TopologyExplorer.astro";
@@ -323,366 +324,417 @@ const faqSchema = {
         </span>
       </div>
 
-      <div class="vx-hero-split">
-        <!-- Left Column: Identity, H1, Downloads & Concept C Multi-Plane Control Deck -->
-        <div class="vx-hero-left">
-          <div class="vx-identity-row">
-            <img
-              src={`${basePath}/v-logo.png`}
-              alt="Native V core logo"
-              width="24"
-              height="24"
-            />
-            <span
-              class="vx-mascot-pill"
-              title="Original Twilight Workshop Veasel companion"
-            >
-              <img
-                src={`${basePath}/veasel-companion-v8.png`}
-                alt="Veasel pixel companion"
-                width="28"
-                height="28"
-                class="vx-mascot-pixel"
-              />
-            </span>
-            <span class="kicker">
-              ONE NATIVE V PLATFORM · TWILIGHT WORKSHOP
+      <div class="vx-guild-stage">
+        <img
+          src={`${basePath}/world-art/hero-lyra-fullbody.webp`}
+          alt=""
+          aria-hidden="true"
+          width="240"
+          height="320"
+          class="vx-stage-flank vx-stage-flank-left pixel-art"
+          loading="eager"
+          decoding="async"
+        />
+        <div class="vx-guild-noticeboard">
+          <img
+            src={`${basePath}/world-art/guild-lantern.webp`}
+            alt=""
+            aria-hidden="true"
+            width="52"
+            height="61"
+            class="vx-board-lantern vx-board-lantern-left pixel-art"
+          />
+          <img
+            src={`${basePath}/world-art/guild-lantern.webp`}
+            alt=""
+            aria-hidden="true"
+            width="52"
+            height="61"
+            class="vx-board-lantern vx-board-lantern-right pixel-art"
+          />
+          <div class="vx-board-ribbon-wrap">
+            <span class="guild-ribbon">
+              ✦ VEASEL GUILDHALL · COZY TWILIGHT WORKSHOP ✦
             </span>
           </div>
-
-          <h1 id="hero-title" class="vx-h1">
-            One workspace{" "}
-            <span class="vx-h1-accent">for all your AI agents</span>
-          </h1>
-
-          <p class="vx-lead">
-            Bring your existing AI tools and subscriptions, work visually in{" "}
-            <strong>Veasel Desktop, powered by Vulpi</strong>, or drop into{" "}
-            <strong>Veasel Terminal / OpenTUI</strong> and{" "}
-            <strong>Veasel CLI</strong> on the same local runtime. Manage
-            multiple agents, projects, and workflows while keeping control of
-            your data. $0 forever, 100% MIT open source.
-          </p>
-
-          <div class="vx-hero-ctas" data-hero-cta-region>
-            <div
-              class="vx-download-row"
-              role="group"
-              aria-label="Individuals onboarding and downloads"
-              data-hero-cta-group="individuals"
-            >
-              <a class="vx-btn vx-btn-primary" href={`${basePath}/try/`}>
-                <span>Try Veasel</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
-                <span>Interactive Demo</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                class="vx-btn vx-btn-ghost"
-                href={`${basePath}/downloads/#desktop-installers`}
-              >
-                Desktop &amp; CLI Downloads <span aria-hidden="true">↓</span>
-              </a>
-            </div>
-
-            <div
-              class="vx-download-row"
-              role="group"
-              aria-label="Teams and Enterprise actions"
-              data-hero-cta-group="teams"
-              hidden
-            >
-              <a class="vx-btn vx-btn-primary" href={`${basePath}/deploy/`}>
-                <span>Deploy Self-Hosted</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
-                <span>Interactive Demo</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="vx-btn vx-btn-ghost" href={`${basePath}/enterprise/`}>
-                Enterprise guide <span aria-hidden="true">→</span>
-              </a>
-            </div>
-
-            <div
-              class="vx-download-row"
-              role="group"
-              aria-label="Home Labs actions"
-              data-hero-cta-group="homelabs"
-              hidden
-            >
-              <a class="vx-btn vx-btn-primary" href={`${basePath}/homelab/`}>
-                <span>Home Lab Guide</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
-                <span>Interactive Demo</span>
-                <span aria-hidden="true">→</span>
-              </a>
-              <a
-                class="vx-btn vx-btn-ghost"
-                href={`${basePath}/deploy/#homelab`}
-              >
-                Docker &amp; Tailscale Stack <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </div>
-
-          <p class="vx-cost-line">
-            <span class="vx-pill vx-pill-emerald">MIT · $0 FOREVER</span>
-            <span>
-              Bring your own AI subscriptions, API keys, or local models. Zero
-              paid tiers, zero telemetry.
-            </span>
-          </p>
-
-          <!-- Concept C Multi-Plane Control Deck (3-Audience Mode Switcher) -->
-          <div class="vx-deck" data-hero-control-deck>
-            <div class="vx-deck-bar">
-              <div
-                class="vx-mode-tabs"
-                role="tablist"
-                aria-label="Select deployment audience"
-              >
-                {platform.audiences.map((aud, idx) => (
-                  <button
-                    type="button"
-                    role="tab"
-                    id={`hero-mode-tab-${aud.id}`}
-                    class="vx-mode-btn"
-                    aria-selected={idx === 0 ? "true" : "false"}
-                    aria-controls={`hero-mode-panel-${aud.id}`}
-                    tabindex={idx === 0 ? 0 : -1}
-                    data-hero-mode-btn={aud.id}
-                  >
-                    <span class="vx-mode-num tabular-nums">0{idx + 1}</span>
-                    <span>{aud.shortLabel}</span>
-                  </button>
-                ))}
-              </div>
-              <span class="vx-deck-hint tabular-nums">
-                {immutableRelease
-                  ? `IMMUTABLE · ${release}`
-                  : "Release downloads paused pending an immutable build"}
-              </span>
-            </div>
-
-            {platform.audiences.map((aud, idx) => (
-              <div
-                id={`hero-mode-panel-${aud.id}`}
-                role="tabpanel"
-                aria-labelledby={`hero-mode-tab-${aud.id}`}
-                class="vx-mode-panel"
-                data-hero-mode-panel={aud.id}
-                hidden={idx !== 0}
-              >
-                <div class="vx-mode-top">
-                  <span class:list={["vx-pill", `vx-pill-${aud.tone}`]}>
-                    {aud.badge}
-                  </span>
-                  <span class="vx-mode-tagline tabular-nums">
-                    {aud.installHint}
-                  </span>
-                </div>
-
-                <pre class="vx-cmd-chip tabular-nums"><code>{aud.command}</code></pre>
-
-                <div class="vx-planes-grid" aria-label="Execution planes">
-                  {aud.planes.map((pl) => (
-                    <div class="vx-plane-cell">
-                      <div class="vx-plane-head">
-                        <span class="vx-plane-k tabular-nums">{pl.plane}</span>
-                        <span class:list={["vx-plane-st", `vx-st-${aud.tone}`]}>
-                          {pl.status}
-                        </span>
-                      </div>
-                      <strong class="vx-plane-title">{pl.title}</strong>
-                      <span class="vx-plane-meta">{pl.meta}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <!-- Right Column: Concept A Live Focus 3.0 Split Diff + y/n Gate + Hotkey Strip -->
-        <div class="vx-hero-right">
-          <div class="vx-workbench" data-workbench-stage>
-            <div class="vx-wb-topbar">
-              <div class="vx-wb-title-row">
-                <span class="vx-dot vx-dot-emerald" aria-hidden="true"></span>
-                <span class="vx-wb-title" data-wb-active-title>
-                  {workbenchModes[0].panelTitle}
-                </span>
-                <kbd>Ctrl+P</kbd>
-              </div>
-              <span class="vx-pill vx-pill-amber" data-wb-active-badge>
-                {workbenchModes[0].badge}
-              </span>
-            </div>
-
-            <!-- Workshop Companions & Critters Strip -->
-            <div
-              class="vx-critters-bar"
-              aria-label="Workshop mascot and animal critters"
-            >
-              <div class="vx-critters-group">
-                <span class="vx-critter-chip">
+          <div class="vx-hero-split">
+            <!-- Left Column: Identity, H1, Downloads & Concept C Multi-Plane Control Deck -->
+            <div class="vx-hero-left">
+              <div class="vx-identity-row">
+                <img
+                  src={`${basePath}/v-logo.png`}
+                  alt="Native V core logo"
+                  width="24"
+                  height="24"
+                />
+                <span
+                  class="vx-mascot-pill"
+                  title="Original Twilight Workshop Veasel companion"
+                >
                   <img
                     src={`${basePath}/veasel-companion-v8.png`}
-                    alt="Veasel companion mascot"
-                    width="22"
-                    height="22"
+                    alt="Veasel pixel companion"
+                    width="28"
+                    height="28"
                     class="vx-mascot-pixel"
-                    decoding="async"
                   />
-                  <span>Veasel</span>
                 </span>
-                <span class="vx-critter-chip">
-                  <img
-                    src={`${basePath}/world-art/critter-owl.webp`}
-                    alt="Lantern Owl critter"
-                    width="22"
-                    height="22"
-                    class="vx-mascot-pixel"
-                    decoding="async"
-                  />
-                  <span>Lantern Owl</span>
-                </span>
-                <span class="vx-critter-chip">
-                  <img
-                    src={`${basePath}/world-art/critter-cat.webp`}
-                    alt="Ember Workshop Cat critter"
-                    width="22"
-                    height="22"
-                    class="vx-mascot-pixel"
-                    decoding="async"
-                  />
-                  <span>Ember Cat</span>
-                </span>
-                <span class="vx-critter-chip">
-                  <img
-                    src={`${basePath}/world-art/critter-hedgehog.webp`}
-                    alt="Mossy Rune Hedgehog critter"
-                    width="22"
-                    height="22"
-                    class="vx-mascot-pixel"
-                    decoding="async"
-                  />
-                  <span>Rune Hedgehog</span>
+                <span class="kicker">
+                  ONE NATIVE V PLATFORM · TWILIGHT WORKSHOP
                 </span>
               </div>
-              <span class="vx-critters-tag">TWILIGHT CAST</span>
-            </div>
 
-            <!-- Agent Roster Strip (4 Balanced Male/Female Archetypes) -->
-            <div class="vulpi-roster-strip" aria-label="Live hero agent roster">
-              <div class="vulpi-roster-chip">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-architect.webp`}
-                    alt="Architect agent portrait"
-                    width="22"
-                    height="22"
-                    decoding="async"
-                  />
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Architect</span>
-                  <span class="vulpi-roster-state">spec ok</span>
-                </span>
-              </div>
-              <div class="vulpi-roster-chip is-active">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-implementer.webp`}
-                    alt="Implementer agent portrait"
-                    width="22"
-                    height="22"
-                    decoding="async"
-                  />
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Implementer</span>
-                  <span class="vulpi-roster-state">diff +4 -1</span>
-                </span>
-              </div>
-              <div class="vulpi-roster-chip">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-reviewer.webp`}
-                    alt="Reviewer agent portrait"
-                    width="22"
-                    height="22"
-                    decoding="async"
-                  />
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Reviewer</span>
-                  <span class="vulpi-roster-state">y/n gate</span>
-                </span>
-              </div>
-              <div class="vulpi-roster-chip">
-                <span class="vulpi-roster-avatar">
-                  <img
-                    src={`${basePath}/world-art/portrait-security.webp`}
-                    alt="Security agent portrait"
-                    width="22"
-                    height="22"
-                    decoding="async"
-                  />
-                </span>
-                <span class="vulpi-roster-meta">
-                  <span class="vulpi-roster-name">Security</span>
-                  <span class="vulpi-roster-state">bwrap</span>
-                </span>
-              </div>
-            </div>
+              <h1 id="hero-title" class="vx-h1">
+                One workspace{" "}
+                <span class="vx-h1-accent">for all your AI agents</span>
+              </h1>
 
-            <!-- Raycast-Style Hotkey Strip -->
-            <div
-              class="vx-hotkey-bar"
-              role="tablist"
-              aria-label="Inspect Focus workbench and product surfaces"
-            >
-              {workbenchModes.map((mode, idx) => (
-                <button
-                  type="button"
-                  role="tab"
-                  id={`wb-tab-${mode.id}`}
-                  class="vx-hotkey-btn"
-                  aria-selected={idx === 0 ? "true" : "false"}
-                  aria-controls={`wb-panel-${mode.id}`}
-                  tabindex={idx === 0 ? 0 : -1}
-                  data-wb-tab={mode.id}
-                  data-wb-title={mode.panelTitle}
-                  data-wb-badge={mode.badge}
+              <p class="vx-lead">
+                Bring your existing AI tools and subscriptions, work visually in{" "}
+                <strong>Veasel Desktop, powered by Vulpi</strong>, or drop into{" "}
+                <strong>Veasel Terminal / OpenTUI</strong> and{" "}
+                <strong>Veasel CLI</strong> on the same local runtime. Manage
+                multiple agents, projects, and workflows while keeping control
+                of your data. $0 forever, 100% MIT open source.
+              </p>
+
+              <div class="vx-hero-ctas" data-hero-cta-region>
+                <div
+                  class="vx-download-row"
+                  role="group"
+                  aria-label="Individuals onboarding and downloads"
+                  data-hero-cta-group="individuals"
                 >
-                  <kbd>{mode.hotkey}</kbd>
-                  <span>{mode.label}</span>
-                </button>
-              ))}
+                  <a class="vx-btn vx-btn-primary" href={`${basePath}/try/`}>
+                    <span>Try Veasel</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
+                    <span>Interactive Demo</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    class="vx-btn vx-btn-ghost"
+                    href={`${basePath}/downloads/#desktop-installers`}
+                  >
+                    Desktop &amp; CLI Downloads{" "}
+                    <span aria-hidden="true">↓</span>
+                  </a>
+                </div>
+
+                <div
+                  class="vx-download-row"
+                  role="group"
+                  aria-label="Teams and Enterprise actions"
+                  data-hero-cta-group="teams"
+                  hidden
+                >
+                  <a class="vx-btn vx-btn-primary" href={`${basePath}/deploy/`}>
+                    <span>Deploy Self-Hosted</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
+                    <span>Interactive Demo</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    class="vx-btn vx-btn-ghost"
+                    href={`${basePath}/enterprise/`}
+                  >
+                    Enterprise guide <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+
+                <div
+                  class="vx-download-row"
+                  role="group"
+                  aria-label="Home Labs actions"
+                  data-hero-cta-group="homelabs"
+                  hidden
+                >
+                  <a
+                    class="vx-btn vx-btn-primary"
+                    href={`${basePath}/homelab/`}
+                  >
+                    <span>Home Lab Guide</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a class="vx-btn vx-btn-secondary" href={`${basePath}/demo/`}>
+                    <span>Interactive Demo</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  <a
+                    class="vx-btn vx-btn-ghost"
+                    href={`${basePath}/deploy/#homelab`}
+                  >
+                    Docker &amp; Tailscale Stack{" "}
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+
+              <p class="vx-cost-line">
+                <span class="vx-pill vx-pill-emerald">MIT · $0 FOREVER</span>
+                <span>
+                  Bring your own AI subscriptions, API keys, or local models.
+                  Zero paid tiers, zero telemetry.
+                </span>
+              </p>
+
+              <!-- Concept C Multi-Plane Control Deck (3-Audience Mode Switcher) -->
+              <div class="vx-deck" data-hero-control-deck>
+                <div class="vx-deck-bar">
+                  <div
+                    class="vx-mode-tabs"
+                    role="tablist"
+                    aria-label="Select deployment audience"
+                  >
+                    {platform.audiences.map((aud, idx) => (
+                      <button
+                        type="button"
+                        role="tab"
+                        id={`hero-mode-tab-${aud.id}`}
+                        class="vx-mode-btn"
+                        aria-selected={idx === 0 ? "true" : "false"}
+                        aria-controls={`hero-mode-panel-${aud.id}`}
+                        tabindex={idx === 0 ? 0 : -1}
+                        data-hero-mode-btn={aud.id}
+                      >
+                        <span class="vx-mode-num tabular-nums">0{idx + 1}</span>
+                        <span>{aud.shortLabel}</span>
+                      </button>
+                    ))}
+                  </div>
+                  <span class="vx-deck-hint tabular-nums">
+                    {immutableRelease
+                      ? `IMMUTABLE · ${release}`
+                      : "Release downloads paused pending an immutable build"}
+                  </span>
+                </div>
+
+                {platform.audiences.map((aud, idx) => (
+                  <div
+                    id={`hero-mode-panel-${aud.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`hero-mode-tab-${aud.id}`}
+                    class="vx-mode-panel"
+                    data-hero-mode-panel={aud.id}
+                    hidden={idx !== 0}
+                  >
+                    <div class="vx-mode-top">
+                      <span class:list={["vx-pill", `vx-pill-${aud.tone}`]}>
+                        {aud.badge}
+                      </span>
+                      <span class="vx-mode-tagline tabular-nums">
+                        {aud.installHint}
+                      </span>
+                    </div>
+
+                    <pre class="vx-cmd-chip tabular-nums"><code>{aud.command}</code></pre>
+
+                    <div class="vx-planes-grid" aria-label="Execution planes">
+                      {aud.planes.map((pl) => (
+                        <div class="vx-plane-cell">
+                          <div class="vx-plane-head">
+                            <span class="vx-plane-k tabular-nums">
+                              {pl.plane}
+                            </span>
+                            <span
+                              class:list={["vx-plane-st", `vx-st-${aud.tone}`]}
+                            >
+                              {pl.status}
+                            </span>
+                          </div>
+                          <strong class="vx-plane-title">{pl.title}</strong>
+                          <span class="vx-plane-meta">{pl.meta}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <!-- Panel 1: Focus 3.0 Split Diff + y/n Approval Gate -->
-            <div
-              id="wb-panel-diff"
-              role="tabpanel"
-              aria-labelledby="wb-tab-diff"
-              class="vx-wb-panel"
-              data-wb-panel="diff"
-            >
-              <div class="vx-split-panes">
-                <div class="vx-code-pane">
-                  <div class="vx-code-head">
-                    <span>sandbox_policy.v</span>
-                    <span class="vx-diff-stat tabular-nums">+2 -1</span>
+            <!-- Right Column: Concept A Live Focus 3.0 Split Diff + y/n Gate + Hotkey Strip -->
+            <div class="vx-hero-right">
+              <div class="vx-workbench" data-workbench-stage>
+                <div class="vx-wb-topbar">
+                  <div class="vx-wb-title-row">
+                    <span
+                      class="vx-dot vx-dot-emerald"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="vx-wb-title" data-wb-active-title>
+                      {workbenchModes[0].panelTitle}
+                    </span>
+                    <kbd>Ctrl+P</kbd>
                   </div>
-                  <pre tabindex="0"><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
+                  <span class="vx-pill vx-pill-amber" data-wb-active-badge>
+                    {workbenchModes[0].badge}
+                  </span>
+                </div>
+
+                <!-- Workshop Companions & Critters Strip -->
+                <div
+                  class="vx-critters-bar"
+                  aria-label="Workshop mascot and animal critters"
+                >
+                  <div class="vx-critters-group">
+                    <span class="vx-critter-chip">
+                      <img
+                        src={`${basePath}/veasel-companion-v8.png`}
+                        alt="Veasel companion mascot"
+                        width="22"
+                        height="22"
+                        class="vx-mascot-pixel"
+                        decoding="async"
+                      />
+                      <span>Veasel</span>
+                    </span>
+                    <span class="vx-critter-chip">
+                      <img
+                        src={`${basePath}/world-art/critter-owl.webp`}
+                        alt="Lantern Owl critter"
+                        width="22"
+                        height="22"
+                        class="vx-mascot-pixel"
+                        decoding="async"
+                      />
+                      <span>Lantern Owl</span>
+                    </span>
+                    <span class="vx-critter-chip">
+                      <img
+                        src={`${basePath}/world-art/critter-cat.webp`}
+                        alt="Ember Workshop Cat critter"
+                        width="22"
+                        height="22"
+                        class="vx-mascot-pixel"
+                        decoding="async"
+                      />
+                      <span>Ember Cat</span>
+                    </span>
+                    <span class="vx-critter-chip">
+                      <img
+                        src={`${basePath}/world-art/critter-hedgehog.webp`}
+                        alt="Mossy Rune Hedgehog critter"
+                        width="22"
+                        height="22"
+                        class="vx-mascot-pixel"
+                        decoding="async"
+                      />
+                      <span>Rune Hedgehog</span>
+                    </span>
+                  </div>
+                  <span class="vx-critters-tag">TWILIGHT CAST</span>
+                </div>
+
+                <!-- Agent Roster Strip (4 Balanced Male/Female Archetypes) -->
+                <div
+                  class="vulpi-roster-strip"
+                  aria-label="Live hero agent roster"
+                >
+                  <div class="vulpi-roster-chip">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-architect.webp`}
+                        alt="Architect agent portrait"
+                        width="22"
+                        height="22"
+                        decoding="async"
+                      />
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Architect</span>
+                      <span class="vulpi-roster-state">spec ok</span>
+                    </span>
+                  </div>
+                  <div class="vulpi-roster-chip is-active">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-implementer.webp`}
+                        alt="Implementer agent portrait"
+                        width="22"
+                        height="22"
+                        decoding="async"
+                      />
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Implementer</span>
+                      <span class="vulpi-roster-state">diff +4 -1</span>
+                    </span>
+                  </div>
+                  <div class="vulpi-roster-chip">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-reviewer.webp`}
+                        alt="Reviewer agent portrait"
+                        width="22"
+                        height="22"
+                        decoding="async"
+                      />
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Reviewer</span>
+                      <span class="vulpi-roster-state">y/n gate</span>
+                    </span>
+                  </div>
+                  <div class="vulpi-roster-chip">
+                    <span class="vulpi-roster-avatar">
+                      <img
+                        src={`${basePath}/world-art/portrait-security.webp`}
+                        alt="Security agent portrait"
+                        width="22"
+                        height="22"
+                        decoding="async"
+                      />
+                    </span>
+                    <span class="vulpi-roster-meta">
+                      <span class="vulpi-roster-name">Security</span>
+                      <span class="vulpi-roster-state">bwrap</span>
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Raycast-Style Hotkey Strip -->
+                <div
+                  class="vx-hotkey-bar"
+                  role="tablist"
+                  aria-label="Inspect Focus workbench and product surfaces"
+                >
+                  {workbenchModes.map((mode, idx) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      id={`wb-tab-${mode.id}`}
+                      class="vx-hotkey-btn"
+                      aria-selected={idx === 0 ? "true" : "false"}
+                      aria-controls={`wb-panel-${mode.id}`}
+                      tabindex={idx === 0 ? 0 : -1}
+                      data-wb-tab={mode.id}
+                      data-wb-title={mode.panelTitle}
+                      data-wb-badge={mode.badge}
+                    >
+                      <kbd>{mode.hotkey}</kbd>
+                      <span>{mode.label}</span>
+                    </button>
+                  ))}
+                </div>
+
+                <!-- Panel 1: Focus 3.0 Split Diff + y/n Approval Gate -->
+                <div
+                  id="wb-panel-diff"
+                  role="tabpanel"
+                  aria-labelledby="wb-tab-diff"
+                  class="vx-wb-panel"
+                  data-wb-panel="diff"
+                >
+                  <div class="vx-split-panes">
+                    <div class="vx-code-pane">
+                      <div class="vx-code-head">
+                        <span>sandbox_policy.v</span>
+                        <span class="vx-diff-stat tabular-nums">+2 -1</span>
+                      </div>
+                      <pre tabindex="0"><code><span class="ln">41</span> <span class="kw">pub fn</span> <span class="fn">resolve_mcp_sandbox</span>(mode <span class="ty">string</span>) !Mode &#123;
 <span class="ln">42</span>   <span class="cm">// Strict sandbox default on 3 OSes</span>
 <span class="ln">43</span> <span class="d-del">- if mode == '' &#123; return .auto &#125;</span>
 <span class="ln">44</span> <span class="d-add">+ if mode == '' &#123; return .require &#125;</span>
@@ -693,131 +745,143 @@ const faqSchema = {
 <span class="ln">49</span>     <span class="kw">else</span>      &#123; <span class="kw">error</span>(<span class="str">'invalid mode'</span>) &#125;
 <span class="ln">50</span>   &#125;
 <span class="ln">51</span> &#125;</code></pre>
-                </div>
+                    </div>
 
-                <div class="vx-agent-pane">
-                  <div class="vx-agent-head">
-                    <span>AGENT STREAM</span>
-                    <b>Claude Code</b>
-                  </div>
-                  <div class="vx-stream-card">
-                    <strong>Strict MCP stdio sandboxing</strong>
-                    <p>
-                      Repo map and policy audit passed. Patch staged in isolated
-                      CoW worktree.
-                    </p>
-                  </div>
-                  <div
-                    class="vx-gate-box"
-                    data-gate-box
-                    data-gate-state="waiting"
-                    aria-live="polite"
-                  >
-                    <small data-gate-status>ASK GATE · Y / N READY</small>
-                    <p data-gate-prompt>
-                      Apply 1 patch to <code>sandbox_policy.v</code> in isolated
-                      CoW worktree?
-                    </p>
-                    <div class="vx-gate-btns">
-                      <button
-                        type="button"
-                        class="vx-gate-ok"
-                        data-gate-action="approve"
+                    <div class="vx-agent-pane">
+                      <div class="vx-agent-head">
+                        <span>AGENT STREAM</span>
+                        <b>Claude Code</b>
+                      </div>
+                      <div class="vx-stream-card">
+                        <strong>Strict MCP stdio sandboxing</strong>
+                        <p>
+                          Repo map and policy audit passed. Patch staged in
+                          isolated CoW worktree.
+                        </p>
+                      </div>
+                      <div
+                        class="vx-gate-box"
+                        data-gate-box
+                        data-gate-state="waiting"
+                        aria-live="polite"
                       >
-                        Approve [y]
-                      </button>
-                      <button
-                        type="button"
-                        class="vx-gate-no"
-                        data-gate-action="reject"
-                      >
-                        Reject [n]
-                      </button>
-                      <button
-                        type="button"
-                        class="vx-gate-reset"
-                        data-gate-action="reset"
-                        hidden
-                      >
-                        Reset [r]
-                      </button>
+                        <small data-gate-status>ASK GATE · Y / N READY</small>
+                        <p data-gate-prompt>
+                          Apply 1 patch to <code>sandbox_policy.v</code> in
+                          isolated CoW worktree?
+                        </p>
+                        <div class="vx-gate-btns">
+                          <button
+                            type="button"
+                            class="vx-gate-ok"
+                            data-gate-action="approve"
+                          >
+                            Approve [y]
+                          </button>
+                          <button
+                            type="button"
+                            class="vx-gate-no"
+                            data-gate-action="reject"
+                          >
+                            Reject [n]
+                          </button>
+                          <button
+                            type="button"
+                            class="vx-gate-reset"
+                            data-gate-action="reset"
+                            hidden
+                          >
+                            Reset [r]
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </div>
 
-              <div class="vx-telemetry-strip tabular-nums">
-                {workbenchModes[0].metrics.map((cell) => (
-                  <div class="vx-telemetry-cell">
-                    <span class="vx-tel-k">{cell.k}</span>
-                    <strong class="vx-tel-v">{cell.v}</strong>
+                  <div class="vx-telemetry-strip tabular-nums">
+                    {workbenchModes[0].metrics.map((cell) => (
+                      <div class="vx-telemetry-cell">
+                        <span class="vx-tel-k">{cell.k}</span>
+                        <strong class="vx-tel-v">{cell.v}</strong>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <!-- Panels 2-4: Real Theme-Paired Product Captures -->
+                {workbenchModes.slice(1).map((mode) => (
+                  <div
+                    id={`wb-panel-${mode.id}`}
+                    role="tabpanel"
+                    aria-labelledby={`wb-tab-${mode.id}`}
+                    class="vx-wb-panel"
+                    data-wb-panel={mode.id}
+                    hidden
+                  >
+                    <button
+                      type="button"
+                      class="vx-shot-trigger"
+                      data-lightbox-src={mode.shot!.src}
+                      data-lightbox-alt={mode.alt}
+                      data-lightbox-title={mode.label}
+                      data-lightbox-caption={mode.panelTitle}
+                      data-lightbox-group="hero-workbench"
+                      aria-label={`Expand ${mode.label} screenshot`}
+                    >
+                      <img
+                        src={mode.shot!.src}
+                        alt={mode.alt!}
+                        width={mode.shot!.width}
+                        height={mode.shot!.height}
+                        data-hero-light-src={
+                          "lightShot" in mode && mode.lightShot
+                            ? mode.lightShot.src
+                            : undefined
+                        }
+                        data-hero-dark-src={mode.shot!.src}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span class="vx-shot-badge">Expand ↗</span>
+                    </button>
+                    <div class="vx-telemetry-strip tabular-nums">
+                      {mode.metrics.map((cell) => (
+                        <div class="vx-telemetry-cell">
+                          <span class="vx-tel-k">{cell.k}</span>
+                          <strong class="vx-tel-v">{cell.v}</strong>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 ))}
               </div>
-            </div>
 
-            <!-- Panels 2-4: Real Theme-Paired Product Captures -->
-            {workbenchModes.slice(1).map((mode) => (
-              <div
-                id={`wb-panel-${mode.id}`}
-                role="tabpanel"
-                aria-labelledby={`wb-tab-${mode.id}`}
-                class="vx-wb-panel"
-                data-wb-panel={mode.id}
-                hidden
-              >
-                <button
-                  type="button"
-                  class="vx-shot-trigger"
-                  data-lightbox-src={mode.shot!.src}
-                  data-lightbox-alt={mode.alt}
-                  data-lightbox-title={mode.label}
-                  data-lightbox-caption={mode.panelTitle}
-                  data-lightbox-group="hero-workbench"
-                  aria-label={`Expand ${mode.label} screenshot`}
-                >
-                  <img
-                    src={mode.shot!.src}
-                    alt={mode.alt!}
-                    width={mode.shot!.width}
-                    height={mode.shot!.height}
-                    data-hero-light-src={
-                      "lightShot" in mode && mode.lightShot
-                        ? mode.lightShot.src
-                        : undefined
-                    }
-                    data-hero-dark-src={mode.shot!.src}
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span class="vx-shot-badge">Expand ↗</span>
-                </button>
-                <div class="vx-telemetry-strip tabular-nums">
-                  {mode.metrics.map((cell) => (
-                    <div class="vx-telemetry-cell">
-                      <span class="vx-tel-k">{cell.k}</span>
-                      <strong class="vx-tel-v">{cell.v}</strong>
-                    </div>
-                  ))}
-                </div>
+              <div class="vx-hero-quicklinks">
+                <a href={`${basePath}/try/`}>
+                  Try in 2 min <span aria-hidden="true">→</span>
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href="#ecosystem">
+                  8 pillars <span aria-hidden="true">→</span>
+                </a>
+                <span aria-hidden="true">·</span>
+                <a href={`${basePath}/compare/`}>How Veasel compares</a>
+                <span aria-hidden="true">·</span>
+                <a href={`${basePath}/benchmarks/#methodology`}>Benchmarks ↗</a>
               </div>
-            ))}
-          </div>
-
-          <div class="vx-hero-quicklinks">
-            <a href={`${basePath}/try/`}>
-              Try in 2 min <span aria-hidden="true">→</span>
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href="#ecosystem">
-              8 pillars <span aria-hidden="true">→</span>
-            </a>
-            <span aria-hidden="true">·</span>
-            <a href={`${basePath}/compare/`}>How Veasel compares</a>
-            <span aria-hidden="true">·</span>
-            <a href={`${basePath}/benchmarks/#methodology`}>Benchmarks ↗</a>
+            </div>
           </div>
         </div>
+        <img
+          src={`${basePath}/world-art/hero-rowan-fullbody.webp`}
+          alt=""
+          aria-hidden="true"
+          width="240"
+          height="320"
+          class="vx-stage-flank vx-stage-flank-right pixel-art"
+          loading="eager"
+          decoding="async"
+        />
       </div>
 
       <!-- Three First-Class Audience Entry Banners -->
@@ -894,6 +958,9 @@ const faqSchema = {
       </p>
     </div>
   </section>
+
+  <!-- 01.5 / Carved Oak RPG Workshop Inventory Cabinet -->
+  <GuildInventoryCabinet basePath={basePath} />
 
   <!-- 02 / Three First-Class Audiences, 8 Pillars & BYO AI Plane -->
   <EcosystemSwitcher basePath={basePath} sectionIndex="02" />
@@ -1416,23 +1483,108 @@ const faqSchema = {
   .vx-hero {
     position: relative;
     background: var(--bg-canvas);
-    border-bottom: 1px solid var(--border-hairline);
+    border-bottom: 2px solid var(--border-chrome, var(--border-hairline));
     padding: 0 0 clamp(2.25rem, 4vw, 3.5rem);
     overflow-x: clip;
   }
 
   :global(:root[data-theme="dark"]) .vx-hero {
-    background-image:
-      radial-gradient(
-        circle at 18% 12%,
-        rgba(245, 166, 35, 0.09),
-        transparent 44%
+    background:
+      linear-gradient(
+        180deg,
+        rgba(13, 18, 38, 0.72) 0%,
+        rgba(15, 21, 42, 0.84) 55%,
+        rgba(15, 21, 42, 0.98) 100%
       ),
-      radial-gradient(
-        circle at 82% 24%,
-        rgba(56, 189, 248, 0.08),
-        transparent 48%
-      );
+      url("/world-art/twilight-village-bg.webp") center top / cover no-repeat;
+  }
+
+  .vx-guild-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: clamp(1.4rem, 2.8vw, 2.4rem);
+  }
+
+  .vx-guild-noticeboard {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: clamp(1.35rem, 2.6vw, 2rem);
+    border-radius: 14px;
+    border: 3px solid var(--timber-mid, #653c22);
+    background: linear-gradient(
+      180deg,
+      rgba(139, 86, 50, 0.16) 0%,
+      rgba(25, 22, 38, 0.94) 18%,
+      rgba(25, 22, 38, 0.97) 100%
+    );
+    box-shadow: var(--wood-frame-shadow, var(--shadow-stage));
+  }
+
+  :global(:root:not([data-theme="dark"])) .vx-guild-noticeboard {
+    background: linear-gradient(
+      180deg,
+      rgba(241, 217, 171, 0.45) 0%,
+      rgba(255, 255, 255, 0.96) 24%,
+      #ffffff 100%
+    );
+  }
+
+  .vx-board-ribbon-wrap {
+    display: flex;
+    justify-content: center;
+    margin-top: calc(-1 * clamp(1.35rem, 2.6vw, 2rem) - 16px);
+    margin-bottom: 14px;
+  }
+
+  .vx-board-lantern {
+    position: absolute;
+    top: -12px;
+    width: 44px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(245, 166, 35, 0.55));
+  }
+
+  .vx-board-lantern-left {
+    left: 14px;
+  }
+
+  .vx-board-lantern-right {
+    right: 14px;
+  }
+
+  .vx-stage-flank {
+    display: none;
+    position: absolute;
+    top: 110px;
+    width: 158px;
+    height: auto;
+    pointer-events: none;
+    filter: drop-shadow(0 12px 24px rgba(4, 5, 14, 0.72));
+    z-index: 2;
+  }
+
+  .vx-stage-flank-left {
+    left: -136px;
+  }
+
+  .vx-stage-flank-right {
+    right: -136px;
+  }
+
+  @media (min-width: 1560px) {
+    .vx-stage-flank {
+      display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .vx-board-lantern {
+      display: none;
+    }
   }
 
   .vx-hero-grid-bg {
@@ -1489,7 +1641,7 @@ const faqSchema = {
     display: grid;
     grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
     gap: clamp(1.5rem, 3vw, 2.75rem);
-    padding-top: clamp(1.5rem, 3vw, 2.4rem);
+    padding-top: 6px;
     align-items: start;
   }
 
@@ -1780,8 +1932,8 @@ const faqSchema = {
   .vx-deck {
     min-width: 0;
     max-width: 100%;
-    border: 1px solid var(--hearth-hairline-strong);
-    border-radius: 8px;
+    border: 2px solid var(--timber-mid, var(--hearth-hairline-strong));
+    border-radius: 10px;
     background: var(--bg-surface);
     box-shadow: var(--pixel-frame-shadow);
     overflow: hidden;
@@ -1944,11 +2096,11 @@ const faqSchema = {
   .vx-workbench {
     min-width: 0;
     max-width: 100%;
-    border: 1px solid var(--hearth-hairline-strong);
-    border-radius: 8px;
+    border: 2px solid var(--timber-mid, var(--hearth-hairline-strong));
+    border-radius: 10px;
     background: var(--bg-surface);
     overflow: hidden;
-    box-shadow: var(--pixel-frame-shadow), var(--shadow-stage);
+    box-shadow: var(--wood-frame-shadow, var(--shadow-stage));
   }
 
   .vx-wb-topbar {
