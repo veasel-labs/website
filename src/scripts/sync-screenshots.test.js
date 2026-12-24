@@ -589,4 +589,117 @@ describe("syncScreenshots fail-closed verification and idempotent sync", () => {
       await rm(ws.dir, { recursive: true, force: true });
     }
   });
+
+  it("ignores upstream E2E audit captures, deduplicates canonical aliases, and preserves local-only referenced PNG slots", async () => {
+    const ws = await createTempWorkspace();
+    const localAutoBytes = makePngBytes("local-focus-auto");
+    await writeFile(
+      path.join(ws.srcDir, "Stage.astro"),
+      [
+        'resolveScreenshot("desktop-code", basePath)',
+        'resolveScreenshot("desktop-assistant", basePath)',
+        'resolveScreenshot("desktop-ops-board", basePath)',
+        'resolveScreenshot("desktop-focus-auto", basePath)',
+      ].join("\n"),
+    );
+    await writeFile(
+      path.join(ws.outDir, "desktop-focus-auto.png"),
+      localAutoBytes,
+    );
+    await writeFile(
+      ws.manifestOut,
+      JSON.stringify({
+        commit_sha: "1111111111111111111111111111111111111111",
+        captured_at: "2026-12-20T00:00:00Z",
+        files: [
+          {
+            slot: "desktop-focus-auto",
+            name: "desktop-focus-auto.png",
+            sha256: sha256(localAutoBytes),
+            width: 2880,
+            height: 1800,
+          },
+        ],
+      }),
+    );
+
+    const codeCanonical = makePngBytes("canonical-code");
+    const codeAlias = makePngBytes("alias-code-obsidian");
+    const auditCapture = makePngBytes("audit-01");
+    const assistantBytes = makePngBytes("assistant-drawer");
+    const boardBytes = makePngBytes("mission-control-board");
+
+    const fixtures = [
+      ["01-focus-new-session-dark.png", auditCapture],
+      ["desktop-code-obsidian.png", codeAlias],
+      ["desktop-code.png", codeCanonical],
+      ["assistant-drawer.png", assistantBytes],
+      ["mission-control-board.png", boardBytes],
+    ];
+    const screenshots = [];
+    for (const [filename, bytes] of fixtures) {
+      await writeFile(path.join(ws.fixtureDir, filename), bytes);
+      screenshots.push({
+        filename,
+        surface: "desktop",
+        theme: "obsidian",
+        width: 2880,
+        height: 1800,
+        bytes: bytes.byteLength,
+        sha256: sha256(bytes),
+      });
+    }
+    await writeFile(
+      path.join(ws.fixtureDir, "screenshots-manifest.json"),
+      JSON.stringify({
+        schema_version: 1,
+        commit_sha: "2f687744a5be4e534d92b2013eef5055e0345315",
+        version: "1.47.5",
+        captured_at: "2026-12-24T04:32:59Z",
+        count: screenshots.length,
+        screenshots,
+      }),
+    );
+
+    try {
+      const first = await syncScreenshots({
+        manifestDir: ws.fixtureDir,
+        repoRoot: ws.targetRoot,
+        outDir: ws.outDir,
+        manifestOut: ws.manifestOut,
+      });
+      assert.equal(first.status, "updated");
+      assert.deepEqual((await readdir(ws.outDir)).sort(), [
+        "desktop-assistant.png",
+        "desktop-code.png",
+        "desktop-focus-auto.png",
+        "desktop-ops-board.png",
+      ]);
+      assert.deepEqual(
+        await readFile(path.join(ws.outDir, "desktop-code.png")),
+        codeCanonical,
+      );
+      const written = JSON.parse(await readFile(ws.manifestOut, "utf8"));
+      assert.deepEqual(
+        written.files.map((entry) => entry.slot),
+        [
+          "desktop-code",
+          "desktop-assistant",
+          "desktop-ops-board",
+          "desktop-focus-auto",
+        ],
+      );
+
+      const second = await syncScreenshots({
+        manifestDir: ws.fixtureDir,
+        repoRoot: ws.targetRoot,
+        outDir: ws.outDir,
+        manifestOut: ws.manifestOut,
+      });
+      assert.equal(second.status, "up_to_date");
+      assert.equal(second.synced, false);
+    } finally {
+      await rm(ws.dir, { recursive: true, force: true });
+    }
+  });
 });
