@@ -93,6 +93,22 @@ export const SLOT_ALIASES = Object.freeze({
   "providers-light": "desktop-providers-light",
   "desktop-providers-dark": "desktop-providers-dark",
   "providers-dark": "desktop-providers-dark",
+  "assistant-drawer": "desktop-assistant",
+  "desktop-assistant": "desktop-assistant",
+  "command-palette": "desktop-command-palette",
+  "desktop-command-palette": "desktop-command-palette",
+  "focus-split-diff": "desktop-focus-split-diff",
+  "desktop-focus-split-diff": "desktop-focus-split-diff",
+  "focus-work-group": "desktop-focus-work-group",
+  "desktop-focus-work-group": "desktop-focus-work-group",
+  "mission-control-autopilots": "desktop-autopilots",
+  "desktop-autopilots": "desktop-autopilots",
+  "mission-control-board": "desktop-ops-board",
+  "desktop-ops-board": "desktop-ops-board",
+  "mission-control-sharing": "desktop-sharing-nodes",
+  "desktop-sharing-nodes": "desktop-sharing-nodes",
+  "project-workbench": "desktop-project-workbench",
+  "desktop-project-workbench": "desktop-project-workbench",
   "tui-obsidian": "tui-obsidian",
   tui: "tui-obsidian",
   "obsidian-tui": "tui-obsidian",
@@ -124,6 +140,24 @@ export function resolveTargetSlot(rawName, explicitSlot) {
   throw new Error(
     `Unsupported screenshot slot "${candidate}" for "${rawName}"`,
   );
+}
+
+function tryResolveTargetSlot(rawName, explicitSlot) {
+  try {
+    return resolveTargetSlot(rawName, explicitSlot);
+  } catch {
+    return null;
+  }
+}
+
+function slotCandidatePrecedence(rawName, slot) {
+  const stem = path
+    .basename(rawName, path.extname(rawName))
+    .trim()
+    .toLowerCase();
+  if (stem === slot) return 3;
+  if (stem.startsWith("desktop-") || stem.startsWith("tui-")) return 2;
+  return 1;
 }
 
 function assertSafeFilename(name) {
@@ -164,14 +198,20 @@ export function validateManifest(raw) {
   ) {
     throw new Error("Manifest captured_at must be a valid ISO timestamp");
   }
-  const rawEntries = Object.hasOwn(raw, "files") ? raw.files : raw.screenshots;
+  const isUpstreamBundle =
+    !Object.hasOwn(raw, "files") && Object.hasOwn(raw, "screenshots");
+  const rawEntries = isUpstreamBundle ? raw.screenshots : raw.files;
   if (!Array.isArray(rawEntries) || rawEntries.length === 0) {
     throw new Error("Manifest files/screenshots must be a non-empty array");
   }
 
   const seenSlots = new Set();
   const seenTargets = new Set();
-  const normalizedFiles = rawEntries.map((entry, index) => {
+  const selectedBySlot = new Map();
+  const normalizedFiles = [];
+
+  for (let index = 0; index < rawEntries.length; index += 1) {
+    const entry = rawEntries[index];
     if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
       throw new Error(`Manifest files[${index}] must be an object`);
     }
@@ -211,8 +251,51 @@ export function validateManifest(raw) {
       );
     }
 
-    const slot = resolveTargetSlot(entryName, entry.slot);
+    const slot = isUpstreamBundle
+      ? tryResolveTargetSlot(entryName, entry.slot)
+      : resolveTargetSlot(entryName, entry.slot);
+    if (!slot) {
+      // Upstream Veasel release bundles also carry internal E2E audit captures
+      // (such as numbered 01-focus-new-session-dark.png files) that are not
+      // mapped to public website slots.
+      continue;
+    }
+
     const targetName = `${slot}${ext}`;
+    const candidateRecord = {
+      slot,
+      sourceName: entryName,
+      targetName,
+      sha256: entry.sha256.toLowerCase(),
+      width: entry.width,
+      height: entry.height,
+    };
+
+    if (isUpstreamBundle) {
+      const existingChoice = selectedBySlot.get(slot);
+      if (existingChoice) {
+        const currentScore = slotCandidatePrecedence(entryName, slot);
+        const existingScore = slotCandidatePrecedence(
+          existingChoice.record.sourceName,
+          slot,
+        );
+        if (currentScore > existingScore) {
+          normalizedFiles[existingChoice.position] = candidateRecord;
+          selectedBySlot.set(slot, {
+            position: existingChoice.position,
+            record: candidateRecord,
+          });
+        }
+        continue;
+      }
+      selectedBySlot.set(slot, {
+        position: normalizedFiles.length,
+        record: candidateRecord,
+      });
+      normalizedFiles.push(candidateRecord);
+      continue;
+    }
+
     if (seenSlots.has(slot)) {
       throw new Error(`Duplicate screenshot slot in manifest: ${slot}`);
     }
@@ -221,16 +304,12 @@ export function validateManifest(raw) {
     }
     seenSlots.add(slot);
     seenTargets.add(targetName);
+    normalizedFiles.push(candidateRecord);
+  }
 
-    return {
-      slot,
-      sourceName: entryName,
-      targetName,
-      sha256: entry.sha256.toLowerCase(),
-      width: entry.width,
-      height: entry.height,
-    };
-  });
+  if (normalizedFiles.length === 0) {
+    throw new Error("Manifest contains no supported website screenshot slots");
+  }
 
   return {
     commit_sha: raw.commit_sha.toLowerCase(),
@@ -318,14 +397,17 @@ async function isAlreadyUpToDate(manifestOut, outDir, validated) {
     existing?.commit_sha !== validated.commit_sha ||
     existing?.captured_at !== validated.captured_at ||
     !Array.isArray(existing?.files) ||
-    existing.files.length !== validated.files.length
+    existing.files.length < validated.files.length
   ) {
     return false;
   }
 
-  for (let index = 0; index < validated.files.length; index += 1) {
-    const expected = validated.files[index];
-    const current = existing.files[index];
+  const existingBySlot = new Map(
+    existing.files.map((entry) => [entry?.slot, entry]),
+  );
+
+  for (const expected of validated.files) {
+    const current = existingBySlot.get(expected.slot);
     if (
       current?.slot !== expected.slot ||
       current?.name !== expected.targetName ||
@@ -386,17 +468,20 @@ async function collectReferencedScreenshots(srcDir) {
   return { referencedFilenames, referencedSlots };
 }
 
-function formatManifestJson(validated) {
+function formatManifestJson(validated, preservedEntries = []) {
   const output = {
     commit_sha: validated.commit_sha,
     captured_at: validated.captured_at,
-    files: validated.files.map((entry) => ({
-      slot: entry.slot,
-      name: entry.targetName,
-      sha256: entry.sha256,
-      width: entry.width,
-      height: entry.height,
-    })),
+    files: [
+      ...validated.files.map((entry) => ({
+        slot: entry.slot,
+        name: entry.targetName,
+        sha256: entry.sha256,
+        width: entry.width,
+        height: entry.height,
+      })),
+      ...preservedEntries,
+    ],
   };
   return `${JSON.stringify(output, null, 2)}\n`;
 }
@@ -537,11 +622,40 @@ export async function syncScreenshots(options = {}) {
     }
   }
 
-  const manifestTemp = `${manifestOut}.tmp-${process.pid}`;
-  await writeFile(manifestTemp, formatManifestJson(validated), {
-    encoding: "utf8",
-    mode: 0o644,
+  let existingManifestFiles = [];
+  try {
+    const parsedExisting = JSON.parse(await readFile(manifestOut, "utf8"));
+    if (Array.isArray(parsedExisting?.files)) {
+      existingManifestFiles = parsedExisting.files;
+    }
+  } catch {
+    existingManifestFiles = [];
+  }
+
+  const survivingFiles = new Set(await readdir(outDir));
+  const preservedEntries = existingManifestFiles.filter((entry) => {
+    if (!entry || typeof entry !== "object") return false;
+    if (typeof entry.slot !== "string" || typeof entry.name !== "string") {
+      return false;
+    }
+    if (writtenSlots.has(entry.slot) || writtenTargets.has(entry.name)) {
+      return false;
+    }
+    if (!survivingFiles.has(entry.name)) return false;
+    return (
+      referencedFilenames.has(entry.name) || referencedSlots.has(entry.slot)
+    );
   });
+
+  const manifestTemp = `${manifestOut}.tmp-${process.pid}`;
+  await writeFile(
+    manifestTemp,
+    formatManifestJson(validated, preservedEntries),
+    {
+      encoding: "utf8",
+      mode: 0o644,
+    },
+  );
   await rename(manifestTemp, manifestOut);
 
   console.log(
