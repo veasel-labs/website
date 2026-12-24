@@ -207,16 +207,17 @@ describe("WorldGallery and ProductStage HD-2D showcase", () => {
     assert.match(worldGallery, /Copilot/);
     assert.match(worldGallery, /Cursor/);
 
-    // Full-body SVG NPC sprites inside .world-agent-avatar (no circular portrait img inside .world-agent-avatar)
+    // Full-body RPG pixel-art NPC sprites inside .world-agent-avatar (no circular portrait img directly inside .world-agent-avatar)
     assert.match(
       worldGallery,
       /class=\{`world-npc-sprite world-npc-\$\{hero\.id\}`\}/,
     );
-    assert.match(worldGallery, /npc-legs/);
-    assert.match(worldGallery, /npc-torso/);
-    assert.match(worldGallery, /npc-head/);
-    assert.match(worldGallery, /npc-arm-front/);
-    assert.match(worldGallery, /npc-prop/);
+    assert.match(worldGallery, /hero-lyra-fullbody\.webp/);
+    assert.match(worldGallery, /hero-rowan-fullbody\.webp/);
+    assert.match(worldGallery, /hero-sora-fullbody\.webp/);
+    assert.match(worldGallery, /hero-kael-fullbody\.webp/);
+    assert.match(worldGallery, /npc-aura/);
+    assert.match(worldGallery, /npc-work-sparks/);
     assert.doesNotMatch(
       worldGallery,
       /<span class="world-agent-avatar">\s*<img/,

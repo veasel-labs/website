@@ -1451,786 +1451,33 @@ const scenes = [
                         aria-hidden="true"
                       ></span>
                       <span class="world-agent-avatar">
-                        <svg
+                        <span
                           class={`world-npc-sprite world-npc-${hero.id}`}
-                          viewBox="0 0 36 48"
-                          width="48"
-                          height="64"
-                          shape-rendering="crispEdges"
                           aria-hidden="true"
                         >
-                          <ellipse
-                            class="npc-aura"
-                            cx="18"
-                            cy="43"
-                            rx="11"
-                            ry="3.2"
+                          <span class="npc-aura" aria-hidden="true"></span>
+                          <img
+                            src={
+                              hero.id === "architect"
+                                ? `${basePath}/world-art/hero-lyra-fullbody.webp`
+                                : hero.id === "implementer"
+                                  ? `${basePath}/world-art/hero-rowan-fullbody.webp`
+                                  : hero.id === "reviewer"
+                                    ? `${basePath}/world-art/hero-sora-fullbody.webp`
+                                    : `${basePath}/world-art/hero-kael-fullbody.webp`
+                            }
+                            alt=""
+                            width="58"
+                            height="76"
+                            class="world-npc-art pixel-art"
+                            loading="lazy"
+                            decoding="async"
                           />
-                          <g class="npc-legs">
-                            <g class="npc-leg-left">
-                              <rect
-                                x="13"
-                                y="33"
-                                width="4"
-                                height="7"
-                                fill={
-                                  hero.id === "security"
-                                    ? "#26314d"
-                                    : hero.id === "implementer"
-                                      ? "#3c3024"
-                                      : hero.id === "reviewer"
-                                        ? "#2b213d"
-                                        : "#1c233b"
-                                }
-                              />
-                              <rect
-                                x="12"
-                                y="39"
-                                width="5"
-                                height="4"
-                                fill={
-                                  hero.id === "security" ? "#5c3415" : "#4a2c18"
-                                }
-                              />
-                              <rect
-                                x="12"
-                                y="42"
-                                width="5"
-                                height="1"
-                                fill="#0d101d"
-                              />
-                            </g>
-                            <g class="npc-leg-right">
-                              <rect
-                                x="19"
-                                y="33"
-                                width="4"
-                                height="7"
-                                fill={
-                                  hero.id === "security"
-                                    ? "#26314d"
-                                    : hero.id === "implementer"
-                                      ? "#3c3024"
-                                      : hero.id === "reviewer"
-                                        ? "#2b213d"
-                                        : "#1c233b"
-                                }
-                              />
-                              <rect
-                                x="19"
-                                y="39"
-                                width="5"
-                                height="4"
-                                fill={
-                                  hero.id === "security" ? "#5c3415" : "#4a2c18"
-                                }
-                              />
-                              <rect
-                                x="19"
-                                y="42"
-                                width="5"
-                                height="1"
-                                fill="#0d101d"
-                              />
-                            </g>
-                          </g>
-
-                          {hero.id === "architect" && (
-                            <>
-                              <g class="npc-arm-back">
-                                <rect
-                                  x="9"
-                                  y="21"
-                                  width="3"
-                                  height="9"
-                                  fill="#1b2342"
-                                />
-                                <rect
-                                  x="9"
-                                  y="29"
-                                  width="3"
-                                  height="3"
-                                  fill="#f1c29b"
-                                />
-                              </g>
-                              <g class="npc-torso">
-                                <rect
-                                  x="11"
-                                  y="20"
-                                  width="14"
-                                  height="14"
-                                  fill="#14192b"
-                                />
-                                <rect
-                                  x="12"
-                                  y="21"
-                                  width="12"
-                                  height="13"
-                                  fill="#28345e"
-                                />
-                                <rect
-                                  x="15"
-                                  y="21"
-                                  width="6"
-                                  height="3"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="17"
-                                  y="24"
-                                  width="2"
-                                  height="10"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="12"
-                                  y="29"
-                                  width="12"
-                                  height="2"
-                                  fill="#d97706"
-                                />
-                                <rect
-                                  x="17"
-                                  y="29"
-                                  width="2"
-                                  height="2"
-                                  fill="#fef3c7"
-                                />
-                              </g>
-                              <g class="npc-head">
-                                <rect
-                                  x="11"
-                                  y="7"
-                                  width="14"
-                                  height="13"
-                                  fill="#1b2342"
-                                />
-                                <rect
-                                  x="13"
-                                  y="5"
-                                  width="10"
-                                  height="3"
-                                  fill="#28345e"
-                                />
-                                <rect
-                                  x="12"
-                                  y="8"
-                                  width="12"
-                                  height="5"
-                                  fill="#c7c3e6"
-                                />
-                                <rect
-                                  x="13"
-                                  y="12"
-                                  width="10"
-                                  height="8"
-                                  fill="#f3cfb0"
-                                />
-                                <rect
-                                  x="11"
-                                  y="12"
-                                  width="2"
-                                  height="8"
-                                  fill="#b5b0d9"
-                                />
-                                <rect
-                                  x="23"
-                                  y="12"
-                                  width="2"
-                                  height="8"
-                                  fill="#b5b0d9"
-                                />
-                                <rect
-                                  x="14"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#38bdf8"
-                                />
-                                <rect
-                                  x="20"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#38bdf8"
-                                />
-                                <rect
-                                  x="16"
-                                  y="18"
-                                  width="4"
-                                  height="1"
-                                  fill="#c08460"
-                                />
-                              </g>
-                              <g class="npc-arm-front">
-                                <rect
-                                  x="23"
-                                  y="21"
-                                  width="4"
-                                  height="8"
-                                  fill="#28345e"
-                                />
-                                <rect
-                                  x="24"
-                                  y="28"
-                                  width="3"
-                                  height="3"
-                                  fill="#f3cfb0"
-                                />
-                                <g class="npc-prop">
-                                  <rect
-                                    x="28"
-                                    y="18"
-                                    width="2"
-                                    height="21"
-                                    fill="#78350f"
-                                  />
-                                  <rect
-                                    x="27"
-                                    y="16"
-                                    width="4"
-                                    height="2"
-                                    fill="#f5a623"
-                                  />
-                                  <rect
-                                    x="27"
-                                    y="10"
-                                    width="4"
-                                    height="5"
-                                    fill="#38bdf8"
-                                  />
-                                  <rect
-                                    x="28"
-                                    y="9"
-                                    width="2"
-                                    height="6"
-                                    fill="#bae6fd"
-                                  />
-                                  <rect
-                                    x="28"
-                                    y="11"
-                                    width="2"
-                                    height="2"
-                                    fill="#ffffff"
-                                  />
-                                </g>
-                              </g>
-                            </>
-                          )}
-
-                          {hero.id === "implementer" && (
-                            <>
-                              <g class="npc-arm-back">
-                                <rect
-                                  x="9"
-                                  y="21"
-                                  width="3"
-                                  height="8"
-                                  fill="#4a3c2c"
-                                />
-                                <rect
-                                  x="9"
-                                  y="28"
-                                  width="3"
-                                  height="3"
-                                  fill="#78563a"
-                                />
-                              </g>
-                              <g class="npc-torso">
-                                <rect
-                                  x="12"
-                                  y="20"
-                                  width="12"
-                                  height="14"
-                                  fill="#4a3c2c"
-                                />
-                                <rect
-                                  x="13"
-                                  y="21"
-                                  width="10"
-                                  height="12"
-                                  fill="#66513a"
-                                />
-                                <rect
-                                  x="15"
-                                  y="20"
-                                  width="6"
-                                  height="3"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="16"
-                                  y="21"
-                                  width="4"
-                                  height="2"
-                                  fill="#f4efe6"
-                                />
-                                <rect
-                                  x="12"
-                                  y="29"
-                                  width="12"
-                                  height="2"
-                                  fill="#92400e"
-                                />
-                                <rect
-                                  x="16"
-                                  y="29"
-                                  width="4"
-                                  height="2"
-                                  fill="#fbbf49"
-                                />
-                              </g>
-                              <g class="npc-head">
-                                <rect
-                                  x="12"
-                                  y="7"
-                                  width="12"
-                                  height="6"
-                                  fill="#8c4a27"
-                                />
-                                <rect
-                                  x="11"
-                                  y="9"
-                                  width="14"
-                                  height="3"
-                                  fill="#a85d34"
-                                />
-                                <rect
-                                  x="13"
-                                  y="12"
-                                  width="10"
-                                  height="8"
-                                  fill="#f1c29b"
-                                />
-                                <rect
-                                  x="12"
-                                  y="9"
-                                  width="12"
-                                  height="3"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="13"
-                                  y="9"
-                                  width="4"
-                                  height="3"
-                                  fill="#38bdf8"
-                                />
-                                <rect
-                                  x="19"
-                                  y="9"
-                                  width="4"
-                                  height="3"
-                                  fill="#38bdf8"
-                                />
-                                <rect
-                                  x="15"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="19"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="16"
-                                  y="18"
-                                  width="4"
-                                  height="1"
-                                  fill="#b45309"
-                                />
-                              </g>
-                              <g class="npc-arm-front">
-                                <rect
-                                  x="23"
-                                  y="21"
-                                  width="4"
-                                  height="8"
-                                  fill="#4a3c2c"
-                                />
-                                <rect
-                                  x="24"
-                                  y="28"
-                                  width="3"
-                                  height="3"
-                                  fill="#78563a"
-                                />
-                                <g class="npc-prop">
-                                  <rect
-                                    x="27"
-                                    y="16"
-                                    width="2"
-                                    height="14"
-                                    fill="#c2bbd0"
-                                  />
-                                  <rect
-                                    x="25"
-                                    y="13"
-                                    width="6"
-                                    height="3"
-                                    fill="#f5a623"
-                                  />
-                                  <rect
-                                    x="27"
-                                    y="12"
-                                    width="2"
-                                    height="2"
-                                    fill="#0d101d"
-                                  />
-                                  <rect
-                                    x="26"
-                                    y="14"
-                                    width="4"
-                                    height="1"
-                                    fill="#f4efe6"
-                                  />
-                                </g>
-                              </g>
-                            </>
-                          )}
-
-                          {hero.id === "reviewer" && (
-                            <>
-                              <g class="npc-arm-back">
-                                <rect
-                                  x="9"
-                                  y="21"
-                                  width="3"
-                                  height="8"
-                                  fill="#3b2a4d"
-                                />
-                                <rect
-                                  x="9"
-                                  y="28"
-                                  width="3"
-                                  height="3"
-                                  fill="#f3cfb0"
-                                />
-                              </g>
-                              <g class="npc-torso">
-                                <rect
-                                  x="11"
-                                  y="20"
-                                  width="14"
-                                  height="14"
-                                  fill="#3b2a4d"
-                                />
-                                <rect
-                                  x="13"
-                                  y="21"
-                                  width="10"
-                                  height="12"
-                                  fill="#4e3866"
-                                />
-                                <rect
-                                  x="15"
-                                  y="20"
-                                  width="6"
-                                  height="4"
-                                  fill="#34d399"
-                                />
-                                <rect
-                                  x="16"
-                                  y="21"
-                                  width="4"
-                                  height="3"
-                                  fill="#f4efe6"
-                                />
-                                <rect
-                                  x="12"
-                                  y="29"
-                                  width="12"
-                                  height="2"
-                                  fill="#92400e"
-                                />
-                                <rect
-                                  x="17"
-                                  y="29"
-                                  width="2"
-                                  height="2"
-                                  fill="#f5a623"
-                                />
-                              </g>
-                              <g class="npc-head">
-                                <rect
-                                  x="11"
-                                  y="6"
-                                  width="14"
-                                  height="7"
-                                  fill="#a64026"
-                                />
-                                <rect
-                                  x="13"
-                                  y="5"
-                                  width="10"
-                                  height="3"
-                                  fill="#c85634"
-                                />
-                                <rect
-                                  x="11"
-                                  y="12"
-                                  width="2"
-                                  height="11"
-                                  fill="#a64026"
-                                />
-                                <rect
-                                  x="23"
-                                  y="12"
-                                  width="2"
-                                  height="7"
-                                  fill="#a64026"
-                                />
-                                <rect
-                                  x="13"
-                                  y="12"
-                                  width="10"
-                                  height="8"
-                                  fill="#f3cfb0"
-                                />
-                                <rect
-                                  x="15"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#34d399"
-                                />
-                                <rect
-                                  x="19"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#34d399"
-                                />
-                                <rect
-                                  x="16"
-                                  y="18"
-                                  width="4"
-                                  height="1"
-                                  fill="#b45309"
-                                />
-                              </g>
-                              <g class="npc-arm-front">
-                                <rect
-                                  x="23"
-                                  y="21"
-                                  width="4"
-                                  height="8"
-                                  fill="#4e3866"
-                                />
-                                <rect
-                                  x="24"
-                                  y="28"
-                                  width="3"
-                                  height="3"
-                                  fill="#f3cfb0"
-                                />
-                                <g class="npc-prop">
-                                  <rect
-                                    x="26"
-                                    y="24"
-                                    width="5"
-                                    height="2"
-                                    fill="#f5a623"
-                                  />
-                                  <rect
-                                    x="27"
-                                    y="26"
-                                    width="3"
-                                    height="5"
-                                    fill="#34d399"
-                                  />
-                                  <rect
-                                    x="28"
-                                    y="27"
-                                    width="1"
-                                    height="3"
-                                    fill="#f4efe6"
-                                  />
-                                  <rect
-                                    x="26"
-                                    y="31"
-                                    width="5"
-                                    height="2"
-                                    fill="#92400e"
-                                  />
-                                </g>
-                              </g>
-                            </>
-                          )}
-
-                          {hero.id === "security" && (
-                            <>
-                              <g class="npc-arm-back">
-                                <rect
-                                  x="8"
-                                  y="20"
-                                  width="4"
-                                  height="4"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="9"
-                                  y="24"
-                                  width="3"
-                                  height="7"
-                                  fill="#26314d"
-                                />
-                              </g>
-                              <g class="npc-torso">
-                                <rect
-                                  x="11"
-                                  y="20"
-                                  width="14"
-                                  height="14"
-                                  fill="#26314d"
-                                />
-                                <rect
-                                  x="12"
-                                  y="21"
-                                  width="12"
-                                  height="11"
-                                  fill="#334166"
-                                />
-                                <rect
-                                  x="14"
-                                  y="20"
-                                  width="8"
-                                  height="3"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="10"
-                                  y="19"
-                                  width="4"
-                                  height="4"
-                                  fill="#c97b28"
-                                />
-                                <rect
-                                  x="22"
-                                  y="19"
-                                  width="4"
-                                  height="4"
-                                  fill="#c97b28"
-                                />
-                                <rect
-                                  x="12"
-                                  y="29"
-                                  width="12"
-                                  height="2"
-                                  fill="#14192b"
-                                />
-                                <rect
-                                  x="17"
-                                  y="29"
-                                  width="2"
-                                  height="2"
-                                  fill="#f5a623"
-                                />
-                              </g>
-                              <g class="npc-head">
-                                <rect
-                                  x="12"
-                                  y="7"
-                                  width="12"
-                                  height="6"
-                                  fill="#1c2541"
-                                />
-                                <rect
-                                  x="11"
-                                  y="9"
-                                  width="14"
-                                  height="4"
-                                  fill="#2d3a5e"
-                                />
-                                <rect
-                                  x="13"
-                                  y="12"
-                                  width="10"
-                                  height="8"
-                                  fill="#e8b896"
-                                />
-                                <rect
-                                  x="15"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="19"
-                                  y="15"
-                                  width="2"
-                                  height="2"
-                                  fill="#f5a623"
-                                />
-                                <rect
-                                  x="16"
-                                  y="18"
-                                  width="4"
-                                  height="1"
-                                  fill="#a46a47"
-                                />
-                              </g>
-                              <g class="npc-arm-front">
-                                <rect
-                                  x="23"
-                                  y="22"
-                                  width="4"
-                                  height="8"
-                                  fill="#334166"
-                                />
-                                <rect
-                                  x="24"
-                                  y="29"
-                                  width="3"
-                                  height="2"
-                                  fill="#e8b896"
-                                />
-                                <g class="npc-prop">
-                                  <rect
-                                    x="26"
-                                    y="19"
-                                    width="7"
-                                    height="11"
-                                    fill="#f5a623"
-                                  />
-                                  <rect
-                                    x="27"
-                                    y="20"
-                                    width="5"
-                                    height="9"
-                                    fill="#1c233b"
-                                  />
-                                  <rect
-                                    x="29"
-                                    y="22"
-                                    width="1"
-                                    height="5"
-                                    fill="#38bdf8"
-                                  />
-                                  <rect
-                                    x="28"
-                                    y="24"
-                                    width="3"
-                                    height="1"
-                                    fill="#38bdf8"
-                                  />
-                                </g>
-                              </g>
-                            </>
-                          )}
-
-                          <g class="npc-work-sparks">
-                            <rect x="29" y="10" width="2" height="2" />
-                            <rect x="33" y="15" width="2" height="2" />
-                            <rect x="25" y="12" width="1" height="2" />
-                          </g>
-                        </svg>
+                          <span class="npc-work-sparks" aria-hidden="true">
+                            <span class="npc-spark-dot npc-spark-a"></span>
+                            <span class="npc-spark-dot npc-spark-b"></span>
+                          </span>
+                        </span>
                       </span>
                       <span
                         class="world-agent-shadow"
@@ -3249,29 +2496,67 @@ const scenes = [
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    width: 48px;
-    height: 64px;
+    width: 58px;
+    height: 76px;
     padding: 0;
     border: 0;
     border-radius: 0;
     background: transparent;
     overflow: visible;
-    filter: drop-shadow(0 5px 8px rgba(0, 0, 0, 0.72));
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.76));
   }
   .world-npc-sprite {
-    display: block;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
     width: 100%;
     height: 100%;
     overflow: visible;
     transition: transform 0.14s ease;
   }
+  .world-npc-art {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: bottom center;
+    pointer-events: none;
+  }
   .world-agent-token[data-facing="left"] .world-npc-sprite {
     transform: scaleX(-1);
   }
   .world-npc-sprite .npc-aura {
-    fill: var(--agent-glow);
-    opacity: 0.45;
+    position: absolute;
+    bottom: 1px;
+    left: 50%;
+    width: 40px;
+    height: 12px;
+    margin-left: -20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--agent-ring);
+    background: var(--agent-glow);
+    opacity: 0.48;
     transition: opacity 0.2s ease;
+  }
+  .world-npc-sprite .npc-spark-dot {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--agent-ring);
+    box-shadow: 0 0 6px var(--agent-ring);
+  }
+  .world-npc-sprite .npc-spark-a {
+    top: 14%;
+    right: 6%;
+  }
+  .world-npc-sprite .npc-spark-b {
+    top: 26%;
+    left: 8%;
+    background: #fde68a;
   }
   .world-agent-token[data-npc-state="working"] .npc-aura {
     opacity: 0.8;
