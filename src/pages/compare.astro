@@ -94,7 +94,7 @@ const comparisonRows = [
   {
     dimension: "Self-Hosting, Home Labs & IaC",
     veasel:
-      "Single binary SQLite WAL (6,539 sess/s, zero Postgres/Redis), 6-digit Magic-Code, HS256/ES256 OIDC, 5-tier RBAC, AES-256-GCM secrets, Tailscale/CasaOS Home Lab presets, OpenTofu AWS, Helm + ArgoCD/Flux GitOps, OTel/Grafana",
+      "Single binary SQLite WAL (6,539 sess/s, zero Postgres/Redis), native vlib/metrics (/v1/metrics Prometheus) + vlib/trace (/v1/diagnostics/trace) + opt-in vlib/ratelimit, 6-digit Magic-Code, HS256/ES256 OIDC, 5-tier RBAC, AES-256-GCM secrets, Tailscale/CasaOS Home Lab presets, OpenTofu AWS, Helm + ArgoCD/Flux GitOps, OTel/Grafana",
     orca: "Local desktop workstation app + private stablyai/orca-cloud backend for relay, push, and hosted integrations",
     paperclip:
       "Node 24 + Express + PostgreSQL (377 tables) server + Rust runner",
@@ -106,7 +106,7 @@ const comparisonRows = [
   },
   {
     dimension: "Terminal Client & Diagnostics",
-    veasel: `SolidJS + OpenTUI (${m.tuiVersionMs} ms startup, ${m.tuiPtyMs} ms PTY, Ctrl+P, /board, /fleet, /node, /org, DEC 2031, hostile-path safety, 4.5:1 min contrast) + veasel triage (${m.cliP50Ms} ms CLI)`,
+    veasel: `SolidJS + OpenTUI (${m.tuiVersionMs} ms startup, ${m.tuiPtyMs} ms PTY, Ctrl+P, /board, /fleet, /node, /org, DEC 2031, hostile-path safety, 4.5:1 min contrast) + pure-V Witty VT Desktop PTY (zero Zig) + veasel triage (${m.cliP50Ms} ms CLI)`,
     orca: "Rust PTY host embedded in desktop shell (no standalone OpenTUI client)",
     paperclip: "Rust runner CLI + web console (no standalone OpenTUI client)",
     t3code: "CLI launcher + Desktop libghostty-vt terminal",
