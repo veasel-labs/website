@@ -278,6 +278,82 @@ const softwareSchema = {
   },
 };
 
+const atelierWindows = [
+  {
+    id: "focus",
+    tag: "FOCUS STUDIO",
+    title: "Multi-Repo Chat & Word-Diffs",
+    src: platform.shots.focusSession.src,
+    lightSrc: platform.shots.focusDaylight.src,
+    width: platform.shots.focusSession.width,
+    height: platform.shots.focusSession.height,
+    alt: "Veasel Desktop Focus workspace with active multi-repo thread, inline edit approval, and split word-diff",
+    caption:
+      "Veasel Desktop · Focus 3.0: Auto working context, live turn steering, and split word-diffs",
+  },
+  {
+    id: "code",
+    tag: "CODE IDE · WITTY VT",
+    title: "CoW Rope Editor & Pure-V PTY",
+    src: platform.shots.codeIde.src,
+    width: platform.shots.codeIde.width,
+    height: platform.shots.codeIde.height,
+    alt: "Veasel Desktop Code IDE showing file tree, V syntax highlighting, LSP diagnostics, and integrated Witty VT terminal",
+    caption:
+      "Veasel Desktop · Native V CoW Rope Code IDE paired with the pure-V Witty VT terminal engine",
+  },
+  {
+    id: "mission",
+    tag: "MISSION CONTROL",
+    title: "Ops Kanban & Governance",
+    src: platform.shots.opsBoard.src,
+    width: platform.shots.opsBoard.width,
+    height: platform.shots.opsBoard.height,
+    alt: "Veasel Desktop Mission Control 5-column Ops Kanban Board with Autopilots and Governance budgets",
+    caption:
+      "Veasel Desktop · Mission Control 2.0: 4 Ops layouts, Autopilots, RBAC, and budget circuit breakers",
+  },
+  {
+    id: "world",
+    tag: "VEASEL WORLD",
+    title: "HD-2D Live Fleet Diorama",
+    src: `${basePath}/world-art/open-world-mmo.webp`,
+    width: 1600,
+    height: 900,
+    alt: "Veasel World HD-2D panoramic diorama mapping live agent sessions, worktrees, and merge queues across four studio districts",
+    caption:
+      "Veasel World · Optional HD-2D spatial overview of live workspaces, worktrees, and agent fleets",
+  },
+];
+
+const atelierPillars = [
+  {
+    icon: "agents",
+    title: "Bring Any Agent",
+    detail: "7+ CLIs, API keys & local models",
+  },
+  {
+    icon: "focus",
+    title: "Multi-Repo Focus",
+    detail: "Auto context & worktree fan-out",
+  },
+  {
+    icon: "terminal",
+    title: "Pure-V Witty VT",
+    detail: "Zero Zig · 35% lower peak RSS",
+  },
+  {
+    icon: "sandbox",
+    title: "Fail-Closed Sandbox",
+    detail: "bwrap · Seatbelt · AppContainer",
+  },
+  {
+    icon: "register",
+    title: "Workshop & Executive",
+    detail: "One-click or VEASEL_UI_PRESET",
+  },
+];
+
 const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
@@ -295,6 +371,7 @@ const faqSchema = {
 <SiteLayout
   title="Veasel: Free, Open-Source Agentic Platform (MIT)"
   description="100% free and MIT open source, including self-hosted enterprise features. Run coding agents across Desktop, Terminal, and self-hosted servers with your own AI providers or local models."
+  visualRegister="atelier"
 >
   <Fragment slot="head">
     <script
@@ -331,30 +408,14 @@ const faqSchema = {
           aria-hidden="true"
           width="240"
           height="320"
-          class="vx-stage-flank vx-stage-flank-left pixel-art"
+          class="vx-stage-flank vx-stage-flank-left"
           loading="eager"
           decoding="async"
         />
-        <div class="vx-guild-noticeboard">
-          <img
-            src={`${basePath}/world-art/guild-lantern.webp`}
-            alt=""
-            aria-hidden="true"
-            width="52"
-            height="61"
-            class="vx-board-lantern vx-board-lantern-left pixel-art"
-          />
-          <img
-            src={`${basePath}/world-art/guild-lantern.webp`}
-            alt=""
-            aria-hidden="true"
-            width="52"
-            height="61"
-            class="vx-board-lantern vx-board-lantern-right pixel-art"
-          />
-          <div class="vx-board-ribbon-wrap">
-            <span class="guild-ribbon">
-              ✦ VEASEL GUILDHALL · COZY TWILIGHT WORKSHOP ✦
+        <div class="vx-guild-noticeboard vx-atelier-deck">
+          <div class="vx-atelier-eyebrow-row">
+            <span class="vx-atelier-eyebrow">
+              EDITORIAL ATELIER PLATFORM · WORKSHOP &amp; EXECUTIVE REGISTERS
             </span>
           </div>
           <div class="vx-hero-split">
@@ -369,24 +430,24 @@ const faqSchema = {
                 />
                 <span
                   class="vx-mascot-pill"
-                  title="Original Twilight Workshop Veasel companion"
+                  title="Original Veasel Workshop companion"
                 >
                   <img
                     src={`${basePath}/veasel-companion-v8.png`}
-                    alt="Veasel pixel companion"
+                    alt="Veasel companion mascot"
                     width="28"
                     height="28"
                     class="vx-mascot-pixel"
                   />
                 </span>
                 <span class="kicker">
-                  ONE NATIVE V PLATFORM · TWILIGHT WORKSHOP
+                  ONE NATIVE V PLATFORM · VULPI v0.25+ · WITTY VT
                 </span>
               </div>
 
               <h1 id="hero-title" class="vx-h1">
                 One workspace{" "}
-                <span class="vx-h1-accent">for all your AI agents</span>
+                <em class="vx-h1-accent">for all your AI agents</em>
               </h1>
 
               <p class="vx-lead">
@@ -871,6 +932,178 @@ const faqSchema = {
               </div>
             </div>
           </div>
+
+          <!-- Signature 4-Window Brass-Framed Live Product Strip -->
+          <div
+            class="vx-atelier-windows"
+            aria-label="Four Veasel surfaces at a glance"
+          >
+            {atelierWindows.map((win) => (
+              <button
+                type="button"
+                class="vx-atelier-win"
+                data-lightbox-src={win.src}
+                data-lightbox-alt={win.alt}
+                data-lightbox-title={win.title}
+                data-lightbox-caption={win.caption}
+                data-lightbox-group="atelier-hero-strip"
+              >
+                <span class="vx-atelier-win-frame">
+                  <img
+                    src={win.src}
+                    alt=""
+                    width={win.width}
+                    height={win.height}
+                    data-hero-light-src={win.lightSrc}
+                    data-hero-dark-src={win.src}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </span>
+                <span class="vx-atelier-win-meta">
+                  <span class="vx-atelier-win-tag">{win.tag}</span>
+                  <strong class="vx-atelier-win-title">{win.title}</strong>
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <!-- 5-Icon Editorial Capability Bar -->
+          <div
+            class="vx-atelier-pillars"
+            aria-label="Core platform capabilities"
+          >
+            {atelierPillars.map((pillar) => (
+              <div class="vx-atelier-pillar">
+                <span class="vx-atelier-pillar-icon" aria-hidden="true">
+                  {pillar.icon === "agents" && (
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                      <circle
+                        cx="6.5"
+                        cy="7"
+                        r="2.75"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <circle
+                        cx="13.5"
+                        cy="7"
+                        r="2.75"
+                        stroke="var(--brass-ink)"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M2.5 16c.6-2.5 2.3-3.75 4-3.75s3.4 1.25 4 3.75"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                      <path
+                        d="M11 15.5c.5-1.9 1.6-2.9 3-2.9 1.4 0 2.6 1 3.2 2.9"
+                        stroke="var(--brass-ink)"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  )}
+                  {pillar.icon === "focus" && (
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                      <rect
+                        x="2.5"
+                        y="3.5"
+                        width="6.5"
+                        height="5.5"
+                        rx="1.25"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="11"
+                        y="3.5"
+                        width="6.5"
+                        height="5.5"
+                        rx="1.25"
+                        stroke="var(--brass-ink)"
+                        stroke-width="1.5"
+                      />
+                      <rect
+                        x="2.5"
+                        y="11"
+                        width="15"
+                        height="5.5"
+                        rx="1.25"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                    </svg>
+                  )}
+                  {pillar.icon === "terminal" && (
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                      <rect
+                        x="2.5"
+                        y="3.5"
+                        width="15"
+                        height="13"
+                        rx="2"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="m6 8 2.5 2L6 12"
+                        stroke="var(--brass-ink)"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="M10.5 12H14"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                  )}
+                  {pillar.icon === "sandbox" && (
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                      <path
+                        d="M10 2.5 16 5v4.5c0 3.7-2.5 6.4-6 7.8-3.5-1.4-6-4.1-6-7.8V5l6-2.5Z"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                      />
+                      <path
+                        d="m7.5 10.2 1.7 1.7 3.5-3.6"
+                        stroke="var(--brass-ink)"
+                        stroke-width="1.6"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  )}
+                  {pillar.icon === "register" && (
+                    <svg viewBox="0 0 20 20" width="20" height="20" fill="none">
+                      <circle
+                        cx="10"
+                        cy="10"
+                        r="7"
+                        stroke="currentColor"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M10 3a7 7 0 0 1 0 14V3Z"
+                        fill="var(--brass-ink)"
+                        opacity="0.85"
+                      />
+                    </svg>
+                  )}
+                </span>
+                <span class="vx-atelier-pillar-copy">
+                  <strong>{pillar.title}</strong>
+                  <span>{pillar.detail}</span>
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
         <img
           src={`${basePath}/world-art/hero-rowan-fullbody.webp`}
@@ -878,7 +1111,7 @@ const faqSchema = {
           aria-hidden="true"
           width="240"
           height="320"
-          class="vx-stage-flank vx-stage-flank-right pixel-art"
+          class="vx-stage-flank vx-stage-flank-right"
           loading="eager"
           decoding="async"
         />
@@ -1507,83 +1740,231 @@ const faqSchema = {
     padding-top: clamp(1.4rem, 2.8vw, 2.4rem);
   }
 
-  .vx-guild-noticeboard {
+  .vx-guild-noticeboard.vx-atelier-deck {
     position: relative;
     flex: 1 1 auto;
     min-width: 0;
-    padding: clamp(1.35rem, 2.6vw, 2rem);
+    padding: clamp(1.35rem, 2.6vw, 2.1rem);
     border-radius: 14px;
-    border: 3px solid var(--timber-mid, #653c22);
+    border: 1px solid var(--brass-line, rgba(212, 163, 89, 0.34));
     background: linear-gradient(
       180deg,
-      rgba(139, 86, 50, 0.16) 0%,
-      rgba(25, 22, 38, 0.94) 18%,
-      rgba(25, 22, 38, 0.97) 100%
+      rgba(26, 31, 52, 0.92) 0%,
+      rgba(17, 20, 34, 0.96) 24%,
+      rgba(15, 18, 30, 0.98) 100%
     );
-    box-shadow: var(--wood-frame-shadow, var(--shadow-stage));
+    box-shadow:
+      0 1px 0 rgba(255, 224, 166, 0.14) inset,
+      0 24px 64px -20px rgba(4, 6, 16, 0.78);
   }
 
-  :global(:root:not([data-theme="dark"])) .vx-guild-noticeboard {
+  :global(:root:not([data-theme="dark"]))
+    .vx-guild-noticeboard.vx-atelier-deck {
     background: linear-gradient(
       180deg,
-      rgba(241, 217, 171, 0.45) 0%,
-      rgba(255, 255, 255, 0.96) 24%,
+      rgba(255, 252, 244, 0.98) 0%,
+      #ffffff 28%,
       #ffffff 100%
     );
+    box-shadow:
+      0 1px 0 rgba(255, 255, 255, 0.95) inset,
+      0 20px 52px -24px rgba(24, 26, 36, 0.18);
   }
 
-  .vx-board-ribbon-wrap {
+  .vx-atelier-eyebrow-row {
     display: flex;
-    justify-content: center;
-    margin-top: calc(-1 * clamp(1.35rem, 2.6vw, 2rem) - 16px);
-    margin-bottom: 14px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-hairline);
   }
 
-  .vx-board-lantern {
-    position: absolute;
-    top: -12px;
-    width: 44px;
-    height: auto;
-    pointer-events: none;
-    filter: drop-shadow(0 6px 14px rgba(245, 166, 35, 0.55));
-  }
-
-  .vx-board-lantern-left {
-    left: 14px;
-  }
-
-  .vx-board-lantern-right {
-    right: 14px;
+  .vx-atelier-eyebrow {
+    font: 600 0.6875rem / 1.2 var(--mono);
+    letter-spacing: 0.11em;
+    color: var(--brass-ink, var(--ink-amber));
   }
 
   .vx-stage-flank {
     display: none;
     position: absolute;
-    top: 110px;
-    width: 158px;
+    top: 96px;
+    width: 176px;
     height: auto;
     pointer-events: none;
-    filter: drop-shadow(0 12px 24px rgba(4, 5, 14, 0.72));
+    filter: drop-shadow(0 16px 28px rgba(4, 6, 16, 0.68));
+    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 72%, transparent 100%);
     z-index: 2;
   }
 
   .vx-stage-flank-left {
-    left: -136px;
+    left: -156px;
   }
 
   .vx-stage-flank-right {
-    right: -136px;
+    right: -156px;
   }
 
-  @media (min-width: 1560px) {
+  @media (min-width: 1580px) {
     .vx-stage-flank {
       display: block;
     }
   }
 
-  @media (max-width: 640px) {
-    .vx-board-lantern {
-      display: none;
+  .vx-atelier-windows {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: clamp(1.25rem, 2.2vw, 1.75rem);
+    padding-top: clamp(1.1rem, 2vw, 1.5rem);
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .vx-atelier-win {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 8px;
+    text-align: left;
+    border-radius: 10px;
+    border: 1px solid var(--brass-line, rgba(212, 163, 89, 0.34));
+    background: var(--bg-elevated);
+    color: var(--ink-primary);
+    cursor: pointer;
+    transition:
+      border-color 150ms var(--ease-studio),
+      transform 150ms var(--ease-studio),
+      box-shadow 150ms var(--ease-studio);
+  }
+
+  .vx-atelier-win:hover {
+    border-color: var(--brass-line-strong, var(--accent-amber));
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -14px rgba(245, 166, 35, 0.32);
+  }
+
+  .vx-atelier-win-frame {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border-radius: 6px;
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-canvas);
+  }
+
+  .vx-atelier-win-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .vx-atelier-win-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 0 2px 2px;
+    min-width: 0;
+  }
+
+  .vx-atelier-win-tag {
+    font: 600 0.625rem / 1.2 var(--mono);
+    letter-spacing: 0.08em;
+    color: var(--brass-ink, var(--ink-amber));
+  }
+
+  .vx-atelier-win-title {
+    font: 600 0.8125rem / 1.3 var(--display);
+    color: var(--ink-primary);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .vx-atelier-pillars {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border-hairline);
+    gap: 10px 0;
+  }
+
+  .vx-atelier-pillar {
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 12px;
+    border-right: 1px solid var(--border-hairline);
+  }
+
+  .vx-atelier-pillar:first-child {
+    padding-left: 2px;
+  }
+
+  .vx-atelier-pillar:last-child {
+    border-right: 0;
+    padding-right: 2px;
+  }
+
+  .vx-atelier-pillar-icon {
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    border: 1px solid var(--brass-line, var(--border-hairline));
+    background: var(--bg-surface);
+    color: var(--ink-primary);
+  }
+
+  .vx-atelier-pillar-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .vx-atelier-pillar-copy strong {
+    font: 600 0.78rem / 1.25 var(--display);
+    color: var(--ink-primary);
+  }
+
+  .vx-atelier-pillar-copy span {
+    font: 500 0.69rem / 1.3 var(--body);
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 1040px) {
+    .vx-atelier-windows {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .vx-atelier-pillars {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .vx-atelier-pillar {
+      border-right: 0;
+      padding: 4px 0;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .vx-atelier-windows {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .vx-atelier-pillars {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
@@ -1675,14 +2056,16 @@ const faqSchema = {
   }
 
   .vx-h1 {
-    margin: 10px 0 12px;
-    font: 700 clamp(2.1rem, 3.85vw, 3.35rem) / 1.05 var(--display);
-    letter-spacing: -0.035em;
+    margin: 10px 0 14px;
+    font: 600 clamp(2.25rem, 4.1vw, 3.6rem) / 1.03 var(--editorial);
+    letter-spacing: -0.025em;
     color: var(--ink-primary);
-    max-width: 17ch;
+    max-width: 16ch;
   }
 
   .vx-h1-accent {
+    font-style: italic;
+    font-weight: 500;
     color: var(--ink-amber);
   }
 

@@ -5,9 +5,15 @@ interface Props {
   title: string;
   description: string;
   section?: string;
+  visualRegister?: "atelier" | "craft" | "executive";
 }
 
-const { title, description, section = "Field guide" } = Astro.props;
+const {
+  title,
+  description,
+  section = "Field guide",
+  visualRegister = "craft",
+} = Astro.props;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const currentPath = Astro.url.pathname.replace(basePath, "") || "/";
 
@@ -125,7 +131,11 @@ const activePage = navGroups
   .find((item) => isActive(item.href))?.label;
 ---
 
-<SiteLayout title={title} description={description}>
+<SiteLayout
+  title={title}
+  description={description}
+  visualRegister={visualRegister}
+>
   <div class="docs-shell wrap-wide">
     <aside class="docs-sidebar" aria-label="Documentation">
       <div class="docs-sidebar-head">

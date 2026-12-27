@@ -115,12 +115,15 @@
   --radius-lg: 12px;
   --ease-studio: cubic-bezier(0.2, 0, 0, 1);
 
-  /* Carved Oak & Parchment Guildhall Tokens (Daylight Vellum Workshop) */
+  /* Editorial Brass & Architectural Craft Tokens (Daylight Workshop) */
+  --brass-line: rgba(146, 102, 36, 0.28);
+  --brass-line-strong: rgba(146, 102, 36, 0.52);
+  --brass-ink: #8a5a19;
   --timber-deep: #5e3820;
   --timber-mid: #8b5632;
   --timber-light: #b87b48;
   --timber-rim: #92400e;
-  --border-chrome: #a67242;
+  --border-chrome: rgba(146, 102, 36, 0.34);
   --ribbon-crimson: #b62925;
   --ribbon-crimson-deep: #7f1a18;
   --parchment-bg: #f4dfba;
@@ -132,7 +135,9 @@
     inset 0 2px 5px rgba(42, 24, 15, 0.1),
     inset 0 0 0 1px rgba(139, 86, 50, 0.28);
 
-  /* Self-hosted Variable & Pixel Font Stacks */
+  /* Self-hosted Editorial, Display, Body, Mono & Pixel Font Stacks */
+  --editorial:
+    "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
   --pixel: "Silkscreen", ui-monospace, SFMono-Regular, Menlo, monospace;
   --display:
     "Space Grotesk Variable", "Space Grotesk", -apple-system,
@@ -155,14 +160,17 @@
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  /* Cozy RPG Guildhall Twilight Workshop Tokens */
+  /* Editorial Atelier Twilight Workshop Tokens */
   --bg-canvas: #0d101d;
-  --bg-surface: #191626;
-  --bg-elevated: #241e33;
-  --bg-overlay: #2f2642;
-  --border-hairline: rgba(201, 134, 59, 0.26);
-  --border-strong: rgba(245, 166, 35, 0.56);
-  --border-chrome: #653c22;
+  --bg-surface: #151827;
+  --bg-elevated: #1e2236;
+  --bg-overlay: #272c44;
+  --brass-line: rgba(212, 163, 89, 0.34);
+  --brass-line-strong: rgba(245, 166, 35, 0.62);
+  --brass-ink: #d4a359;
+  --border-hairline: rgba(212, 163, 89, 0.22);
+  --border-strong: rgba(245, 166, 35, 0.52);
+  --border-chrome: rgba(212, 163, 89, 0.34);
   --timber-deep: #24140d;
   --timber-mid: #5e3820;
   --timber-light: #8b5632;
@@ -206,9 +214,9 @@
   --surface-elevated: #241e33;
   --surface-soft: #241e33;
   --surface-inset: #100d1a;
-  --header-bg: #221514;
+  --header-bg: rgba(13, 16, 29, 0.94);
   --header-shadow-scrolled:
-    0 2px 0 #5e3820, 0 14px 36px -14px rgba(5, 7, 16, 0.78);
+    0 1px 0 rgba(212, 163, 89, 0.26), 0 14px 36px -14px rgba(5, 7, 16, 0.78);
 
   /* Ink hierarchy */
   --ink: #f6eedc;
@@ -304,6 +312,26 @@ body {
   color: var(--ink);
   font-family: var(--body);
   line-height: 1.65;
+}
+
+/* Level 1 Boardroom / Executive Register (Enterprise, Security, Benchmarks, Evals, Deploy) */
+body[data-site-register="executive"] {
+  --border-hairline: rgba(136, 130, 117, 0.28);
+  --border-chrome: rgba(136, 130, 117, 0.36);
+}
+
+:root[data-theme="dark"] body[data-site-register="executive"] {
+  --border-hairline: rgba(184, 172, 158, 0.18);
+  --border-chrome: rgba(184, 172, 158, 0.24);
+  --card-border: rgba(184, 172, 158, 0.18);
+  --shadow-card:
+    0 0 0 1px rgba(184, 172, 158, 0.16), 0 18px 36px -16px rgba(5, 7, 16, 0.74);
+}
+
+body[data-site-register="executive"] h1 em {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-weight: 500;
 }
 
 main {
