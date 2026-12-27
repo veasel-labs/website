@@ -211,6 +211,7 @@ const supportChannels = [
 <SiteLayout
   title="Veasel for Teams & Enterprise"
   description="100% MIT open-source self-hosted multi-user agentic platform with zero per-seat fees or commercial license tiers: Mission Control 2.0, Person org charts, portable veasel.company.json blueprints, governance circuit breakers, 5-tier RBAC, OIDC, Remote Runner Nodes, and GitOps."
+  visualRegister="executive"
 >
   <section class="band-canvas section-pad ent-hero-band">
     <div class="wrap-wide ent-hero-grid">
@@ -238,12 +239,18 @@ const supportChannels = [
         </p>
 
         <div class="ent-cost-banner" role="note">
-          <strong>100% MIT open source, $0 per-seat</strong>
+          <strong>
+            100% MIT open source, $0 per-seat · Executive UI preset included
+          </strong>
           <p>
             Veasel Self-Hosted is 100% MIT open source with zero per-seat fees,
             zero commercial license tiers, and no paid enterprise gate. You only
             pay for your own infrastructure and AI providers (or $0 API cost
-            with local models).
+            with local models). Set <code>VEASEL_UI_PRESET=executive</code>{" "}
+            (enabled by default in Compose and Helm) to default teams to
+            geometric role emblems and an engineering-focused rail while
+            individuals keep full choice between <code>Workshop</code> and{" "}
+            <code>Executive</code> locally.
           </p>
         </div>
 

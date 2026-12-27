@@ -98,6 +98,14 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
       </div>
       <ul class="guide-list">
         <li>
+          <strong>Default Executive UI register:</strong> set{" "}
+          <code>VEASEL_UI_PRESET=executive</code> (the default in{" "}
+          <code>veasel-self-hosted</code> Docker Compose and Helm values) to
+          serve geometric role emblems and a focused engineering rail by default
+          without preventing individual users from switching between{" "}
+          <code>Workshop</code> and <code>Executive</code> locally.
+        </li>
+        <li>
           <strong>Private project boundary:</strong> projects with{" "}
           <code>visibility = 'private'</code> stay hidden even from org{" "}
           <code>admin</code> users unless they are the owner or explicitly
