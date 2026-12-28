@@ -1,6 +1,6 @@
 {
-  "commit_sha": "3d523c05d3f2382c2a9f08cd9d75c7ebd76183ae",
-  "captured_at": "2026-12-28T00:40:32Z",
+  "commit_sha": "9cd6120ee813ce6cc096adba09e562dc978771f4",
+  "captured_at": "2026-12-28T15:01:26Z",
   "files": [
     {
       "slot": "desktop-assistant",
@@ -26,14 +26,14 @@
     {
       "slot": "desktop-focus-daylight",
       "name": "desktop-focus-daylight.png",
-      "sha256": "98e4ed67562e8bd5836d4ac6efbb3adf5645e999b929dc1660d98b588ef5cd13",
+      "sha256": "2c897be86ada569637422c8b2a2b1e45c713e07cdebd96f5eadf0219c5f5de3d",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-focus-session",
       "name": "desktop-focus-session.png",
-      "sha256": "40e8c47ffb4c7f97795d36b5d032600884902cec1f721af4c7a0b394b4e36c6b",
+      "sha256": "bd4a3e82a865d9a1b26eb867384ca6dc7bc6a0ed529230e72a6c06750caef028",
       "width": 2880,
       "height": 1800
     },
@@ -68,21 +68,21 @@
     {
       "slot": "desktop-world-obsidian",
       "name": "desktop-world-obsidian.png",
-      "sha256": "8cb3f099daa0eaf4ccd41786eb143f5bceaab2ebddb5fad97f438334631f8d15",
+      "sha256": "0cad1d0973dd98adee3a453f0d987e39f576ced85d512f430585f576da8bd897",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-focus-split-diff",
       "name": "desktop-focus-split-diff.png",
-      "sha256": "e7277b441e4be91edb3e67d534a085c666b7ab0c21aca1d4c52917da71c7ee22",
+      "sha256": "36ad13c13b38b3ba37016a05da010f93ffbd1805e88a724757b01c1bd3661462",
       "width": 2880,
       "height": 1800
     },
     {
       "slot": "desktop-focus-work-group",
       "name": "desktop-focus-work-group.png",
-      "sha256": "5627e5002ca06b0f28adb1c41378fcf2b7a281f46a60e3a3dfc2024b594dfa63",
+      "sha256": "a730f229b61b97b36f9e1adf8115caf7eec2df2992531cb28dbbaae902c0b64a",
       "width": 2880,
       "height": 1800
     },
