@@ -108,4 +108,84 @@ describe("Desktop-first /try/ and /start/ onboarding routes", () => {
       `dist/start/index.html fallback link must target ${expectedTarget}`,
     );
   });
+
+  it("verifies per-platform desktop fallback metadata, direct macOS .dmg link, and valid SHA256SUMS snippets", async () => {
+    const release = JSON.parse(await readDoc("src/data/verified-release.json"));
+    assert.ok(release.desktop.linux, "linux desktop entry must be present");
+    assert.ok(release.desktop.macos, "macos desktop entry must be present");
+    assert.ok(release.desktop.windows, "windows desktop entry must be present");
+
+    const macDmg = release.desktop.macos.assets.find((name) =>
+      name.endsWith(".dmg"),
+    );
+    assert.ok(macDmg, "macos desktop must include a .dmg asset");
+    const macTag = release.desktop.macos.tag ?? release.tag;
+    assert.ok(
+      release.assets[macDmg]?.includes(`/download/${macTag}/${macDmg}`),
+      "macos .dmg URL must match the verified macOS desktop tag",
+    );
+    assert.ok(
+      release.asset_sizes?.[macDmg] > 0,
+      "macos .dmg must have a verified positive byte size",
+    );
+
+    const distDir = path.join(root, "dist");
+    if (!existsSync(distDir)) return;
+
+    const tryHtml = await readFile(
+      path.join(distDir, "try", "index.html"),
+      "utf8",
+    );
+    const downloadsHtml = await readFile(
+      path.join(distDir, "downloads", "index.html"),
+      "utf8",
+    );
+
+    // /downloads/ renders all 3 desktop cards and Homebrew desktop cask
+    assert.match(downloadsHtml, /data-desktop-platform="linux"/);
+    assert.match(downloadsHtml, /data-desktop-platform="macos"/);
+    assert.match(downloadsHtml, /data-desktop-platform="windows"/);
+    assert.ok(
+      downloadsHtml.includes(`href="${release.assets[macDmg]}"`),
+      "dist/downloads/index.html must link directly to verified macOS .dmg",
+    );
+    assert.ok(
+      downloadsHtml.includes("brew install --cask veasel-desktop"),
+      "dist/downloads/index.html must expose brew install --cask veasel-desktop",
+    );
+    assert.ok(
+      downloadsHtml.includes(`grep &#39;  ${macDmg}$&#39;`) ||
+        downloadsHtml.includes(`grep '  ${macDmg}$'`),
+      "dist/downloads/index.html macOS verify command must reference the exact verified .dmg filename",
+    );
+
+    // /try/ links directly to macOS .dmg, never renders empty (), and uses matching tag in verify command
+    assert.ok(
+      tryHtml.includes(
+        `href="${release.assets[macDmg]}" data-try-os-btn="macos"`,
+      ),
+      "dist/try/index.html macOS button must link directly to verified .dmg",
+    );
+    assert.doesNotMatch(
+      tryHtml,
+      /\.(?:dmg|AppImage|deb|exe)\s*\(\)|(?:AppImage|Disk image|Installer)\s*\(\)/,
+      "dist/try/index.html must not contain empty parentheses from missing installer sizes",
+    );
+    const verifyMacMatch = tryHtml.match(/data-verify-macos="([^"]+)"/);
+    assert.ok(verifyMacMatch, "data-verify-macos attribute must be present");
+    assert.ok(
+      verifyMacMatch[1].includes(macDmg),
+      "data-verify-macos must verify the exact macOS .dmg filename",
+    );
+    if (macTag !== release.tag) {
+      assert.ok(
+        verifyMacMatch[1].includes(`/download/${macTag}/SHA256SUMS`),
+        "data-verify-macos must download SHA256SUMS from the trailing macOS desktop tag",
+      );
+      assert.ok(
+        downloadsHtml.includes(macTag),
+        "dist/downloads/index.html must display the trailing macOS desktop tag",
+      );
+    }
+  });
 });

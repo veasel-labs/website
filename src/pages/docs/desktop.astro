@@ -3,12 +3,24 @@ import DocsLayout from "../../layouts/DocsLayout.astro";
 import CopyButton from "../../components/CopyButton.astro";
 import verifiedRelease from "../../data/verified-release.json";
 import { resolveScreenshot } from "../../scripts/screenshots.js";
+import { resolveDesktopPlatform } from "../../scripts/releases.js";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const release = verifiedRelease as typeof verifiedRelease & {
   immutable?: boolean;
   assets: Record<string, string>;
-  desktop?: Record<string, { arch: string; signed: boolean; assets: string[] }>;
+  desktop?: Record<
+    string,
+    {
+      arch: string;
+      signed: boolean;
+      assets: string[];
+      tag?: string;
+      release_url?: string;
+      sha256sums_url?: string;
+      release_json_url?: string;
+    }
+  >;
 };
 const platforms = release.desktop ?? {};
 const platformLabels: Record<string, { name: string }> = {
@@ -18,16 +30,31 @@ const platformLabels: Record<string, { name: string }> = {
 };
 const architectureLabel = (architecture: string) =>
   architecture === "arm64" ? "Apple silicon (arm64)" : architecture;
-const verificationCommand = (platform: string, name: string) => {
+const verificationCommand = (
+  platform: string,
+  name: string,
+  sumsFile = "SHA256SUMS",
+  downloadUrl = "",
+  isFallback = false,
+) => {
   if (platform === "windows") {
+    const prefix =
+      isFallback && downloadUrl
+        ? `Invoke-WebRequest ${downloadUrl} -OutFile ${sumsFile}\n`
+        : "";
     return (
-      `$expected = ((Select-String -SimpleMatch '  ${name}' .\\SHA256SUMS).Line -split '\\s+')[0]\n` +
+      prefix +
+      `$expected = ((Select-String -SimpleMatch '  ${name}' .\\${sumsFile}).Line -split '\\s+')[0]\n` +
       `$actual = (Get-FileHash '.\\${name}' -Algorithm SHA256).Hash.ToLowerInvariant()\n` +
       `if ($actual -ne $expected) { throw 'Checksum mismatch' }\n'Checksum OK'`
     );
   }
   const checker = platform === "macos" ? "shasum -a 256" : "sha256sum";
-  return `grep -F '  ${name}' SHA256SUMS | ${checker} --check`;
+  const prefix =
+    isFallback && downloadUrl
+      ? `curl -fsSL ${downloadUrl} -o ${sumsFile} && `
+      : "";
+  return `${prefix}grep -F '  ${name}' ${sumsFile} | ${checker} --check`;
 };
 const assetLabels = (name: string) => {
   if (name.endsWith(".deb")) return "Debian package (.deb)";
@@ -327,14 +354,25 @@ const galleryItems = [
             {Object.entries(platforms).map(([platform, metadata]) => {
               const label = platformLabels[platform];
               if (!label) return null;
+              const resolved = resolveDesktopPlatform(release, platform);
+              const sumsFile = resolved?.isFallback
+                ? `SHA256SUMS-${resolved.tag}`
+                : "SHA256SUMS";
               return (
                 <section class="desktop-platform-block">
                   <h3>
                     {label.name} · {architectureLabel(metadata.arch)}
+                    {resolved?.isFallback ? ` · ${resolved.tag}` : ""}
                   </h3>
                   <ul class="desktop-asset-verify-list">
                     {metadata.assets.map((name) => {
-                      const cmd = verificationCommand(platform, name);
+                      const cmd = verificationCommand(
+                        platform,
+                        name,
+                        sumsFile,
+                        resolved?.sha256sumsUrl ?? "",
+                        Boolean(resolved?.isFallback),
+                      );
                       return (
                         <li class="desktop-asset-verify-item">
                           <div class="desktop-asset-head">
@@ -365,6 +403,17 @@ const galleryItems = [
                     {metadata.signed
                       ? "This installer is signed."
                       : "This is an unsigned preview installer."}
+                    {resolved?.isFallback && (
+                      <>
+                        {" "}
+                        From verified immutable release{" "}
+                        <a href={resolved.releaseUrl || release.release_url}>
+                          {resolved.tag}
+                        </a>{" "}
+                        (<a href={resolved.sha256sumsUrl}>SHA256SUMS</a>
+                        ).
+                      </>
+                    )}
                     {platform === "macos" && !metadata.signed
                       ? " The macOS disk image is not notarized; Gatekeeper may ask you to approve opening it."
                       : ""}
