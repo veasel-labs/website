@@ -1,63 +1,55 @@
 {
   "immutable": true,
-  "tag": "v0.174.0-next.0",
-  "release_url": "https://github.com/veasel-labs/veasel/releases/tag/v0.174.0-next.0",
-  "source_commit": "1d96158676208aba33e67157c8055bcd2a3c1b5a",
+  "tag": "v0.176.1-next.0",
+  "release_url": "https://github.com/veasel-labs/veasel/releases/tag/v0.176.1-next.0",
+  "source_commit": "ae80559348bcffcf539b60817b7131e54ab80c4b",
   "desktop": {
     "linux": {
       "arch": "x86_64",
       "signed": false,
       "assets": [
-        "veasel-desktop-0.174.0-next.0-linux-x86_64.AppImage",
-        "veasel-desktop-0.174.0-next.0-linux-x86_64.deb"
+        "veasel-desktop-0.176.1-next.0-linux-x86_64.AppImage",
+        "veasel-desktop-0.176.1-next.0-linux-x86_64.deb"
       ]
     },
     "macos": {
       "arch": "arm64",
       "signed": false,
-      "assets": ["veasel-desktop-0.172.1-next.0-mac-arm64.dmg"],
-      "tag": "v0.172.1-next.0",
-      "release_url": "https://github.com/veasel-labs/veasel/releases/tag/v0.172.1-next.0",
-      "source_commit": "7199d4950b00458facf05443c322a39ab80025e8",
-      "sha256sums_url": "https://github.com/veasel-labs/veasel/releases/download/v0.172.1-next.0/SHA256SUMS",
-      "release_json_url": "https://github.com/veasel-labs/veasel/releases/download/v0.172.1-next.0/release.json",
-      "sha256": {
-        "veasel-desktop-0.172.1-next.0-mac-arm64.dmg": "4e8c79d8bb29a9cb81270482a433548707ef6f45fbee8617f0b9064322dff8d3"
-      }
+      "assets": ["veasel-desktop-0.176.1-next.0-mac-arm64.dmg"]
     },
     "windows": {
       "arch": "x86_64",
       "signed": false,
-      "assets": ["veasel-desktop-0.174.0-next.0-win-x64.exe"]
+      "assets": ["veasel-desktop-0.176.1-next.0-win-x64.exe"]
     }
   },
   "assets": {
-    "SHA256SUMS": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/SHA256SUMS",
-    "release.json": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/release.json",
-    "veasel-Linux.tar.gz": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/veasel-Linux.tar.gz",
-    "veasel-macOS.tar.gz": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/veasel-macOS.tar.gz",
-    "veasel-Windows.zip": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/veasel-Windows.zip",
-    "veasel-desktop-0.174.0-next.0-linux-x86_64.AppImage": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/veasel-desktop-0.174.0-next.0-linux-x86_64.AppImage",
-    "veasel-desktop-0.174.0-next.0-linux-x86_64.deb": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/veasel-desktop-0.174.0-next.0-linux-x86_64.deb",
-    "veasel-desktop-0.174.0-next.0-win-x64.exe": "https://github.com/veasel-labs/veasel/releases/download/v0.174.0-next.0/veasel-desktop-0.174.0-next.0-win-x64.exe",
-    "veasel-desktop-0.172.1-next.0-mac-arm64.dmg": "https://github.com/veasel-labs/veasel/releases/download/v0.172.1-next.0/veasel-desktop-0.172.1-next.0-mac-arm64.dmg"
+    "SHA256SUMS": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/SHA256SUMS",
+    "release.json": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/release.json",
+    "veasel-Linux.tar.gz": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/veasel-Linux.tar.gz",
+    "veasel-macOS.tar.gz": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/veasel-macOS.tar.gz",
+    "veasel-Windows.zip": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/veasel-Windows.zip",
+    "veasel-desktop-0.176.1-next.0-linux-x86_64.AppImage": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/veasel-desktop-0.176.1-next.0-linux-x86_64.AppImage",
+    "veasel-desktop-0.176.1-next.0-linux-x86_64.deb": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/veasel-desktop-0.176.1-next.0-linux-x86_64.deb",
+    "veasel-desktop-0.176.1-next.0-mac-arm64.dmg": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/veasel-desktop-0.176.1-next.0-mac-arm64.dmg",
+    "veasel-desktop-0.176.1-next.0-win-x64.exe": "https://github.com/veasel-labs/veasel/releases/download/v0.176.1-next.0/veasel-desktop-0.176.1-next.0-win-x64.exe"
   },
   "asset_sizes": {
-    "veasel-Linux.tar.gz": 53334617,
-    "veasel-macOS.tar.gz": 38863746,
-    "veasel-Windows.zip": 58462844,
-    "veasel-desktop-0.174.0-next.0-linux-x86_64.AppImage": 12970488,
-    "veasel-desktop-0.174.0-next.0-linux-x86_64.deb": 10380220,
-    "veasel-desktop-0.174.0-next.0-win-x64.exe": 13472954,
-    "veasel-desktop-0.172.1-next.0-mac-arm64.dmg": 10750743
+    "veasel-Linux.tar.gz": 53396242,
+    "veasel-macOS.tar.gz": 38919418,
+    "veasel-Windows.zip": 58530470,
+    "veasel-desktop-0.176.1-next.0-linux-x86_64.AppImage": 13044216,
+    "veasel-desktop-0.176.1-next.0-linux-x86_64.deb": 10441160,
+    "veasel-desktop-0.176.1-next.0-mac-arm64.dmg": 10919103,
+    "veasel-desktop-0.176.1-next.0-win-x64.exe": 13551020
   },
   "asset_sha256": {
-    "veasel-Linux.tar.gz": "664497067d28e1e7b5510c8b96eedd69698a2e3d91d2cdbcbc58966d0443bf3c",
-    "veasel-macOS.tar.gz": "e431c561aee5c98091bf57511adfd3bd34c46b4f6d71e0b33e4d9b13542be63c",
-    "veasel-Windows.zip": "916423f32ae812d0026bf24f1257e0ba9bd2ef2dc15b8a4ebadf31ee0b85447f",
-    "veasel-desktop-0.174.0-next.0-linux-x86_64.AppImage": "c8171fa6de89444f417d3c73c5bbafcc867d35782247f1c04c59ef79effb28c9",
-    "veasel-desktop-0.174.0-next.0-linux-x86_64.deb": "5ed6f4f1c93265720e2e0682c259badaef917f185e3187f03ed55f6aec469f5a",
-    "veasel-desktop-0.174.0-next.0-win-x64.exe": "03c45e5b61a46206f12fde0bbabdeb3ea16d2cb383fde71820a4e63b764bd395",
-    "veasel-desktop-0.172.1-next.0-mac-arm64.dmg": "4e8c79d8bb29a9cb81270482a433548707ef6f45fbee8617f0b9064322dff8d3"
+    "veasel-Linux.tar.gz": "31b17569cab35129ce87825011b94b47a36c40362119187505d2782563588283",
+    "veasel-macOS.tar.gz": "9818057f634651122f837e0b1db6411c01f646c14891d60bbef86ea38ad3b5c9",
+    "veasel-Windows.zip": "c5fd9d532e117093ed3bec85c5cc941e0877c431d5ccc06a7c4ee7c089d86b8a",
+    "veasel-desktop-0.176.1-next.0-linux-x86_64.AppImage": "84f17782659f5f8b09e0062ba213e7b6ac94cdc94802a14564fad8cc4186bdb8",
+    "veasel-desktop-0.176.1-next.0-linux-x86_64.deb": "d507fef4c084cdfaaeecc342632546999c8075d886742b7d22fd4a1e20756e2d",
+    "veasel-desktop-0.176.1-next.0-mac-arm64.dmg": "cc3393a140093f77bc5a13ed6ad93cb75567dff3985efde3bd8b6fb7c3cc9d26",
+    "veasel-desktop-0.176.1-next.0-win-x64.exe": "22b808bebf6fb5f178f0487f4cb4bc149dcd3024dbe492aaeb3142717b769d83"
   }
 }
