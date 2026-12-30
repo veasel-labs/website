@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import CopyButton from "../components/CopyButton.astro";
 import verifiedRelease from "../data/verified-release.json";
 import { getPlatformData } from "../data/platform-data";
+import { resolveDesktopPlatform } from "../scripts/releases.js";
 
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const release = verifiedRelease.tag;
@@ -11,10 +12,6 @@ const assets = (verifiedRelease.assets ?? {}) as Record<string, string>;
 const assetSizes = ((
   verifiedRelease as { asset_sizes?: Record<string, number> }
 ).asset_sizes ?? {}) as Record<string, number>;
-const desktopPlatforms = (verifiedRelease.desktop ?? {}) as Record<
-  string,
-  { arch: string; signed: boolean; assets: string[] } | undefined
->;
 const platform = getPlatformData(basePath);
 const m = platform.metricsSummary;
 
@@ -26,38 +23,62 @@ const formatMiB = (name?: string) => {
     : "";
 };
 
-const linuxAppImage = desktopPlatforms.linux?.assets?.find((a) =>
-  a.endsWith(".AppImage"),
-);
-const linuxDeb = desktopPlatforms.linux?.assets?.find((a) =>
-  a.endsWith(".deb"),
-);
-const macDmg = desktopPlatforms.macos?.assets?.find((a) => a.endsWith(".dmg"));
-const winExe = desktopPlatforms.windows?.assets?.find((a) =>
-  a.endsWith(".exe"),
-);
+const withSize = (label: string, name?: string) => {
+  const size = formatMiB(name);
+  return size ? `${label} (${size})` : label;
+};
+
+const linuxDesktop = resolveDesktopPlatform(verifiedRelease, "linux");
+const macosDesktop = resolveDesktopPlatform(verifiedRelease, "macos");
+const windowsDesktop = resolveDesktopPlatform(verifiedRelease, "windows");
+
+const desktopByOs = {
+  linux: linuxDesktop,
+  macos: macosDesktop,
+  windows: windowsDesktop,
+};
+
+const linuxAppImage = linuxDesktop?.assets.find((a) => a.endsWith(".AppImage"));
+const linuxDeb = linuxDesktop?.assets.find((a) => a.endsWith(".deb"));
+const macDmg = macosDesktop?.assets.find((a) => a.endsWith(".dmg"));
+const winExe = windowsDesktop?.assets.find((a) => a.endsWith(".exe"));
 const shaUrl = assets["SHA256SUMS"] ?? "";
 
 const buildVerifyCmd = (os: "linux" | "macos" | "windows") => {
+  const resolved = desktopByOs[os];
+  const targetTag = resolved?.tag || release;
+  const targetShaUrl = resolved?.sha256sumsUrl || shaUrl;
+  const sumsFile = resolved?.isFallback
+    ? `SHA256SUMS-${targetTag}`
+    : "SHA256SUMS";
   if (os === "macos") {
-    const file = macDmg ?? `veasel-desktop-${release.slice(1)}-mac-arm64.dmg`;
-    return immutableRelease && shaUrl
-      ? `curl -fsSLO ${shaUrl} && grep '  ${file}$' SHA256SUMS | shasum -a 256 -c -`
-      : `grep '  ${file}$' SHA256SUMS | shasum -a 256 -c -`;
+    const file = macDmg ?? `veasel-desktop-${targetTag.slice(1)}-mac-arm64.dmg`;
+    const downloadStep =
+      immutableRelease && targetShaUrl
+        ? resolved?.isFallback
+          ? `curl -fsSL ${targetShaUrl} -o ${sumsFile} && `
+          : `curl -fsSLO ${targetShaUrl} && `
+        : "";
+    return `${downloadStep}grep '  ${file}$' ${sumsFile} | shasum -a 256 -c -`;
   }
   if (os === "windows") {
-    const file = winExe ?? `veasel-desktop-${release.slice(1)}-win-x64.exe`;
+    const file = winExe ?? `veasel-desktop-${targetTag.slice(1)}-win-x64.exe`;
     const downloadStep =
-      immutableRelease && shaUrl
-        ? `Invoke-WebRequest ${shaUrl} -OutFile SHA256SUMS; `
+      immutableRelease && targetShaUrl
+        ? `Invoke-WebRequest ${targetShaUrl} -OutFile ${sumsFile}; `
         : "";
-    return `${downloadStep}$f='${file}'; if (-not (Test-Path $f)) { throw "Missing $f" }; $e=((Select-String -Pattern ('  '+[regex]::Escape($f)+'$') SHA256SUMS).Line -split '\\s+')[0]; if (-not $e -or (Get-FileHash $f -Algorithm SHA256).Hash.ToLower() -ne $e) { throw 'Checksum failed' }; 'Checksum OK'`;
+    return `${downloadStep}$f='${file}'; if (-not (Test-Path $f)) { throw "Missing $f" }; $e=((Select-String -Pattern ('  '+[regex]::Escape($f)+'$') ${sumsFile}).Line -split '\\s+')[0]; if (-not $e -or (Get-FileHash $f -Algorithm SHA256).Hash.ToLower() -ne $e) { throw 'Checksum failed' }; 'Checksum OK'`;
   }
   const file =
-    linuxAppImage ?? `veasel-desktop-${release.slice(1)}-linux-x86_64.AppImage`;
-  return immutableRelease && shaUrl
-    ? `curl -fsSLO ${shaUrl} && grep '  ${file}$' SHA256SUMS | sha256sum --check -`
-    : `grep '  ${file}$' SHA256SUMS | sha256sum --check -`;
+    linuxAppImage ??
+    `veasel-desktop-${targetTag.slice(1)}-linux-x86_64.AppImage`;
+  const downloadStep =
+    immutableRelease && targetShaUrl
+      ? resolved?.isFallback
+        ? `curl -fsSL ${targetShaUrl} -o ${sumsFile} && `
+        : `curl -fsSLO ${targetShaUrl} && `
+      : "";
+  return `${downloadStep}grep '  ${file}$' ${sumsFile} | sha256sum --check -`;
 };
 
 const verifyCommands = {
@@ -66,6 +87,13 @@ const verifyCommands = {
   windows: buildVerifyCmd("windows"),
 };
 
+const fallbackDesktops = (
+  [linuxDesktop, macosDesktop, windowsDesktop] as const
+).filter(
+  (entry): entry is NonNullable<typeof entry> =>
+    entry !== null && entry.isFallback,
+);
+
 const osInstallers = [
   {
     os: "linux" as const,
@@ -73,12 +101,13 @@ const osInstallers = [
     label: "Linux .AppImage",
     arch: "x86_64",
     size: formatMiB(linuxAppImage),
+    fallbackTag: linuxDesktop?.isFallback ? linuxDesktop.tag : "",
     filename: linuxAppImage ?? "",
     href:
       immutableRelease && linuxAppImage && assets[linuxAppImage]
         ? assets[linuxAppImage]
         : `${basePath}/downloads/#desktop-installers`,
-    altLabel: linuxDeb ? `.deb (${formatMiB(linuxDeb)})` : "",
+    altLabel: linuxDeb ? withSize(".deb", linuxDeb) : "",
     altHref:
       immutableRelease && linuxDeb && assets[linuxDeb] ? assets[linuxDeb] : "",
   },
@@ -88,6 +117,7 @@ const osInstallers = [
     label: "macOS .dmg",
     arch: "Apple silicon",
     size: formatMiB(macDmg),
+    fallbackTag: macosDesktop?.isFallback ? macosDesktop.tag : "",
     filename: macDmg ?? "",
     href:
       immutableRelease && macDmg && assets[macDmg]
@@ -102,6 +132,7 @@ const osInstallers = [
     label: "Windows .exe",
     arch: "x86_64",
     size: formatMiB(winExe),
+    fallbackTag: windowsDesktop?.isFallback ? windowsDesktop.tag : "",
     filename: winExe ?? "",
     href:
       immutableRelease && winExe && assets[winExe]
@@ -167,25 +198,22 @@ const platformSupportRows = [
     target: "Linux x86_64",
     status: "Verified",
     statusTone: "emerald",
-    installers: `AppImage (${formatMiB(linuxAppImage)}), .deb (${formatMiB(linuxDeb)}), AUR veasel-desktop-bin / veasel-code-bin`,
-    notes:
-      "Bubblewrap sandbox (fail-closed). Unsigned preview; verify SHA256SUMS.",
+    installers: `${withSize("AppImage", linuxAppImage)}, ${withSize(".deb", linuxDeb)}, AUR veasel-desktop-bin / veasel-code-bin`,
+    notes: `Bubblewrap sandbox (fail-closed). Unsigned preview; verify SHA256SUMS.${linuxDesktop?.isFallback ? ` Latest verified Linux Desktop is ${linuxDesktop.tag}.` : ""}`,
   },
   {
     target: "macOS Apple Silicon (arm64)",
     status: "Verified",
     statusTone: "emerald",
-    installers: `.dmg (${formatMiB(macDmg)}), Homebrew CLI cask veasel-code`,
-    notes:
-      "Seatbelt sandbox (fail-closed). Unsigned / not notarized yet; Gatekeeper prompt expected.",
+    installers: `${withSize(".dmg", macDmg)}${macosDesktop?.isFallback ? ` (${macosDesktop.tag})` : ""}, Homebrew casks veasel-desktop (Desktop) / veasel-code (CLI/TUI)`,
+    notes: `Seatbelt sandbox (fail-closed). Unsigned / not notarized yet; Gatekeeper prompt expected.${macosDesktop?.isFallback ? ` Latest verified macOS Desktop is ${macosDesktop.tag}.` : ""}`,
   },
   {
     target: "Windows x86_64",
     status: "Verified",
     statusTone: "emerald",
-    installers: `.exe (${formatMiB(winExe)}), standalone .zip CLI archive`,
-    notes:
-      "AppContainer + Job Object sandbox. Unsigned preview; SmartScreen prompt expected.",
+    installers: `${withSize(".exe", winExe)}, standalone .zip CLI archive`,
+    notes: `AppContainer + Job Object sandbox. Unsigned preview; SmartScreen prompt expected.${windowsDesktop?.isFallback ? ` Latest verified Windows Desktop is ${windowsDesktop.tag}.` : ""}`,
   },
   {
     target: "Linux ARM64 (aarch64)",
@@ -471,6 +499,7 @@ const quickLinks = [
                         <small class="tabular-nums">
                           {item.arch}
                           {item.size ? ` · ${item.size}` : ""}
+                          {item.fallbackTag ? ` · ${item.fallbackTag}` : ""}
                         </small>
                       </span>
                       <span aria-hidden="true">↓</span>
@@ -516,11 +545,36 @@ const quickLinks = [
                           {" "}
                           · Linux{" "}
                           <a href={assets[linuxDeb]}>
-                            .deb ({formatMiB(linuxDeb)})
+                            {withSize(".deb", linuxDeb)}
                           </a>
                         </>
                       ) : null}
-                      .
+                      {fallbackDesktops.length > 0 ? (
+                        <>
+                          {" "}
+                          · Per-platform verified Desktop:{" "}
+                          {fallbackDesktops.map((entry, idx) => (
+                            <>
+                              {idx > 0 ? ", " : ""}
+                              {entry.platform === "macos"
+                                ? "macOS"
+                                : entry.platform === "windows"
+                                  ? "Windows"
+                                  : "Linux"}{" "}
+                              <a
+                                href={
+                                  entry.releaseUrl ||
+                                  `${basePath}/downloads/#desktop-installers`
+                                }
+                              >
+                                {entry.tag}
+                              </a>
+                            </>
+                          ))}
+                        </>
+                      ) : null}{" "}
+                      · macOS Homebrew:{" "}
+                      <code>brew install --cask veasel-desktop</code>.
                     </span>
                   </div>
                   <div class="try-verify-cmd-wrap">

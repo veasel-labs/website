@@ -2,8 +2,15 @@ import { createHash } from "node:crypto";
 import { readFile, rename, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { format } from "prettier";
-import { verifiedPreviewRelease } from "../src/scripts/releases.js";
-import { findVerifiedPreviewAdvance } from "../src/scripts/release-refresh.js";
+import {
+  missingDesktopPlatforms,
+  orderedPreviewReleases,
+  verifiedPreviewRelease,
+} from "../src/scripts/releases.js";
+import {
+  findVerifiedPreviewAdvance,
+  resolveVerifiedDesktopFallbacks,
+} from "../src/scripts/release-refresh.js";
 
 const releasesApi =
   "https://api.github.com/repos/veasel-labs/veasel/releases?per_page=100";
@@ -83,30 +90,65 @@ async function verifiedDataForRelease(release) {
 }
 
 async function main() {
-  const baseline = JSON.parse(await readFile(destination, "utf8"));
+  const currentText = await readFile(destination, "utf8");
+  const baseline = JSON.parse(currentText);
   const releasesBytes = await fetchBytes(releasesApi, 5_000_000);
   const releases = JSON.parse(releasesBytes.toString("utf8"));
-  const verified = await findVerifiedPreviewAdvance(
+  const onRejected = (release, error) =>
+    console.warn(
+      `Skipped ${release.tag_name}: ${error instanceof Error ? error.message : "verification failed"}.`,
+    );
+
+  let primary = await findVerifiedPreviewAdvance(
     releases,
     baseline.tag,
     verifiedDataForRelease,
-    (release, error) =>
-      console.warn(
-        `Skipped ${release.tag_name}: ${error instanceof Error ? error.message : "verification failed"}.`,
-      ),
+    onRejected,
   );
-  if (!verified) {
+  if (!primary) {
+    const needsBackfill =
+      missingDesktopPlatforms(baseline).length > 0 || !baseline.asset_sizes;
+    if (!needsBackfill) {
+      console.log(`Verified release fallback remains at ${baseline.tag}.`);
+      return;
+    }
+    const baselineCandidate = orderedPreviewReleases(releases).find(
+      (release) => release.tag_name === baseline.tag,
+    );
+    if (!baselineCandidate) {
+      console.log(`Verified release fallback remains at ${baseline.tag}.`);
+      return;
+    }
+    primary = await verifiedDataForRelease(baselineCandidate);
+  }
+
+  const verified = await resolveVerifiedDesktopFallbacks(
+    primary,
+    releases,
+    verifiedDataForRelease,
+    onRejected,
+  );
+
+  const formatted = await format(`${JSON.stringify(verified)}\n`, {
+    parser: "json",
+  });
+  if (formatted === currentText) {
     console.log(`Verified release fallback remains at ${baseline.tag}.`);
     return;
   }
 
   const temporary = `${destination}.tmp`;
-  const formatted = await format(`${JSON.stringify(verified)}\n`, {
-    parser: "json",
-  });
   await writeFile(temporary, formatted, { encoding: "utf8", mode: 0o644 });
   await rename(temporary, destination);
-  console.log(`Refreshed verified download fallback to ${verified.tag}.`);
+  const fallbackNotes = Object.entries(verified.desktop ?? {})
+    .filter(([, entry]) => entry?.tag && entry.tag !== verified.tag)
+    .map(([platform, entry]) => `${platform}=${entry.tag}`);
+  console.log(
+    `Refreshed verified download fallback to ${verified.tag}` +
+      (fallbackNotes.length > 0
+        ? ` (desktop fallbacks: ${fallbackNotes.join(", ")}).`
+        : "."),
+  );
 }
 
 await main();

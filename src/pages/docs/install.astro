@@ -33,8 +33,10 @@ const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
         <a href={`${basePath}/downloads/#desktop-installers`}>
           Desktop installers
         </a>
-        .
+        . On Apple Silicon macOS you can also install Desktop via Homebrew:
       </p>
+      <pre><code>brew tap veasel-labs/tap
+brew install --cask veasel-desktop</code></pre>
       <pre><code># Linux: verify downloaded installer against SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
 
@@ -91,9 +93,10 @@ Get-FileHash .\veasel-desktop-*-win-x64.exe -Algorithm SHA256</code></pre>
       <p>
         Install the standalone terminal client (<code>veasel</code>) and
         headless runner whenever you work over SSH, in tmux, or in CI. Homebrew
-        and AUR packages install <strong>Veasel Terminal / OpenTUI</strong> and{" "}
-        <strong>Veasel CLI</strong> only, sharing the same SQLite WAL store as
-        Veasel Desktop.
+        ships <code>veasel-desktop</code> for the Desktop app and{" "}
+        <code>veasel-code</code> for Veasel Terminal / OpenTUI and Veasel CLI;
+        AUR ships <code>veasel-desktop-bin</code> and{" "}
+        <code>veasel-code-bin</code>. Both share the same SQLite WAL store.
       </p>
       <h3>Official archives (Linux, macOS, Windows)</h3>
       <p>
@@ -115,7 +118,8 @@ veasel</code></pre>
 
       <h3>Homebrew (macOS)</h3>
       <pre><code>brew tap veasel-labs/tap
-brew install --cask veasel-code</code></pre>
+brew install --cask veasel-code    # CLI and OpenTUI
+brew install --cask veasel-desktop # Veasel Desktop app</code></pre>
       <p>
         Tap source:{" "}
         <a href="https://github.com/veasel-labs/homebrew-tap">

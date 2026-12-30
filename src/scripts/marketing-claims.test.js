@@ -126,7 +126,7 @@ describe("Marketing claims stay declarative and honest", () => {
     assert.match(downloads, /Desktop installers/);
     assert.match(
       downloads,
-      /Homebrew and the AUR package install Veasel Terminal[\s\S]*?the graphical Desktop app/,
+      /Homebrew ships separate casks for Veasel Desktop[\s\S]*?veasel-desktop[\s\S]*?veasel-code/,
     );
     assert.match(skills, /skills\/invoke/);
     assert.match(skills, /VEASEL_MCP_STDIO_SANDBOX/);

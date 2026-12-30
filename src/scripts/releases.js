@@ -7,6 +7,7 @@ export const requiredPreviewAssets = [
   "veasel-macOS.tar.gz",
   "veasel-Windows.zip",
 ];
+export const desktopPlatformOrder = ["linux", "macos", "windows"];
 const distributableAssets = requiredPreviewAssets.slice(2);
 const sha256Pattern = /^[a-f0-9]{64}$/;
 const desktopPlatforms = {
@@ -115,6 +116,22 @@ export function verifiedPreviewRelease(
 
   const desktop = {};
   const desktopNames = [];
+  const assetSizes = {};
+  const assetSha256 = {};
+
+  for (const name of distributableAssets) {
+    const asset = assets.get(name);
+    const digest = sha256Digest(asset?.digest);
+    if (digest) assetSha256[name] = digest;
+    if (
+      typeof asset?.size === "number" &&
+      Number.isInteger(asset.size) &&
+      asset.size > 0
+    ) {
+      assetSizes[name] = asset.size;
+    }
+  }
+
   for (const [platform, expected] of Object.entries(desktopPlatforms)) {
     const installer = manifest.platforms?.[platform]?.desktop;
     if (!installer || installer.status !== "published") continue;
@@ -139,13 +156,22 @@ export function verifiedPreviewRelease(
     }
 
     for (const name of names) {
-      const githubDigest = sha256Digest(assets.get(name)?.digest);
+      const asset = assets.get(name);
+      const githubDigest = sha256Digest(asset?.digest);
       if (
         !githubDigest ||
         sums.get(name) !== githubDigest ||
         manifestAssets.get(name) !== githubDigest
       ) {
         return null;
+      }
+      assetSha256[name] = githubDigest;
+      if (
+        typeof asset?.size === "number" &&
+        Number.isInteger(asset.size) &&
+        asset.size > 0
+      ) {
+        assetSizes[name] = asset.size;
       }
     }
 
@@ -176,6 +202,175 @@ export function verifiedPreviewRelease(
         `${releaseRoot}/download/${tag}/${name}`,
       ]),
     ),
+    ...(Object.keys(assetSizes).length > 0 ? { asset_sizes: assetSizes } : {}),
+    ...(Object.keys(assetSha256).length > 0
+      ? { asset_sha256: assetSha256 }
+      : {}),
+  };
+}
+
+export function missingDesktopPlatforms(verifiedRelease) {
+  const desktop = verifiedRelease?.desktop ?? {};
+  return desktopPlatformOrder.filter((platform) => {
+    const entry = desktop[platform];
+    return !entry || !Array.isArray(entry.assets) || entry.assets.length === 0;
+  });
+}
+
+export function mergeDesktopFallbacks(primary, fallbackReleases = []) {
+  if (!primary || primary.immutable !== true) return primary;
+
+  const primaryDesktop = primary.desktop ?? {};
+  const assets = { ...(primary.assets ?? {}) };
+  const assetSizes = { ...(primary.asset_sizes ?? {}) };
+  const assetSha256 = { ...(primary.asset_sha256 ?? {}) };
+  const resolvedDesktop = {};
+
+  for (const platform of desktopPlatformOrder) {
+    const existing = primaryDesktop[platform];
+    if (existing && Array.isArray(existing.assets) && existing.assets.length) {
+      resolvedDesktop[platform] = {
+        ...existing,
+        assets: [...existing.assets],
+      };
+      continue;
+    }
+
+    for (const candidate of fallbackReleases) {
+      if (
+        !candidate ||
+        candidate.immutable !== true ||
+        !previewVersion(candidate.tag) ||
+        comparePreviewTags(candidate.tag, primary.tag) >= 0
+      ) {
+        continue;
+      }
+      const entry = candidate.desktop?.[platform];
+      if (!entry || !Array.isArray(entry.assets) || entry.assets.length === 0) {
+        continue;
+      }
+      if (
+        entry.assets.some(
+          (name) =>
+            typeof name !== "string" ||
+            typeof candidate.assets?.[name] !== "string",
+        )
+      ) {
+        continue;
+      }
+
+      const fallbackSha256 = {};
+      for (const name of entry.assets) {
+        assets[name] = candidate.assets[name];
+        const size = candidate.asset_sizes?.[name];
+        if (typeof size === "number" && Number.isInteger(size) && size > 0) {
+          assetSizes[name] = size;
+        }
+        const digest =
+          entry.sha256?.[name] ?? sha256Digest(candidate.asset_sha256?.[name]);
+        if (sha256Digest(digest)) {
+          fallbackSha256[name] = sha256Digest(digest);
+          assetSha256[name] = sha256Digest(digest);
+        }
+      }
+
+      resolvedDesktop[platform] = {
+        arch: entry.arch,
+        signed: entry.signed,
+        assets: [...entry.assets],
+        tag: candidate.tag,
+        release_url: candidate.release_url,
+        ...(typeof candidate.source_commit === "string"
+          ? { source_commit: candidate.source_commit }
+          : {}),
+        ...(typeof candidate.assets?.SHA256SUMS === "string"
+          ? { sha256sums_url: candidate.assets.SHA256SUMS }
+          : {}),
+        ...(typeof candidate.assets?.["release.json"] === "string"
+          ? { release_json_url: candidate.assets["release.json"] }
+          : {}),
+        ...(Object.keys(fallbackSha256).length > 0
+          ? { sha256: fallbackSha256 }
+          : {}),
+      };
+      break;
+    }
+  }
+
+  return {
+    ...primary,
+    desktop: resolvedDesktop,
+    assets,
+    ...(Object.keys(assetSizes).length > 0 ? { asset_sizes: assetSizes } : {}),
+    ...(Object.keys(assetSha256).length > 0
+      ? { asset_sha256: assetSha256 }
+      : {}),
+  };
+}
+
+/**
+ * @typedef {{
+ *   platform: string;
+ *   arch: string;
+ *   signed: boolean;
+ *   assets: string[];
+ *   tag: string;
+ *   isFallback: boolean;
+ *   releaseUrl: string;
+ *   sha256sumsUrl: string;
+ *   releaseJsonUrl: string;
+ *   sha256: Record<string, string>;
+ * }} ResolvedDesktopPlatform
+ */
+
+/**
+ * @param {Record<string, any> | null | undefined} release
+ * @param {string} platform
+ * @returns {ResolvedDesktopPlatform | null}
+ */
+export function resolveDesktopPlatform(release, platform) {
+  if (!release || typeof release !== "object") return null;
+  const entry = release.desktop?.[platform];
+  if (!entry || !Array.isArray(entry.assets) || entry.assets.length === 0) {
+    return null;
+  }
+  const primaryTag = typeof release.tag === "string" ? release.tag : "";
+  const tag =
+    typeof entry.tag === "string" && entry.tag.length > 0
+      ? entry.tag
+      : primaryTag;
+  const isFallback = Boolean(primaryTag && tag && tag !== primaryTag);
+  const releaseUrl =
+    typeof entry.release_url === "string" && entry.release_url.length > 0
+      ? entry.release_url
+      : isFallback
+        ? ""
+        : (release.release_url ?? "");
+  const sha256sumsUrl =
+    typeof entry.sha256sums_url === "string" && entry.sha256sums_url.length > 0
+      ? entry.sha256sums_url
+      : isFallback
+        ? ""
+        : (release.assets?.SHA256SUMS ?? "");
+  const releaseJsonUrl =
+    typeof entry.release_json_url === "string" &&
+    entry.release_json_url.length > 0
+      ? entry.release_json_url
+      : isFallback
+        ? ""
+        : (release.assets?.["release.json"] ?? "");
+
+  return {
+    platform,
+    arch: entry.arch,
+    signed: entry.signed,
+    assets: entry.assets,
+    tag,
+    isFallback,
+    releaseUrl,
+    sha256sumsUrl,
+    releaseJsonUrl,
+    sha256: entry.sha256 ?? {},
   };
 }
 
