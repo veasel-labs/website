@@ -8,6 +8,7 @@ import interLatinItalic from "@fontsource-variable/inter/files/inter-latin-wght-
 import jetbrainsMonoLatin from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2";
 import silkscreen400 from "@fontsource/silkscreen/files/silkscreen-latin-400-normal.woff2";
 import silkscreen700 from "@fontsource/silkscreen/files/silkscreen-latin-700-normal.woff2";
+import AgentDocsBar from "../components/AgentDocsBar.astro";
 import ScreenshotLightbox from "../components/ScreenshotLightbox.astro";
 import ThemeSwitcher from "../components/ThemeSwitcher.astro";
 import verifiedRelease from "../data/verified-release.json";
@@ -31,6 +32,27 @@ const {
 } = Astro.props;
 const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
 const currentPath = Astro.url.pathname.replace(basePath, "") || "/";
+const normalizedRoute =
+  currentPath === "/"
+    ? "/"
+    : currentPath.endsWith("/")
+      ? currentPath
+      : `${currentPath}/`;
+const markdownPath =
+  normalizedRoute === "/"
+    ? "/index.md"
+    : normalizedRoute === "/docs/"
+      ? "/docs/index.md"
+      : `${normalizedRoute.replace(/\/$/, "")}.md`;
+const markdownHref = `${basePath}${markdownPath}`;
+const llmsHref = `${basePath}/llms.txt`;
+const llmsFullHref = `${basePath}/llms-full.txt`;
+const markdownUrl = Astro.site
+  ? new URL(markdownHref, Astro.site).toString()
+  : `https://www.veasel.dev${markdownPath}`;
+const llmsUrl = Astro.site
+  ? new URL(llmsHref, Astro.site).toString()
+  : "https://www.veasel.dev/llms.txt";
 const release = verifiedRelease.tag;
 const canonicalUrl = canonicalOverride
   ? Astro.site
@@ -248,6 +270,18 @@ const siteSoftwareSchema = {
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={resolvedOgImageAlt} />
     <link rel="canonical" href={canonicalUrl} />
+    <link
+      rel="alternate"
+      type="text/markdown"
+      href={markdownUrl}
+      title={`${pageTitle} (Markdown)`}
+    />
+    <link
+      rel="describedby"
+      type="text/markdown"
+      href={llmsUrl}
+      title="Veasel llms.txt index"
+    />
     <link rel="icon" type="image/svg+xml" href={`${basePath}/mark.svg`} />
     <link
       rel="preload"
@@ -532,6 +566,12 @@ const siteSoftwareSchema = {
       </div>
     </header>
 
+    <AgentDocsBar
+      pageTitle={pageTitle}
+      routePath={normalizedRoute}
+      markdownPath={markdownPath}
+    />
+
     <main id="main" tabindex="-1">
       <slot />
     </main>
@@ -689,6 +729,10 @@ const siteSoftwareSchema = {
             <a href={`${basePath}/docs/troubleshooting/`}>Troubleshooting</a>
             <span aria-hidden="true">·</span>
             <a href={`${basePath}/docs/faq/`}>FAQ</a>
+            <span aria-hidden="true">·</span>
+            <a href={llmsHref}>llms.txt</a>
+            <span aria-hidden="true">·</span>
+            <a href={llmsFullHref}>llms-full.txt</a>
           </div>
         </div>
       </div>

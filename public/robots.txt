@@ -2,3 +2,7 @@ User-agent: *
 Allow: /
 
 Sitemap: https://www.veasel.dev/sitemap-index.xml
+
+# AI Agent Context (llmstxt.org v2.1)
+# Index: https://www.veasel.dev/llms.txt
+# Full context: https://www.veasel.dev/llms-full.txt
