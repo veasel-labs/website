@@ -1,0 +1,522 @@
+---
+interface Props {
+  pageTitle: string;
+  routePath: string;
+  markdownPath: string;
+}
+
+const { pageTitle, routePath, markdownPath } = Astro.props;
+const basePath = import.meta.env.BASE_URL.replace(/\/$/, "");
+const siteOrigin = Astro.site?.toString() ?? "https://www.veasel.dev";
+const mdHref = `${basePath}${markdownPath}`;
+const llmsHref = `${basePath}/llms.txt`;
+const llmsFullHref = `${basePath}/llms-full.txt`;
+const fullMarkdownUrl = new URL(mdHref, siteOrigin).toString();
+const fullLlmsUrl = new URL(llmsHref, siteOrigin).toString();
+const fullContextUrl = new URL(llmsFullHref, siteOrigin).toString();
+const curlCommand = `curl -sL ${fullMarkdownUrl}`;
+const agentPrompt = `Read ${fullMarkdownUrl} (and ${fullLlmsUrl} for the full Veasel index) before answering questions or writing code using Veasel.`;
+---
+
+<div class="agent-docs-bar" data-agent-docs-bar data-md-path={mdHref}>
+  <div class="wrap-wide agent-docs-inner">
+    <div
+      class="agent-mode-group"
+      role="group"
+      aria-label="Documentation view mode"
+    >
+      <button
+        type="button"
+        class="agent-mode-btn is-active"
+        data-agent-mode="humans"
+        aria-pressed="true"
+      >
+        For Humans
+      </button>
+      <button
+        type="button"
+        class="agent-mode-btn"
+        data-agent-mode="agents"
+        aria-pressed="false"
+        aria-expanded="false"
+        aria-controls="agent-docs-panel"
+      >
+        For Agents
+      </button>
+    </div>
+
+    <div
+      class="agent-quick-links"
+      aria-label="Machine-readable documentation links"
+    >
+      <a class="agent-pill" href={mdHref}>
+        Markdown (.md)
+      </a>
+      <a class="agent-pill" href={llmsHref}>
+        llms.txt
+      </a>
+      <a class="agent-pill" href={llmsFullHref}>
+        llms-full.txt
+      </a>
+      <button
+        type="button"
+        class="agent-pill agent-pill-btn"
+        data-copy-md={mdHref}
+      >
+        Copy for LLM
+      </button>
+      <span
+        class="agent-copy-status sr-only"
+        role="status"
+        aria-live="polite"
+        data-agent-status
+      ></span>
+    </div>
+  </div>
+
+  <section
+    id="agent-docs-panel"
+    class="agent-docs-panel"
+    aria-label={`Agent-ready Markdown context for ${pageTitle}`}
+    hidden
+    data-agent-panel
+  >
+    <div class="wrap-wide agent-panel-body">
+      <div class="agent-panel-header">
+        <div>
+          <span class="agent-panel-eyebrow">
+            llmstxt.org v2.1 · Agent-Ready Context
+          </span>
+          <p class="agent-panel-desc">
+            Clean Markdown mirror for <code>{routePath}</code> stripped of
+            navigation, SVG chrome, and interactive controls. For live tool
+            execution, configure{" "}
+            <a href={`${basePath}/docs/mcp/`}>MCP servers</a>.
+          </p>
+        </div>
+        <div class="agent-panel-actions">
+          <button type="button" class="agent-action-btn" data-copy-md={mdHref}>
+            Copy Markdown
+          </button>
+          <button
+            type="button"
+            class="agent-action-btn"
+            data-copy-text={curlCommand}
+          >
+            Copy curl
+          </button>
+          <button
+            type="button"
+            class="agent-action-btn"
+            data-copy-text={agentPrompt}
+          >
+            Copy agent prompt
+          </button>
+          <a class="agent-action-btn" href={mdHref}>
+            Open raw .md
+          </a>
+        </div>
+      </div>
+
+      <div class="agent-endpoints">
+        <div class="agent-endpoint-row">
+          <span class="agent-endpoint-label">This page (.md)</span>
+          <a href={mdHref}>{fullMarkdownUrl}</a>
+        </div>
+        <div class="agent-endpoint-row">
+          <span class="agent-endpoint-label">Site index (v2.1)</span>
+          <a href={llmsHref}>{fullLlmsUrl}</a>
+        </div>
+        <div class="agent-endpoint-row">
+          <span class="agent-endpoint-label">Full context</span>
+          <a href={llmsFullHref}>{fullContextUrl}</a>
+        </div>
+      </div>
+
+      <div class="agent-preview-wrap">
+        <div class="agent-preview-head">
+          <span>Preview: {markdownPath}</span>
+          <span data-agent-preview-meta>Switch to "For Agents" to load.</span>
+        </div>
+        <pre
+          class="agent-preview-code"
+          data-agent-preview
+        ><code>Switch to "For Agents" to load the Markdown mirror.</code></pre>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector("[data-agent-docs-bar]");
+    if (!root) return;
+    const mdPath = root.getAttribute("data-md-path") || "/index.md";
+    const panel = root.querySelector("[data-agent-panel]");
+    const preview = root.querySelector("[data-agent-preview] code");
+    const previewMeta = root.querySelector("[data-agent-preview-meta]");
+    const statusEl = root.querySelector("[data-agent-status]");
+    const humansBtn = root.querySelector('[data-agent-mode="humans"]');
+    const agentsBtn = root.querySelector('[data-agent-mode="agents"]');
+
+    let cachedMarkdown = null;
+
+    const announce = (text) => {
+      if (statusEl) statusEl.textContent = text;
+    };
+
+    const loadMarkdown = async () => {
+      if (cachedMarkdown !== null) return cachedMarkdown;
+      const resp = await fetch(mdPath, {
+        headers: { Accept: "text/markdown, text/plain" },
+      });
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      cachedMarkdown = await resp.text();
+      return cachedMarkdown;
+    };
+
+    const setMode = async (mode) => {
+      const isAgents = mode === "agents";
+      if (humansBtn) {
+        humansBtn.classList.toggle("is-active", !isAgents);
+        humansBtn.setAttribute("aria-pressed", String(!isAgents));
+      }
+      if (agentsBtn) {
+        agentsBtn.classList.toggle("is-active", isAgents);
+        agentsBtn.setAttribute("aria-pressed", String(isAgents));
+        agentsBtn.setAttribute("aria-expanded", String(isAgents));
+      }
+      if (panel) panel.hidden = !isAgents;
+
+      if (isAgents && preview) {
+        if (previewMeta && cachedMarkdown === null) {
+          previewMeta.textContent = "Loading Markdown...";
+        }
+        try {
+          const text = await loadMarkdown();
+          preview.textContent = text;
+          if (previewMeta) {
+            const lines = text.split("\n").length;
+            const kib = (new Blob([text]).size / 1024).toFixed(1);
+            previewMeta.textContent = `${lines} lines · ${kib} KiB`;
+          }
+        } catch {
+          preview.textContent = `Unable to load ${mdPath}. Open ${mdPath} directly.`;
+          if (previewMeta) previewMeta.textContent = "Unavailable";
+        }
+      }
+    };
+
+    humansBtn?.addEventListener("click", () => setMode("humans"));
+    agentsBtn?.addEventListener("click", () => setMode("agents"));
+
+    const flashButton = (btn, label) => {
+      const orig = btn.textContent;
+      btn.textContent = label;
+      setTimeout(() => {
+        btn.textContent = orig;
+      }, 1800);
+    };
+
+    root.querySelectorAll("[data-copy-md]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        try {
+          const text = await loadMarkdown();
+          await navigator.clipboard.writeText(text);
+          flashButton(btn, "Copied .md");
+          announce("Copied page Markdown to clipboard");
+        } catch {
+          flashButton(btn, "Open .md");
+        }
+      });
+    });
+
+    root.querySelectorAll("[data-copy-text]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy-text") || "";
+        try {
+          await navigator.clipboard.writeText(text);
+          flashButton(btn, "Copied");
+          announce("Copied to clipboard");
+        } catch {
+          flashButton(btn, "Copy failed");
+        }
+      });
+    });
+  })();
+</script>
+
+<style>
+  .agent-docs-bar {
+    background-color: var(--bg-surface);
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .agent-docs-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+    padding-top: 0.42rem;
+    padding-bottom: 0.42rem;
+    flex-wrap: wrap;
+  }
+
+  .agent-mode-group {
+    display: inline-flex;
+    align-items: center;
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .agent-mode-btn {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink-secondary);
+    font: 500 0.74rem var(--mono);
+    padding: 0.28rem 0.65rem;
+    border-radius: 4px;
+    cursor: pointer;
+    line-height: 1.25;
+    transition:
+      background-color 0.15s var(--ease-studio),
+      color 0.15s var(--ease-studio);
+  }
+
+  .agent-mode-btn:hover {
+    color: var(--ink-primary);
+  }
+
+  .agent-mode-btn.is-active {
+    background-color: var(--bg-surface);
+    color: var(--ink-primary);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .agent-mode-btn:focus-visible,
+  .agent-pill:focus-visible,
+  .agent-action-btn:focus-visible,
+  .agent-endpoint-row a:focus-visible,
+  .agent-panel-desc a:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+
+  .agent-quick-links {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .agent-pill {
+    display: inline-flex;
+    align-items: center;
+    font: 500 0.73rem var(--mono);
+    color: var(--ink-secondary);
+    background-color: var(--bg-elevated);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 0.24rem 0.56rem;
+    text-decoration: none;
+    line-height: 1.3;
+    transition:
+      border-color 0.15s var(--ease-studio),
+      color 0.15s var(--ease-studio),
+      background-color 0.15s var(--ease-studio);
+  }
+
+  .agent-pill-btn {
+    appearance: none;
+    cursor: pointer;
+  }
+
+  .agent-pill:hover {
+    color: var(--ink-amber);
+    border-color: var(--border-strong);
+    background-color: var(--tint-amber);
+    text-decoration: none;
+  }
+
+  .agent-docs-panel {
+    background-color: var(--bg-canvas);
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .agent-panel-body {
+    padding-top: 1rem;
+    padding-bottom: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+  }
+
+  .agent-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .agent-panel-eyebrow {
+    display: inline-block;
+    font: 600 0.72rem var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-amber);
+    margin-bottom: 0.28rem;
+  }
+
+  .agent-panel-desc {
+    margin: 0;
+    font: 400 0.875rem / 1.5 var(--body);
+    color: var(--ink-secondary);
+    max-width: 68ch;
+  }
+
+  .agent-panel-desc code {
+    font: 500 0.82em var(--mono);
+    color: var(--ink-primary);
+    background-color: var(--bg-elevated);
+    padding: 0.08rem 0.34rem;
+    border-radius: 4px;
+  }
+
+  .agent-panel-desc a {
+    color: var(--ink-amber);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .agent-panel-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+  }
+
+  .agent-action-btn {
+    appearance: none;
+    display: inline-flex;
+    align-items: center;
+    font: 500 0.74rem var(--mono);
+    color: var(--ink-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.34rem 0.68rem;
+    text-decoration: none;
+    cursor: pointer;
+    line-height: 1.3;
+    transition:
+      border-color 0.15s var(--ease-studio),
+      color 0.15s var(--ease-studio),
+      background-color 0.15s var(--ease-studio);
+  }
+
+  .agent-action-btn:hover {
+    border-color: var(--accent-amber);
+    color: var(--ink-amber);
+    background-color: var(--tint-amber);
+    text-decoration: none;
+  }
+
+  .agent-endpoints {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+  }
+
+  .agent-endpoint-row {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    padding: 0.55rem 0.72rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  .agent-endpoint-label {
+    font: 600 0.68rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+  }
+
+  .agent-endpoint-row a {
+    font: 500 0.75rem var(--mono);
+    color: var(--ink-amber);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+
+  .agent-endpoint-row a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .agent-preview-wrap {
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    overflow: hidden;
+  }
+
+  .agent-preview-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.45rem 0.75rem;
+    background-color: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-hairline);
+    font: 500 0.73rem var(--mono);
+    color: var(--ink-secondary);
+    flex-wrap: wrap;
+  }
+
+  .agent-preview-code {
+    margin: 0;
+    padding: 0.85rem;
+    max-height: 260px;
+    overflow: auto;
+    font: 400 0.78rem / 1.5 var(--mono);
+    color: var(--ink-primary);
+    background-color: var(--bg-surface);
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  @media (max-width: 820px) {
+    .agent-endpoints {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .agent-mode-btn,
+    .agent-pill,
+    .agent-action-btn {
+      transition: none;
+    }
+  }
+</style>

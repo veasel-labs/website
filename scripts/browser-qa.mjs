@@ -67,6 +67,7 @@ const MIME_TYPES = {
   ".json": "application/json; charset=utf-8",
   ".cast": "application/x-asciicast; charset=utf-8",
   ".xml": "application/xml; charset=utf-8",
+  ".md": "text/markdown; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
   ".ico": "image/x-icon",
 };
@@ -451,7 +452,32 @@ async function run() {
 
       await page.goto(routeUrl("/"), { waitUntil: "load" });
 
-      // 2a. Nav dropdowns open and close on Escape
+      // 2a. For Humans / For Agents toggle loads clean Markdown mirror
+      const agentsToggle = page.locator('[data-agent-mode="agents"]');
+      const humansToggle = page.locator('[data-agent-mode="humans"]');
+      const agentPanel = page.locator("[data-agent-panel]");
+      await agentsToggle.click();
+      await agentPanel.waitFor({ state: "visible" });
+      await page.waitForFunction(() => {
+        const el = document.querySelector("[data-agent-preview] code");
+        return Boolean(
+          el && el.textContent && el.textContent.includes("Source:"),
+        );
+      });
+      const agentOverflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth >
+          document.documentElement.clientWidth + 2,
+      );
+      assert.equal(
+        agentOverflow,
+        false,
+        "Opening For Agents panel must not cause horizontal overflow",
+      );
+      await humansToggle.click();
+      assert.equal(await agentPanel.isHidden(), true);
+
+      // 2b. Nav dropdowns open and close on Escape
       for (const id of ["product", "solutions", "resources", "community"]) {
         const dropdown = page.locator(`details[data-nav-dropdown="${id}"]`);
         const summary = dropdown.locator("summary");
