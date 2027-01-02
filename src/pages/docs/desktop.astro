@@ -281,12 +281,14 @@ const galleryItems = [
     </h1>
     <p class="lede">
       <strong>Veasel Desktop, powered by Vulpi</strong> (<code>v0.25.0+</code>)
-      is the native desktop shell over the local <code>veasel serve</code> V
-      runtime, featuring the pure-V <strong>Witty VT</strong> integrated
-      terminal engine (zero Zig toolchain) and <code>veasel://</code> deep-link
-      capture. Move across Projects, Focus, Code IDE, Mission Control, Creative
-      &amp; Social Studios, People, Library, and the Open-World MMO HD-2D World
-      in one application.
+      is the native desktop shell over the local or remote{" "}
+      <code>veasel serve</code> V runtime, featuring the pure-V{" "}
+      <strong>Witty VT</strong> (<code>0.0.17</code>, C ABI <code>1.0.0</code>)
+      integrated terminal engine (zero Zig toolchain), native{" "}
+      <strong>Remote Hubs</strong>, system tray background mode, and{" "}
+      <code>veasel://</code> deep-link capture. Move across Projects, Focus,
+      Code IDE, Mission Control, Creative &amp; Social Studios, People, Library,
+      and the Open-World MMO HD-2D World in one application.
     </p>
 
     <div class="compatibility-banner">
@@ -563,6 +565,79 @@ const galleryItems = [
       </p>
     </div>
 
+    <div class="doc-panel" id="remote-hubs">
+      <h2>Connect to a Remote Hub and extract the Web UI</h2>
+      <p>
+        Use the same native <strong>Veasel Desktop</strong> shell on a laptop to
+        drive an always-on <code>veasel serve --self-hosted</code> hub over
+        HTTPS (such as a Tailscale tailnet host or self-hosted server) without
+        spawning a duplicate local backend.
+      </p>
+      <div class="studio-frame verify-cmd-box">
+        <div class="studio-frame-bar verify-cmd-bar">
+          <span>REMOTE HUBS · CLI FLAGS &amp; WEB UI EXTRACTION</span>
+          <CopyButton
+            text={`# 1. On the hub host: extract the embedded SPA bundle for VEASEL_WEB_DIR
+veasel-desktop --extract-web-dir ~/.local/share/veasel/web
+
+# 2. On your laptop: pair once via PKCE (saves 0600 credentials.json)
+veasel auth login --server https://veasel.tailnet.ts.net --remote
+
+# 3. Launch Veasel Desktop directly against the remote hub
+veasel-desktop --remote https://veasel.tailnet.ts.net
+
+# Or select a saved hub profile by name (stored in desktop-hubs.json)
+veasel-desktop --hub colibri`}
+            label="Copy remote hub commands"
+          />
+        </div>
+        <pre><code>{`# 1. On the hub host: extract the embedded SPA bundle for VEASEL_WEB_DIR
+veasel-desktop --extract-web-dir ~/.local/share/veasel/web
+
+# 2. On your laptop: pair once via PKCE (saves 0600 credentials.json)
+veasel auth login --server https://veasel.tailnet.ts.net --remote
+
+# 3. Launch Veasel Desktop directly against the remote hub
+veasel-desktop --remote https://veasel.tailnet.ts.net
+
+# Or select a saved hub profile by name (stored in desktop-hubs.json)
+veasel-desktop --hub colibri`}</code></pre>
+      </div>
+      <ul class="guide-list">
+        <li>
+          <strong>CLI flags and environment variables:</strong> pass{" "}
+          <code>--remote URL</code> (or set <code>VEASEL_REMOTE_URL</code>),
+          optional <code>--remote-token TOKEN</code>, or{" "}
+          <code>--hub NAME</code>. When no explicit token is passed, Desktop
+          automatically reuses matching credentials saved by{" "}
+          <code>veasel auth login</code> in{" "}
+          <code>~/.config/veasel/credentials.json</code>.
+        </li>
+        <li>
+          <strong>Topbar Hub Switcher and Tray indicator:</strong> add, edit,
+          and switch between <strong>Local</strong> and saved remote hubs from
+          the topbar <strong>Hub Switcher</strong>. Profiles persist in{" "}
+          <code>$VEASEL_DATA_DIR/desktop-hubs.json</code> (<code>0600</code>)
+          with tokens redacted from UI listings, and the system tray menu shows
+          the active hub.
+        </li>
+        <li>
+          <strong>HTTPS proxy with SSE and zero local duplicate daemon:</strong>{" "}
+          when attached to a remote hub, Veasel Desktop proxies REST and
+          live <code>EventSource</code> SSE streams directly to the remote
+          HTTPS origin and skips launching a local <code>veasel serve</code>{" "}
+          process.
+        </li>
+        <li>
+          <strong>Extract Web UI for self-hosted servers:</strong> run{" "}
+          <code>veasel-desktop --extract-web-dir DIR</code> on the hub machine
+          and point <code>veasel serve --self-hosted</code> at that directory
+          via <code>--web-dir</code> or <code>VEASEL_WEB_DIR</code> to serve the
+          full browser UI and PKCE CLI approval screen.
+        </li>
+      </ul>
+    </div>
+
     <div class="doc-panel">
       <h2>Clean-slate local storage</h2>
       <p>
@@ -602,11 +677,14 @@ const galleryItems = [
     </div>
 
     <aside class="callout">
-      <strong>Terminal packages are separate.</strong> Homebrew and AUR install{" "}
-      <strong>Veasel Terminal / OpenTUI</strong> and <strong>Veasel CLI</strong>
-      , not <strong>Veasel Desktop, powered by Vulpi</strong>. Use the{" "}
-      <a href={`${basePath}/downloads/`}>downloads page</a> for all current
-      installers.
+      <strong>Package names for Desktop vs Terminal.</strong> On macOS Homebrew,
+      install <strong>Veasel Desktop</strong> with{" "}
+      <code>brew install --cask veasel-desktop</code> and the CLI + OpenTUI
+      with <code>brew install --cask veasel-code</code>. On Arch Linux AUR, use{" "}
+      <code>yay -S veasel-desktop-bin</code> and{" "}
+      <code>yay -S veasel-code-bin</code>. See the{" "}
+      <a href={`${basePath}/downloads/`}>downloads page</a> for all verified
+      installers and checksums.
     </aside>
 
     <p class="doc-next">

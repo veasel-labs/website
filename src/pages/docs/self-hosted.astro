@@ -272,10 +272,13 @@ veasel node autostart status</code></pre>
           <code>~/.config/veasel/credentials.json</code> (<code>0600</code>).
         </li>
         <li>
-          <strong>Host &amp; Origin enforcement:</strong> pass{" "}
-          <code>--self-hosted</code> with <code>--public-url</code>,{" "}
+          <strong>Host &amp; Origin enforcement &amp; Web UI extraction:</strong>{" "}
+          extract the compiled SPA bundle with{" "}
+          <code>veasel-desktop --extract-web-dir ~/.local/share/veasel/web</code>
+          , then pass <code>--self-hosted</code> with <code>--public-url</code>,{" "}
           <code>--allow-hosts</code>, <code>--allow-origins</code>, and{" "}
-          <code>--web-dir</code> to serve the Web UI safely on non-loopback
+          <code>--web-dir</code> (or <code>VEASEL_WEB_DIR</code>) to serve the
+          Web UI and PKCE browser approval flow safely on non-loopback
           interfaces while rejecting unauthorized <code>Host</code> or{" "}
           <code>Origin</code> headers with <code>403</code>.
         </li>
@@ -354,10 +357,16 @@ docker compose --profile runner up -d veasel-runner</code></pre>
         <pre><code># 1. Run with Tailscale Serve sidecar (zero inbound firewall ports)
 docker compose -f docker-compose.yml -f deploy/homelab/docker-compose.tailscale.yml up -d
 
+# (Bare-metal systemd hub: extract the embedded Web UI once into VEASEL_WEB_DIR)
+veasel-desktop --extract-web-dir ~/.local/share/veasel/web
+
 # 2. Pair your laptop CLI over Tailscale via PKCE
 veasel auth login --server https://veasel.tailnet.ts.net --remote
 
-# 3. Connect your home GPU workstation for Ollama / llama.cpp runner leases
+# 3. Open native Veasel Desktop directly against your remote hub (or switch hubs in the topbar)
+veasel-desktop --remote https://veasel.tailnet.ts.net
+
+# 4. Connect your home GPU workstation for Ollama / llama.cpp runner leases
 veasel node run --server https://veasel.tailnet.ts.net --token vs_node_... --labels gpu,ollama</code></pre>
       </div>
     </div>

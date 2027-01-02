@@ -116,9 +116,13 @@ describe("Ecosystem-First Overhaul (M4)", () => {
   it("keeps updated self-hosted and desktop docs aligned with M1-M3 capabilities", async () => {
     const selfHosted = await readDoc("src/pages/docs/self-hosted.astro");
     const desktop = await readDoc("src/pages/docs/desktop.astro");
+    const homelab = await readDoc("src/pages/homelab.astro");
 
     assert.match(selfHosted, /magic-code/i);
     assert.match(selfHosted, /--remote/);
+    assert.match(selfHosted, /--extract-web-dir/);
+    assert.match(selfHosted, /VEASEL_WEB_DIR/);
+    assert.match(selfHosted, /veasel-desktop --remote/);
     assert.match(selfHosted, /veasel node autostart/);
     assert.match(selfHosted, /\/v1\/autopilots/);
     assert.match(selfHosted, /Tailscale/i);
@@ -132,6 +136,14 @@ describe("Ecosystem-First Overhaul (M4)", () => {
     assert.match(desktop, /LimitsChip/);
     assert.match(desktop, /MemoryGraphPanel/);
     assert.match(desktop, /ImagePreview/);
+    assert.match(desktop, /--extract-web-dir/);
+    assert.match(desktop, /VEASEL_REMOTE_URL/);
+    assert.match(desktop, /desktop-hubs\.json/);
+    assert.match(desktop, /Hub Switcher/);
+    assert.match(desktop, /0\.0\.17/);
+
+    assert.match(homelab, /veasel-desktop --remote/);
+    assert.match(homelab, /--extract-web-dir/);
   });
 
   it("enforces zero trailing periods in h1/h2/h3 headings across src/", async () => {
