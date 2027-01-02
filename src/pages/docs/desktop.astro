@@ -607,10 +607,9 @@ veasel-desktop --hub colibri`}</code></pre>
         <li>
           <strong>CLI flags and environment variables:</strong> pass{" "}
           <code>--remote URL</code> (or set <code>VEASEL_REMOTE_URL</code>),
-          optional <code>--remote-token TOKEN</code>, or{" "}
-          <code>--hub NAME</code>. When no explicit token is passed, Desktop
-          automatically reuses matching credentials saved by{" "}
-          <code>veasel auth login</code> in{" "}
+          optional <code>--remote-token TOKEN</code>, or <code>--hub NAME</code>
+          . When no explicit token is passed, Desktop automatically reuses
+          matching credentials saved by <code>veasel auth login</code> in{" "}
           <code>~/.config/veasel/credentials.json</code>.
         </li>
         <li>
@@ -623,10 +622,9 @@ veasel-desktop --hub colibri`}</code></pre>
         </li>
         <li>
           <strong>HTTPS proxy with SSE and zero local duplicate daemon:</strong>{" "}
-          when attached to a remote hub, Veasel Desktop proxies REST and
-          live <code>EventSource</code> SSE streams directly to the remote
-          HTTPS origin and skips launching a local <code>veasel serve</code>{" "}
-          process.
+          when attached to a remote hub, Veasel Desktop proxies REST and live{" "}
+          <code>EventSource</code> SSE streams directly to the remote HTTPS
+          origin and skips launching a local <code>veasel serve</code> process.
         </li>
         <li>
           <strong>Extract Web UI for self-hosted servers:</strong> run{" "}
@@ -679,8 +677,8 @@ veasel-desktop --hub colibri`}</code></pre>
     <aside class="callout">
       <strong>Package names for Desktop vs Terminal.</strong> On macOS Homebrew,
       install <strong>Veasel Desktop</strong> with{" "}
-      <code>brew install --cask veasel-desktop</code> and the CLI + OpenTUI
-      with <code>brew install --cask veasel-code</code>. On Arch Linux AUR, use{" "}
+      <code>brew install --cask veasel-desktop</code> and the CLI + OpenTUI with{" "}
+      <code>brew install --cask veasel-code</code>. On Arch Linux AUR, use{" "}
       <code>yay -S veasel-desktop-bin</code> and{" "}
       <code>yay -S veasel-code-bin</code>. See the{" "}
       <a href={`${basePath}/downloads/`}>downloads page</a> for all verified

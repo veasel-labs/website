@@ -272,9 +272,13 @@ veasel node autostart status</code></pre>
           <code>~/.config/veasel/credentials.json</code> (<code>0600</code>).
         </li>
         <li>
-          <strong>Host &amp; Origin enforcement &amp; Web UI extraction:</strong>{" "}
+          <strong>
+            Host &amp; Origin enforcement &amp; Web UI extraction:
+          </strong>{" "}
           extract the compiled SPA bundle with{" "}
-          <code>veasel-desktop --extract-web-dir ~/.local/share/veasel/web</code>
+          <code>
+            veasel-desktop --extract-web-dir ~/.local/share/veasel/web
+          </code>
           , then pass <code>--self-hosted</code> with <code>--public-url</code>,{" "}
           <code>--allow-hosts</code>, <code>--allow-origins</code>, and{" "}
           <code>--web-dir</code> (or <code>VEASEL_WEB_DIR</code>) to serve the
